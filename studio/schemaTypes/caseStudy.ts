@@ -356,7 +356,7 @@ export default defineType({
                   name: 'image', 
                   title: 'Chapter Image', 
                   type: 'image',
-                  description: 'Supports both Portrait and Landscape. The UI will automatically adjust to prevent cropping.'
+                  description: 'Recommended dimensions: 1600x1200px (4:3) or 1440x1920px (3:4). Supports both Portrait and Landscape. The UI will automatically adjust to prevent cropping.'
                 }),
                 defineField({ 
                   name: 'video', 
@@ -410,7 +410,7 @@ export default defineType({
           title: 'Image or GIF',
           type: 'image',
           options: { hotspot: true, accept: 'image/*' },
-          description: 'Upload a JPG, PNG, WebP, or GIF file.',
+          description: 'Recommended dimensions: 2560x1440px (16:9). Upload a JPG, PNG, WebP, or GIF file.',
           hidden: ({ parent }) => parent?.mediaType === 'video',
         }),
         defineField({
@@ -483,7 +483,8 @@ export default defineType({
                   name: 'thumbnail', 
                   title: 'Thumbnail (Square)', 
                   type: 'image', 
-                  options: { hotspot: true }
+                  options: { hotspot: true },
+                  description: 'Recommended dimensions: 1200x1200px (1:1 aspect ratio).'
                 }),
                 defineField({ name: 'videoUrl', title: 'Video Embed URL', type: 'url' }),
                 defineField({ name: 'videoFile', title: 'Uploaded Video', type: 'file', options: { accept: 'video/*' } }),

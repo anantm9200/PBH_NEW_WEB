@@ -51,6 +51,17 @@ export default defineType({
   type: 'document',
   initialValue: {
     defaultStoryChapters: DEFAULT_STORY_CHAPTERS,
+    journalHeader: 'The Journal.',
+    journalSubtext: 'Essays, frameworks, and perspectives on building brands that matter.',
+    journalTabs: ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'],
+    journalEmptyState: 'No articles found in this category.',
+    journalNewsletterTitle: 'Get insights in your inbox.',
+    journalNewsletterSubtext: 'Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.',
+    journalNewsletterPlaceholder: 'Email Address',
+    journalNewsletterButton: 'Subscribe',
+    journalBackToLabel: 'Back to Journal',
+    journalByLabel: 'By',
+    journalMoreFromLabel: 'More from the Journal',
   },
   groups: [
     { name: 'home', title: 'Home Page' },
@@ -172,6 +183,7 @@ export default defineType({
                   name: 'image',
                   title: 'Image or GIF',
                   type: 'image',
+                  description: 'Recommended dimensions: 800x800px (or similar 1:1 ratio) for the story grid mosaic.',
                   options: { hotspot: true },
                   hidden: ({ parent }) => parent?.mediaType === 'video',
                 }),
@@ -222,6 +234,7 @@ export default defineType({
                   name: 'image',
                   title: 'Image / Cover',
                   type: 'image',
+                  description: 'Recommended dimensions: 1200x800px (or similar 3:2 ratio) for the ecosystem carousel.',
                   options: { hotspot: true }
                 })
               ],
@@ -603,7 +616,7 @@ export default defineType({
           type: 'object',
           fields: [
             defineField({ name: 'name', title: 'Client Name', type: 'string' }),
-            defineField({ name: 'image', title: 'Logo Image', type: 'image' }),
+            defineField({ name: 'image', title: 'Logo Image', type: 'image', description: 'Recommended dimensions: 600x400px (or similar ratio) with a transparent background (PNG or SVG).' }),
             defineField({ name: 'invert', title: 'Invert Logo Color', type: 'boolean', description: 'Check this if the logo is black and needs to be inverted to white.' }),
             defineField({ name: 'centerCrop', title: 'Center Crop', type: 'boolean', description: 'Center crop the logo.' }),
           ],
