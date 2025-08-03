@@ -4385,22 +4385,62 @@ const AboutPage = ({ navigate }) => {
 };
 
 const EcosystemCarousel = ({ items }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   if (!items || items.length === 0) return null;
+
   return (
     <div className="w-full mb-32 overflow-hidden relative">
       <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary text-center">Ecosystem Highlights</h3></FadeUp>
-      <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory px-4 md:px-12 pb-8 w-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-        {items.map((item, i) => (
-          <div key={i} className="shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] snap-center rounded-[24px] overflow-hidden border border-white/10 relative group bg-white/[0.02]">
-            <div className="aspect-[16/9] w-full relative overflow-hidden bg-white/5">
-              {item.image && <img src={item.image} alt={item.title || "Ecosystem Highlight"} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-90" />
-            </div>
-            <div className="absolute bottom-0 left-0 p-8 md:p-12 w-full z-10">
-              {item.title && <h4 className="text-2xl md:text-4xl font-light text-white mb-4 font-primary">{item.title}</h4>}
-              {item.desc && <p className="text-lg text-white/70 max-w-lg font-secondary leading-relaxed">{item.desc}</p>}
-            </div>
-          </div>
+      
+      <div className="relative w-full h-[500px] flex items-center justify-center perspective-[1200px] overflow-hidden rounded-[24px] border border-white/5 bg-white/[0.02]">
+        {items.map((item, i) => {
+          const offset = i - currentIndex;
+          const absOffset = Math.abs(offset);
+          const isActive = offset === 0;
+
+          return (
+            <motion.div
+              key={i}
+              className={`absolute top-1/2 left-1/2 rounded-2xl overflow-hidden shadow-2xl cursor-pointer group ${isActive ? 'shadow-black/60 border border-white/10' : 'shadow-black/20'}`}
+              initial={false}
+              animate={{
+                x: `calc(-50% + ${offset * 340}px)`,
+                y: '-50%',
+                scale: isActive ? 1.05 : 0.85,
+                rotateY: offset * -15,
+                zIndex: 30 - absOffset,
+                opacity: absOffset > 2 ? 0 : (isActive ? 1 : 0.5)
+              }}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              style={{ width: '420px', height: '400px', transformOrigin: 'center center' }}
+              onClick={(e) => {
+                 if (!isActive) {
+                   e.stopPropagation();
+                   setCurrentIndex(i);
+                 }
+              }}
+            >
+              <div className="w-full h-full relative overflow-hidden bg-white/5">
+                {item.image && <img src={item.image} alt={item.title || "Ecosystem Highlight"} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" />}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90" />
+                <div className="absolute bottom-0 left-0 p-8 w-full z-10">
+                  {item.title && <h4 className="text-2xl md:text-3xl font-light text-white mb-2 font-primary">{item.title}</h4>}
+                  {item.desc && <p className="text-sm md:text-base text-white/70 max-w-lg font-secondary">{item.desc}</p>}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <div className="flex justify-center mt-8 gap-3">
+        {items.map((_, i) => (
+          <button 
+            key={i} 
+            onClick={() => setCurrentIndex(i)} 
+            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === currentIndex ? 'bg-white scale-125' : 'bg-white/20 hover:bg-white/50'}`}
+          />
         ))}
       </div>
     </div>
