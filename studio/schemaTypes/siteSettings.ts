@@ -361,6 +361,33 @@ export default defineType({
     // ── JOURNAL PAGE ──
     defineField({ name: 'journalHeader', title: 'Journal Header', type: 'string', group: 'journal' }),
     defineField({ name: 'journalSubtext', title: 'Journal Subtext', type: 'text', group: 'journal' }),
+    defineField({ 
+      name: 'journalFeaturedArticles', 
+      title: 'Featured Articles', 
+      type: 'array', 
+      group: 'journal',
+      description: 'Select the articles you want to feature at the top of the Journal page. If left blank, the most recent article is featured.',
+      of: [{ type: 'reference', to: [{ type: 'journalArticle' }] }] 
+    }),
+    defineField({
+      name: 'journalTabs',
+      title: 'Filter Tabs',
+      type: 'array',
+      group: 'journal',
+      description: 'Categories/tags to filter articles by (e.g., "All Perspectives", "Frameworks").',
+      of: [{ type: 'string' }]
+    }),
+    defineField({ name: 'journalEmptyState', title: 'Empty State Text', type: 'string', group: 'journal', description: 'Text shown when no articles match a selected tab.' }),
+    defineField({ name: 'journalNewsletterTitle', title: 'Newsletter Title', type: 'string', group: 'journal' }),
+    defineField({ name: 'journalNewsletterSubtext', title: 'Newsletter Subtext', type: 'text', group: 'journal' }),
+    defineField({ name: 'journalNewsletterPlaceholder', title: 'Newsletter Placeholder', type: 'string', group: 'journal' }),
+    defineField({ name: 'journalNewsletterButton', title: 'Newsletter Button', type: 'string', group: 'journal' }),
+    
+    // Article Page overrides
+    defineField({ name: 'journalBackToLabel', title: 'Back Button Label', type: 'string', group: 'journal', description: 'e.g. "Back to Journal"' }),
+    defineField({ name: 'journalByLabel', title: 'Author Prefix Label', type: 'string', group: 'journal', description: 'e.g. "By"' }),
+    defineField({ name: 'journalMoreFromLabel', title: 'More Articles Header', type: 'string', group: 'journal', description: 'e.g. "More from the Journal"' }),
+
 
     // ── WORK PAGE ──
     defineField({ name: 'workPageHeader', title: 'Work Page Header', type: 'string', group: 'work' }),

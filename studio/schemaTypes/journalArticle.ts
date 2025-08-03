@@ -42,6 +42,7 @@ export default defineType({
           name: 'image',
           title: 'Image or GIF',
           type: 'image',
+          description: 'Recommended dimensions: 1600x900px or similar (16:9 ratio). This image is used for both the featured card blank space and the article page hero banner.',
           options: {hotspot: true},
           hidden: ({parent}) => parent?.mediaType === 'video',
         }),

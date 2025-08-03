@@ -1349,6 +1349,10 @@ const StrategicEngine = ({ navigate }) => {
   const [leadFormErrors, setLeadFormErrors] = useState({});
   const [isLoaded, setIsLoaded] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [step]);
+
   const isValidLeadEmail = (email) => {
     const value = String(email || '').trim();
     const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Z0-9-]+\.)+[A-Z]{2,}$/i;
@@ -5563,14 +5567,23 @@ const JournalPage = ({ navigate }) => {
   const { JOURNAL_ARTICLES, SITE_SETTINGS } = useContext(GlobalContext);
   const [activeTab, setActiveTab] = useState('All Perspectives');
 
-  const tabs = ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'];
+  const featuredArticlesSource = SITE_SETTINGS?.journalFeaturedArticles?.length > 0
+    ? SITE_SETTINGS.journalFeaturedArticles.map(ref => JOURNAL_ARTICLES.find(a => a.id === ref.id)).filter(Boolean)
+    : (JOURNAL_ARTICLES.length > 0 ? [JOURNAL_ARTICLES[0]] : []);
+  const featuredIds = featuredArticlesSource.map(a => a.id);
 
-  const filteredArticles = JOURNAL_ARTICLES.slice(1).filter(article => {
-    if (activeTab === 'All Perspectives') return true;
+  const tabs = SITE_SETTINGS?.journalTabs?.length > 0 ? SITE_SETTINGS.journalTabs : ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'];
+
+  const filteredArticles = JOURNAL_ARTICLES.filter(article => !featuredIds.includes(article.id)).filter(article => {
+    if (activeTab === tabs[0] || activeTab === 'All Perspectives') return true;
+    
+    // Legacy hardcoded fallback if they still use the default tabs
     if (activeTab === 'Frameworks') return article.tag.toLowerCase().includes('framework');
     if (activeTab === 'Culture') return article.tag.toLowerCase().includes('culture');
     if (activeTab === 'Design Systems') return article.tag.toLowerCase().includes('design') || article.title.toLowerCase().includes('design system') || article.tag.toLowerCase().includes('guide');
-    return true;
+    
+    // Dynamic fallback for any new tabs
+    return article.tag.toLowerCase().includes(activeTab.toLowerCase()) || article.type?.toLowerCase().includes(activeTab.toLowerCase());
   });
 
   return (
@@ -5580,20 +5593,22 @@ const JournalPage = ({ navigate }) => {
         <RevealText><h1 className="t-display font-light mb-6 tracking-tight whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalHeader || "The Journal.")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalSubtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
 
-        {/* Featured Article */}
-        <FadeUp delay={0.1} className="mb-24 w-full">
-          <div onClick={() => navigate('article/' + JOURNAL_ARTICLES[0].id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
-            <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
-              <span className="t-label tracking-widest block mb-6" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
-              <h3 className="t-body font-primary font-medium mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
-              <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{JOURNAL_ARTICLES[0].excerpt}</p>
-              <div className="mt-auto flex items-center justify-between font-secondary t-body border-t border-white/5 pt-6 text-white/40">
-                <span>{JOURNAL_ARTICLES[0].author}</span>
-                <span>{JOURNAL_ARTICLES[0].time}</span>
+        {/* Featured Articles */}
+        <FadeUp delay={0.1} className="mb-24 w-full flex flex-col gap-12">
+          {featuredArticlesSource.map((featuredArticle, idx) => (
+            <div key={featuredArticle.id || idx} onClick={() => navigate('article/' + featuredArticle.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
+              <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
+                <span className="t-label tracking-widest block mb-6" style={{ color: palette.primary }}>Featured • {featuredArticle.tag}</span>
+                <h3 className="t-body font-primary font-medium mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{featuredArticle.title}</h3>
+                <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{featuredArticle.excerpt}</p>
+                <div className="mt-auto flex items-center justify-between font-secondary t-body border-t border-white/5 pt-6 text-white/40">
+                  <span>{featuredArticle.author}</span>
+                  <span>{featuredArticle.time}</span>
+                </div>
               </div>
+              <JournalArticleMedia article={featuredArticle} className="md:w-1/2 h-[300px] md:h-full w-full" iconClassName="w-32 h-32 text-white/10 transition-transform duration-700 group-hover:rotate-12" />
             </div>
-            <JournalArticleMedia article={JOURNAL_ARTICLES[0]} className="md:w-1/2 h-[300px] md:h-full w-full" iconClassName="w-32 h-32 text-white/10 transition-transform duration-700 group-hover:rotate-12" />
-          </div>
+          ))}
         </FadeUp>
 
         <FadeUp delay={0.2} className="flex gap-4 mb-12 border-b border-white/10 pb-6 overflow-x-auto font-secondary w-full custom-scrollbar">
@@ -5625,7 +5640,7 @@ const JournalPage = ({ navigate }) => {
             </StaggerItem>
           )) : (
             <div className="col-span-full py-12 text-center text-white/40 font-secondary">
-              No articles found in this category.
+              {SITE_SETTINGS?.journalEmptyState || "No articles found in this category."}
             </div>
           )}
         </StaggerGroup>
@@ -5633,13 +5648,13 @@ const JournalPage = ({ navigate }) => {
         {/* Newsletter CTA */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 flex flex-col md:flex-row gap-12 items-center w-full" >
           <div className="md:w-1/2">
-            <h3 className="t-display font-light mb-4 text-white">Get insights in your inbox.</h3>
-            <p className="t-body text-white/50 max-w-lg">Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.</p>
+            <h3 className="t-display font-light mb-4 text-white">{SITE_SETTINGS?.journalNewsletterTitle || "Get insights in your inbox."}</h3>
+            <p className="t-body text-white/50 max-w-lg">{SITE_SETTINGS?.journalNewsletterSubtext || "Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking."}</p>
           </div>
           <div className="md:w-1/2 w-full">
             <form className="flex flex-col sm:flex-row gap-4 w-full" onSubmit={(e) => e.preventDefault()}>
-              <input required type="email" placeholder="Email Address" className="w-full bg-white/[0.05] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none font-secondary" style={{ '--tw-ring-color': palette.primary }} />
-              <PremiumButton type="submit" className="shrink-0 sm:px-8 w-full sm:w-auto">Subscribe</PremiumButton>
+              <input required type="email" placeholder={SITE_SETTINGS?.journalNewsletterPlaceholder || "Email Address"} className="w-full bg-white/[0.05] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none font-secondary" style={{ '--tw-ring-color': palette.primary }} />
+              <PremiumButton type="submit" className="shrink-0 sm:px-8 w-full sm:w-auto">{SITE_SETTINGS?.journalNewsletterButton || "Subscribe"}</PremiumButton>
             </form>
           </div>
         </FadeUp>
@@ -5649,7 +5664,7 @@ const JournalPage = ({ navigate }) => {
 };
 
 const ArticlePage = ({ navigate, articleId }) => {
-  const { JOURNAL_ARTICLES, FAQS } = useContext(GlobalContext);
+  const { JOURNAL_ARTICLES, FAQS, SITE_SETTINGS } = useContext(GlobalContext);
   const article = JOURNAL_ARTICLES.find(a => a.id === articleId) || JOURNAL_ARTICLES[0];
   const artColor = palette[article.type] || palette.primary;
   const bodyParagraphs = String(article.body || '')
@@ -5660,13 +5675,13 @@ const ArticlePage = ({ navigate, articleId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Journal</button>
+        <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.journalBackToLabel || "Back to Journal"}</button>
 
         <FadeUp className="w-full max-w-4xl mx-auto">
           <div className="t-body tracking-widest uppercase mb-6 font-primary font-medium" style={{ color: artColor }}>{article.tag}</div>
           <h1 className="t-display font-light tracking-tight mb-8 leading-tight">{article.title}</h1>
           <div className="flex items-center gap-6 text-white/40 font-secondary t-body mb-16 pb-8 border-b border-white/10">
-            <span>By {article.author}</span>
+            <span>{SITE_SETTINGS?.journalByLabel || "By"} {article.author}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.date}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
@@ -5688,7 +5703,7 @@ const ArticlePage = ({ navigate, articleId }) => {
         </StaggerGroup>
 
         <div className="border-t border-white/10 pt-16 mt-16 w-full">
-          <h3 className="t-display font-light mb-8 text-center">More from the Journal</h3>
+          <h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.journalMoreFromLabel || "More from the Journal"}</h3>
           <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
             {JOURNAL_ARTICLES.filter(a => a.id !== article.id).slice(0, 2).map((a, i) => (
               <div key={i} onClick={() => navigate('article/' + a.id)} className="border border-white/10 rounded-[16px] p-6 flex flex-col hover:-translate-y-1 transition-transform cursor-pointer group w-full" style={{ backgroundColor: palette.panel }}>
