@@ -17,9 +17,9 @@ export const getSafeEmbedUrl = (url) => {
       // Convert /reel/ to /p/ for better iframe compatibility
       let safeBaseUrl = url.split('?')[0].replace(/\/+$/, '');
       safeBaseUrl = safeBaseUrl.replace('/reel/', '/p/');
-      // Instagram embeds require /embed
+      // Instagram embeds require /embed or /embed/captioned
       if (!safeBaseUrl.includes('/embed')) {
-        return `${safeBaseUrl}/embed`;
+        return `${safeBaseUrl}/embed/captioned`;
       }
       return safeBaseUrl;
     }

@@ -275,7 +275,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
       return (
         <div className={`absolute inset-0 w-full h-full bg-black ${isInstagram ? 'flex justify-center items-center py-4 sm:py-8' : ''}`}>
           <iframe
-            className={isInstagram ? "w-full max-w-[400px] aspect-[9/16] rounded-[1.5rem] overflow-hidden bg-black shadow-2xl" : "absolute inset-0 w-full h-full"}
+            className={isInstagram ? "w-full max-w-[500px] h-[85vh] max-h-[850px] min-h-[500px] rounded-[1.5rem] overflow-hidden bg-white shadow-2xl" : "absolute inset-0 w-full h-full"}
             src={withAutoplay(safeUrl)}
             title={video.videoTitle || 'Case study video'}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
