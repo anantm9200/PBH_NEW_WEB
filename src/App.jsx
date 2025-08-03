@@ -5567,12 +5567,12 @@ const JournalPage = ({ navigate }) => {
   const { JOURNAL_ARTICLES, SITE_SETTINGS } = useContext(GlobalContext);
   const [activeTab, setActiveTab] = useState('All Perspectives');
 
-  const featuredArticlesSource = SITE_SETTINGS?.journalFeaturedArticles?.length > 0
-    ? SITE_SETTINGS.journalFeaturedArticles.map(ref => JOURNAL_ARTICLES.find(a => a.id === ref.id)).filter(Boolean)
+  const featuredArticlesSource = SITE_SETTINGS?.journalPage?.featuredArticles?.length > 0
+    ? SITE_SETTINGS.journalPage.featuredArticles.map(ref => JOURNAL_ARTICLES.find(a => a.id === ref.id)).filter(Boolean)
     : (JOURNAL_ARTICLES.length > 0 ? [JOURNAL_ARTICLES[0]] : []);
   const featuredIds = featuredArticlesSource.map(a => a.id);
 
-  const tabs = SITE_SETTINGS?.journalTabs?.length > 0 ? SITE_SETTINGS.journalTabs : ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'];
+  const tabs = SITE_SETTINGS?.journalPage?.tabs?.length > 0 ? SITE_SETTINGS.journalPage.tabs : ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'];
 
   const filteredArticles = JOURNAL_ARTICLES.filter(article => !featuredIds.includes(article.id)).filter(article => {
     if (activeTab === tabs[0] || activeTab === 'All Perspectives') return true;
@@ -5590,8 +5590,8 @@ const JournalPage = ({ navigate }) => {
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
-        <RevealText><h1 className="t-display font-light mb-6 tracking-tight whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalHeader || "The Journal.")}</h1></RevealText>
-        <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalSubtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
+        <RevealText><h1 className="t-display font-light mb-6 tracking-tight whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalPage?.header || "The Journal.")}</h1></RevealText>
+        <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalPage?.subtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
 
         {/* Featured Articles */}
         <FadeUp delay={0.1} className="mb-24 w-full flex flex-col gap-12">
@@ -5640,7 +5640,7 @@ const JournalPage = ({ navigate }) => {
             </StaggerItem>
           )) : (
             <div className="col-span-full py-12 text-center text-white/40 font-secondary">
-              {SITE_SETTINGS?.journalEmptyState || "No articles found in this category."}
+              {SITE_SETTINGS?.journalPage?.emptyState || "No articles found in this category."}
             </div>
           )}
         </StaggerGroup>
@@ -5648,13 +5648,13 @@ const JournalPage = ({ navigate }) => {
         {/* Newsletter CTA */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 flex flex-col md:flex-row gap-12 items-center w-full" >
           <div className="md:w-1/2">
-            <h3 className="t-display font-light mb-4 text-white">{SITE_SETTINGS?.journalNewsletterTitle || "Get insights in your inbox."}</h3>
-            <p className="t-body text-white/50 max-w-lg">{SITE_SETTINGS?.journalNewsletterSubtext || "Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking."}</p>
+            <h3 className="t-display font-light mb-4 text-white">{SITE_SETTINGS?.journalPage?.newsletter?.title || "Get insights in your inbox."}</h3>
+            <p className="t-body text-white/50 max-w-lg">{SITE_SETTINGS?.journalPage?.newsletter?.subtext || "Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking."}</p>
           </div>
           <div className="md:w-1/2 w-full">
             <form className="flex flex-col sm:flex-row gap-4 w-full" onSubmit={(e) => e.preventDefault()}>
-              <input required type="email" placeholder={SITE_SETTINGS?.journalNewsletterPlaceholder || "Email Address"} className="w-full bg-white/[0.05] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none font-secondary" style={{ '--tw-ring-color': palette.primary }} />
-              <PremiumButton type="submit" className="shrink-0 sm:px-8 w-full sm:w-auto">{SITE_SETTINGS?.journalNewsletterButton || "Subscribe"}</PremiumButton>
+              <input required type="email" placeholder={SITE_SETTINGS?.journalPage?.newsletter?.placeholder || "Email Address"} className="w-full bg-white/[0.05] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none font-secondary" style={{ '--tw-ring-color': palette.primary }} />
+              <PremiumButton type="submit" className="shrink-0 sm:px-8 w-full sm:w-auto">{SITE_SETTINGS?.journalPage?.newsletter?.buttonText || "Subscribe"}</PremiumButton>
             </form>
           </div>
         </FadeUp>
@@ -5675,13 +5675,13 @@ const ArticlePage = ({ navigate, articleId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.journalBackToLabel || "Back to Journal"}</button>
+        <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.journalPage?.articlePage?.backToLabel || "Back to Journal"}</button>
 
         <FadeUp className="w-full max-w-4xl mx-auto">
           <div className="t-body tracking-widest uppercase mb-6 font-primary font-medium" style={{ color: artColor }}>{article.tag}</div>
           <h1 className="t-display font-light tracking-tight mb-8 leading-tight">{article.title}</h1>
           <div className="flex items-center gap-6 text-white/40 font-secondary t-body mb-16 pb-8 border-b border-white/10">
-            <span>{SITE_SETTINGS?.journalByLabel || "By"} {article.author}</span>
+            <span>{SITE_SETTINGS?.journalPage?.articlePage?.byLabel || "By"} {article.author}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.date}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
@@ -5703,7 +5703,7 @@ const ArticlePage = ({ navigate, articleId }) => {
         </StaggerGroup>
 
         <div className="border-t border-white/10 pt-16 mt-16 w-full">
-          <h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.journalMoreFromLabel || "More from the Journal"}</h3>
+          <h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.journalPage?.articlePage?.moreFromLabel || "More from the Journal"}</h3>
           <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
             {JOURNAL_ARTICLES.filter(a => a.id !== article.id).slice(0, 2).map((a, i) => (
               <div key={i} onClick={() => navigate('article/' + a.id)} className="border border-white/10 rounded-[16px] p-6 flex flex-col hover:-translate-y-1 transition-transform cursor-pointer group w-full" style={{ backgroundColor: palette.panel }}>

@@ -51,17 +51,23 @@ export default defineType({
   type: 'document',
   initialValue: {
     defaultStoryChapters: DEFAULT_STORY_CHAPTERS,
-    journalHeader: 'The Journal.',
-    journalSubtext: 'Essays, frameworks, and perspectives on building brands that matter.',
-    journalTabs: ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'],
-    journalEmptyState: 'No articles found in this category.',
-    journalNewsletterTitle: 'Get insights in your inbox.',
-    journalNewsletterSubtext: 'Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.',
-    journalNewsletterPlaceholder: 'Email Address',
-    journalNewsletterButton: 'Subscribe',
-    journalBackToLabel: 'Back to Journal',
-    journalByLabel: 'By',
-    journalMoreFromLabel: 'More from the Journal',
+    journalPage: {
+      header: 'The Journal.',
+      subtext: 'Essays, frameworks, and perspectives on building brands that matter.',
+      tabs: ['All Perspectives', 'Frameworks', 'Culture', 'Design Systems'],
+      emptyState: 'No articles found in this category.',
+      newsletter: {
+        title: 'Get insights in your inbox.',
+        subtext: 'Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.',
+        placeholder: 'Email Address',
+        buttonText: 'Subscribe',
+      },
+      articlePage: {
+        backToLabel: 'Back to Journal',
+        byLabel: 'By',
+        moreFromLabel: 'More from the Journal',
+      }
+    },
   },
   groups: [
     { name: 'home', title: 'Home Page' },
@@ -372,34 +378,58 @@ export default defineType({
     }),
 
     // ── JOURNAL PAGE ──
-    defineField({ name: 'journalHeader', title: 'Journal Header', type: 'string', group: 'journal' }),
-    defineField({ name: 'journalSubtext', title: 'Journal Subtext', type: 'text', group: 'journal' }),
-    defineField({ 
-      name: 'journalFeaturedArticles', 
-      title: 'Featured Articles', 
-      type: 'array', 
-      group: 'journal',
-      description: 'Select the articles you want to feature at the top of the Journal page. If left blank, the most recent article is featured.',
-      of: [{ type: 'reference', to: [{ type: 'journalArticle' }] }] 
-    }),
     defineField({
-      name: 'journalTabs',
-      title: 'Filter Tabs',
-      type: 'array',
+      name: 'journalPage',
+      title: 'Journal Page Content',
+      type: 'object',
       group: 'journal',
-      description: 'Categories/tags to filter articles by (e.g., "All Perspectives", "Frameworks").',
-      of: [{ type: 'string' }]
+      description: 'Manage the layout and copy of the Journal page exactly as it appears on the website.',
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({ name: 'header', title: 'Page Header', type: 'string' }),
+        defineField({ name: 'subtext', title: 'Page Subtext', type: 'text' }),
+        defineField({ 
+          name: 'featuredArticles', 
+          title: 'Featured Articles', 
+          type: 'array', 
+          description: 'Select the articles you want to feature at the top of the Journal page. If left blank, the most recent article is featured.',
+          of: [{ type: 'reference', to: [{ type: 'journalArticle' }] }] 
+        }),
+        defineField({
+          name: 'tabs',
+          title: 'Filter Tabs',
+          type: 'array',
+          description: 'Categories/tags to filter articles by (e.g., "All Perspectives", "Frameworks").',
+          of: [{ type: 'string' }]
+        }),
+        defineField({ name: 'emptyState', title: 'Empty State Text', type: 'string', description: 'Text shown when no articles match a selected tab.' }),
+        
+        defineField({
+          name: 'newsletter',
+          title: 'Newsletter Section',
+          type: 'object',
+          options: { collapsible: true, collapsed: false },
+          fields: [
+            defineField({ name: 'title', title: 'Newsletter Title', type: 'string' }),
+            defineField({ name: 'subtext', title: 'Newsletter Subtext', type: 'text' }),
+            defineField({ name: 'placeholder', title: 'Email Placeholder', type: 'string' }),
+            defineField({ name: 'buttonText', title: 'Subscribe Button', type: 'string' }),
+          ]
+        }),
+
+        defineField({
+          name: 'articlePage',
+          title: 'Article Detail Page Settings',
+          type: 'object',
+          options: { collapsible: true, collapsed: false },
+          fields: [
+            defineField({ name: 'backToLabel', title: 'Back Button Label', type: 'string', description: 'e.g. "Back to Journal"' }),
+            defineField({ name: 'byLabel', title: 'Author Prefix Label', type: 'string', description: 'e.g. "By"' }),
+            defineField({ name: 'moreFromLabel', title: 'More Articles Header', type: 'string', description: 'e.g. "More from the Journal"' }),
+          ]
+        })
+      ]
     }),
-    defineField({ name: 'journalEmptyState', title: 'Empty State Text', type: 'string', group: 'journal', description: 'Text shown when no articles match a selected tab.' }),
-    defineField({ name: 'journalNewsletterTitle', title: 'Newsletter Title', type: 'string', group: 'journal' }),
-    defineField({ name: 'journalNewsletterSubtext', title: 'Newsletter Subtext', type: 'text', group: 'journal' }),
-    defineField({ name: 'journalNewsletterPlaceholder', title: 'Newsletter Placeholder', type: 'string', group: 'journal' }),
-    defineField({ name: 'journalNewsletterButton', title: 'Newsletter Button', type: 'string', group: 'journal' }),
-    
-    // Article Page overrides
-    defineField({ name: 'journalBackToLabel', title: 'Back Button Label', type: 'string', group: 'journal', description: 'e.g. "Back to Journal"' }),
-    defineField({ name: 'journalByLabel', title: 'Author Prefix Label', type: 'string', group: 'journal', description: 'e.g. "By"' }),
-    defineField({ name: 'journalMoreFromLabel', title: 'More Articles Header', type: 'string', group: 'journal', description: 'e.g. "More from the Journal"' }),
 
 
     // ── WORK PAGE ──

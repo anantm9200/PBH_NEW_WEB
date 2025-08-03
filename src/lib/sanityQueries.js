@@ -184,7 +184,11 @@ export const GET_DELIVERABLES = `*[_type == "deliverable" ] { id, lineItem, name
 
 export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] { 
   homeHeroTitle, homeHeroSubtitle, servicesHeader, servicesSubtext, footerCTA, marqueeText,
-  journalHeader, journalSubtext, "journalFeaturedArticles": journalFeaturedArticles[]->{id}, journalTabs, journalEmptyState, journalNewsletterTitle, journalNewsletterSubtext, journalNewsletterPlaceholder, journalNewsletterButton, journalBackToLabel, journalByLabel, journalMoreFromLabel,
+  "journalPage": journalPage {
+    header, subtext, "featuredArticles": featuredArticles[]->{id}, tabs, emptyState,
+    newsletter { title, subtext, placeholder, buttonText },
+    articlePage { backToLabel, byLabel, moreFromLabel }
+  },
   contactEmail, contactPhone, contactAddress,
   homeExploreButton, servicesExploreButton, assessmentButton, allProjectsButton, homeSection3Subtitle, homePage, backToHomeLabel,
   workPageHeader, workPageSubtext, methodPageHeader, methodPageSubtext, teamPageHeader, teamPageSubtext,
