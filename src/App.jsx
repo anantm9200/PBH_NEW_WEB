@@ -4544,7 +4544,11 @@ const TeamPage = ({ navigate }) => {
             opacity: { duration: 0.6, delay: colDelay },
           }}
           className="relative overflow-hidden will-change-transform"
-          style={{ aspectRatio: '3/4' }}
+          style={{ 
+            aspectRatio: member.imageAspectRatio || '3/4', 
+            width: member.imageWidth || '100%', 
+            height: member.imageHeight || 'auto' 
+          }}
         >
           {/* Hover float */}
           <motion.div
