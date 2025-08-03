@@ -223,6 +223,21 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const focusTimer = setTimeout(() => closeRef.current?.focus(), 80);
+    
+    // Process Instagram embeds
+    const processInstgrm = () => {
+      if (window.instgrm) {
+        setTimeout(() => window.instgrm.Embeds.process(), 100);
+      } else {
+        const s = document.createElement('script');
+        s.src = '//www.instagram.com/embed.js';
+        s.async = true;
+        s.onload = () => setTimeout(() => window.instgrm?.Embeds.process(), 100);
+        document.body.appendChild(s);
+      }
+    };
+    processInstgrm();
+
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
@@ -272,10 +287,28 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
       const safeUrl = getSafeEmbedUrl(embedOrUrl);
       const isInstagram = /instagram\.com/i.test(safeUrl);
       
+      if (isInstagram) {
+        // Strip /embed or /embed/captioned to get the raw permalink
+        const cleanUrl = safeUrl.replace(/\/embed(\/captioned)?\/?$/, '/');
+        
+        return (
+          <div className="absolute inset-0 w-full h-full flex justify-center items-center py-4 sm:py-8 bg-black/90">
+            <div className="w-full max-w-[540px] max-h-full overflow-y-auto overflow-x-hidden rounded-[1.5rem] bg-white hide-scrollbar">
+              <blockquote
+                className="instagram-media"
+                data-instgrm-permalink={cleanUrl}
+                data-instgrm-version="14"
+                style={{ background: '#FFF', border: 0, margin: 0, padding: 0, width: '100%' }}
+              ></blockquote>
+            </div>
+          </div>
+        );
+      }
+
       return (
-        <div className={`absolute inset-0 w-full h-full bg-black ${isInstagram ? 'flex justify-center items-center py-4 sm:py-8' : ''}`}>
+        <div className="absolute inset-0 w-full h-full bg-black">
           <iframe
-            className={isInstagram ? "w-full max-w-[500px] h-[85vh] max-h-[850px] min-h-[500px] rounded-[1.5rem] overflow-hidden bg-white shadow-2xl" : "absolute inset-0 w-full h-full"}
+            className="absolute inset-0 w-full h-full"
             src={withAutoplay(safeUrl)}
             title={video.videoTitle || 'Case study video'}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
