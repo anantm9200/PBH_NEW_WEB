@@ -18,16 +18,10 @@ export default defineType({
       description: 'The role or title of the team member.',
     }),
     defineField({
-      name: 'imageDimensions',
-      title: 'Dimensions',
-      type: 'string',
-      description: 'Enter the aspect ratio (e.g., "3/4" for portrait, "1/1" for square). Defaults to "3/4".',
-    }),
-    defineField({
       name: 'image',
-      title: 'Profile Image',
+      title: 'Profile Image (1200 × 1600 px — 3:4)',
       type: 'image',
-      description: 'Upload the team member photo.',
+      description: 'Upload a portrait image at 1200 × 1600 px (3:4 aspect ratio) for the best fit. Hotspot lets you control which part of the image stays centered.',
       options: {
         hotspot: true,
       },
