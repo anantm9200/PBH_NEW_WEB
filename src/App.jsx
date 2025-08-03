@@ -4514,161 +4514,140 @@ const TeamPage = ({ navigate }) => {
   const finalSettings = SITE_SETTINGS || {};
   const [showCareers, setShowCareers] = useState(false);
 
-  // Split members: first 5 for top row, next 4 for bottom row
   const allMembers = TEAM_MEMBERS || [];
   const topRow = allMembers.slice(0, 5);
   const bottomRow = allMembers.slice(5, 9);
 
-  // Jolly-style bento card — B&W photo, grayscale-to-color hover, staggered scroll-in
-  const JollyTeamCard = ({ member, index, size = 'normal', showQuote = false }) => {
-    const hasQuote = showQuote && member.quote;
-    
-    // Stagger delays for the masonry feel
-    const staggerDelay = index * 0.12;
-    
-    // Size classes for varied card heights (bento masonry style)
-    const sizeClasses = {
-      tall: 'row-span-2',
-      wide: 'col-span-1',
-      normal: '',
-    };
+  /* ── Jolly-style team card ──────────────────────────────────────────────
+     Exact recreation of the Jolly Creative Agency "Meet the Team" section:
+     • clip-path wipe-up reveal (inset from bottom)
+     • per-column stagger delay (waterfall cascade L→R)
+     • scale 0.92→1 during reveal
+     • B&W photos (CSS grayscale filter, not desaturated source)
+     • on hover: slight upward float + grayscale lifts to color
+     • quote cards: warm beige (#d4cec4), separate delayed clip reveal
+  ──────────────────────────────────────────────────────────────────────── */
+  const JollyCard = ({ member, colIndex, hasQuote }) => {
+    // Column-based stagger: each column adds 0.15s delay for the cascade
+    const colDelay = colIndex * 0.15;
 
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 80, scale: 0.95 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, margin: "-5%" }}
-        transition={{ 
-          duration: 0.9, 
-          delay: staggerDelay, 
-          ease: [0.25, 1, 0.5, 1]
-        }}
-        className={`group relative ${sizeClasses[size] || ''}`}
-      >
-        <div className="relative w-full h-full flex flex-col">
-          {/* Photo container */}
-          <div 
-            className={`relative overflow-hidden bg-[#e8e2d8] ${size === 'tall' ? 'aspect-[3/4]' : 'aspect-square'}`}
-            style={{ borderRadius: '0px' }}
+      <div className="group relative">
+        {/* Photo card — clip-path wipe-up reveal */}
+        <motion.div
+          initial={{ clipPath: 'inset(100% 0 0 0)', scale: 0.92, opacity: 0 }}
+          whileInView={{ clipPath: 'inset(0% 0 0 0)', scale: 1, opacity: 1 }}
+          viewport={{ once: true, margin: "-8%" }}
+          transition={{
+            clipPath: { duration: 1.2, delay: colDelay, ease: [0.77, 0, 0.175, 1] },
+            scale: { duration: 1.4, delay: colDelay, ease: [0.25, 1, 0.5, 1] },
+            opacity: { duration: 0.6, delay: colDelay },
+          }}
+          className="relative overflow-hidden will-change-transform"
+          style={{ aspectRatio: '3/4' }}
+        >
+          {/* Hover float */}
+          <motion.div
+            className="w-full h-full"
+            whileHover={{ y: -8, scale: 1.02 }}
+            transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
           >
             {member.image ? (
-              <img 
-                src={member.image} 
-                alt={member.name} 
-                loading="lazy" 
+              <img
+                src={member.image}
+                alt={member.name}
+                loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover transition-all duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-105"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700 ease-out"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
+              <div className="w-full h-full flex items-center justify-center bg-[#e8e2d8]">
                 <User className="w-16 h-16 text-[#c4b9a8]" />
               </div>
             )}
-            
-            {/* Subtle overlay on hover */}
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-500" />
-          </div>
+          </motion.div>
+        </motion.div>
 
-          {/* Quote card overlay — appears between photo and name like Jolly */}
-          {hasQuote && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: staggerDelay + 0.3 }}
-              className="relative -mt-16 mx-4 md:mx-6 z-10"
-            >
-              <div 
-                className="p-6 md:p-8" 
-                style={{ backgroundColor: '#d4cec4', borderRadius: '0px' }}
-              >
-                <p className="text-[15px] md:text-[17px] leading-relaxed text-[#2a2a2a] font-secondary italic">
-                  "{member.quote}"
-                </p>
-              </div>
-            </motion.div>
-          )}
+        {/* Quote card — separate delayed clip reveal, overlaps bottom of photo */}
+        {hasQuote && member.quote && (
+          <motion.div
+            initial={{ clipPath: 'inset(100% 0 0 0)', opacity: 0 }}
+            whileInView={{ clipPath: 'inset(0% 0 0 0)', opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{
+              clipPath: { duration: 1.0, delay: colDelay + 0.35, ease: [0.77, 0, 0.175, 1] },
+              opacity: { duration: 0.5, delay: colDelay + 0.35 },
+            }}
+            className="relative -mt-14 mx-3 md:mx-5 z-10"
+          >
+            <div className="p-5 md:p-7" style={{ backgroundColor: '#d4cec4' }}>
+              <p className="text-[14px] md:text-[16px] leading-relaxed text-[#2a2a2a] font-secondary italic">
+                "{member.quote}"
+              </p>
+            </div>
+          </motion.div>
+        )}
 
-          {/* Name & Role — below the card */}
-          <div className={`${hasQuote ? 'pt-5' : 'pt-6'} pb-2`}>
-            <h3 className="text-xl md:text-2xl font-semibold text-white font-primary tracking-tight">{member.name}</h3>
-            <p className="text-[13px] md:text-[14px] uppercase tracking-[0.2em] text-white/40 font-primary mt-1 font-medium">{member.role}</p>
-          </div>
-        </div>
-      </motion.div>
+        {/* Name & Role — fade in after card reveals */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: colDelay + 0.5, ease: [0.25, 1, 0.5, 1] }}
+          className="pt-5 pb-2"
+        >
+          <h3 className="text-lg md:text-xl font-semibold text-white font-primary tracking-tight leading-tight">{member.name}</h3>
+          <p className="text-[12px] md:text-[13px] uppercase tracking-[0.2em] text-white/40 font-primary mt-1.5 font-medium">{member.role}</p>
+        </motion.div>
+      </div>
     );
   };
 
-  // Determine which cards get quotes and tall sizes (mimicking Jolly's varied layout)
-  const getCardConfig = (index, row) => {
-    if (row === 'top') {
-      // Top row: 5 cards — card 0 is tall, card 1 gets a quote, card 4 is tall
-      if (index === 0) return { size: 'tall', showQuote: false };
-      if (index === 1) return { size: 'tall', showQuote: true };
-      if (index === 2) return { size: 'normal', showQuote: false };
-      if (index === 3) return { size: 'normal', showQuote: false };
-      if (index === 4) return { size: 'tall', showQuote: false };
-    }
-    if (row === 'bottom') {
-      // Bottom row: 4 cards — card 1 gets tall + quote, card 3 gets quote
-      if (index === 0) return { size: 'normal', showQuote: false };
-      if (index === 1) return { size: 'tall', showQuote: true };
-      if (index === 2) return { size: 'normal', showQuote: false };
-      if (index === 3) return { size: 'normal', showQuote: true };
-    }
-    return { size: 'normal', showQuote: false };
-  };
+  // Top row config: which cards show quotes
+  const topQuotes = [false, true, false, false, false]; // card index 1 gets a quote
+  const bottomQuotes = [false, true, false, true];      // cards 1 & 3 get quotes
+
+  // Alternating column offsets for masonry stagger (Jolly's signature look)
+  // Odd columns (1, 3) are pushed down to create the cascade
+  const colOffsets5 = [0, 60, 0, 60, 0]; // px
+  const colOffsets4 = [0, 60, 0, 60];
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
-        {/* Section 1: Hero */}
+        {/* Hero */}
         <FadeUp>
           <h2 className="text-[17px] md:text-[19px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.teamPage?.pageLabel || "The Team"}</h2>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-16 tracking-tight font-primary">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
+          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-24 tracking-tight font-primary">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
         </FadeUp>
 
-        {/* Section 2: Leadership Label */}
+        {/* Leadership Label */}
         <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3></FadeUp>
 
-        {/* Section 3: Jolly-Style Bento Grid — Top Row (5 members) */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-5 md:gap-x-7 gap-y-10 mb-20 w-full items-start">
-          {topRow.map((member, i) => {
-            const config = getCardConfig(i, 'top');
-            return (
-              <JollyTeamCard 
-                key={member.id || i} 
-                member={member} 
-                index={i} 
-                size={config.size} 
-                showQuote={config.showQuote} 
-              />
-            );
-          })}
+        {/* ── TOP ROW: 5 columns with alternating vertical offsets ── */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-24 w-full items-start">
+          {topRow.map((member, i) => (
+            <div key={member.id || i} style={{ marginTop: window.innerWidth >= 768 ? colOffsets5[i] : 0 }}>
+              <JollyCard member={member} colIndex={i} hasQuote={topQuotes[i]} />
+            </div>
+          ))}
         </div>
 
-        {/* Section 3b: The Core House Label */}
+        {/* Core House Label */}
         <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
 
-        {/* Section 3c: Jolly-Style Bento Grid — Bottom Row (4 members) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 md:gap-x-7 gap-y-10 mb-32 w-full items-start">
-          {bottomRow.map((member, i) => {
-            const config = getCardConfig(i, 'bottom');
-            return (
-              <JollyTeamCard 
-                key={member.id || i} 
-                member={member} 
-                index={i} 
-                size={config.size} 
-                showQuote={config.showQuote} 
-              />
-            );
-          })}
+        {/* ── BOTTOM ROW: 5 columns with alternating vertical offsets ── */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-32 w-full items-start">
+          {bottomRow.map((member, i) => (
+            <div key={member.id || i} style={{ marginTop: window.innerWidth >= 768 ? colOffsets5[i] : 0 }}>
+              <JollyCard member={member} colIndex={i} hasQuote={bottomQuotes[i]} />
+            </div>
+          ))}
         </div>
 
-        {/* Section 4: Our Culture */}
+        {/* Our Culture */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 mb-32 w-full" >
           <h3 className="text-xl md:text-2xl font-light mb-10 font-primary text-center">{SITE_SETTINGS?.teamPage?.cultureTitle || "Our Culture"}</h3>
           <StaggerGroup className="grid md:grid-cols-3 gap-8 w-full">
@@ -4690,15 +4669,11 @@ const TeamPage = ({ navigate }) => {
           </StaggerGroup>
         </FadeUp>
 
-
-        {/* Section 5: Join the House CTA */}
+        {/* Join the House CTA */}
         <FadeUp className="text-center pt-32 pb-16 border-t border-white/10 w-full flex flex-col items-center">
-          {/* Little glowing dot from the design */}
           <div className="w-3 h-3 rounded-full bg-[#FDE68A] mb-8 shadow-[0_0_20px_#FDE68A]" />
-
           <h3 className="text-xl md:text-2xl font-light mb-6 font-primary text-white">{SITE_SETTINGS?.teamPage?.joinTitle || "Want to join the House?"}</h3>
           <p className="t-body text-white/50 mb-10 max-w-2xl mx-auto">{SITE_SETTINGS?.teamPage?.joinSubtext || "We are always looking for visionary strategists and artists."}</p>
-
           <button
             onClick={() => setShowCareers(true)}
             className="px-8 py-3 rounded-[12px] border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-all text-white text-[17px] md:text-[19px] font-medium font-secondary"
