@@ -813,41 +813,44 @@ const GlobalFilmGrain = () => (
    `willChange` is only set on the animating children (not the fixed wrapper). */
 const BrandAura = () => {
   const reduceAura = useReducedMotion();
-  // On mobile GPUs, large Gaussian blurs are very expensive. Detect once at
-  // render time — viewport width < 768 means we're on a narrow (likely mobile)
-  // screen. We halve the blur radii and disable animation on mobile to avoid
-  // compositing-layer pressure. Visual result is the same ambient glow, just
-  // lighter on resources.
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const noAnimate = reduceAura || isMobile;
+  
   return (
-    // isolation:isolate ensures mix-blend-screen blending is resolved INSIDE
-    // this stacking context only, so it doesn't composite with the whole page.
     <div
       className="pointer-events-none fixed inset-0 z-[30] overflow-hidden"
       aria-hidden="true"
       style={{ isolation: 'isolate', contain: 'layout style' }}
     >
-      {/* Inner wrapper carries mix-blend-screen so it composites within the
-          isolated stacking context above rather than against the entire page. */}
+      <style>{`
+        @keyframes auraFloat1 {
+          0%, 100% { transform: translate(-4%, -3%); }
+          50% { transform: translate(4%, 3%); }
+        }
+        @keyframes auraFloat2 {
+          0%, 100% { transform: translate(4%, 3%); }
+          50% { transform: translate(-4%, -3%); }
+        }
+        @keyframes auraFloat3 {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.12); }
+        }
+        .aura-blob-1 { animation: auraFloat1 26s infinite ease-in-out; }
+        .aura-blob-2 { animation: auraFloat2 32s infinite ease-in-out 3s; }
+        .aura-blob-3 { animation: auraFloat3 22s infinite ease-in-out 1.5s; }
+      `}</style>
       <div className="absolute inset-0 mix-blend-screen">
-        <motion.div
-          animate={noAnimate ? undefined : { x: ['-4%', '4%', '-4%'], y: ['-3%', '3%', '-3%'] }}
-          transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-          className={`absolute -top-[18%] -left-[12%] w-[60vw] h-[60vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'}`}
-          style={{ background: 'radial-gradient(circle, rgba(104,101,250,0.34) 0%, transparent 70%)', willChange: 'transform' }}
+        <div
+          className={`absolute -top-[18%] -left-[12%] w-[60vw] h-[60vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'} ${noAnimate ? '' : 'aura-blob-1'}`}
+          style={{ background: 'radial-gradient(circle, rgba(104,101,250,0.34) 0%, transparent 70%)', willChange: noAnimate ? 'auto' : 'transform' }}
         />
-        <motion.div
-          animate={noAnimate ? undefined : { x: ['4%', '-4%', '4%'], y: ['3%', '-3%', '3%'] }}
-          transition={{ duration: 32, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
-          className={`absolute top-[16%] -right-[16%] w-[55vw] h-[55vw] rounded-full ${isMobile ? 'blur-[90px]' : 'blur-[180px]'}`}
-          style={{ background: 'radial-gradient(circle, rgba(212,206,252,0.30) 0%, transparent 70%)', willChange: 'transform' }}
+        <div
+          className={`absolute top-[16%] -right-[16%] w-[55vw] h-[55vw] rounded-full ${isMobile ? 'blur-[90px]' : 'blur-[180px]'} ${noAnimate ? '' : 'aura-blob-2'}`}
+          style={{ background: 'radial-gradient(circle, rgba(212,206,252,0.30) 0%, transparent 70%)', willChange: noAnimate ? 'auto' : 'transform' }}
         />
-        <motion.div
-          animate={noAnimate ? undefined : { scale: [1, 1.12, 1] }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-          className={`absolute -bottom-[20%] left-[24%] w-[42vw] h-[42vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'}`}
-          style={{ background: 'radial-gradient(circle, rgba(255,205,0,0.16) 0%, transparent 70%)', willChange: 'transform' }}
+        <div
+          className={`absolute -bottom-[20%] left-[24%] w-[42vw] h-[42vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'} ${noAnimate ? '' : 'aura-blob-3'}`}
+          style={{ background: 'radial-gradient(circle, rgba(255,205,0,0.16) 0%, transparent 70%)', willChange: noAnimate ? 'auto' : 'transform' }}
         />
       </div>
     </div>
@@ -874,10 +877,8 @@ const CustomCursorInner = () => {
       if (rafId) return; // Already scheduled
       rafId = requestAnimationFrame(() => {
         rafId = null;
-        const nextIsPointer =
-          window.getComputedStyle(e.target).cursor === 'pointer' ||
-          e.target.tagName.toLowerCase() === 'button' ||
-          e.target.tagName.toLowerCase() === 'a';
+        if (!e.target || !e.target.closest) return;
+        const nextIsPointer = !!e.target.closest('button, a, input, select, [role="button"], [style*="cursor: pointer"]');
         if (nextIsPointer !== lastIsPointer) {
           lastIsPointer = nextIsPointer;
           setIsPointer(nextIsPointer);
@@ -902,6 +903,9 @@ const CustomCursorInner = () => {
 const CustomCursor = () => _isTouchDevice ? null : <CustomCursorInner />;
 
 const InteractiveFlowingLines = () => {
+  // Mobile devices don't benefit from mouse-interactive flowing lines and they drain CPU
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  
   const [dimensions, setDimensions] = useState({ width: typeof window !== 'undefined' ? window.innerWidth : 1000, height: typeof window !== 'undefined' ? window.innerHeight : 800 });
   const mouseX = useMotionValue(dimensions.width / 2);
   const mouseY = useMotionValue(dimensions.height / 2);
@@ -910,18 +914,21 @@ const InteractiveFlowingLines = () => {
   const path1 = useMotionValue(""); const path2 = useMotionValue(""); const path3 = useMotionValue("");
 
   useEffect(() => {
+    if (isMobile) return;
     const updateDims = () => setDimensions({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener('resize', updateDims, { passive: true }); return () => window.removeEventListener('resize', updateDims);
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
+    if (isMobile) return;
     const handleMouseMove = (e) => { mouseX.set(e.clientX); mouseY.set(e.clientY); };
     window.addEventListener('mousemove', handleMouseMove, { passive: true }); return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, isMobile]);
 
   const lastFrameT = useRef(0);
   useAnimationFrame((t) => {
-    if (t - lastFrameT.current < 33) return; // cap at ~30fps
+    if (isMobile) return; // Completely disable animation loop on mobile
+    if (t - lastFrameT.current < 45) return; // cap at ~22fps to reduce CPU strain
     lastFrameT.current = t;
     const w = dimensions.width; const h = dimensions.height; const cx = smoothX.get(); const cy = smoothY.get();
     const wave1 = Math.sin(t / 2000) * 150; const wave2 = Math.cos(t / 3000) * 150; const wave3 = Math.sin(t / 4000) * 150;
@@ -930,8 +937,10 @@ const InteractiveFlowingLines = () => {
     path3.set(`M -200 ${h * 0.2 + wave3} Q ${cx - wave1} ${cy + wave2} ${w + 200} ${h * 0.8 - wave3}`);
   });
 
+  if (isMobile) return null;
+
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-50">
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-50" style={{ contain: 'strict' }}>
       <svg width="100%" height="100%" className="absolute inset-0 mix-blend-screen">
         <motion.path d={path1} fill="none" stroke={palette.primary} strokeWidth="1.5" opacity="0.7" />
         <motion.path d={path2} fill="none" stroke={palette.blue} strokeWidth="1" opacity="0.6" />
