@@ -18,31 +18,19 @@ export default defineType({
       description: 'The role or title of the team member.',
     }),
     defineField({
+      name: 'imageDimensions',
+      title: 'Dimensions',
+      type: 'string',
+      description: 'Enter the aspect ratio (e.g., "3/4" for portrait, "1/1" for square). Defaults to "3/4".',
+    }),
+    defineField({
       name: 'image',
       title: 'Profile Image',
       type: 'image',
-      description: 'Upload a portrait image (3:4 aspect ratio). Recommended dimensions: 1200x1600 pixels. DO NOT upload square images.',
+      description: 'Upload the team member photo.',
       options: {
         hotspot: true,
       },
-    }),
-    defineField({
-      name: 'imageAspectRatio',
-      title: 'Image Aspect Ratio',
-      type: 'string',
-      description: 'Optional: Aspect ratio (e.g. "3/4", "1/1", "16/9"). Defaults to "3/4".',
-    }),
-    defineField({
-      name: 'imageWidth',
-      title: 'Image Width',
-      type: 'string',
-      description: 'Optional: Custom width (e.g. "100%", "300px"). Defaults to "100%".',
-    }),
-    defineField({
-      name: 'imageHeight',
-      title: 'Image Height',
-      type: 'string',
-      description: 'Optional: Custom height (e.g. "auto", "400px"). Defaults to "auto".',
     }),
     defineField({
       name: 'quote',

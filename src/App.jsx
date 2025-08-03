@@ -4545,9 +4545,7 @@ const TeamPage = ({ navigate }) => {
           }}
           className="relative overflow-hidden will-change-transform"
           style={{ 
-            aspectRatio: member.imageAspectRatio || '3/4', 
-            width: member.imageWidth || '100%', 
-            height: member.imageHeight || 'auto' 
+            aspectRatio: member.imageDimensions || '3/4'
           }}
         >
           {/* Hover float */}
