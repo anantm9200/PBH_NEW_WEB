@@ -5727,6 +5727,7 @@ export default function App() {
     if (!fallbackQ) return q;
     return {
       ...q,
+      title: fallbackQ.title || q.title,
       multiSelect: q.multiSelect ?? fallbackQ.multiSelect,
       options: fallbackQ.options
     };
