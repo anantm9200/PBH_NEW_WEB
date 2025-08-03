@@ -291,10 +291,10 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
                 title={video.videoTitle || 'Instagram video'}
                 className="absolute border-0"
                 style={{
-                  top: 0,
+                  top: '-80px',
                   left: 0,
                   width: '100%',
-                  height: 'calc(100% + 120px)',
+                  height: 'calc(100% + 300px)',
                 }}
                 allow="encrypted-media"
                 allowFullScreen
