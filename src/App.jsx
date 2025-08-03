@@ -1626,8 +1626,8 @@ const StrategicEngine = ({ navigate }) => {
                     <h3 style="color: #1e1e38; font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0;">Other Deliverables</h3>
                     <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 13px;">
                       ${ungroupedIds.map(d => {
-      const deliv = DELIVERABLES_BY_ID.get(d);
-      return `<li style="margin-bottom: 4px;">${deliv ? deliv.name : d}</li>`;
+      const name = DELIVERABLE_NAME_FALLBACKS[d] || d;
+      return `<li style="margin-bottom: 4px;">${name}</li>`;
     }).join('')}
                     </ul>
                   </div>
@@ -1727,11 +1727,13 @@ const StrategicEngine = ({ navigate }) => {
       if (ans) {
         // Calculate height
         const titleLines = doc.splitTextToSize(`Q${i + 1}. ${q.title}`, usableW - 20);
-        const ansLines = doc.splitTextToSize(`${ans.label}`, usableW - 40);
+        const labelText = Array.isArray(ans) ? ans.map(a => a.label).join(', ') : ans.label;
+        const notesText = Array.isArray(ans) ? ans.map(a => a.desc).filter(Boolean).join(', ') : ans.desc;
+        const ansLines = doc.splitTextToSize(`${labelText}`, usableW - 40);
         let notesLines = [];
         let blockHeight = 15 + (titleLines.length * 14) + (ansLines.length * 12) + 15;
-        if (ans.desc) {
-          notesLines = doc.splitTextToSize(`Notes: ${ans.desc}`, usableW - 40);
+        if (notesText) {
+          notesLines = doc.splitTextToSize(`Notes: ${notesText}`, usableW - 40);
           blockHeight += (notesLines.length * 12) + 5;
         }
 
@@ -1764,7 +1766,7 @@ const StrategicEngine = ({ navigate }) => {
         currentY += ansLines.length * 12 + 2;
 
         // Notes
-        if (ans.desc) {
+        if (notesText) {
           currentY += 5;
           doc.setFontSize(9);
           doc.setTextColor(130, 130, 140);
@@ -1900,8 +1902,7 @@ const StrategicEngine = ({ navigate }) => {
 
       for (let i = 0; i < ungrouped.length; i += 2) {
         checkPage(45);
-        const d1 = DELIVERABLES_BY_ID.get(ungrouped[i]);
-        const name1 = d1 ? d1.name : ungrouped[i];
+        const name1 = DELIVERABLE_NAME_FALLBACKS[ungrouped[i]] || ungrouped[i];
 
         doc.setFillColor(248, 245, 255);
         doc.setDrawColor(220, 215, 240);
@@ -1912,11 +1913,12 @@ const StrategicEngine = ({ navigate }) => {
         doc.setTextColor(40, 40, 50);
         doc.setFontSize(10);
         doc.setFont('helvetica', 'bold');
-        doc.text(name1, margin + 28, y + 21);
+        
+        const lines1 = doc.splitTextToSize(name1, colWidth - 35);
+        doc.text(lines1[0] + (lines1.length > 1 ? '...' : ''), margin + 28, y + 21);
 
         if (i + 1 < ungrouped.length) {
-          const d2 = DELIVERABLES_BY_ID.get(ungrouped[i + 1]);
-          const name2 = d2 ? d2.name : ungrouped[i + 1];
+          const name2 = DELIVERABLE_NAME_FALLBACKS[ungrouped[i + 1]] || ungrouped[i + 1];
           const rightX = margin + colWidth + 15;
           doc.setFillColor(248, 245, 255);
           doc.setDrawColor(220, 215, 240);
@@ -1927,7 +1929,9 @@ const StrategicEngine = ({ navigate }) => {
           doc.setTextColor(40, 40, 50);
           doc.setFontSize(10);
           doc.setFont('helvetica', 'bold');
-          doc.text(name2, rightX + 28, y + 21);
+          
+          const lines2 = doc.splitTextToSize(name2, colWidth - 35);
+          doc.text(lines2[0] + (lines2.length > 1 ? '...' : ''), rightX + 28, y + 21);
         }
         y += 44;
       }
@@ -2056,7 +2060,8 @@ const StrategicEngine = ({ navigate }) => {
       QUIZ_QUESTIONS.forEach(q => {
         const ans = answers[q.id];
         if (ans) {
-          const row = sheet.addRow(["", qNo, q.title, ans.label]);
+          const labelText = Array.isArray(ans) ? ans.map(a => a.label).join(', ') : ans.label;
+          const row = sheet.addRow(["", qNo, q.title, labelText]);
           const isEven = qNo % 2 === 0;
           row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
           row.getCell(3).alignment = { wrapText: true, vertical: 'middle' };
@@ -2181,8 +2186,8 @@ const StrategicEngine = ({ navigate }) => {
         });
 
         ungroupedIds.forEach((dId, idx) => {
-          const deliv = DELIVERABLES_BY_ID.get(dId);
-          const row = sheet.addRow(["", serialNo, "Ungrouped", deliv ? deliv.name : dId]);
+          const name = DELIVERABLE_NAME_FALLBACKS[dId] || dId;
+          const row = sheet.addRow(["", serialNo, "Ungrouped", name]);
           row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
           [2, 3, 4].forEach(colIdx => {
             const cell = row.getCell(colIdx);
@@ -4207,7 +4212,8 @@ const WorkDetailPage = ({ navigate, projectId }) => {
       'world forum',
       'best iu',
       'best innovation university',
-      'earthy souls'
+      'earthy souls',
+      'leading business family'
     ];
 
     if (ariseClients.some(target => clientName.includes(target))) {
@@ -4238,8 +4244,7 @@ const WorkDetailPage = ({ navigate, projectId }) => {
       'fermentech',
       'kanti sweets',
       'navankur',
-      'sunburst',
-      'leading business family'
+      'sunburst'
     ];
 
     if (kantiSweetsClients.some(target => clientName.includes(target))) {
@@ -4379,8 +4384,41 @@ const AboutPage = ({ navigate }) => {
   )
 };
 
+const EcosystemCarousel = ({ items }) => {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="w-full mb-32 overflow-hidden relative">
+      <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary text-center">Ecosystem Highlights</h3></FadeUp>
+      <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory px-4 md:px-12 pb-8 w-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        {items.map((item, i) => (
+          <div key={i} className="shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] snap-center rounded-[24px] overflow-hidden border border-white/10 relative group bg-white/[0.02]">
+            <div className="aspect-[16/9] w-full relative overflow-hidden bg-white/5">
+              {item.image && <img src={item.image} alt={item.title || "Ecosystem Highlight"} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-90" />
+            </div>
+            <div className="absolute bottom-0 left-0 p-8 md:p-12 w-full z-10">
+              {item.title && <h4 className="text-2xl md:text-4xl font-light text-white mb-4 font-primary">{item.title}</h4>}
+              {item.desc && <p className="text-lg text-white/70 max-w-lg font-secondary leading-relaxed">{item.desc}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const OurStoryPage = ({ navigate }) => {
   const { SITE_SETTINGS, TIMELINE } = useContext(GlobalContext);
+  
+  const dummyHighlights = [
+    { image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80', title: 'Brand Boulevard', desc: 'Crafting identities that resonate across global markets and cultures.' },
+    { image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80', title: 'SciArt Saga', desc: 'Translating complex technological innovation into compelling human stories.' },
+    { image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80', title: 'Storytelling Corner', desc: 'Building dynamic ecosystems of engagement that convert everyday audiences.' }
+  ];
+  const ecosystemHighlights = SITE_SETTINGS?.storyPage?.ecosystemHighlights?.length > 0 
+    ? SITE_SETTINGS.storyPage.ecosystemHighlights 
+    : dummyHighlights;
+
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
@@ -4419,6 +4457,9 @@ const OurStoryPage = ({ navigate }) => {
             </p>
           </div>
         </FadeUp>
+
+        {/* Section 3.5: Ecosystem Highlights Carousel */}
+        <EcosystemCarousel items={ecosystemHighlights} />
 
         {/* Section 4: The Timeline */}
         <div className="mb-32 w-full">
@@ -5736,9 +5777,20 @@ export default function App() {
     if (!fallbackQ) return q;
     return {
       ...q,
-      title: fallbackQ.title || q.title,
+      title: q.title || fallbackQ.title,
       multiSelect: q.multiSelect ?? fallbackQ.multiSelect,
-      options: fallbackQ.options
+      options: (q.options && q.options.length > 0)
+        ? q.options.map((sOpt, i) => {
+            const fallbackOpt = fallbackQ.options[i];
+            if (!fallbackOpt) return sOpt;
+            return {
+              ...fallbackOpt,
+              ...sOpt,
+              id: fallbackOpt.id,
+              routes: sOpt.routes || fallbackOpt.routes
+            };
+          })
+        : fallbackQ.options
     };
   }) : QUIZ_QUESTIONS;
 
