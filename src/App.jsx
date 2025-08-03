@@ -401,12 +401,15 @@ const ROUTE_BLUEPRINTS_3M = {
 };
 
 const TEAM_MEMBERS_MASTER = [
-  { id: "leader_1", name: "Founder Name", role: "Chief Executive Officer", bio: "Visionary leader driving the SciArt philosophy and global strategy.", image: null },
-  { id: "leader_2", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: null },
-  { id: "creator_1", name: "Creator 1", role: "Brand Strategist", image: null },
-  { id: "creator_2", name: "Creator 2", role: "Lead Designer", image: null },
-  { id: "creator_3", name: "Creator 3", role: "Storyteller", image: null },
-  { id: "creator_4", name: "Creator 4", role: "Digital Architect", image: null }
+  { id: "leader_1", name: "Founder Name", role: "Chief Executive Officer", bio: "Visionary leader driving the SciArt philosophy and global strategy.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends." },
+  { id: "leader_2", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800", quote: "Design is not decoration — it's communication at its most refined." },
+  { id: "creator_1", name: "Creator One", role: "Brand Strategist", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800", quote: null },
+  { id: "creator_2", name: "Creator Two", role: "Lead Designer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800", quote: "Every pixel should earn its place on the screen." },
+  { id: "creator_3", name: "Creator Three", role: "Storyteller", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=800", quote: null },
+  { id: "creator_4", name: "Creator Four", role: "Digital Architect", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=800", quote: null },
+  { id: "creator_5", name: "Creator Five", role: "Motion Designer", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=800", quote: "Movement is the language of emotion." },
+  { id: "creator_6", name: "Creator Six", role: "Content Strategist", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800", quote: null },
+  { id: "creator_7", name: "Creator Seven", role: "UX Researcher", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800", quote: null }
 ];
 
 const CORE_VALUES_MASTER = [
@@ -4510,6 +4513,112 @@ const TeamPage = ({ navigate }) => {
   const { TEAM_MEMBERS, SITE_SETTINGS } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
   const [showCareers, setShowCareers] = useState(false);
+
+  // Split members: first 5 for top row, next 4 for bottom row
+  const allMembers = TEAM_MEMBERS || [];
+  const topRow = allMembers.slice(0, 5);
+  const bottomRow = allMembers.slice(5, 9);
+
+  // Jolly-style bento card — B&W photo, grayscale-to-color hover, staggered scroll-in
+  const JollyTeamCard = ({ member, index, size = 'normal', showQuote = false }) => {
+    const hasQuote = showQuote && member.quote;
+    
+    // Stagger delays for the masonry feel
+    const staggerDelay = index * 0.12;
+    
+    // Size classes for varied card heights (bento masonry style)
+    const sizeClasses = {
+      tall: 'row-span-2',
+      wide: 'col-span-1',
+      normal: '',
+    };
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 80, scale: 0.95 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-5%" }}
+        transition={{ 
+          duration: 0.9, 
+          delay: staggerDelay, 
+          ease: [0.25, 1, 0.5, 1]
+        }}
+        className={`group relative ${sizeClasses[size] || ''}`}
+      >
+        <div className="relative w-full h-full flex flex-col">
+          {/* Photo container */}
+          <div 
+            className={`relative overflow-hidden bg-[#e8e2d8] ${size === 'tall' ? 'aspect-[3/4]' : 'aspect-square'}`}
+            style={{ borderRadius: '0px' }}
+          >
+            {member.image ? (
+              <img 
+                src={member.image} 
+                alt={member.name} 
+                loading="lazy" 
+                decoding="async"
+                className="w-full h-full object-cover transition-all duration-700 ease-out grayscale group-hover:grayscale-0 group-hover:scale-105"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <User className="w-16 h-16 text-[#c4b9a8]" />
+              </div>
+            )}
+            
+            {/* Subtle overlay on hover */}
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-500" />
+          </div>
+
+          {/* Quote card overlay — appears between photo and name like Jolly */}
+          {hasQuote && (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: staggerDelay + 0.3 }}
+              className="relative -mt-16 mx-4 md:mx-6 z-10"
+            >
+              <div 
+                className="p-6 md:p-8" 
+                style={{ backgroundColor: '#d4cec4', borderRadius: '0px' }}
+              >
+                <p className="text-[15px] md:text-[17px] leading-relaxed text-[#2a2a2a] font-secondary italic">
+                  "{member.quote}"
+                </p>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Name & Role — below the card */}
+          <div className={`${hasQuote ? 'pt-5' : 'pt-6'} pb-2`}>
+            <h3 className="text-xl md:text-2xl font-semibold text-white font-primary tracking-tight">{member.name}</h3>
+            <p className="text-[13px] md:text-[14px] uppercase tracking-[0.2em] text-white/40 font-primary mt-1 font-medium">{member.role}</p>
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
+
+  // Determine which cards get quotes and tall sizes (mimicking Jolly's varied layout)
+  const getCardConfig = (index, row) => {
+    if (row === 'top') {
+      // Top row: 5 cards — card 0 is tall, card 1 gets a quote, card 4 is tall
+      if (index === 0) return { size: 'tall', showQuote: false };
+      if (index === 1) return { size: 'tall', showQuote: true };
+      if (index === 2) return { size: 'normal', showQuote: false };
+      if (index === 3) return { size: 'normal', showQuote: false };
+      if (index === 4) return { size: 'tall', showQuote: false };
+    }
+    if (row === 'bottom') {
+      // Bottom row: 4 cards — card 1 gets tall + quote, card 3 gets quote
+      if (index === 0) return { size: 'normal', showQuote: false };
+      if (index === 1) return { size: 'tall', showQuote: true };
+      if (index === 2) return { size: 'normal', showQuote: false };
+      if (index === 3) return { size: 'normal', showQuote: true };
+    }
+    return { size: 'normal', showQuote: false };
+  };
+
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
@@ -4521,42 +4630,43 @@ const TeamPage = ({ navigate }) => {
           <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-16 tracking-tight font-primary">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
         </FadeUp>
 
-        {/* Section 2: Leadership */}
+        {/* Section 2: Leadership Label */}
         <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3></FadeUp>
-        <StaggerGroup className="grid md:grid-cols-2 gap-8 mb-32 w-full">
-          {TEAM_MEMBERS.filter(m => m.id && m.id.startsWith('leader')).map((leader, i) => (
-            <StaggerItem key={i}>
-              <div className="border border-white/5 rounded-[24px] overflow-hidden flex flex-col sm:flex-row h-full w-full" style={{ backgroundColor: palette.panel }}>
-                <div className="sm:w-1/2 aspect-square bg-white/5 relative flex items-center justify-center border-r border-white/5">
-                  {leader.image ? <img src={leader.image} alt={leader.name} loading="lazy" decoding="async" className="w-full h-full object-cover" /> : <User className="w-16 h-16 text-white/10" />}
-                </div>
-                <div className="p-8 sm:w-1/2 flex flex-col justify-center">
-                  <h3 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">{leader.name}</h3>
-                  <p className="text-[17px] md:text-[19px] tracking-widest uppercase mb-4 font-primary" style={{ color: palette.blue }}>{leader.role}</p>
-                  <p className="t-body text-white/50">{leader.bio || leader.desc}</p>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
 
-        {/* Section 3: The Innovators (Grid) */}
+        {/* Section 3: Jolly-Style Bento Grid — Top Row (5 members) */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-5 md:gap-x-7 gap-y-10 mb-20 w-full items-start">
+          {topRow.map((member, i) => {
+            const config = getCardConfig(i, 'top');
+            return (
+              <JollyTeamCard 
+                key={member.id || i} 
+                member={member} 
+                index={i} 
+                size={config.size} 
+                showQuote={config.showQuote} 
+              />
+            );
+          })}
+        </div>
+
+        {/* Section 3b: The Core House Label */}
         <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
-        <StaggerGroup className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-32 w-full">
-          {TEAM_MEMBERS.filter(m => m.id && m.id.startsWith('creator')).map((member, idx) => (
-            <StaggerItem key={idx}>
-              <div className="border border-white/5 rounded-[16px] overflow-hidden group h-full w-full" style={{ backgroundColor: palette.panel }}>
-                <div className="aspect-square bg-white/[0.02] relative overflow-hidden flex items-center justify-center transition-colors group-hover:bg-white/[0.05]">
-                  {member.image ? <img src={member.image} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover" /> : <User className="w-12 h-12 text-white/10" />}
-                </div>
-                <div className="p-5">
-                  <h3 className="text-xl md:text-2xl font-medium text-white mb-1 font-primary">{member.name}</h3>
-                  <p className="t-body text-white/50">{member.role}</p>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+
+        {/* Section 3c: Jolly-Style Bento Grid — Bottom Row (4 members) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 md:gap-x-7 gap-y-10 mb-32 w-full items-start">
+          {bottomRow.map((member, i) => {
+            const config = getCardConfig(i, 'bottom');
+            return (
+              <JollyTeamCard 
+                key={member.id || i} 
+                member={member} 
+                index={i} 
+                size={config.size} 
+                showQuote={config.showQuote} 
+              />
+            );
+          })}
+        </div>
 
         {/* Section 4: Our Culture */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 mb-32 w-full" >
