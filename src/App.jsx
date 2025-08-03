@@ -304,7 +304,7 @@ const hexToRgbStr = (hex) => {
 const QUIZ_QUESTIONS = [
   {
     id: 'q1_stage',
-    title: 'What stage is your brand currently in?',
+    title: 'Q1. What stage is your brand currently in?',
     multiSelect: false,
     options: [
       { id: 'q1_s1', label: 'We are launching a new brand', routes: [{ id: 'BB', weight: 3 }, { id: 'SAS', weight: 1 }] },
@@ -316,7 +316,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'q2_unclear',
-    title: 'What feels unclear or inconsistent right now?',
+    title: 'Q2. What feels unclear or inconsistent right now?',
     multiSelect: true,
     options: [
       { id: 'q2_o1', label: 'Our messaging changes across platforms', routes: [{ id: 'BB', weight: 2 }, { id: 'STC', weight: 1 }] },
@@ -329,7 +329,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'q3_build',
-    title: 'What are you trying to build or improve?',
+    title: 'Q3. What are you trying to build or improve?',
     multiSelect: true,
     options: [
       { id: 'q3_o1', label: 'A full brand identity', routes: [{ id: 'BB', weight: 3 }] },
@@ -344,7 +344,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'q4_showup',
-    title: 'Where will this brand need to show up?',
+    title: 'Q4. Where will this brand need to show up?',
     multiSelect: true,
     options: [
       { id: 'q4_o1', label: 'Website', routes: [{ id: 'STC', weight: 2 }] },
@@ -360,7 +360,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'q5_support',
-    title: 'What kind of support are you expecting from PBH?',
+    title: 'Q5. What kind of support are you expecting from PBH?',
     multiSelect: true,
     options: [
       { id: 'q5_o1', label: 'Help us diagnose what is missing', routes: [{ id: 'BB', weight: 2 }] },
