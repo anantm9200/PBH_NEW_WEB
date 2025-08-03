@@ -223,21 +223,6 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const focusTimer = setTimeout(() => closeRef.current?.focus(), 80);
-    
-    // Process Instagram embeds
-    const processInstgrm = () => {
-      if (window.instgrm) {
-        setTimeout(() => window.instgrm.Embeds.process(), 100);
-      } else {
-        const s = document.createElement('script');
-        s.src = '//www.instagram.com/embed.js';
-        s.async = true;
-        s.onload = () => setTimeout(() => window.instgrm?.Embeds.process(), 100);
-        document.body.appendChild(s);
-      }
-    };
-    processInstgrm();
-
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
@@ -288,19 +273,44 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
       const isInstagram = /instagram\.com/i.test(safeUrl);
       
       if (isInstagram) {
-        // Strip /embed or /embed/captioned to get the raw permalink
-        const cleanUrl = safeUrl.replace(/\/embed(\/captioned)?\/?$/, '/');
+        // Use the /embed URL (no /captioned) so the internal caption area is minimal.
+        // We give the iframe extra height and clip the bottom overlay with overflow:hidden,
+        // then provide our own clean "View on Instagram" link below the video.
+        const embedUrl = safeUrl.replace(/\/embed(\/captioned)?\/?$/, '/embed');
+        const permalink = safeUrl.replace(/\/embed(\/captioned)?\/?$/, '/');
         
         return (
-          <div className="absolute inset-0 w-full h-full flex justify-center items-center py-4 sm:py-8 bg-black/90">
-            <div className="w-full max-w-[540px] max-h-full overflow-y-auto overflow-x-hidden rounded-[1.5rem] bg-white hide-scrollbar">
-              <blockquote
-                className="instagram-media"
-                data-instgrm-permalink={cleanUrl}
-                data-instgrm-version="14"
-                style={{ background: '#FFF', border: 0, margin: 0, padding: 0, width: '100%' }}
-              ></blockquote>
+          <div className="absolute inset-0 w-full h-full flex flex-col justify-center items-center bg-black/95">
+            {/* Video container — clips the Instagram overlay */}
+            <div
+              className="relative w-full max-w-[420px] overflow-hidden rounded-t-[1rem] bg-black"
+              style={{ aspectRatio: '9 / 16' }}
+            >
+              <iframe
+                src={embedUrl}
+                title={video.videoTitle || 'Instagram video'}
+                className="absolute border-0"
+                style={{
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: 'calc(100% + 120px)',
+                }}
+                allow="encrypted-media"
+                allowFullScreen
+                scrolling="no"
+              />
             </div>
+            {/* Clean link below the video — never overlapping */}
+            <a
+              href={permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full max-w-[420px] flex items-center justify-center gap-2 py-3 bg-white rounded-b-[1rem] text-[14px] text-[#00376b] font-medium hover:underline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              View on Instagram
+            </a>
           </div>
         );
       }
