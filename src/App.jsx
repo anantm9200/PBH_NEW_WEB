@@ -5817,6 +5817,42 @@ export default function App() {
   };
 
   useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname.replace(/^\/|\/$/g, '');
+      setActiveServiceModal(null); // Ensure modals close on back navigation
+      
+      if (!path) {
+        setRouteState({ page: 'home', data: null });
+        return;
+      }
+      
+      if (path.startsWith('article/')) {
+        setRouteState({ page: 'article-detail', data: path.split('/')[1] });
+        return;
+      }
+      if (path.startsWith('work/') && path !== 'work') {
+        setRouteState({ page: 'work-detail', data: path.split('/')[1] });
+        return;
+      }
+      if (path.startsWith('service-detail/')) {
+        setRouteState({ page: 'service-detail', data: path.split('/')[1] });
+        return;
+      }
+      
+      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'assessment', 'admin', 'latest'];
+      if (validPages.includes(path)) {
+        setRouteState({ page: path, data: null });
+        return;
+      }
+      
+      setRouteState({ page: 'home', data: null });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     let title = "PurpleBlue House | Breakthrough Brand Communication";
