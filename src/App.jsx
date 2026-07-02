@@ -4866,7 +4866,7 @@ const WorkPage = ({ navigate }) => {
             <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
               <span className="font-secondary text-[11px] md:text-xs tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {caseStudies[0].sector}</span>
               <h3 className="t-display mb-6">{caseStudies[0].client}</h3>
-              <p className="font-secondary text-[16px] md:text-[17px] text-white/50 mb-10 max-w-lg leading-snug">{caseStudies[0].challenge}</p>
+              <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">{caseStudies[0].challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
                 {getVisibleCaseStudyTags(caseStudies[0]).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-[11px] md:text-xs font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
