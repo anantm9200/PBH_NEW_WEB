@@ -221,7 +221,7 @@ const Narrative = ({ project, c }) => {
                   <span className="h-px w-12 bg-[#b091f0]/40" />
                   <h3 className="text-2xl md:text-xl md:text-2xl font-primary tracking-tight text-[#f5f0ff] drop-shadow-md">{p.k}</h3>
                 </div>
-                <p className="font-secondary font-light leading-relaxed text-[17px] md:text-[22px] text-[#d8cbf2] max-w-3xl drop-shadow-sm">
+                <p className="t-body max-w-3xl drop-shadow-sm">
                   {p.v}
                 </p>
               </div>
@@ -359,7 +359,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
         {hasChapterText && (
           <div className="mt-8 text-center max-w-[80%] pointer-events-none">
             {ch.label && (
-              <p className="text-[16px] md:text-[17px] font-secondary uppercase tracking-[0.2em] mb-2" style={{ color: `${c.cream}80` }}>
+              <p className="t-body uppercase tracking-[0.2em] mb-2" style={{ color: `${c.cream}80` }}>
                 {ch.label}
               </p>
             )}
@@ -369,7 +369,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
               </h4>
             )}
             {ch.l && (
-              <p className="text-[16px] md:text-[17px] font-secondary leading-relaxed" style={{ color: `${c.cream}AA` }}>
+              <p className="t-body " style={{ color: `${c.cream}AA` }}>
                 {ch.l}
               </p>
             )}
@@ -385,7 +385,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
 
       <div className="text-center mb-16 px-[6%] relative z-10">
         <h3 className="font-primary text-2xl md:text-xl md:text-2xl" style={{ color: c.terra }}>{project?.carouselTitle || SITE_SETTINGS?.csCarouselFallbackTitle || 'The Unfolding Story'}</h3>
-        <p className="text-[16px] md:text-[17px] font-secondary uppercase tracking-[0.3em] mt-4" style={{ color: `${c.cream}66` }}>{project?.carouselSubtext || SITE_SETTINGS?.csCarouselFallbackSubtitle || 'Scroll or drag to explore'}</p>
+        <p className="t-body uppercase tracking-[0.3em] mt-4" style={{ color: `${c.cream}66` }}>{project?.carouselSubtext || SITE_SETTINGS?.csCarouselFallbackSubtitle || 'Scroll or drag to explore'}</p>
       </div>
 
       <div 

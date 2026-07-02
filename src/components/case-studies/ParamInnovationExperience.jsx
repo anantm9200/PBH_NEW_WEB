@@ -294,7 +294,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
                       {para.trim()}
                     </p>
                   ))
-                : <p className="text-white/90 font-light text-[17px] md:text-[19px] max-w-3xl mx-auto leading-relaxed md:leading-relaxed font-secondary">{content}</p>}
+                : <p className="t-body text-white/90 max-w-3xl mx-auto">{content}</p>}
             </div>
           </motion.div>
         </div>

@@ -193,7 +193,7 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         </button>
 
         <h3 className="text-xl md:text-2xl font-light mb-2 text-white font-primary">{formDataSettings?.careersModalTitle || 'Want to work with us?'}</h3>
-        <p className="text-white/50 mb-8 font-secondary text-[17px] md:text-[19px] leading-relaxed">
+        <p className="t-body text-white/50 mb-8">
           {formDataSettings?.careersModalText || 'We are always looking for visionary strategists and artists. Send us your profile below.'}
         </p>
 
@@ -2582,7 +2582,7 @@ const StrategicEngine = ({ navigate }) => {
       <FadeUp>
         <div className="text-[13px] md:text-[15px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
         <h2 className="text-3xl md:text-5xl font-light mb-4 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
-        <p className="text-[17px] md:text-[19px] text-white/50 mb-10 font-secondary max-w-2xl">{finalSettings.assessmentPage?.welcomeText || "Before we map your strategic gaps, please tell us who we are building this scope for."}</p>
+        <p className="t-body text-white/50 mb-10 max-w-2xl">{finalSettings.assessmentPage?.welcomeText || "Before we map your strategic gaps, please tell us who we are building this scope for."}</p>
         
         <div className="space-y-6 max-w-xl">
           <div>
@@ -2666,8 +2666,8 @@ const StrategicEngine = ({ navigate }) => {
         <FadeUp>
           <div className="text-[13px] md:text-[15px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
           <h2 className="text-3xl md:text-5xl font-light mb-4 font-primary leading-tight">{q.title}</h2>
-          {isMultiSelect && <p className="text-[17px] md:text-[19px] text-cyan-400 mb-8 font-secondary font-light">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
-          {!isMultiSelect && <p className="text-[17px] md:text-[19px] text-white/40 mb-8 font-secondary font-light">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
+          {isMultiSelect && <p className="t-body text-cyan-400 mb-8">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
+          {!isMultiSelect && <p className="t-body text-white/40 mb-8">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
           <StaggerGroup className="space-y-3 w-full max-w-3xl">
             {q.options.map((opt, j) => {
@@ -2735,7 +2735,7 @@ const StrategicEngine = ({ navigate }) => {
       <FadeUp>
         <div className="text-[13px] md:text-[15px] font-medium text-white/50 uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><Sparkles className="w-4 h-4" /> {finalSettings.assessmentPage?.diagPhaseLabel || 'Discovery Insights'}</div>
         <h2 className="text-3xl md:text-5xl font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.diagTitle || 'Your brand opportunity areas.'}</h2>
-        <p className="text-[17px] md:text-[19px] text-white/50 font-light mb-12 font-secondary max-w-3xl">{finalSettings.assessmentPage?.diagPrefixText || 'Based on your responses, we recommend building your brand through'} <strong className="text-white">{clusters.join(' & ')}</strong>. Your suggested blueprint has been pre-selected below.</p>
+        <p className="t-body text-white/50 mb-12 max-w-3xl">{finalSettings.assessmentPage?.diagPrefixText || 'Based on your responses, we recommend building your brand through'} <strong className="text-white">{clusters.join(' & ')}</strong>. Your suggested blueprint has been pre-selected below.</p>
         <StaggerGroup className="grid sm:grid-cols-2 gap-4 mb-12 w-full max-w-4xl">
           {routes.map(r => {
             const rColor = palette[ROUTES_INFO[r].type] || palette.primary;
@@ -2744,7 +2744,7 @@ const StrategicEngine = ({ navigate }) => {
                 <div className="border border-white/10 rounded-[16px] p-6 text-left flex flex-col h-full w-full" style={{ backgroundColor: palette.panel }}>
                   <div className={`w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 shadow-sm`} style={{ backgroundColor: rColor, color: palette.bgDeep }}>{ROUTES_INFO[r].icon}</div>
                   <h4 className="text-xl font-medium mb-2 font-primary">{ROUTES_INFO[r].title}</h4>
-                  <p className="text-[17px] md:text-[19px] text-white/40 font-light leading-relaxed font-secondary">{ROUTES_INFO[r].desc}</p>
+                  <p className="t-body text-white/40">{ROUTES_INFO[r].desc}</p>
                   
                   <button 
                     onClick={(e) => {
@@ -2772,7 +2772,7 @@ const StrategicEngine = ({ navigate }) => {
       <FadeUp>
         <div className="text-[13px] md:text-[15px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.detailsPhaseLabel || 'Phase 3 / Details'}</div>
         <h2 className="text-3xl md:text-5xl font-light mb-2 font-primary leading-tight">{finalSettings.assessmentPage?.buildScopeTitle || 'Your Suggested PBH Blueprint'}</h2>
-        <p className="text-[17px] md:text-[19px] text-white/50 font-light mb-6 font-secondary">{finalSettings.assessmentPage?.buildScopeText || 'Based on your responses, we have pre-selected the routes and deliverables that may be most relevant to your brand. You can remove anything that does not feel relevant.'}</p>
+        <p className="t-body text-white/50 mb-6">{finalSettings.assessmentPage?.buildScopeText || 'Based on your responses, we have pre-selected the routes and deliverables that may be most relevant to your brand. You can remove anything that does not feel relevant.'}</p>
         {(() => {
           const dId = answers['q6_duration']?.id;
           const msgs = {
@@ -2782,7 +2782,7 @@ const StrategicEngine = ({ navigate }) => {
           };
           const msg = msgs[dId];
           return msg ? (
-            <p className="text-white/60 font-light mb-10 font-secondary text-[17px] md:text-[19px] border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
+            <p className="t-body text-white/60 mb-10 border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
           ) : null;
         })()}
         <StaggerGroup className="space-y-10 w-full pb-10">
@@ -2801,7 +2801,7 @@ const StrategicEngine = ({ navigate }) => {
                         <div className="bg-[#010D54] py-4 px-6 border-b border-white/10 mb-6 flex justify-between items-center gap-4">
                           <div>
                             <h5 className="font-medium text-white text-[17px] md:text-[19px] font-primary">{li.name}</h5>
-                            {li.desc && <p className="text-white/50 text-[17px] md:text-[19px] font-secondary mt-1 font-light">{li.desc}</p>}
+                            {li.desc && <p className="t-body text-white/50 mt-1">{li.desc}</p>}
                           </div>
                           <button 
                             onClick={(e) => {
@@ -2891,7 +2891,7 @@ const StrategicEngine = ({ navigate }) => {
       <FadeUp>
         <div className="text-[13px] md:text-[15px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.blue }}>{finalSettings.assessmentPage?.finalStepLabel || 'Final Step'}</div>
         <h2 className="text-3xl md:text-5xl font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.leadTitle || 'Where should we send your Scope Snapshot?'}</h2>
-        <p className="text-white/50 font-light mb-10 text-[17px] md:text-[19px] font-secondary max-w-3xl">{finalSettings.assessmentPage?.leadText || 'Enter your details below to instantly generate your strategy report and brief our consulting team.'}</p>
+        <p className="t-body text-white/50 mb-10 max-w-3xl">{finalSettings.assessmentPage?.leadText || 'Enter your details below to instantly generate your strategy report and brief our consulting team.'}</p>
         <form onSubmit={submitLead} noValidate className="space-y-4 w-full font-secondary max-w-3xl">
           <div>
             <input
@@ -2906,7 +2906,7 @@ const StrategicEngine = ({ navigate }) => {
               className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 text-[17px] md:text-[19px] font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.name ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
               style={{ '--tw-ring-color': palette.blue }}
             />
-            {leadFormErrors.name && <p className="mt-2 text-[13px] md:text-[15px] text-red-300 font-secondary">{leadFormErrors.name}</p>}
+            {leadFormErrors.name && <p className="t-body mt-2 text-red-300">{leadFormErrors.name}</p>}
           </div>
           <div>
             <input
@@ -2922,7 +2922,7 @@ const StrategicEngine = ({ navigate }) => {
               className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 text-[17px] md:text-[19px] font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.email ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
               style={{ '--tw-ring-color': palette.blue }}
             />
-            {leadFormErrors.email && <p className="mt-2 text-[13px] md:text-[15px] text-red-300 font-secondary">{leadFormErrors.email}</p>}
+            {leadFormErrors.email && <p className="t-body mt-2 text-red-300">{leadFormErrors.email}</p>}
           </div>
           <div>
             <input
@@ -2946,7 +2946,7 @@ const StrategicEngine = ({ navigate }) => {
               className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 text-[17px] md:text-[19px] font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.phone ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
               style={{ '--tw-ring-color': palette.blue }}
             />
-            {leadFormErrors.phone && <p className="mt-2 text-[13px] md:text-[15px] text-red-300 font-secondary">{leadFormErrors.phone}</p>}
+            {leadFormErrors.phone && <p className="t-body mt-2 text-red-300">{leadFormErrors.phone}</p>}
           </div>
           <div className="pt-6 flex gap-4 items-center">
             <PremiumButton type="submit" disabled={isSubmitting} className="w-full sm:w-auto px-10">
@@ -2966,7 +2966,7 @@ const StrategicEngine = ({ navigate }) => {
             <div>
               <div className="text-[13px] md:text-[15px] font-medium text-white/50 uppercase tracking-widest mb-3 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><FileText className="w-4 h-4" /> {finalSettings.assessmentPage?.scopeSnapshotLabel || 'Official Scope Snapshot'}</div>
               <h2 className="text-3xl md:text-5xl font-light text-white mb-2 font-primary leading-tight">{leadForm.company || 'Your Brand'}</h2>
-              <p className="text-white/50 text-[17px] md:text-[19px] font-secondary">Prepared for {leadForm.name || 'Client'}</p>
+              <p className="t-body text-white/50">Prepared for {leadForm.name || 'Client'}</p>
             </div>
             <div className="md:text-right">
               <div className="text-[17px] md:text-[19px] text-white/30 uppercase tracking-widest mb-1 font-primary">Date Generated</div>
@@ -3032,7 +3032,7 @@ const StrategicEngine = ({ navigate }) => {
           </div>
 
           <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6 relative z-10 w-full print:!border-[#d4cefc] print:break-inside-avoid print:mt-8">
-            <p className="print-footer-note text-[17px] md:text-[19px] text-white/40 max-w-md leading-relaxed font-secondary print:!text-[#010d54]">This snapshot has been securely routed to our partners. We will review your requirements and reach out within 24 hours to schedule a discovery alignment.</p>
+            <p className="t-body print-footer-note text-white/40 max-w-md print:!">This snapshot has been securely routed to our partners. We will review your requirements and reach out within 24 hours to schedule a discovery alignment.</p>
             <div className="flex gap-4 w-full sm:w-auto print:hidden">
               <PremiumButton onClick={() => window.print()} variant="secondary" className="w-full sm:w-auto px-6 py-3"><Printer className="w-4 h-4 mr-2" /> Print</PremiumButton>
               <PremiumButton onClick={() => navigate('home')} className="w-full sm:w-auto px-6 py-3">Return to Website</PremiumButton>
@@ -3071,7 +3071,7 @@ const StrategicEngine = ({ navigate }) => {
             {dependencyModal.type === 'add' ? (
               <>
                 <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Missing Prerequisites</h3>
-                <p className="text-white/60 mb-6 font-secondary">This deliverable requires {dependencyModal.related.length} other foundation(s) to be executed properly:</p>
+                <p className="t-body text-white/60 mb-6">This deliverable requires {dependencyModal.related.length} other foundation(s) to be executed properly:</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
@@ -3094,7 +3094,7 @@ const StrategicEngine = ({ navigate }) => {
             ) : (
               <>
                 <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Warning: Breaking Dependencies</h3>
-                <p className="text-white/60 mb-6 font-secondary">Removing this will also break the foundation for {dependencyModal.related.length} dependent deliverable(s):</p>
+                <p className="t-body text-white/60 mb-6">Removing this will also break the foundation for {dependencyModal.related.length} dependent deliverable(s):</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
@@ -3329,7 +3329,7 @@ const Header = ({ navigate, current }) => {
       <div className="w-1/3 pr-12 border-r border-white/5 flex flex-col items-start">
         <div className="w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 border" style={{ backgroundColor: palette.primary, borderColor: hexToRgba(palette.primary, 0.2), color: palette.bgDeep }}><Layers className="w-6 h-6" /></div>
         <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Consulting Ecosystems</h3>
-        <p className="text-white/50 text-[17px] md:text-[19px] leading-relaxed mb-8 font-secondary">We deliver across three distinct pillars depending on your growth stage and communication gaps.</p>
+        <p className="t-body text-white/50 mb-8">We deliver across three distinct pillars depending on your growth stage and communication gaps.</p>
         <button onClick={() => { navigate('services'); setActiveMenu(null); }} className="text-[17px] md:text-[19px] text-white/70 hover:text-white flex items-center gap-2 group mt-auto font-medium font-secondary">View All Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
       </div>
       <div className="w-2/3 grid grid-cols-3 gap-6">
@@ -3339,7 +3339,7 @@ const Header = ({ navigate, current }) => {
             <MenuHoverCard key={route.id} color={rColor} onClick={() => { navigate(`service-detail/${route.id.toLowerCase()}`); setActiveMenu(null); }}>
               <motion.div variants={{ initial: { y: 0, scale: 1 }, hover: { y: -4, scale: 1.05 } }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className="w-12 h-12 rounded-[12px] border border-white/10 flex items-center justify-center mb-5 shadow-inner" style={{ backgroundColor: rColor, color: palette.bgDeep, border: 'none' }}>{route.icon}</motion.div>
               <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">{route.title}</h4>
-              <p className="text-[17px] md:text-[19px] text-white/40 leading-relaxed font-light font-secondary">{route.desc}</p>
+              <p className="t-body text-white/40">{route.desc}</p>
             </MenuHoverCard>
           )
         })}
@@ -3406,7 +3406,7 @@ const Header = ({ navigate, current }) => {
                 <div className="bg-gradient-to-t from-black/90 to-black/40 backdrop-blur-xl border-t border-white/10 px-4 py-4 text-left">
                   <h3 className="font-primary text-white text-[17px] md:text-[19px] font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
                   {(cs.preview || cs.challenge) && (
-                    <p className="font-secondary text-white/60 text-[13px] md:text-[15px] leading-snug mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
+                    <p className="t-body text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
                   )}
                   {cs.tags && cs.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-2.5">
@@ -3473,24 +3473,24 @@ const Header = ({ navigate, current }) => {
       <div className="w-1/3 pr-12 border-r border-white/5 flex flex-col items-start">
         <div className="w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 border" style={{ backgroundColor: palette.primary, borderColor: hexToRgba(palette.primary, 0.2), color: palette.bgDeep }}><Dna className="w-6 h-6" /></div>
         <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Who We Are</h3>
-        <p className="text-white/50 text-[17px] md:text-[19px] leading-relaxed mb-8 font-secondary">A Brand Communication Studio which co-creates brands backed by cutting-edge innovation; with a SciArt-Driven Approach.</p>
+        <p className="t-body text-white/50 mb-8">A Brand Communication Studio which co-creates brands backed by cutting-edge innovation; with a SciArt-Driven Approach.</p>
       </div>
       <div className="w-2/3 grid grid-cols-2 gap-6 w-full">
         <MenuHoverCard color={palette.primary} onClick={() => { navigate('about'); setActiveMenu(null); }}>
           <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">About PBH</h4>
-          <p className="text-[17px] md:text-[19px] text-white/40 font-secondary">Our Vision, Mission, and Core Values.</p>
+          <p className="t-body text-white/40">Our Vision, Mission, and Core Values.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.blue} onClick={() => { navigate('method'); setActiveMenu(null); }}>
           <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">The PBH Method</h4>
-          <p className="text-[17px] md:text-[19px] text-white/40 font-secondary">Our step-by-step strategic process.</p>
+          <p className="t-body text-white/40">Our step-by-step strategic process.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.accent} onClick={() => { navigate('story'); setActiveMenu(null); }}>
           <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">Our Story</h4>
-          <p className="text-[17px] md:text-[19px] text-white/40 font-secondary">How art and science collided.</p>
+          <p className="t-body text-white/40">How art and science collided.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.purple} onClick={() => { navigate('team'); setActiveMenu(null); }}>
           <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">The Team</h4>
-          <p className="text-[17px] md:text-[19px] text-white/40 font-secondary">The innovators behind the curtain.</p>
+          <p className="t-body text-white/40">The innovators behind the curtain.</p>
         </MenuHoverCard>
       </div>
     </div>
@@ -4013,7 +4013,7 @@ const HomePage = ({ navigate }) => {
                     <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left">
                       <h3 className="font-primary text-white text-lg md:text-xl font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
-                        <p className="font-secondary text-white/60 text-sm md:text-[15px] leading-snug mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
+                        <p className="t-body text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
                       )}
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -4301,7 +4301,7 @@ const AboutPage = ({ navigate }) => {
           </div>
           <div>
             <h3 className="text-[17px] md:text-[19px] tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.missionLabel || "Our Mission"}</h3>
-            <p className="text-xl text-white/60 font-light font-secondary leading-relaxed">{SITE_SETTINGS?.aboutPage?.missionText || "We empower forward-thinking organizations globally, translating complex capabilities into compelling narratives. By championing breakthrough ideas, we build resilient brand systems that scale across the next decade and beyond."}</p>
+            <p className="t-body text-white/60">{SITE_SETTINGS?.aboutPage?.missionText || "We empower forward-thinking organizations globally, translating complex capabilities into compelling narratives. By championing breakthrough ideas, we build resilient brand systems that scale across the next decade and beyond."}</p>
           </div>
         </FadeUp>
 
@@ -4322,7 +4322,7 @@ const AboutPage = ({ navigate }) => {
                 <div className="bg-white/[0.02] border border-white/5 rounded-[16px] p-8 hover:bg-white/[0.04] transition-colors h-full w-full">
                   <div className="mb-6 w-12 h-12 rounded-[12px] flex items-center justify-center bg-white/5" style={{ color: palette.primary }}>{Icon}</div>
                   <h4 className="text-xl font-medium mb-4 text-white font-primary">{v.title}</h4>
-                  <p className="text-white/50 font-light font-secondary leading-relaxed">{v.description}</p>
+                  <p className="t-body text-white/50">{v.description}</p>
                 </div>
               </StaggerItem>
             )
@@ -4334,7 +4334,7 @@ const AboutPage = ({ navigate }) => {
           <div className="p-8 md:p-16 flex flex-col justify-center w-full">
             <h3 className="text-[17px] md:text-[19px] tracking-widest uppercase mb-6 font-primary" style={{ color: palette.accent }}>{SITE_SETTINGS?.aboutPage?.philosophyLabel || "Our Philosophy"}</h3>
             <h2 className="text-xl md:text-2xl font-light mb-6 font-primary">{SITE_SETTINGS?.aboutPage?.philosophyTitle || "The Fusion of Logic and Aesthetics."}</h2>
-            <p className="text-xl md:text-2xl text-white/60 font-light font-secondary leading-relaxed mb-8">
+            <p className="t-body text-white/60 mb-8">
               {SITE_SETTINGS?.aboutPage?.philosophyText || "True innovation requires more than a beautiful facade. It demands rigorous strategic thinking coupled with compelling emotional resonance. Science gives us the framework, the data, and the logic. Art gives us the empathy, the visual impact, and the connection. Together, they create brands that are unbreakable."}
             </p>
           </div>
@@ -4356,7 +4356,7 @@ const AboutPage = ({ navigate }) => {
         <FadeUp className="text-center w-full mb-32">
           <Globe className="w-12 h-12 mx-auto mb-8 opacity-40" style={{ color: palette.blue }} />
           <h2 className="text-2xl md:text-5xl font-light mb-8 font-primary leading-tight max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
-          <p className="text-xl text-white/50 font-secondary font-light leading-relaxed max-w-3xl mx-auto">
+          <p className="t-body text-white/50 max-w-3xl mx-auto">
             {SITE_SETTINGS?.aboutPage?.globalText || "We are rooted in the rich scientific and artistic heritage of India. Our ambition is to help local breakthrough innovators communicate with the precision and premium aesthetic required to compete and lead globally."}
           </p>
         </FadeUp>
@@ -4399,13 +4399,13 @@ const OurStoryPage = ({ navigate }) => {
           </div>
           <div className="md:w-2/3">
             <h3 className="text-xl md:text-2xl font-light mb-6 font-primary">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
-            <p className="font-secondary font-light text-white/70 leading-relaxed mb-4">
+            <p className="t-body text-white/70 mb-4">
               <strong className="text-white">Purple</strong> {SITE_SETTINGS?.storyPage?.purpleDesc || "represents Art. It is the color of imagination, creativity, emotion, and the boundless creator spirit."}
             </p>
-            <p className="font-secondary font-light text-white/70 leading-relaxed mb-4">
+            <p className="t-body text-white/70 mb-4">
               <strong className="text-white">Blue</strong> {SITE_SETTINGS?.storyPage?.blueDesc || "represents Science. It is the color of depth, logic, technology, truth, and structural foundation."}
             </p>
-            <p className="font-secondary font-light text-white/70 leading-relaxed">
+            <p className="t-body text-white/70">
               The <strong className="text-white">House</strong> {SITE_SETTINGS?.storyPage?.houseDesc || "is where they live together. A collaborative ecosystem built for the future."}
             </p>
           </div>
@@ -4425,7 +4425,7 @@ const OurStoryPage = ({ navigate }) => {
                     <span className="font-primary text-[17px] md:text-[19px] tracking-widest uppercase" style={{ color: palette.primary }}>{milestone.year}</span>
                   </div>
                   <h4 className="text-xl font-medium text-white mb-2 font-primary">{milestone.title}</h4>
-                  <p className="text-white/50 text-[17px] md:text-[19px] font-secondary font-light leading-relaxed">{milestone.description}</p>
+                  <p className="t-body text-white/50">{milestone.description}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -4435,7 +4435,7 @@ const OurStoryPage = ({ navigate }) => {
         {/* Section 5: The Future */}
         <FadeUp className="text-center mb-24 w-full">
           <h3 className="text-xl md:text-2xl font-light mb-8 font-primary">{SITE_SETTINGS?.storyPage?.lookingAheadTitle || "Looking Ahead"}</h3>
-          <p className="text-xl md:text-2xl text-white/60 font-secondary font-light leading-relaxed max-w-3xl mx-auto">
+          <p className="t-body text-white/60 max-w-3xl mx-auto">
             {SITE_SETTINGS?.storyPage?.lookingAheadText || "Our story is just beginning. We will continue to champion creators, disrupt traditional agency models, and build visual expressions that bridge the past and the future."}
           </p>
         </FadeUp>
@@ -4476,7 +4476,7 @@ const TeamPage = ({ navigate }) => {
                 <div className="p-8 sm:w-1/2 flex flex-col justify-center">
                   <h3 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">{leader.name}</h3>
                   <p className="text-[17px] md:text-[19px] tracking-widest uppercase mb-4 font-primary" style={{ color: palette.blue }}>{leader.role}</p>
-                  <p className="text-[17px] md:text-[19px] text-white/50 font-secondary leading-relaxed">{leader.bio || leader.desc}</p>
+                  <p className="t-body text-white/50">{leader.bio || leader.desc}</p>
                 </div>
               </div>
             </StaggerItem>
@@ -4494,7 +4494,7 @@ const TeamPage = ({ navigate }) => {
                 </div>
                 <div className="p-5">
                   <h3 className="text-xl md:text-2xl font-medium text-white mb-1 font-primary">{member.name}</h3>
-                  <p className="text-[17px] md:text-[19px] text-white/50 font-secondary">{member.role}</p>
+                  <p className="t-body text-white/50">{member.role}</p>
                 </div>
               </div>
             </StaggerItem>
@@ -4508,17 +4508,17 @@ const TeamPage = ({ navigate }) => {
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Globe className="w-5 h-5 text-white/70" /></div>
               <h4 className="text-xl md:text-2xl font-medium text-white mb-3 font-primary">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.title || "No Silos"}</h4>
-              <p className="text-[17px] md:text-[19px] text-white/50 font-secondary leading-relaxed">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.description || "Strategy, design, and execution sit at the same table. We believe in cross-pollination of ideas."}</p>
+              <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.description || "Strategy, design, and execution sit at the same table. We believe in cross-pollination of ideas."}</p>
             </StaggerItem>
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Zap className="w-5 h-5 text-white/70" /></div>
               <h4 className="text-xl md:text-2xl font-medium text-white mb-3 font-primary">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.title || "Creator-First"}</h4>
-              <p className="text-[17px] md:text-[19px] text-white/50 font-secondary leading-relaxed">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.description || "We empower our team to take ownership, innovate fearlessly, and challenge the status quo."}</p>
+              <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.description || "We empower our team to take ownership, innovate fearlessly, and challenge the status quo."}</p>
             </StaggerItem>
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><BookOpen className="w-5 h-5 text-white/70" /></div>
               <h4 className="text-xl md:text-2xl font-medium text-white mb-3 font-primary">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.title || "Continuous Learning"}</h4>
-              <p className="text-[17px] md:text-[19px] text-white/50 font-secondary leading-relaxed">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.description || "In a world driven by rapid innovation, we are perpetual students of science, art, and human behavior."}</p>
+              <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.description || "In a world driven by rapid innovation, we are perpetual students of science, art, and human behavior."}</p>
             </StaggerItem>
           </StaggerGroup>
         </FadeUp>
@@ -4530,7 +4530,7 @@ const TeamPage = ({ navigate }) => {
           <div className="w-3 h-3 rounded-full bg-[#FDE68A] mb-8 shadow-[0_0_20px_#FDE68A]" />
 
           <h3 className="text-xl md:text-2xl font-light mb-6 font-primary text-white">{SITE_SETTINGS?.teamPage?.joinTitle || "Want to join the House?"}</h3>
-          <p className="text-xl md:text-2xl text-white/50 font-secondary mb-10 max-w-2xl mx-auto">{SITE_SETTINGS?.teamPage?.joinSubtext || "We are always looking for visionary strategists and artists."}</p>
+          <p className="t-body text-white/50 mb-10 max-w-2xl mx-auto">{SITE_SETTINGS?.teamPage?.joinSubtext || "We are always looking for visionary strategists and artists."}</p>
 
           <button
             onClick={() => setShowCareers(true)}
@@ -4591,7 +4591,7 @@ const MethodPage = ({ navigate }) => {
                 <div className="md:col-span-1 text-xl md:text-2xl font-primary italic text-white/30">0{s.stepNumber}</div>
                 <div className="md:col-span-6 pr-8">
                   <h3 className="text-xl md:text-2xl font-light mb-4 font-primary">{s.title}</h3>
-                  <p className="text-white/50 font-light text-xl md:text-2xl leading-relaxed font-secondary max-w-2xl">{s.description}</p>
+                  <p className="t-body text-white/50 max-w-2xl">{s.description}</p>
                 </div>
                 <div className="md:col-span-5 md:pl-12 md:border-l border-white/5 mt-6 md:mt-0">
                   <h4 className="text-[17px] md:text-[19px] font-medium text-white/30 uppercase tracking-widest mb-6 font-primary">Key Outputs</h4>
@@ -4607,7 +4607,7 @@ const MethodPage = ({ navigate }) => {
         {/* Section 4: The SciArt Application */}
         <FadeUp className="border border-white/10 rounded-[24px] p-12 mb-32 text-center w-full" style={{ backgroundColor: palette.panel }}>
           <h3 className="text-xl md:text-2xl font-light mb-6 font-primary">{SITE_SETTINGS?.methodPage?.appliedSciArtTitle || "Applied SciArt"}</h3>
-          <p className="text-xl md:text-2xl text-white/60 leading-relaxed font-secondary">
+          <p className="t-body text-white/60">
             {SITE_SETTINGS?.methodPage?.appliedSciArtText || "Throughout every step of this method, we apply the SciArt filter. Does the strategy hold up to logical scrutiny (Science)? Does the execution evoke the right human emotion (Art)? If an output fails either test, it does not leave the House."}
           </p>
         </FadeUp>
@@ -4736,7 +4736,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
         <FadeUp>
           <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
           <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary text-white">{route.title}</h1>
-          <p className="text-xl text-white/50 font-light mb-12 max-w-3xl leading-relaxed font-secondary">{route.desc}</p>
+          <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
         </FadeUp>
 
         <FadeUp className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 mb-16 max-w-4xl relative overflow-hidden shadow-inner">
@@ -4800,7 +4800,7 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
         <div className="px-8 md:px-16 pb-16 -mt-10 relative z-10">
           <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
           <h2 className="text-3xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary text-white">{route.title}</h2>
-          <p className="text-xl text-white/50 font-light mb-12 max-w-3xl leading-relaxed font-secondary">{route.desc}</p>
+          <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
 
           <div className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 mb-16 max-w-4xl relative overflow-hidden shadow-inner">
             <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
@@ -4913,7 +4913,7 @@ const WorkPage = ({ navigate }) => {
                     <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left">
                       <h3 className="font-primary text-white text-lg md:text-xl font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
-                        <p className="font-secondary text-white/60 text-sm md:text-[15px] leading-snug mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
+                        <p className="t-body text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
                       )}
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -4939,7 +4939,7 @@ const WorkPage = ({ navigate }) => {
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 text-center bg-[#010825] relative overflow-hidden w-full">
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20" style={{ backgroundColor: palette.blue }} />
           <h3 className="text-xl md:text-2xl font-light mb-6 font-primary text-white">Ready to start your project?</h3>
-          <p className="text-xl md:text-2xl text-white/50 font-secondary mb-10 max-w-xl mx-auto">Skip the generic agency pitch. Map your brand needs instantly using our Scope Builder.</p>
+          <p className="t-body text-white/50 mb-10 max-w-xl mx-auto">Skip the generic agency pitch. Map your brand needs instantly using our Scope Builder.</p>
           <PremiumButton onClick={() => navigate('assessment')} className="px-10 py-4">Build My Brand Scope</PremiumButton>
         </FadeUp>
       </div>
@@ -5281,7 +5281,7 @@ const ContactPage = ({ navigate }) => {
         {/* Section 1: Hero */}
         <FadeUp>
           <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary">{finalSettings.forms?.contactFormTitle || 'Start with a conversation.'} <br /><AnimatedItalic className="text-white/50">{finalSettings.forms?.contactFormTitleItalic || 'Or start with clarity.'}</AnimatedItalic></h1>
-          <p className="text-white/50 mb-20 t-body font-light font-secondary max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
+          <p className="t-body text-white/50 mb-20 t-body max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
         </FadeUp>
 
         {/* Section 2: Contact Options */}
@@ -5289,7 +5289,7 @@ const ContactPage = ({ navigate }) => {
           <div className="border border-white/10 rounded-[24px] p-10 flex flex-col justify-between w-full" style={{ backgroundColor: palette.panel }}>
             <div>
               <h3 className="text-xl md:text-2xl font-light mb-4 font-primary">{finalSettings.forms?.directContactTitle || 'I know what I need.'}</h3>
-              <p className="text-white/50 font-light mb-8 font-secondary max-w-md">{finalSettings.forms?.directContactText || 'Skip the discovery flow and send us a direct message outlining your requirements.'}</p>
+              <p className="t-body text-white/50 mb-8 max-w-md">{finalSettings.forms?.directContactText || 'Skip the discovery flow and send us a direct message outlining your requirements.'}</p>
             </div>
             <form className="space-y-4 text-left w-full font-secondary" onSubmit={handleSubmit}>
               <input required value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} placeholder={finalSettings.forms?.namePlaceholder || "Your Name"} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none transition-colors focus:border-white/30" />
@@ -5307,7 +5307,7 @@ const ContactPage = ({ navigate }) => {
           <div className="border rounded-[24px] p-10 flex flex-col justify-center text-center items-center relative overflow-hidden w-full" style={{ background: `linear-gradient(to bottom right, ${hexToRgba(palette.primary, 0.1)}, transparent)`, borderColor: hexToRgba(palette.primary, 0.2) }}>
             <div className="w-16 h-16 rounded-[16px] flex items-center justify-center mb-6" style={{ backgroundColor: hexToRgba(palette.primary, 0.2), color: palette.primary }}><Fingerprint className="w-8 h-8" /></div>
             <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
-            <p className="text-white/70 font-light mb-8 max-w-sm font-secondary">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
+            <p className="t-body text-white/70 mb-8 max-w-sm">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
             <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}</PremiumButton>
           </div>
         </FadeUp>
@@ -5359,7 +5359,7 @@ const ContactPage = ({ navigate }) => {
                   <div className="absolute top-0 right-0 p-4 text-4xl md:text-7xl lg:text-8xl font-primary italic text-white/5 group-hover:text-white/10 transition-colors">{step.num}</div>
                   <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5 relative z-10" style={{ color: palette.primary }}>{step.icon}</div>
                   <h4 className="text-xl font-medium text-white mb-3 font-primary relative z-10">{step.title}</h4>
-                  <p className="text-white/50 font-secondary text-[17px] md:text-[19px] leading-relaxed relative z-10 max-w-sm mx-auto">{step.desc}</p>
+                  <p className="t-body text-white/50 relative z-10 max-w-sm mx-auto">{step.desc}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -5393,7 +5393,7 @@ const AdminDashboard = ({ navigate }) => {
         <div className="flex justify-between items-end mb-12">
           <div>
             <h1 className="text-xl md:text-2xl font-light mb-2 font-primary">Lead Intelligence Dashboard</h1>
-            <p className="text-white/40 text-[17px] md:text-[19px] font-secondary">Brand discoveries captured via Brand Scope Builder.</p>
+            <p className="t-body text-white/40">Brand discoveries captured via Brand Scope Builder.</p>
           </div>
           <PremiumButton variant="ghost" onClick={() => navigate('home')} className="px-0 font-secondary">Exit System <ArrowRight className="w-4 h-4 ml-2" /></PremiumButton>
         </div>
@@ -5443,7 +5443,7 @@ const LatestCredentialsPage = ({ navigate }) => {
         <FadeUp>
           <div className="w-16 h-16 border border-white/10 rounded-[16px] flex items-center justify-center mb-8 bg-white/5"><Fingerprint className="w-8 h-8 text-white" /></div>
           <h1 className="text-3xl md:text-7xl lg:text-8xl font-light tracking-tight mb-6 font-primary leading-tight">Credentials & Selected Work.</h1>
-          <p className="text-xl text-white/50 font-light mb-16 leading-relaxed font-secondary max-w-2xl">A curated selection of breakthroughs. How we partner with visionary teams to build clear, scalable brand systems.</p>
+          <p className="t-body text-white/50 mb-16 max-w-2xl">A curated selection of breakthroughs. How we partner with visionary teams to build clear, scalable brand systems.</p>
         </FadeUp>
 
         <StaggerGroup className="space-y-12">
@@ -5453,7 +5453,7 @@ const LatestCredentialsPage = ({ navigate }) => {
                 <div className="md:w-1/3 p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-center">
                   <div className="text-[17px] md:text-[19px] tracking-widest uppercase mb-4 font-primary" style={{ color: palette[study.category] || palette.primary }}>{study.category}</div>
                   <h3 className="text-xl md:text-2xl font-light mb-4 text-white group-hover:text-white/80 transition-colors font-primary">{study.client}</h3>
-                  <p className="text-white/50 text-[17px] md:text-[19px] font-secondary font-light line-clamp-3">{study.preview}</p>
+                  <p className="t-body text-white/50 line-clamp-3">{study.preview}</p>
                   <div className="mt-8 flex items-center gap-2 text-[17px] md:text-[19px] text-white/40 group-hover:text-white transition-colors font-secondary">View Case Study <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" /></div>
                 </div>
                 <div className="md:w-2/3 h-[250px] md:h-[350px] relative overflow-hidden bg-[#05050A]">
@@ -5476,7 +5476,7 @@ const LatestCredentialsPage = ({ navigate }) => {
             <Mail className="w-5 h-5 text-white/70" />
           </div>
           <h3 className="text-xl md:text-2xl font-light mb-4 font-primary text-white">Ready to start?</h3>
-          <p className="text-white/50 font-secondary text-xl md:text-2xl mb-8">You can reach out <a href="mailto:prerita@purplebluehouse.com" className="text-white hover:underline transition-all">prerita@purplebluehouse.com</a></p>
+          <p className="t-body text-white/50 mb-8">You can reach out <a href="mailto:prerita@purplebluehouse.com" className="text-white hover:underline transition-all">prerita@purplebluehouse.com</a></p>
           <button onClick={() => navigate('assessment')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors text-[17px] md:text-[19px] font-medium font-secondary">Build Your Brand Scope</button>
         </FadeUp>
       </div>
@@ -5501,7 +5501,7 @@ const Footer = ({ navigate }) => {
               <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className="h-8 w-auto object-contain shrink-0" />
               {SITE_SETTINGS?.title || "PurpleBlue House"}
             </div>
-            <p className="text-white/40 font-light text-[17px] md:text-[19px] leading-relaxed mb-6 font-secondary max-w-sm">{SITE_SETTINGS?.footerTagline || SITE_SETTINGS?.description || "A premium brand, storytelling, and communication studio that understands your brand problem before you even speak to them."}</p>
+            <p className="t-body text-white/40 mb-6 max-w-sm">{SITE_SETTINGS?.footerTagline || SITE_SETTINGS?.description || "A premium brand, storytelling, and communication studio that understands your brand problem before you even speak to them."}</p>
             <div className="flex gap-4 mb-6">
               {SITE_SETTINGS?.contactEmail && (
                 <a href={`mailto:${SITE_SETTINGS.contactEmail}`} className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 cursor-pointer transition-all"><Mail className="w-3 h-3" /></a>

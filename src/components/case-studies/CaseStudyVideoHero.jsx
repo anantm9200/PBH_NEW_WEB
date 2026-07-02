@@ -414,7 +414,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
         <h2 className="text-[17px] md:text-[19px] md:text-2xl text-white font-primary font-medium tracking-tight mb-2">
           {heroVideos[0]?.videoTitle || 'Watch Video'}
         </h2>
-        <p className="text-[17px] md:text-[19px] md:text-[17px] md:text-[19px] text-white/60 font-secondary max-w-[300px]">
+        <p className="t-body text-white/60 max-w-[300px]">
           {heroVideos[0]?.videoSubtitle || 'Experience the story in motion.'}
         </p>
       </motion.div>

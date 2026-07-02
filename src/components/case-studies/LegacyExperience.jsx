@@ -86,7 +86,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
             {project.route && (
               <div>
                 <h3 className="text-[16px] md:text-[17px] uppercase tracking-widest text-white/60 mb-3 font-secondary">Strategy Route</h3>
-                <p className="text-[16px] md:text-[17px] font-secondary">{project.route}</p>
+                <p className="t-body ">{project.route}</p>
               </div>
             )}
             {project.roles && (

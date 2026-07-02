@@ -265,7 +265,7 @@ const AestheticCarousel = ({ images, heightClass = "h-[350px] md:h-[500px]" }) =
       {/* Title fades in below image on hover */}
       {img.alt && (
         <div className="absolute bottom-4 left-0 right-0 text-center opacity-0 translate-y-4 transition-all duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:opacity-100 group-hover:translate-y-0 z-50 pointer-events-none">
-          <p className="text-white/80 font-secondary text-xs md:text-sm tracking-[0.25em] uppercase drop-shadow-md">
+          <p className="t-body text-white/80 tracking-[0.25em] uppercase drop-shadow-md">
             {img.alt}
           </p>
         </div>
@@ -318,7 +318,7 @@ const UniverseCard = ({ title, description, images, index }) => {
             {title}
           </motion.h3>
           {description && (
-            <p className="text-white/70 font-normal text-[17px] md:text-[21px] leading-relaxed font-secondary">
+            <p className="t-body text-white/70 font-normal">
               {description}
             </p>
           )}
@@ -605,7 +605,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         {/* Intro Text */}
         <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20">
           <ElegantFade>
-            <p className="text-white font-secondary text-[18px] md:text-[24px] leading-relaxed md:leading-[1.6]">
+            <p className="t-body text-white md:leading-[1.6]">
               Using our SciArt approach, we combined behavioural observations with creative exploration to understand how imagination shapes childhood experiences.
             </p>
           </ElegantFade>
@@ -663,11 +663,11 @@ const FirefoxExperience = ({ navigate, project }) => {
           <div className="relative w-full flex flex-col items-center mb-24 md:mb-32">
             <ElegantFade className="z-20 w-full max-w-[800px] mx-auto mb-10 md:mb-14 text-center">
               <h2 className="text-white font-primary text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Dreamer, Stargazer & Stellar</h2>
-              <p className="text-white/80 font-secondary text-[17px] md:text-[19px] leading-relaxed mb-10 md:mb-14">
+              <p className="t-body text-white/80 mb-10 md:mb-14">
                 To translate the strategy into products, we created three distinct worlds within the lilFox universe.
               </p>
               <h3 className="text-white font-primary text-2xl md:text-3xl font-bold mb-4">Dreamer</h3>
-              <p className="text-white/80 font-secondary text-[17px] md:text-[19px] leading-relaxed">
+              <p className="t-body text-white/80">
                 A world of wonder, optimism, stars, clouds, and limitless imagination.
               </p>
             </ElegantFade>
@@ -686,7 +686,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           <div className="relative w-full flex flex-col items-center mb-24 md:mb-32">
             <ElegantFade className="w-full max-w-[800px] mx-auto text-center mb-10 md:mb-14">
               <h3 className="text-white font-primary text-2xl md:text-3xl font-bold mb-4">Stargazer</h3>
-              <p className="text-white/80 font-secondary text-[17px] md:text-[19px] leading-relaxed">
+              <p className="t-body text-white/80">
                 A world inspired by curiosity, celestial discovery, and exploration.
               </p>
             </ElegantFade>
@@ -704,7 +704,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           <div className="relative w-full flex flex-col items-center mb-24 md:mb-32">
             <ElegantFade className="w-full max-w-[800px] mx-auto text-center mb-10 md:mb-14">
               <h3 className="text-white font-primary text-2xl md:text-3xl font-bold mb-4">Stellar</h3>
-              <p className="text-white/80 font-secondary text-[17px] md:text-[19px] leading-relaxed">
+              <p className="t-body text-white/80">
                 A vibrant universe built around movement, adventure, and big dreams.
               </p>
             </ElegantFade>

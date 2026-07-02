@@ -180,7 +180,7 @@ const Narrative = ({ project }) => {
                   <span className="h-px w-10" style={{ backgroundColor: `${C.terra}88` }} />
                   <h3 className="text-xl md:text-2xl font-primary tracking-tight" style={{ color: C.terra }}>{b.k}</h3>
                 </div>
-                <p className="font-secondary font-light leading-relaxed whitespace-pre-line text-[17px] md:text-[19px]" style={{ color: `${C.cream}d9` }}>
+                <p className="t-body whitespace-pre-line" style={{ color: `${C.cream}d9` }}>
                   {b.v}
                 </p>
               </motion.div>
@@ -205,7 +205,7 @@ const Narrative = ({ project }) => {
                 <span className="h-px w-10" style={{ backgroundColor: `${C.terra}88` }} />
                 <h3 className="text-xl md:text-2xl font-primary tracking-tight" style={{ color: C.terra }}>{solution.k}</h3>
               </div>
-              <p className="font-secondary font-light leading-relaxed whitespace-pre-line text-[17px] md:text-[19px] text-center" style={{ color: `${C.cream}d9` }}>
+              <p className="t-body whitespace-pre-line text-center" style={{ color: `${C.cream}d9` }}>
                 {solution.v}
               </p>
             </div>
@@ -329,7 +329,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
         {hasChapterText && (
           <div className="mt-8 text-center max-w-[80%] pointer-events-none">
             {ch.label && (
-              <p className="text-[17px] md:text-[19px] font-secondary uppercase tracking-[0.2em] mb-2" style={{ color: `${C.cream}80` }}>
+              <p className="t-body uppercase tracking-[0.2em] mb-2" style={{ color: `${C.cream}80` }}>
                 {ch.label}
               </p>
             )}
@@ -339,7 +339,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
               </h4>
             )}
             {ch.l && (
-              <p className="text-[17px] md:text-[19px] font-secondary leading-relaxed" style={{ color: `${C.cream}AA` }}>
+              <p className="t-body " style={{ color: `${C.cream}AA` }}>
                 {ch.l}
               </p>
             )}
@@ -355,7 +355,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
       
       <div className="text-center mb-16 px-[6%] relative z-10">
         <h3 className="font-primary text-5xl md:text-7xl lg:text-8xl" style={{ color: C.terra }}>{project?.carouselTitle || 'The Unfolding Story'}</h3>
-        <p className="text-[17px] md:text-[19px] font-secondary uppercase tracking-[0.3em] mt-4" style={{ color: `${C.cream}66` }}>{project?.carouselSubtext || 'Scroll or drag to explore'}</p>
+        <p className="t-body uppercase tracking-[0.3em] mt-4" style={{ color: `${C.cream}66` }}>{project?.carouselSubtext || 'Scroll or drag to explore'}</p>
       </div>
 
       <div 

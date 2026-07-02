@@ -339,7 +339,7 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
       {hasIntro && (
         <div className="text-center mb-12 px-4">
           {title && <h2 className="text-4xl md:text-5xl font-primary text-white mb-4">{title}</h2>}
-          {subtext && <p className="text-[16px] md:text-[17px] font-secondary uppercase tracking-[0.3em] text-white/50">{subtext}</p>}
+          {subtext && <p className="t-body uppercase tracking-[0.3em] text-white/50">{subtext}</p>}
           <div className="w-12 h-[1px] bg-white/30 mx-auto mt-5" />
         </div>
       )}
@@ -604,7 +604,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                         </span>
                         {stat.label && <h4 className="text-[16px] md:text-[17px] font-bold uppercase tracking-[0.4em] text-white/80">{stat.label}</h4>}
                      </div>
-                     {stat.value && <p className="text-[16px] md:text-[17px] text-white/60 font-secondary leading-relaxed font-light">{stat.value}</p>}
+                     {stat.value && <p className="t-body text-white/60">{stat.value}</p>}
                   </motion.div>
                 </React.Fragment>
               ))}
@@ -722,7 +722,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
               </h3>
             )}
             {outcomeText && (
-              <p className="text-[16px] md:text-[17px] text-white/70 font-secondary max-w-3xl mx-auto leading-relaxed font-light">
+              <p className="t-body text-white/70 max-w-3xl mx-auto">
                 {outcomeText}
               </p>
             )}

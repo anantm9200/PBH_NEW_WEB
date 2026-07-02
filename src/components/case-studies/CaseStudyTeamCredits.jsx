@@ -71,7 +71,7 @@ const CaseStudyTeamCredits = ({ project }) => {
               ))}
             </h2>
             {subtext && (
-              <p className="mt-8 text-white/50 font-secondary text-[17px] md:text-[19px] md:text-[17px] md:text-[19px] leading-relaxed max-w-sm">
+              <p className="t-body mt-8 text-white/50 max-w-sm">
                 {subtext}
               </p>
             )}
@@ -92,7 +92,7 @@ const CaseStudyTeamCredits = ({ project }) => {
                 <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-purple-500/0 to-cyan-500/0 group-hover:from-indigo-500/10 group-hover:via-purple-500/5 group-hover:to-cyan-500/10 transition-all duration-700 pointer-events-none" />
                 
                 {m.title && (
-                  <p className="text-cyan-400/60 text-[17px] md:text-[19px] font-bold uppercase tracking-[0.2em] mb-4 group-hover:text-cyan-300 transition-colors duration-300 font-secondary flex items-center gap-3">
+                  <p className="t-body text-cyan-400/60 font-bold uppercase tracking-[0.2em] mb-4 group-hover:text-cyan-300 transition-colors duration-300 flex items-center gap-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/30 group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(34,211,238,0.8)] transition-all duration-300" />
                     {m.title}
                   </p>
