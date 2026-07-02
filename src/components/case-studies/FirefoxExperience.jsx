@@ -21,9 +21,9 @@ import stargazerBikesLeft from '../../assets/firefox/stargazer_bikes_left.png';
 import stargazerBikesRight from '../../assets/firefox/stargazer_bikes_right.png';
 import stellarBikesLeft from '../../assets/firefox/stellar_bikes_left.png';
 import stellarBikesRight from '../../assets/firefox/stellar_bikes_right.png';
-import ecosystem1 from '../../assets/firefox/ecosystem_1.png';
-import ecosystem2 from '../../assets/firefox/ecosystem_2.png';
-import ecosystem3 from '../../assets/firefox/ecosystem_3.png';
+import ecosystem1 from '../../assets/firefox/ecosystem_1_v2.png';
+import ecosystem2 from '../../assets/firefox/ecosystem_2_v2.png';
+import ecosystem3 from '../../assets/firefox/ecosystem_3_v2.png';
 import lifestyleGrid from '../../assets/firefox/lifestyle_grid.png';
 
 /* ── Arise Visual DNA (palette, utilities) ─────────────────────────── */
@@ -723,10 +723,6 @@ const FirefoxExperience = ({ navigate, project }) => {
             <ElegantFade className="w-full mb-10 md:mb-14 text-center">
               <div className="text-white font-primary text-2xl md:text-3xl font-bold leading-relaxed max-w-4xl mx-auto mb-6">
                 <p>From bicycles to accessories, packaging, and future products, every element belonged to the same universe.</p>
-              </div>
-              <div className="text-white/80 font-secondary text-[17px] md:text-[19px] leading-relaxed space-y-4 max-w-4xl mx-auto">
-                <p>The goal wasn't to sell bicycles.</p>
-                <p>It was to create a platform for adventure.</p>
               </div>
             </ElegantFade>
             <div className="w-full flex flex-col items-center gap-6">
