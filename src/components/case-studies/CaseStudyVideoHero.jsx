@@ -22,7 +22,9 @@ const withAutoplay = (url) => {
   if (!url) return url;
   try {
     const u = new URL(url);
-    u.searchParams.set('autoplay', '1');
+    if (!/instagram\.com/i.test(u.hostname)) {
+      u.searchParams.set('autoplay', '1');
+    }
     if (/youtube|youtu\.be/.test(u.hostname)) u.searchParams.set('rel', '0');
     return u.toString();
   } catch {
