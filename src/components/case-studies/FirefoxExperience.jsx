@@ -94,7 +94,7 @@ const ParallaxImage = ({ src, alt, item, delay = 0, yOffset = 20, className = ''
         <CaseStudyMedia
           item={item}
           alt={alt || item?.alt}
-          className={`w-full h-auto object-cover transition-transform duration-[2s] opacity-95 group-hover:opacity-100 ${imageClassName}`}
+          className={`w-full h-auto transition-transform duration-[2s] opacity-95 group-hover:opacity-100 ${imageClassName.includes('object-') ? '' : 'object-cover'} ${imageClassName}`}
           sizes="(min-width: 1024px) 50vw, 100vw"
           motionProps={{ style: { y: useTransform(smooth, [0, 1], [-yOffset / 2, yOffset / 2]) } }}
         />
@@ -102,7 +102,7 @@ const ParallaxImage = ({ src, alt, item, delay = 0, yOffset = 20, className = ''
         <CaseStudyMedia
           src={src}
           alt={alt}
-          className={`w-full h-auto object-cover transition-transform duration-[2s] opacity-95 group-hover:opacity-100 ${imageClassName}`}
+          className={`w-full h-auto transition-transform duration-[2s] opacity-95 group-hover:opacity-100 ${imageClassName.includes('object-') ? '' : 'object-cover'} ${imageClassName}`}
           sizes="(min-width: 1024px) 50vw, 100vw"
           motionProps={{ style: { y: useTransform(smooth, [0, 1], [-yOffset / 2, yOffset / 2]) } }}
         />
