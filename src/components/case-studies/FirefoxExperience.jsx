@@ -613,7 +613,7 @@ const FirefoxExperience = ({ navigate, project }) => {
 
         {/* Standalone Star Gazer Image */}
         <ElegantFade delay={0.2} className="w-full flex justify-center mb-16 md:mb-24">
-          <div className="w-full max-w-[1000px] bg-white rounded-xl shadow-2xl overflow-hidden p-6 md:p-10 border border-white/10">
+          <div className="w-full max-w-[1000px] rounded-xl shadow-2xl overflow-hidden border border-white/5">
             <img 
               src={imgStargazer} 
               alt="Star Gazer Sketch" 
@@ -628,12 +628,12 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Left Column */}
           <div className="flex flex-col gap-6 md:gap-10">
             <ElegantFade delay={0.1}>
-              <div className="w-full bg-white rounded-xl shadow-xl overflow-hidden p-4 md:p-6 border border-white/10">
+              <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
                 <img src={imgSketch1} alt="Sketch 1" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
               </div>
             </ElegantFade>
             <ElegantFade delay={0.3}>
-              <div className="w-full bg-white rounded-xl shadow-xl overflow-hidden p-4 md:p-6 border border-white/10">
+              <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
                 <img src={imgSketch3} alt="Sketch 3" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
               </div>
             </ElegantFade>
@@ -642,12 +642,12 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Right Column */}
           <div className="flex flex-col gap-6 md:gap-10 md:pt-16">
             <ElegantFade delay={0.2}>
-              <div className="w-full bg-white rounded-xl shadow-xl overflow-hidden p-4 md:p-6 border border-white/10">
+              <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
                 <img src={imgSketch2} alt="Sketch 2" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
               </div>
             </ElegantFade>
             <ElegantFade delay={0.4}>
-              <div className="w-full bg-white rounded-xl shadow-xl overflow-hidden p-4 md:p-6 border border-white/10">
+              <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
                 <img src={imgSketch4} alt="Sketch 4" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
               </div>
             </ElegantFade>
