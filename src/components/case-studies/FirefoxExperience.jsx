@@ -136,13 +136,13 @@ const SectionTitle = ({ children, label, className = '' }) => (
 );
 
 /* ── Editorial Section: Title → Body → Images ─────────────────────── */
-const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'text-first', children, imageClassName = '' }) => {
+const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'text-first', children, imageClassName = '', titleClassName = '' }) => {
   const isVisualFirst = layoutVariant === 'visual-first' || layoutVariant === 'full-width-visual';
 
   return (
     <section className="relative w-full z-10">
       <div className="py-12 md:py-20 px-6 md:px-12 max-w-[1400px] mx-auto">
-        {!isVisualFirst && title && <SectionTitle label={label} className="mb-8 md:mb-10">{title}</SectionTitle>}
+        {!isVisualFirst && title && <SectionTitle label={label} className={`mb-8 md:mb-10 ${titleClassName}`}>{title}</SectionTitle>}
 
         {!isVisualFirst && body && (
           <ElegantFade delay={0.15} className="mb-10 md:mb-14">
@@ -156,7 +156,7 @@ const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'te
           </ElegantFade>
         )}
 
-        {isVisualFirst && title && <SectionTitle label={label} className="mb-8 md:mb-10">{title}</SectionTitle>}
+        {isVisualFirst && title && <SectionTitle label={label} className={`mb-8 md:mb-10 ${titleClassName}`}>{title}</SectionTitle>}
 
         {images.length > 0 && (
           <div className="flex flex-col gap-16 md:gap-24 w-full">
@@ -588,6 +588,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         images={[{ url: imgInsight, alt: 'Insight Mapping' }]}
         layoutVariant="visual-first"
         imageClassName="object-contain max-h-[500px]"
+        titleClassName="text-center flex flex-col items-center justify-center w-full"
       />
 
       {/* ── 6. THEME MAPPING ── */}
@@ -597,6 +598,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         images={[{ url: imgTheme, alt: 'Theme Mapping' }]}
         layoutVariant="visual-first"
         imageClassName="object-contain max-h-[500px]"
+        titleClassName="text-center flex flex-col items-center justify-center w-full"
       />
 
       {/* ── 7. DESIGNING THROUGH SCI ART ── */}
