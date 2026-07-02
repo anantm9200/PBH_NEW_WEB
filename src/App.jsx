@@ -527,6 +527,20 @@ const DELIVERABLES_MASTER = [
 
 // O(1) lookup map — avoids repeated .find() across renders
 const DELIVERABLES_BY_ID = new Map(DELIVERABLES_MASTER.map(d => [d.id, d]));
+const DELIVERABLE_NAME_FALLBACKS = {
+  ...Object.fromEntries(DELIVERABLES_MASTER.map(d => [d.id, d.name])),
+  D052: 'Feature-Benefit Mapping',
+  D053: 'Use-case Storytelling',
+  D059: 'Messaging Framework',
+  D060: 'Audience Segmentation',
+  D061: 'Campaign Hooks',
+  D063: 'Content Direction',
+  D071: 'Creative Deck',
+  D076: 'Campaign Ideas',
+  D085: 'CTA Strategy',
+  D086: 'Developer Brief',
+  D093: 'Hybrid Integration'
+};
 
 const CASE_STUDIES = [
   {
@@ -653,15 +667,18 @@ const parsePrerequisites = (field) => {
   const parts = field.split(",");
   for (let part of parts) {
     part = part.trim();
-    const rangeMatch = part.match(/^D(\d{3})[–-]D(\d{3})$/);
+    const rangeMatch = part.match(/^D\s*(\d{3})\s*[–-]\s*D\s*(\d{3})$/i);
     if (rangeMatch) {
       const start = parseInt(rangeMatch[1]);
       const end = parseInt(rangeMatch[2]);
       for (let n = start; n <= end; n++) {
         results.push("D" + String(n).padStart(3, "0"));
       }
-    } else if (part.match(/^D\d{3}$/)) {
-      results.push(part);
+    } else {
+      const codeMatch = part.match(/^D\s*(\d{3})$/i);
+      if (codeMatch) {
+        results.push("D" + codeMatch[1].padStart(3, "0"));
+      }
     }
   }
   return results;
@@ -1343,19 +1360,31 @@ const StrategicEngine = ({ navigate }) => {
   // Pre-build a lookup map of deliverable id → name so we avoid creating
   // 90+ RegExp objects on every call during render.
   const delivIdToName = useMemo(() => {
-    const map = {};
-    DELIVERABLES_MASTER.forEach(deliv => { map[deliv.id] = deliv.name; });
+    const map = { ...DELIVERABLE_NAME_FALLBACKS };
+    DELIVERABLES_MASTER.forEach(deliv => {
+      const id = normalizeDeliverableId(deliv?.id);
+      if (id && deliv?.name) map[id] = deliv.name;
+    });
     return map;
   }, [DELIVERABLES_MASTER]);
 
   const formatInterdependence = useCallback((interdepString) => {
-    if (!interdepString || interdepString === 'None') return null;
-    if (interdepString.includes('-')) return "Complete Previous Phase";
-    let formatted = interdepString;
-    Object.entries(delivIdToName).forEach(([id, name]) => {
-      formatted = formatted.split(id).join(name);
+    const rawValue = String(interdepString || '').trim();
+    if (!rawValue || rawValue.toLowerCase() === 'none') return null;
+
+    const prerequisiteIds = parsePrerequisites(rawValue);
+    if (prerequisiteIds.length > 0) {
+      const resolvedNames = prerequisiteIds.map(id => delivIdToName[id]).filter(Boolean);
+      if (resolvedNames.length > 0) {
+        return [...new Set(resolvedNames)].join(', ');
+      }
+      return rawValue.includes('-') || rawValue.includes('–') ? 'Complete previous phase' : 'Required foundation';
+    }
+
+    return rawValue.replace(/D\s*(\d{3})/gi, (_, number) => {
+      const id = `D${String(number).padStart(3, '0')}`;
+      return delivIdToName[id] || 'Required foundation';
     });
-    return formatted;
   }, [delivIdToName]);
 
   const N_QUIZ = QUIZ_QUESTIONS.length;
@@ -3045,8 +3074,8 @@ const StrategicEngine = ({ navigate }) => {
                 <p className="text-white/60 mb-6 font-secondary">This deliverable requires {dependencyModal.related.length} other foundation(s) to be executed properly:</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
-                    const d = DELIVERABLES_BY_ID.get(id);
-                    return <li key={id} className="text-[17px] md:text-[19px] text-white/80 flex items-center gap-2"><ArrowRight className="w-3 h-3 text-[#6865FA] shrink-0" /> {d?.name || id}</li>;
+                    const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
+                    return <li key={id} className="text-[17px] md:text-[19px] text-white/80 flex items-center gap-2"><ArrowRight className="w-3 h-3 text-[#6865FA] shrink-0" /> {name}</li>;
                   })}
                 </ul>
                 <div className="flex flex-col gap-3 font-secondary">
@@ -3068,8 +3097,8 @@ const StrategicEngine = ({ navigate }) => {
                 <p className="text-white/60 mb-6 font-secondary">Removing this will also break the foundation for {dependencyModal.related.length} dependent deliverable(s):</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
-                    const d = DELIVERABLES_BY_ID.get(id);
-                    return <li key={id} className="text-[17px] md:text-[19px] text-white/80 flex items-center gap-2"><X className="w-3 h-3 text-red-400 shrink-0" /> {d?.name || id}</li>;
+                    const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
+                    return <li key={id} className="text-[17px] md:text-[19px] text-white/80 flex items-center gap-2"><X className="w-3 h-3 text-red-400 shrink-0" /> {name}</li>;
                   })}
                 </ul>
                 <div className="flex flex-col gap-3 font-secondary">
@@ -3427,7 +3456,7 @@ const Header = ({ navigate, current }) => {
       <div className="w-1/3 pr-12 border-r border-white/5 flex flex-col items-start">
         <div className="w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 border" style={{ backgroundColor: palette.blue, borderColor: hexToRgba(palette.blue, 0.2), color: palette.bgDeep }}><Briefcase className="w-6 h-6" /></div>
         <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Selected Work</h3>
-        <p className="text-white/50 text-[17px] md:text-[19px] leading-relaxed mb-8 font-secondary">Case studies and full visual archive proving our thinking across strategy, identity, and campaigns.</p>
+        <p className="t-body text-white/60 mb-8 max-w-xl">Case studies and full visual archive proving our thinking across strategy, identity, and campaigns.</p>
         <button onClick={() => { navigate('work'); setActiveMenu(null); }} className="text-[17px] md:text-[19px] text-white/70 hover:text-white flex items-center gap-2 group mt-auto font-medium font-secondary">View Full Archive <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
       </div>
       <div className="w-2/3">
@@ -4618,7 +4647,7 @@ const ServicesPage = ({ navigate }) => {
       <div className="w-full text-left">
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
         <RevealText><h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight max-w-4xl font-primary whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.servicesHeader || "Three strategic routes.\n*One connected brand system.*")}</h1></RevealText>
-        <FadeUp><p className="text-xl text-white/50 font-light mb-24 max-w-3xl leading-relaxed font-secondary">{SITE_SETTINGS?.servicesSubtext || "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution."}</p></FadeUp>
+        <FadeUp><p className="t-body text-white/50 mb-24 max-w-3xl">{SITE_SETTINGS?.servicesSubtext || "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution."}</p></FadeUp>
 
         <StaggerGroup className="grid gap-12 mb-32 w-full">
           {Object.values(ROUTES_INFO).map((route, i) => {
@@ -4630,7 +4659,7 @@ const ServicesPage = ({ navigate }) => {
                     <div className="lg:w-5/12 flex flex-col">
                       <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-8 lg:mb-10 shadow-lg shrink-0" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
                       <h3 className="text-xl md:text-2xl font-light mb-4 lg:mb-6 font-primary" style={{ color: palette.bgDeep }}>{route.title}</h3>
-                      <p className="font-light leading-relaxed mb-8 lg:mb-10 font-secondary text-[17px] md:text-[19px] max-w-md" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
+                      <p className="t-body mb-8 lg:mb-10 max-w-md" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
 
                       <div className="mt-auto pt-4 border-t border-black/10 lg:border-none lg:pt-0">
                         <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="px-0 py-0 hover:bg-transparent group font-secondary text-[17px] md:text-[19px]" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.servicesExploreButton || "Explore Route Details"} <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" /></PremiumButton>
@@ -4652,7 +4681,7 @@ const ServicesPage = ({ navigate }) => {
 
                       <div className="border rounded-[24px] p-8 flex flex-col h-full relative overflow-hidden mt-auto shadow-inner" style={{ backgroundColor: hexToRgba(palette.bgDeep, 0.03), borderColor: hexToRgba(palette.bgDeep, 0.05) }}>
                         <h4 className="text-[17px] md:text-[19px] font-medium uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10" style={{ color: hexToRgba(palette.bgDeep, 0.6) }}><Target className="w-4 h-4" /> Best For</h4>
-                        <p className="text-[17px] md:text-[19px] font-light leading-relaxed relative z-10" style={{ color: hexToRgba(palette.bgDeep, 0.8) }}>{route.bestFor}</p>
+                        <p className="t-body relative z-10" style={{ color: hexToRgba(palette.bgDeep, 0.8) }}>{route.bestFor}</p>
                       </div>
                     </div>
                   </div>
@@ -4669,14 +4698,14 @@ const ServicesPage = ({ navigate }) => {
             <StaggerItem>
               <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
                 <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[0]?.question || "Can we choose just one deliverable?"}</h4>
-                <p className="text-[17px] md:text-[19px] text-white/50">{SITE_SETTINGS?.serviceFaqs?.[0]?.answer || "We strongly recommend going through our assessment first. If a single deliverable solves the root problem, yes. If not, we will recommend a connected system."}</p>
+                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[0]?.answer || "We strongly recommend going through our assessment first. If a single deliverable solves the root problem, yes. If not, we will recommend a connected system."}</p>
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </StaggerItem>
             <StaggerItem>
               <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
                 <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[1]?.question || "How do we know which route is right for us?"}</h4>
-                <p className="text-[17px] md:text-[19px] text-white/50">{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Scope" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
+                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Scope" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </StaggerItem>
@@ -4814,7 +4843,7 @@ const WorkPage = ({ navigate }) => {
       <div className="w-full text-left">
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
         <RevealText><h1 className="t-display mb-6 whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.workPageHeader || "Our Work.")}</h1></RevealText>
-        <FadeUp><p className="font-secondary text-[16px] md:text-[17px] text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.workPageSubtext || "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns."}</p></FadeUp>
+        <FadeUp><p className="t-body text-white/60 mb-16 max-w-3xl">{SITE_SETTINGS?.workPageSubtext || "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns."}</p></FadeUp>
 
         {/* Featured Case Study Hero */}
         <FadeUp delay={0.1} className="mb-24 w-full">
@@ -4937,7 +4966,7 @@ const JournalPage = ({ navigate }) => {
       <div className="w-full text-left">
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
         <RevealText><h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalHeader || "The Journal.")}</h1></RevealText>
-        <FadeUp><p className="text-xl text-white/50 font-light mb-16 max-w-2xl font-secondary">{SITE_SETTINGS?.journalSubtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
+        <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalSubtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
 
         {/* Featured Article */}
         <FadeUp delay={0.1} className="mb-24 w-full">
@@ -4945,7 +4974,7 @@ const JournalPage = ({ navigate }) => {
             <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
               <span className="text-[17px] md:text-[19px] font-medium tracking-widest uppercase block mb-6 font-primary" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
               <h3 className="text-xl md:text-2xl font-light mb-8 font-primary group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
-              <p className="text-white/50 font-light mb-10 text-xl md:text-2xl leading-relaxed font-secondary line-clamp-3 max-w-xl">{JOURNAL_ARTICLES[0].excerpt}</p>
+              <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{JOURNAL_ARTICLES[0].excerpt}</p>
               <div className="mt-auto flex items-center justify-between font-secondary text-[17px] md:text-[19px] border-t border-white/5 pt-6 text-white/40">
                 <span>{JOURNAL_ARTICLES[0].author}</span>
                 <span>{JOURNAL_ARTICLES[0].time}</span>
@@ -4996,7 +5025,7 @@ const JournalPage = ({ navigate }) => {
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 flex flex-col md:flex-row gap-12 items-center w-full" >
           <div className="md:w-1/2">
             <h3 className="text-xl md:text-2xl font-light mb-4 font-primary text-white">Get insights in your inbox.</h3>
-            <p className="text-white/50 font-secondary text-xl md:text-2xl leading-relaxed max-w-lg">Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.</p>
+            <p className="t-body text-white/50 max-w-lg">Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.</p>
           </div>
           <div className="md:w-1/2 w-full">
             <form className="flex flex-col sm:flex-row gap-4 w-full" onSubmit={(e) => e.preventDefault()}>
@@ -5037,8 +5066,8 @@ const ArticlePage = ({ navigate, articleId }) => {
           <div className="absolute inset-0 flex items-center justify-center"><BookOpen className="w-24 h-24 text-white/5" /></div>
         </FadeUp>
 
-        <StaggerGroup className="space-y-8 text-xl md:text-2xl font-light text-white/70 font-secondary leading-relaxed mb-32 max-w-3xl mx-auto w-full">
-          <StaggerItem><p className="text-xl md:text-2xl text-white font-medium mb-10 leading-snug">{article.excerpt}</p></StaggerItem>
+        <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 max-w-3xl mx-auto w-full">
+          <StaggerItem><p className="t-body text-white font-medium mb-10">{article.excerpt}</p></StaggerItem>
           <StaggerItem>
             <p>This is a placeholder for the rich text content of the article. In a fully implemented CMS, this section would parse Markdown or HTML blocks representing the body of the perspective.</p>
           </StaggerItem>
@@ -5252,7 +5281,7 @@ const ContactPage = ({ navigate }) => {
         {/* Section 1: Hero */}
         <FadeUp>
           <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary">{finalSettings.forms?.contactFormTitle || 'Start with a conversation.'} <br /><AnimatedItalic className="text-white/50">{finalSettings.forms?.contactFormTitleItalic || 'Or start with clarity.'}</AnimatedItalic></h1>
-          <p className="text-white/50 mb-20 text-xl font-light font-secondary max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
+          <p className="text-white/50 mb-20 t-body font-light font-secondary max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
         </FadeUp>
 
         {/* Section 2: Contact Options */}
@@ -5529,6 +5558,35 @@ const sortByRef = (array, referenceArray, key = 'id') => {
   });
 };
 
+const normalizeDeliverableId = (id) => String(id || '').trim().toUpperCase();
+
+const getDeliverableSortNumber = (id) => {
+  const match = normalizeDeliverableId(id).match(/^D(\d{3})$/);
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+};
+
+const mergeDeliverablesWithFallback = (masterArray, sanityArray) => {
+  const mergedById = new Map();
+
+  (masterArray || []).forEach(item => {
+    const id = normalizeDeliverableId(item?.id);
+    if (id) mergedById.set(id, { ...item, id });
+  });
+
+  (sanityArray || []).forEach(item => {
+    const id = normalizeDeliverableId(item?.id);
+    if (!id) return;
+    mergedById.set(id, { ...(mergedById.get(id) || {}), ...item, id });
+  });
+
+  return Array.from(mergedById.values()).sort((a, b) => {
+    const numA = getDeliverableSortNumber(a.id);
+    const numB = getDeliverableSortNumber(b.id);
+    if (numA !== numB) return numA - numB;
+    return String(a.name || '').localeCompare(String(b.name || ''));
+  });
+};
+
 const mergeWithFallback = (masterArray, sanityArray, sectionName) => {
   if (!masterArray) return [];
 
@@ -5661,7 +5719,7 @@ export default function App() {
   })() : ROUTES_INFO;
 
   const { data: sanityDeliverables } = useSanity(GET_DELIVERABLES);
-  const finalDeliverables = sanityDeliverables?.length > 0 ? sortByRef(sanityDeliverables, DELIVERABLES_MASTER) : DELIVERABLES_MASTER;
+  const finalDeliverables = sanityDeliverables?.length > 0 ? mergeDeliverablesWithFallback(DELIVERABLES_MASTER, sanityDeliverables) : DELIVERABLES_MASTER;
 
   const { data: sanityQuiz } = useSanity(GET_QUIZ_QUESTIONS);
   const finalQuiz = sanityQuiz?.length > 0 ? sortByRef(sanityQuiz, QUIZ_QUESTIONS).map((q, index) => {
