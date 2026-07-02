@@ -148,7 +148,7 @@ const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'te
           <ElegantFade delay={0.15} className="mb-10 md:mb-14">
             <div className="max-w-4xl">
               {body.split('\n\n').filter(Boolean).map((para, i) => (
-                <p key={i} className="text-white/90 font-normal text-[17px] md:text-[19px] leading-relaxed md:leading-relaxed font-secondary mb-6 last:mb-0">
+                <p key={i} className="t-body text-white/90 mb-6 last:mb-0">
                   {para.trim()}
                 </p>
               ))}
@@ -199,7 +199,7 @@ const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'te
           <ElegantFade delay={0.15} className="mt-10 md:mt-14">
             <div className="max-w-4xl">
               {body.split('\n\n').filter(Boolean).map((para, i) => (
-                <p key={i} className="text-white/90 font-normal text-[17px] md:text-[19px] leading-relaxed md:leading-relaxed font-secondary mb-6 last:mb-0">
+                <p key={i} className="t-body text-white/90 mb-6 last:mb-0">
                   {para.trim()}
                 </p>
               ))}
@@ -426,7 +426,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
             </h3>
             <div className="space-y-6">
               {content.split('\n\n').filter(Boolean).map((para, i) => (
-                <p key={i} className="text-white/90 font-normal text-[17px] md:text-[19px] max-w-3xl mx-auto leading-relaxed md:leading-relaxed font-secondary">
+                <p key={i} className="t-body text-white/90 max-w-3xl mx-auto">
                   {para.trim()}
                 </p>
               ))}
@@ -558,7 +558,7 @@ const FirefoxExperience = ({ navigate, project }) => {
               Our Creative Strategy
             </h2>
             
-            <div className="space-y-4 text-white/90 font-secondary text-[18px] md:text-[22px] leading-relaxed md:leading-[1.6]">
+            <div className="t-body space-y-4 text-white/90">
               <p>Our research revealed that bicycles play a very different role in a child's life.</p>
               <p>Children use objects as storytelling tools. They create characters, missions, rules, and entire worlds around them.</p>
               <p>The bicycle wasn't simply something they rode.</p>

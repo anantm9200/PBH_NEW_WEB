@@ -290,7 +290,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
             <div className="space-y-6">
               {typeof content === 'string' 
                 ? content.split('\n\n').filter(Boolean).map((para, i) => (
-                    <p key={i} className="text-white/90 font-light text-[17px] md:text-[19px] max-w-3xl mx-auto leading-relaxed md:leading-relaxed font-secondary">
+                    <p key={i} className="t-body text-white/90 max-w-3xl mx-auto">
                       {para.trim()}
                     </p>
                   ))

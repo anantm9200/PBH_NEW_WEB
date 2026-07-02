@@ -204,7 +204,7 @@ const Narrative = ({ project, c }) => {
               <div className="w-16 h-px mx-auto mt-6 bg-[#d8cbf255]" />
             </div>
             
-            <span className="absolute bottom-10 right-10 text-[16px] md:text-[17px] font-secondary uppercase tracking-widest text-[#d8cbf2]/50 drop-shadow-md">
+            <span className="t-body absolute bottom-10 right-10 uppercase tracking-widest text-[#d8cbf2]/50 drop-shadow-md">
               Drag to Peel
             </span>
           </Page>
@@ -226,7 +226,7 @@ const Narrative = ({ project, c }) => {
                 </p>
               </div>
 
-              <span className="absolute bottom-10 right-10 text-[16px] md:text-[17px] font-secondary uppercase tracking-widest text-[#d8cbf2]/40">
+              <span className="t-body absolute bottom-10 right-10 uppercase tracking-widest text-[#d8cbf2]/40">
                 Page {i + 1}
               </span>
             </Page>
@@ -348,7 +348,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
               />
             ) : (
               <div className="w-full aspect-[3/4] flex items-center justify-center">
-                <span className="text-white/30 text-[16px] md:text-[17px] uppercase tracking-widest font-secondary">Media Unavailable</span>
+                <span className="t-body text-white/30 uppercase tracking-widest">Media Unavailable</span>
               </div>
             )}
           </div>

@@ -61,7 +61,7 @@ const CaseStudyTeamCredits = ({ project }) => {
           >
             <div className="inline-flex items-center gap-4 mb-8">
               <span className="h-[1px] w-12 bg-cyan-400" />
-              <span className="text-[17px] md:text-[19px] font-bold uppercase tracking-[0.4em] text-cyan-400 font-secondary">
+              <span className="t-body font-bold uppercase tracking-[0.4em] text-cyan-400">
                 Credits & Architecture
               </span>
             </div>

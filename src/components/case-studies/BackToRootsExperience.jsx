@@ -318,7 +318,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
               />
             ) : (
               <div className="w-full aspect-[3/4] flex items-center justify-center">
-                <span className="text-white/30 text-[17px] md:text-[19px] uppercase tracking-widest font-secondary">Media Unavailable</span>
+                <span className="t-body text-white/30 uppercase tracking-widest">Media Unavailable</span>
               </div>
             )}
           </div>

@@ -127,12 +127,11 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
             {left}
           </motion.p>
           {right && (
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
+            <motion.p initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="whitespace-pre-line text-[16px] md:text-[17px] font-secondary leading-[1.85] text-white/80 tracking-wide md:pl-2"
+              className="t-body whitespace-pre-line text-white/80 tracking-wide md:pl-2"
             >
               {right}
             </motion.p>
@@ -292,12 +291,11 @@ const StickyScrollytellingGrid = ({ content }) => {
           {/* MOBILE STICKY HEADER (Simplified) */}
           <div className="lg:hidden absolute top-[80px] z-50 w-[calc(100%-3rem)] py-4 mb-8 px-6 flex justify-between items-center pointer-events-none">
              <AnimatePresence mode="wait">
-                <motion.h2
-                   key={activeData.word}
+                <motion.h2 key={activeData.word}
                    initial={{ opacity: 0, y: 10 }}
                    animate={{ opacity: 1, y: 0 }}
                    exit={{ opacity: 0, y: -10 }}
-                   className="text-sm font-secondary font-medium text-white/50 tracking-[0.3em] uppercase"
+                   className="t-body font-medium text-white/50 tracking-[0.3em] uppercase"
                 >
                    {activeData.word}
                 </motion.h2>
@@ -822,7 +820,7 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
       </div>
 
       {/* The Paragraphs */}
-      <div className="flex flex-col gap-8 text-[16px] md:text-[17px] font-secondary leading-[1.8] font-light text-[#cbd5e1]">
+      <div className="t-body flex flex-col gap-8 text-[#cbd5e1]">
         {paragraphs.map((paragraph, i) => {
           const center = numItems > 1 ? (i + 0.5) / numItems : 0.5;
           return (

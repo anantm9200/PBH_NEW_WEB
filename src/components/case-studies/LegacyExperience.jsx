@@ -59,11 +59,10 @@ const LegacyExperience = ({ project, navigate, palette }) => {
           >
             {project.client}
           </motion.h1>
-          <motion.div 
-            initial={{ opacity: 0 }}
+          <motion.div initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex flex-wrap items-center justify-center gap-3 md:gap-4 font-secondary uppercase tracking-widest text-[16px] md:text-[17px] text-white/80"
+            className="t-body flex flex-wrap items-center justify-center gap-3 md:gap-4 uppercase tracking-widest text-white/80"
           >
             {project.tags.map((tag, i) => (
               <React.Fragment key={i}>
@@ -80,21 +79,21 @@ const LegacyExperience = ({ project, navigate, palette }) => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           <div className="lg:col-span-4 flex flex-col gap-12">
             <div className="p-8 rounded-2xl bg-black/20 border border-white/10 shadow-inner">
-              <h3 className="text-[16px] md:text-[17px] uppercase tracking-widest text-white/60 mb-4 font-secondary">The Challenge</h3>
+              <h3 className="t-body uppercase tracking-widest text-white/60 mb-4">The Challenge</h3>
               <p className="text-xl md:text-2xl font-primary leading-snug">{project.challenge}</p>
             </div>
             {project.route && (
               <div>
-                <h3 className="text-[16px] md:text-[17px] uppercase tracking-widest text-white/60 mb-3 font-secondary">Strategy Route</h3>
+                <h3 className="t-body uppercase tracking-widest text-white/60 mb-3">Strategy Route</h3>
                 <p className="t-body ">{project.route}</p>
               </div>
             )}
             {project.roles && (
               <div>
-                <h3 className="text-[16px] md:text-[17px] uppercase tracking-widest text-white/60 mb-3 font-secondary">Capabilities</h3>
+                <h3 className="t-body uppercase tracking-widest text-white/60 mb-3">Capabilities</h3>
                 <ul className="flex flex-col gap-2">
                   {project.roles.map((r, i) => (
-                    <li key={i} className="text-[16px] md:text-[17px] font-secondary border-l-2 pl-3 border-white/20">{r}</li>
+                    <li key={i} className="t-body border-l-2 pl-3 border-white/20">{r}</li>
                   ))}
                 </ul>
               </div>
@@ -102,7 +101,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
           </div>
           
           <div className="lg:col-span-8 flex flex-col gap-16">
-            <div className="flex flex-col gap-6 text-[16px] md:text-[17px] font-secondary leading-relaxed max-w-none text-white/90">
+            <div className="t-body flex flex-col gap-6 max-w-none text-white/90">
               <h2 className="text-xl md:text-2xl font-primary font-semibold">Overview</h2>
               <p>{project.overview}</p>
               
