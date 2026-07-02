@@ -14,11 +14,14 @@ export const getSafeEmbedUrl = (url) => {
       return `https://player.vimeo.com/video/${videoId}`;
     }
     if (url.includes('instagram.com/')) {
-      // Instagram embeds require /embed at the end
-      if (!url.includes('/embed')) {
-        const baseUrl = url.split('?')[0].replace(/\/+$/, '');
-        return `${baseUrl}/embed`;
+      // Convert /reel/ to /p/ for better iframe compatibility
+      let safeBaseUrl = url.split('?')[0].replace(/\/+$/, '');
+      safeBaseUrl = safeBaseUrl.replace('/reel/', '/p/');
+      // Instagram embeds require /embed or /embed/captioned
+      if (!safeBaseUrl.includes('/embed')) {
+        return `${safeBaseUrl}/embed/captioned`;
       }
+      return safeBaseUrl;
     }
   } catch (e) {
     return url;
