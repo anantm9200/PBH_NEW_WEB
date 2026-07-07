@@ -193,23 +193,23 @@ const CareersModal = ({ onClose, formDataSettings }) => {
           <X size={20} />
         </button>
 
-        <h3 className="text-xl md:text-2xl font-light mb-2 text-white font-primary">{formDataSettings?.careersModalTitle || 'Want to work with us?'}</h3>
+        <h3 className="t-display font-light mb-2 text-white">{formDataSettings?.careersModalTitle || 'Want to work with us?'}</h3>
         <p className="t-body text-white/50 mb-8">
           {formDataSettings?.careersModalText || 'We are always looking for visionary strategists and artists. Send us your profile below.'}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input required name="name" value={formData.name} onChange={handleInputChange} type="text" placeholder={formDataSettings?.namePlaceholder || 'Full Name'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white text-[17px] md:text-[22px] focus:outline-none transition-colors focus:border-white/30 font-secondary" />
-            <input required name="phone" value={formData.phone} onChange={handleInputChange} type="tel" placeholder={formDataSettings?.phonePlaceholder || 'Phone Number'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white text-[17px] md:text-[22px] focus:outline-none transition-colors focus:border-white/30 font-secondary" />
+            <input required name="name" value={formData.name} onChange={handleInputChange} type="text" placeholder={formDataSettings?.namePlaceholder || 'Full Name'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary" />
+            <input required name="phone" value={formData.phone} onChange={handleInputChange} type="tel" placeholder={formDataSettings?.phonePlaceholder || 'Phone Number'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input required name="email" value={formData.email} onChange={handleInputChange} type="email" placeholder={formDataSettings?.emailPlaceholder || 'Email Address'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white text-[17px] md:text-[22px] focus:outline-none transition-colors focus:border-white/30 font-secondary" />
-            <input required name="linkedin" value={formData.linkedin} onChange={handleInputChange} type="url" placeholder={formDataSettings?.linkedinPlaceholder || 'LinkedIn Profile URL'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white text-[17px] md:text-[22px] focus:outline-none transition-colors focus:border-white/30 font-secondary" />
+            <input required name="email" value={formData.email} onChange={handleInputChange} type="email" placeholder={formDataSettings?.emailPlaceholder || 'Email Address'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary" />
+            <input required name="linkedin" value={formData.linkedin} onChange={handleInputChange} type="url" placeholder={formDataSettings?.linkedinPlaceholder || 'LinkedIn Profile URL'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary" />
           </div>
 
-          <textarea required name="summary" value={formData.summary} onChange={handleInputChange} placeholder={formDataSettings?.summaryPlaceholder || 'Tell us about yourself and what you do best...'} rows="4" className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white text-[17px] md:text-[22px] focus:outline-none transition-colors focus:border-white/30 font-secondary resize-none custom-scrollbar" />
+          <textarea required name="summary" value={formData.summary} onChange={handleInputChange} placeholder={formDataSettings?.summaryPlaceholder || 'Tell us about yourself and what you do best...'} rows="4" className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary resize-none custom-scrollbar" />
 
           <div className="border border-white/10 bg-white/[0.02] rounded-[16px] p-2 overflow-hidden focus-within:border-white/30 transition-colors mt-2">
             <input
@@ -217,24 +217,24 @@ const CareersModal = ({ onClose, formDataSettings }) => {
               accept="application/pdf"
               onChange={handleFileChange}
               required
-              className="w-full text-[17px] md:text-[22px] text-white/60 file:mr-4 file:py-3 file:px-6 file:rounded-full file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20 file:cursor-pointer font-secondary cursor-pointer"
+              className="w-full t-body text-white/60 file:mr-4 file:py-3 file:px-6 file:rounded-full file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20 file:cursor-pointer font-secondary cursor-pointer"
             />
           </div>
 
           <div className="pt-4">
             {status === 'success' ? (
-              <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-[12px] text-center font-secondary text-[17px] md:text-[22px]">
+              <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-[12px] text-center font-secondary t-body">
                 Profile sent successfully!
               </div>
             ) : status === 'error' ? (
-              <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-[12px] text-center font-secondary text-[17px] md:text-[22px]">
+              <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-[12px] text-center font-secondary t-body">
                 Failed to send. Please try again or email us directly.
               </div>
             ) : (
               <button
                 disabled={!file || isSubmitting}
                 type="submit"
-                className="w-full py-4 rounded-[12px] bg-white text-black font-medium text-[17px] md:text-[22px] font-secondary hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                className="w-full py-4 rounded-[12px] bg-white text-black font-medium t-body font-secondary hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
               >
                 {isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {formDataSettings?.sendingText || 'Sending...'}</> : (formDataSettings?.sendProfileBtn || 'Send Profile')}
               </button>
@@ -972,7 +972,7 @@ const ProblemHoverCard = ({ title, icon, type }) => {
       <motion.div variants={{ initial: { opacity: 0 }, hover: { opacity: 0.05 } }} transition={{ duration: 0.4 }} className="absolute inset-0 z-0 pointer-events-none" style={{ backgroundColor: palette.bgDeep }} />
       <div className="relative z-10 flex flex-col items-start gap-4">
         <motion.div variants={{ initial: { y: 0, opacity: 1, scale: 1 }, hover: { y: -2, scale: 1.05 } }} transition={{ type: "spring", stiffness: 400, damping: 25 }} className="flex items-center justify-center w-10 h-10 rounded-[10px] shadow-sm" style={{ backgroundColor: color, color: 'white' }}>{icon}</motion.div>
-        <motion.span variants={{ initial: { y: 0 }, hover: { y: 0 } }} transition={{ type: "spring", stiffness: 400, damping: 25 }} className="text-[17px] md:text-[22px] font-medium leading-snug font-primary transition-colors" style={{ color: palette.bgDeep }}>{title}</motion.span>
+        <motion.span variants={{ initial: { y: 0 }, hover: { y: 0 } }} transition={{ type: "spring", stiffness: 400, damping: 25 }} className="t-body font-medium leading-snug font-primary transition-colors" style={{ color: palette.bgDeep }}>{title}</motion.span>
       </div>
     </motion.div>
   );
@@ -1002,13 +1002,13 @@ const MapVisual = () => {
       <div className="absolute inset-0" style={{  }} />
       <div className="flex items-center gap-6 relative z-10 w-full max-w-md">
         <div className="flex flex-col gap-4 flex-1">
-          <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.1 }} className="px-4 py-3 bg-white/5 border border-white/10 rounded-[8px] text-[17px] md:text-[22px] text-white/50 text-center uppercase tracking-widest font-primary">Inconsistent Identity</motion.div>
-          <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="px-4 py-3 bg-white/5 border border-white/10 rounded-[8px] text-[17px] md:text-[22px] text-white/50 text-center uppercase tracking-widest font-primary">Weak Narrative</motion.div>
+          <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.1 }} className="px-4 py-3 bg-white/5 border border-white/10 rounded-[8px] t-body text-white/50 text-center uppercase tracking-widest font-primary">Inconsistent Identity</motion.div>
+          <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="px-4 py-3 bg-white/5 border border-white/10 rounded-[8px] t-body text-white/50 text-center uppercase tracking-widest font-primary">Weak Narrative</motion.div>
         </div>
         <div className="flex-1 flex flex-col items-center"><motion.div className="h-[2px] w-full"  animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.5, repeat: Infinity }} /></div>
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.4 }} className="flex-1 border p-6 rounded-[16px] text-center flex flex-col items-center justify-center aspect-square shadow-2xl" style={{ background: `linear-gradient(to bottom right, rgba(${rgbBlue},0.2), transparent)`, borderColor: `rgba(${rgbBlue},0.3)` }}>
           <Layers className="w-8 h-8 mb-3" style={{ color: palette.blue }} />
-          <div className="text-[17px] md:text-[22px] text-white font-medium tracking-wide font-primary">Brand<br />Boulevard</div>
+          <div className="t-body text-white font-medium tracking-wide font-primary">Brand<br />Boulevard</div>
         </motion.div>
       </div>
     </motion.div>
@@ -1021,7 +1021,7 @@ const BuildVisual = () => {
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} className="absolute inset-0 flex items-center justify-center p-8">
       <div className="absolute inset-0" style={{  }} />
       <div className="border border-white/10 rounded-[16px] p-8 w-full max-w-sm shadow-2xl relative z-10" style={{ backgroundColor: palette.bgDeep }}>
-        <h4 className="text-[17px] md:text-[22px] uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><PenTool className="w-4 h-4" /> Scope Blueprint</h4>
+        <h4 className="t-body uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><PenTool className="w-4 h-4" /> Scope Blueprint</h4>
         <div className="space-y-4">
           {[1, 2, 3, 4].map(i => (
             <motion.div key={i} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.15 }} className="flex items-center gap-4">
@@ -1044,8 +1044,8 @@ const StartVisual = () => {
       <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="w-24 h-24 border rounded-full flex items-center justify-center mb-6 relative z-10 shadow-lg" style={{ backgroundColor: `${palette.green}1A`, borderColor: `${palette.green}4D` }}>
         <CheckCircle2 className="w-12 h-12" style={{ color: palette.green }} />
       </motion.div>
-      <motion.h4 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="text-xl md:text-2xl font-light text-white mb-2 relative z-10 font-primary">Brief Generated</motion.h4>
-      <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="px-8 py-3 bg-white text-black text-[17px] md:text-[22px] font-medium uppercase tracking-widest rounded-full relative z-10 mt-6 cursor-pointer hover:scale-105 transition-transform font-primary">Schedule Discovery</motion.div>
+      <motion.h4 initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }} className="t-display font-light text-white mb-2 relative z-10">Brief Generated</motion.h4>
+      <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }} className="px-8 py-3 bg-white text-black t-body font-medium uppercase tracking-widest rounded-full relative z-10 mt-6 cursor-pointer hover:scale-105 transition-transform font-primary">Schedule Discovery</motion.div>
     </motion.div>
   );
 };
@@ -1149,7 +1149,7 @@ const PremiumButton = ({ children, onClick, variant = "primary", className = "",
   const baseClasses = isPrimary ? `hover:brightness-110 font-bold border border-white/20` : (variant === "secondary" ? "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20" : "text-white/70 hover:text-white hover:bg-white/5");
 
   return (
-    <motion.button ref={buttonRef} type={type} onClick={onClick} disabled={disabled} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} style={btnStyle} className={`group relative inline-flex items-center justify-center px-8 py-4 tracking-wide transition-all duration-500 overflow-hidden rounded-[9px] text-[17px] md:text-[22px] hover:scale-[1.02] w-auto ${baseClasses} ${className} ${disabled ? 'opacity-50 cursor-not-allowed hover:scale-100' : ''} font-primary`}>
+    <motion.button ref={buttonRef} type={type} onClick={onClick} disabled={disabled} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} style={btnStyle} className={`group relative inline-flex items-center justify-center px-8 py-4 tracking-wide transition-all duration-500 overflow-hidden rounded-[9px] t-body hover:scale-[1.02] w-auto ${baseClasses} ${className} ${disabled ? 'opacity-50 cursor-not-allowed hover:scale-100' : ''} font-primary`}>
       <span className="relative z-10 flex items-center gap-2 w-full justify-center">{children}</span>
       {isPrimary && !disabled && <span className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-in-out skew-x-12 w-full" />}
     </motion.button>
@@ -1182,7 +1182,7 @@ const BrandHealthRadar = ({ clusters }) => {
         {data.map((d, i) => <motion.text key={i} x={getPoint(1.25, i, data.length).x} y={getPoint(1.25, i, data.length).y} fill="rgba(255,255,255,0.5)" fontSize="10" textAnchor="middle" alignmentBaseline="middle" className="uppercase tracking-widest font-medium font-primary" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>{d.label}</motion.text>)}
       </svg>
       <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2 }} className="score-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center backdrop-blur-md w-16 h-16 rounded-full justify-center border border-white/10 shadow-xl" style={{ backgroundColor: `${palette.bgDeep}CC` }}>
-        <span className="score-value text-xl font-light text-white leading-none font-primary">{overallScore}</span><span className="score-label text-[8px] uppercase tracking-widest" style={{ color: palette.primary }}>Index</span>
+        <span className="score-value t-body font-light text-white leading-none font-primary">{overallScore}</span><span className="score-label t-label uppercase tracking-widest" style={{ color: palette.primary }}>Index</span>
       </motion.div>
     </div>
   );
@@ -2372,7 +2372,7 @@ const StrategicEngine = ({ navigate }) => {
               />
               <div className="w-2.5 h-2.5 rounded-full z-10" style={{ backgroundColor: palette.accent, boxShadow: `0 0 15px ${palette.accent}` }} />
             </div>
-            <h3 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest text-white drop-shadow-md pt-1 font-primary">
+            <h3 className="t-body font-medium uppercase tracking-widest text-white drop-shadow-md pt-1 font-primary">
               Live Blueprint
             </h3>
           </div>
@@ -2395,7 +2395,7 @@ const StrategicEngine = ({ navigate }) => {
             {/* 1. CURRENT STATE */}
             <div className="group relative">
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.primary, boxShadow: `0 0 12px ${palette.primary}` }} />
-              <div className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md text-white">
+              <div className="t-body font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md text-white">
                 <Terminal className="w-4 h-4" style={{ color: palette.primary }} />
                 System State
               </div>
@@ -2417,10 +2417,10 @@ const StrategicEngine = ({ navigate }) => {
                       className="relative z-10"
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <div className="text-[17px] md:text-[22px] text-white font-primary tracking-tight">Active Profile</div>
-                        <div className="text-[17px] md:text-[22px] font-secondary text-white/40 tracking-widest uppercase">ID: {(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage[0].id : 'SYS-001'}</div>
+                        <div className="t-body text-white font-primary tracking-tight">Active Profile</div>
+                        <div className="t-body font-secondary text-white/40 tracking-widest uppercase">ID: {(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage[0].id : 'SYS-001'}</div>
                       </div>
-                      <div className="text-[17px] md:text-[22px] font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : 'Evaluating profile metrics...'}</div>
+                      <div className="t-body font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : 'Evaluating profile metrics...'}</div>
                     </motion.div>
                   ) : (
                     <motion.div 
@@ -2429,7 +2429,7 @@ const StrategicEngine = ({ navigate }) => {
                       className="flex items-center gap-3 relative z-10"
                     >
                       <Loader2 className="w-5 h-5 animate-spin" style={{ color: palette.primary }} />
-                      <div className="text-[17px] md:text-[22px] font-semibold text-white/70 tracking-widest uppercase font-secondary">Awaiting Initialization...</div>
+                      <div className="t-body font-semibold text-white/70 tracking-widest uppercase font-secondary">Awaiting Initialization...</div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -2439,7 +2439,7 @@ const StrategicEngine = ({ navigate }) => {
             {/* 2. STRATEGIC GAPS */}
             <div className="group relative">
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 0.5 }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.orange, boxShadow: `0 0 12px ${palette.orange}` }} />
-              <div className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 text-white drop-shadow-md">
+              <div className="t-body font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 text-white drop-shadow-md">
                 <AlertCircle className="w-4 h-4" style={{ color: palette.orange }} />
                 Strategic Gaps
               </div>
@@ -2461,7 +2461,7 @@ const StrategicEngine = ({ navigate }) => {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ delay: i * 0.1, type: "spring", stiffness: 200 }}
-                        className="px-4 py-2 text-[17px] md:text-[22px] font-medium uppercase tracking-widest rounded-[8px] font-primary flex items-center gap-2 group/chip cursor-default" 
+                        className="px-4 py-2 t-body font-medium uppercase tracking-widest rounded-[8px] font-primary flex items-center gap-2 group/chip cursor-default" 
                         style={{ 
                           backgroundColor: hexToRgba(palette.orange, 0.2), 
                           color: '#FFF', 
@@ -2476,7 +2476,7 @@ const StrategicEngine = ({ navigate }) => {
                     )) : (
                       <motion.span 
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                        className="text-[17px] md:text-[22px] font-medium text-white/50 tracking-widest uppercase font-primary flex items-center gap-3"
+                        className="t-body font-medium text-white/50 tracking-widest uppercase font-primary flex items-center gap-3"
                       >
                         <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: palette.orange }}/>
                         Analyzing Vulnerabilities...
@@ -2490,7 +2490,7 @@ const StrategicEngine = ({ navigate }) => {
             {/* 3. DELIVERABLES SCOPE */}
             <div className="group relative">
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 1 }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border border-white/80 shadow-[0_0_10px_rgba(255,255,255,0.5)] z-10" />
-              <div className="text-[17px] md:text-[22px] font-medium text-white uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md">
+              <div className="t-body font-medium text-white uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md">
                 <Layers className="w-4 h-4" style={{ color: palette.blue }} />
                 Active Directives
               </div>
@@ -2519,8 +2519,8 @@ const StrategicEngine = ({ navigate }) => {
                             </svg>
                           </div>
                           <div>
-                            <div className="text-[15px] font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
-                            <div className="text-[17px] md:text-[22px] font-bold uppercase tracking-[0.2em] mt-1.5 flex items-center gap-1.5" style={{ color: palette.blue }}>
+                            <div className="t-body font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
+                            <div className="t-body font-bold uppercase tracking-[0.2em] mt-1.5 flex items-center gap-1.5" style={{ color: palette.blue }}>
                               <div className="w-1 h-1 rounded-full" style={{ backgroundColor: palette.blue }} />
                               Directive Verified
                             </div>
@@ -2532,7 +2532,7 @@ const StrategicEngine = ({ navigate }) => {
                 ) : (
                   <div className="h-full flex flex-col items-center justify-center text-center py-10 opacity-70">
                     <Target className="w-10 h-10 mb-5 text-white/30" />
-                    <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest font-primary flex items-center gap-2">
+                    <div className="t-body font-medium text-white/50 uppercase tracking-widest font-primary flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-white/40 animate-pulse"/>
                       Standby for Directives
                     </div>
@@ -2546,11 +2546,11 @@ const StrategicEngine = ({ navigate }) => {
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 1.5 }} className="absolute -left-10 top-10 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.green, boxShadow: `0 0 12px ${palette.green}` }} />
               <div className="bg-gradient-to-br border border-white/20 rounded-[16px] p-8 shadow-[0_20px_40px_rgba(0,0,0,0.3)] flex items-center justify-between backdrop-blur-xl border-t-white/30" >
                 <div>
-                  <div className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-2 font-primary flex items-center gap-2 text-white">
+                  <div className="t-body font-medium uppercase tracking-widest mb-2 font-primary flex items-center gap-2 text-white">
                     <Activity className="w-4 h-4" style={{ color: palette.green }} />
                     System Health
                   </div>
-                  <div className="text-[17px] md:text-[22px] font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">STRATEGIC COMPLETENESS</div>
+                  <div className="t-body font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">STRATEGIC COMPLETENESS</div>
                 </div>
                 
                 <div className="relative w-28 h-28 flex items-center justify-center">
@@ -2578,7 +2578,7 @@ const StrategicEngine = ({ navigate }) => {
                       key={completeness}
                       initial={{ scale: 0.5, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="text-[17px] md:text-[22px] font-bold text-white font-secondary drop-shadow-md"
+                      className="t-body font-bold text-white font-secondary drop-shadow-md"
                     >
                       {completeness}%
                     </motion.span>
@@ -2598,26 +2598,26 @@ const StrategicEngine = ({ navigate }) => {
     // 0: Opening Question (Replacing Welcome Splash)
     <div key="s0" className="flex flex-col justify-center h-full text-left w-full mx-auto md:mx-0">
       <FadeUp>
-        <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
-        <h2 className="text-3xl md:text-5xl font-light mb-4 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
+        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
+        <h2 className="t-display font-light mb-4 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
         <p className="t-body text-white/50 mb-10 max-w-2xl">{finalSettings.assessmentPage?.welcomeText || "Before we map your strategic gaps, please tell us who we are building this scope for."}</p>
         
         <div className="space-y-6 max-w-xl">
           <div>
-            <label className="block text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.companyInputLabel || 'Brand / Business Name'}</label>
+            <label className="block t-body font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.companyInputLabel || 'Brand / Business Name'}</label>
             <input 
               type="text" 
               value={leadForm.company}
               onChange={(e) => setLeadForm({...leadForm, company: e.target.value})}
-              className="w-full bg-black/40 backdrop-blur-md border border-white/10 rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light text-white font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all"
+              className="w-full bg-black/40 backdrop-blur-md border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all"
               placeholder="e.g. PurpleBlue House"
             />
           </div>
           <div className="relative z-50">
-            <label className="block text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.industryInputLabel || 'Industry / Sector'}</label>
+            <label className="block t-body font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.industryInputLabel || 'Industry / Sector'}</label>
             <div 
               onClick={() => setIsSectorDropdownOpen(!isSectorDropdownOpen)}
-              className="w-full bg-black/40 backdrop-blur-md border border-white/10 rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light text-white font-secondary focus:outline-none hover:border-cyan-400 transition-all cursor-pointer flex justify-between items-center"
+              className="w-full bg-black/40 backdrop-blur-md border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white font-secondary focus:outline-none hover:border-cyan-400 transition-all cursor-pointer flex justify-between items-center"
             >
               <span className={leadForm.industry ? "text-white" : "text-white/50"}>{leadForm.industry || 'Select your sector'}</span>
               <ChevronDown className={`w-5 h-5 text-white/50 transition-transform ${isSectorDropdownOpen ? 'rotate-180' : ''}`} />
@@ -2629,7 +2629,7 @@ const StrategicEngine = ({ navigate }) => {
                 <div className="absolute top-full left-0 mt-2 w-full md:top-1/2 md:-translate-y-1/2 md:left-[calc(100%+24px)] md:mt-0 md:w-[360px] bg-black/60 backdrop-blur-2xl border border-white/10 rounded-[20px] shadow-[0_0_80px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.05)] z-[100] overflow-hidden">
                   <div className="px-5 py-4 border-b border-white/10 bg-white/[0.02] flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-white/40" />
-                    <span className="text-[13px] text-white/50 uppercase tracking-widest font-primary">Select your Sector</span>
+                    <span className="t-label text-white/50 uppercase tracking-widest font-primary">Select your Sector</span>
                   </div>
                   <div className="max-h-[260px] overflow-y-auto custom-scrollbar p-2 space-y-1">
                     {SECTORS.map((s, idx) => (
@@ -2639,7 +2639,7 @@ const StrategicEngine = ({ navigate }) => {
                           setLeadForm({...leadForm, industry: s});
                           setIsSectorDropdownOpen(false);
                         }}
-                        className={`w-full text-left px-4 py-3 rounded-[12px] transition-all font-secondary text-[17px] md:text-[22px] font-light flex items-center justify-between group ${leadForm.industry === s ? 'text-white bg-white/10 shadow-sm' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
+                        className={`w-full text-left px-4 py-3 rounded-[12px] transition-all font-secondary t-body font-light flex items-center justify-between group ${leadForm.industry === s ? 'text-white bg-white/10 shadow-sm' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
                       >
                         <span>{s}</span>
                         {leadForm.industry === s && <Check className="w-4 h-4 text-white" />}
@@ -2655,7 +2655,7 @@ const StrategicEngine = ({ navigate }) => {
                 type="text" 
                 value={leadForm.otherIndustry || ''}
                 onChange={(e) => setLeadForm({...leadForm, otherIndustry: e.target.value})}
-                className="w-full mt-4 bg-black/40 border border-white/10 rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light text-white font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all"
+                className="w-full mt-4 bg-black/40 border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all"
                 placeholder="Please specify your sector"
               />
             )}
@@ -2682,8 +2682,8 @@ const StrategicEngine = ({ navigate }) => {
       return (
       <div key={`q${i}`} className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
         <FadeUp>
-          <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
-          <h2 className="text-3xl md:text-5xl font-light mb-4 font-primary leading-tight">{q.title}</h2>
+          <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
+          <h2 className="t-display font-light mb-4 font-primary leading-tight">{q.title}</h2>
           {isMultiSelect && <p className="t-body text-cyan-400 mb-8">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
           {!isMultiSelect && <p className="t-body text-white/40 mb-8">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
@@ -2700,10 +2700,10 @@ const StrategicEngine = ({ navigate }) => {
                     className="w-full text-left p-5 rounded-[12px] border transition-all duration-300 flex items-center gap-4 font-secondary hover:translate-x-1"
                     style={{ borderColor: isSelected ? palette.primary : 'rgba(255,255,255,0.1)', backgroundColor: isSelected ? hexToRgba(palette.primary, 0.1) : 'rgba(255,255,255,0.02)', color: isSelected ? 'white' : 'rgba(255,255,255,0.6)' }}
                   >
-                    <span className="font-secondary italic opacity-40 text-[17px] md:text-[22px] w-6 shrink-0">0{j + 1}</span>
+                    <span className="font-secondary italic opacity-40 t-body w-6 shrink-0">0{j + 1}</span>
                     <span className="flex-1">
-                      <span className="text-[17px] md:text-[22px] font-light block">{opt.label}</span>
-                      {opt.desc && <span className="text-[17px] md:text-[22px] text-white/40 mt-1 block font-light leading-snug">{opt.desc}</span>}
+                      <span className="t-body font-light block">{opt.label}</span>
+                      {opt.desc && <span className="t-body text-white/40 mt-1 block font-light leading-snug">{opt.desc}</span>}
                     </span>
                     {isMultiSelect && isSelected && <Check className="w-5 h-5 shrink-0" style={{ color: palette.primary }} />}
                   </button>
@@ -2718,7 +2718,7 @@ const StrategicEngine = ({ navigate }) => {
                 placeholder="Add any additional context or comments (optional)..."
                 value={comments[q.id] || ''}
                 onChange={(e) => setComments(prev => ({ ...prev, [q.id]: e.target.value }))}
-                className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] p-4 text-white/80 font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all text-[17px] md:text-[22px] resize-none"
+                className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] p-4 text-white/80 font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all t-body resize-none"
                 rows={2}
               />
             </StaggerItem>
@@ -2737,7 +2737,7 @@ const StrategicEngine = ({ navigate }) => {
                   const allValidOptions = q.options.filter(o => !o.id.startsWith('none'));
                   setAnswers(prev => ({ ...prev, [q.id]: allValidOptions }));
                 }}
-                className="px-6 py-4 border border-white/20 rounded-[12px] text-white/60 hover:text-white hover:bg-white/5 transition-colors font-secondary text-[17px] md:text-[22px] font-medium"
+                className="px-6 py-4 border border-white/20 rounded-[12px] text-white/60 hover:text-white hover:bg-white/5 transition-colors font-secondary t-body font-medium"
               >
                 {finalSettings.assessmentPage?.selectAllBtn || 'Select All'}
               </button>
@@ -2751,8 +2751,8 @@ const StrategicEngine = ({ navigate }) => {
     // N+1: Diagnosis Result
     <div key="diag" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
-        <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><Sparkles className="w-4 h-4" /> {finalSettings.assessmentPage?.diagPhaseLabel || 'Discovery Insights'}</div>
-        <h2 className="text-3xl md:text-5xl font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.diagTitle || 'Your brand opportunity areas.'}</h2>
+        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><Sparkles className="w-4 h-4" /> {finalSettings.assessmentPage?.diagPhaseLabel || 'Discovery Insights'}</div>
+        <h2 className="t-display font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.diagTitle || 'Your brand opportunity areas.'}</h2>
         <p className="t-body text-white/50 mb-12 max-w-3xl">{finalSettings.assessmentPage?.diagPrefixText || 'Based on your responses, we recommend building your brand through'} <strong className="text-white">{clusters.join(' & ')}</strong>. Your suggested blueprint has been pre-selected below.</p>
         <StaggerGroup className="grid sm:grid-cols-2 gap-4 mb-12 w-full max-w-4xl">
           {routes.map(r => {
@@ -2761,7 +2761,7 @@ const StrategicEngine = ({ navigate }) => {
               <StaggerItem key={r}>
                 <div className="border border-white/10 rounded-[16px] p-6 text-left flex flex-col h-full w-full" style={{ backgroundColor: palette.panel }}>
                   <div className={`w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 shadow-sm`} style={{ backgroundColor: rColor, color: palette.bgDeep }}>{ROUTES_INFO[r].icon}</div>
-                  <h4 className="text-xl font-medium mb-2 font-primary">{ROUTES_INFO[r].title}</h4>
+                  <h4 className="t-body font-medium mb-2">{ROUTES_INFO[r].title}</h4>
                   <p className="t-body text-white/40">{ROUTES_INFO[r].desc}</p>
                   
                   <button 
@@ -2769,7 +2769,7 @@ const StrategicEngine = ({ navigate }) => {
                       e.stopPropagation();
                       setReadMorePopup(ROUTES_INFO[r]);
                     }}
-                    className="text-[17px] md:text-[22px] uppercase tracking-wider font-medium text-cyan-400 hover:text-cyan-300 transition-colors mt-4 self-start"
+                    className="t-body uppercase tracking-wider font-medium text-cyan-400 hover:text-cyan-300 transition-colors mt-4 self-start"
                   >
                     {finalSettings.assessmentPage?.readMoreBtn || 'Read More'}
                   </button>
@@ -2780,7 +2780,7 @@ const StrategicEngine = ({ navigate }) => {
         </StaggerGroup>
         <div className="flex gap-6 items-center">
           <PremiumButton onClick={() => setStep(N_QUIZ + 2)}>{finalSettings.assessmentPage?.selectDeliverablesBtn || 'Select Deliverables'}</PremiumButton>
-          <button onClick={() => setStep(N_QUIZ)} className="text-white/40 hover:text-white text-[17px] md:text-[22px] transition-colors font-secondary">Back</button>
+          <button onClick={() => setStep(N_QUIZ)} className="text-white/40 hover:text-white t-body transition-colors font-secondary">Back</button>
         </div>
       </FadeUp>
     </div>,
@@ -2788,8 +2788,8 @@ const StrategicEngine = ({ navigate }) => {
     // N+3: Deliverables Selection
     <div key="delivSel" className="flex flex-col h-full w-full py-10 text-left mx-auto md:mx-0">
       <FadeUp>
-        <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.detailsPhaseLabel || 'Phase 3 / Details'}</div>
-        <h2 className="text-3xl md:text-5xl font-light mb-2 font-primary leading-tight">{finalSettings.assessmentPage?.buildScopeTitle || 'Your Suggested PBH Blueprint'}</h2>
+        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.detailsPhaseLabel || 'Phase 3 / Details'}</div>
+        <h2 className="t-display font-light mb-2 font-primary leading-tight">{finalSettings.assessmentPage?.buildScopeTitle || 'Your Suggested PBH Blueprint'}</h2>
         <p className="t-body text-white/50 mb-6">{finalSettings.assessmentPage?.buildScopeText || 'Based on your responses, we have pre-selected the routes and deliverables that may be most relevant to your brand. You can remove anything that does not feel relevant.'}</p>
         {(() => {
           const dId = answers['q6_duration']?.id;
@@ -2809,7 +2809,7 @@ const StrategicEngine = ({ navigate }) => {
             const rColor = palette[route.type] || palette.primary;
             return (
               <StaggerItem key={rId}>
-                <h4 className="text-[17px] md:text-[22px] font-medium tracking-widest uppercase mb-4 pb-2 border-b border-white/5 flex items-center gap-2 font-primary" style={{ color: rColor }}>{route.icon} {route.title}</h4>
+                <h4 className="t-body font-medium tracking-widest uppercase mb-4 pb-2 border-b border-white/5 flex items-center gap-2 font-primary" style={{ color: rColor }}>{route.icon} {route.title}</h4>
                 <div className="space-y-6 w-full max-w-4xl">
                   {route.lineItems.map(li => {
                     const delivs = DELIVERABLES_MASTER.filter(d => d.lineItem === li.id);
@@ -2818,7 +2818,7 @@ const StrategicEngine = ({ navigate }) => {
                       <div key={li.id} className="bg-white/[0.01] border border-white/5 rounded-[12px] w-full overflow-hidden">
                         <div className="bg-[#010D54] py-4 px-6 border-b border-white/10 mb-6 flex justify-between items-center gap-4">
                           <div>
-                            <h5 className="font-medium text-white text-[17px] md:text-[22px] font-primary">{li.name}</h5>
+                            <h5 className="font-medium text-white t-body font-primary">{li.name}</h5>
                             {li.desc && <p className="t-body text-white/50 mt-1">{li.desc}</p>}
                           </div>
                           <button 
@@ -2831,7 +2831,7 @@ const StrategicEngine = ({ navigate }) => {
                                 return Array.from(newSet);
                               });
                             }}
-                            className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/50 hover:text-white transition-colors border border-white/20 px-3 py-1.5 rounded shrink-0"
+                            className="t-body uppercase tracking-widest text-white/50 hover:text-white transition-colors border border-white/20 px-3 py-1.5 rounded shrink-0"
                           >
                             Select All
                           </button>
@@ -2846,16 +2846,16 @@ const StrategicEngine = ({ navigate }) => {
                                 <div className="flex items-start gap-4 cursor-pointer" onClick={() => handleDeliverableToggle(d.id)}>
                                   <div className={`w-4 h-4 rounded-sm border mt-1 flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#2A97D9] border-[#2A97D9]' : 'border-white/30'}`}>{isSelected && <Check className="w-3 h-3 text-white" />}</div>
                                   <div className="flex-1 text-left">
-                                    <div className={`font-medium text-[17px] md:text-[22px] mb-1 ${isSelected ? 'text-white' : 'text-white/70'}`}>{d.name} {isWarning && <span className="ml-2 text-[17px] md:text-[22px] bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/30">Missing Prereqs</span>}</div>
+                                    <div className={`font-medium t-body mb-1 ${isSelected ? 'text-white' : 'text-white/70'}`}>{d.name} {isWarning && <span className="ml-2 t-body bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/30">Missing Prereqs</span>}</div>
                                     {d.interdependence !== 'None' && (
-                                      <div className="text-[17px] md:text-[22px] text-white/40 mt-1">Requires: {formatInterdependence(d.interdependence)}</div>
+                                      <div className="t-body text-white/40 mt-1">Requires: {formatInterdependence(d.interdependence)}</div>
                                     )}
                                   </div>
                                 </div>
                                 {isSelected && (
                                   <div className="pl-8 flex items-center gap-3 mt-2 border-t border-white/5 pt-3">
-                                    <span className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/40">Priority:</span>
-                                    <select value={priorities[d.id] || 'Standard'} onChange={e => setPriorities(p => ({ ...p, [d.id]: e.target.value }))} className="bg-white/5 border border-white/10 rounded px-2 py-1 text-[17px] md:text-[22px] text-white outline-none">
+                                    <span className="t-body uppercase tracking-widest text-white/40">Priority:</span>
+                                    <select value={priorities[d.id] || 'Standard'} onChange={e => setPriorities(p => ({ ...p, [d.id]: e.target.value }))} className="bg-white/5 border border-white/10 rounded px-2 py-1 t-body text-white outline-none">
                                       <option value="Standard">Standard</option>
                                       <option value="High">High</option>
                                       <option value="Critical">Critical</option>
@@ -2877,7 +2877,7 @@ const StrategicEngine = ({ navigate }) => {
         </StaggerGroup>
         <div className="pt-8 border-t border-white/10 mt-auto flex gap-6 items-center">
           <PremiumButton disabled={selectedDeliverables.length === 0} onClick={() => setStep(N_QUIZ + 3)}>{finalSettings.assessmentPage?.nextProjectContextBtn || 'Next: Project Context'}</PremiumButton>
-          <button onClick={() => setStep(N_QUIZ + 1)} className="text-white/40 hover:text-white text-[17px] md:text-[22px] transition-colors font-secondary">Back</button>
+          <button onClick={() => setStep(N_QUIZ + 1)} className="text-white/40 hover:text-white t-body transition-colors font-secondary">Back</button>
         </div>
       </FadeUp>
     </div>,
@@ -2885,12 +2885,12 @@ const StrategicEngine = ({ navigate }) => {
     // N+4: Context
     <div key="ctxSel" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
-        <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.execPhaseLabel || 'Phase 4 / Execution'}</div>
-        <h2 className="text-3xl md:text-5xl font-light mb-10 font-primary leading-tight">{finalSettings.assessmentPage?.projectContextTitle || 'Project Context.'}</h2>
+        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.execPhaseLabel || 'Phase 4 / Execution'}</div>
+        <h2 className="t-display font-light mb-10 font-primary leading-tight">{finalSettings.assessmentPage?.projectContextTitle || 'Project Context.'}</h2>
         <div className="space-y-6 w-full mb-12 max-w-3xl">
           <div className="w-full">
-            <label className="block text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.commencementLabel || 'what is your expected commencement date?'}</label>
-            <select value={context.duration} onChange={e => setContext({ ...context, duration: e.target.value })} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light text-white focus:outline-none appearance-none font-secondary" style={{ '--tw-ring-color': palette.blue }}>
+            <label className="block t-body font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.commencementLabel || 'what is your expected commencement date?'}</label>
+            <select value={context.duration} onChange={e => setContext({ ...context, duration: e.target.value })} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white focus:outline-none appearance-none font-secondary" style={{ '--tw-ring-color': palette.blue }}>
               <option value="Short term (minimum 3 months)" style={{ backgroundColor: palette.bgDeep }}>Short term (minimum 3 months)</option>
               <option value="Deep Dive- Branding (minimum 6 months)" style={{ backgroundColor: palette.bgDeep }}>Deep Dive- Branding (minimum 6 months)</option>
               <option value="Long Term Engagement (1 year- Monthly Retainer)" style={{ backgroundColor: palette.bgDeep }}>Long Term Engagement (1 year- Monthly Retainer)</option>
@@ -2899,7 +2899,7 @@ const StrategicEngine = ({ navigate }) => {
         </div>
         <div className="flex gap-6 items-center">
           <PremiumButton disabled={!context.duration} onClick={() => setStep(N_QUIZ + 4)}>{finalSettings.assessmentPage?.finalizeBlueprintBtn || 'Finalize Blueprint'}</PremiumButton>
-          <button onClick={() => setStep(N_QUIZ + 2)} className="text-white/40 hover:text-white text-[17px] md:text-[22px] transition-colors font-secondary">Back</button>
+          <button onClick={() => setStep(N_QUIZ + 2)} className="text-white/40 hover:text-white t-body transition-colors font-secondary">Back</button>
         </div>
       </FadeUp>
     </div>,
@@ -2907,8 +2907,8 @@ const StrategicEngine = ({ navigate }) => {
     // N+5: Lead Capture
     <div key="leadCap" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
-        <div className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.blue }}>{finalSettings.assessmentPage?.finalStepLabel || 'Final Step'}</div>
-        <h2 className="text-3xl md:text-5xl font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.leadTitle || 'Where should we send your Scope Snapshot?'}</h2>
+        <div className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.blue }}>{finalSettings.assessmentPage?.finalStepLabel || 'Final Step'}</div>
+        <h2 className="t-display font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.leadTitle || 'Where should we send your Scope Snapshot?'}</h2>
         <p className="t-body text-white/50 mb-10 max-w-3xl">{finalSettings.assessmentPage?.leadText || 'Enter your details below to instantly generate your strategy report and brief our consulting team.'}</p>
         <form onSubmit={submitLead} noValidate className="space-y-4 w-full font-secondary max-w-3xl">
           <div>
@@ -2921,7 +2921,7 @@ const StrategicEngine = ({ navigate }) => {
               placeholder={finalSettings.forms?.namePlaceholder || "Full Name"}
               value={leadForm.name}
               onChange={e => handleLeadFormChange('name', e.target.value)}
-              className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.name ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
+              className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 t-body font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.name ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
               style={{ '--tw-ring-color': palette.blue }}
             />
             {leadFormErrors.name && <p className="t-body mt-2 text-red-300">{leadFormErrors.name}</p>}
@@ -2937,7 +2937,7 @@ const StrategicEngine = ({ navigate }) => {
               placeholder={finalSettings.forms?.emailPlaceholder || "Work Email"}
               value={leadForm.email}
               onChange={e => handleLeadFormChange('email', e.target.value)}
-              className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.email ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
+              className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 t-body font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.email ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
               style={{ '--tw-ring-color': palette.blue }}
             />
             {leadFormErrors.email && <p className="t-body mt-2 text-red-300">{leadFormErrors.email}</p>}
@@ -2961,7 +2961,7 @@ const StrategicEngine = ({ navigate }) => {
               onPaste={handlePhonePaste}
               onDrop={e => e.preventDefault()}
               onChange={e => handleLeadFormChange('phone', e.target.value)}
-              className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 text-[17px] md:text-[22px] font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.phone ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
+              className={`w-full bg-white/[0.02] border rounded-[12px] px-5 py-4 t-body font-light font-secondary text-white focus:outline-none transition-colors ${leadFormErrors.phone ? 'border-red-400/70 focus:border-red-300' : 'border-white/10 focus:border-white/30'}`}
               style={{ '--tw-ring-color': palette.blue }}
             />
             {leadFormErrors.phone && <p className="t-body mt-2 text-red-300">{leadFormErrors.phone}</p>}
@@ -2970,7 +2970,7 @@ const StrategicEngine = ({ navigate }) => {
             <PremiumButton type="submit" disabled={isSubmitting} className="w-full sm:w-auto px-10">
               {isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {finalSettings.assessmentPage?.processingText || 'Processing...'}</> : (finalSettings.assessmentPage?.generateReportBtn || 'Generate Report & Send Brief')}
             </PremiumButton>
-            <button type="button" onClick={() => setStep(N_QUIZ + 3)} disabled={isSubmitting} className="text-white/40 hover:text-white text-[17px] md:text-[22px] transition-colors disabled:opacity-50">Back</button>
+            <button type="button" onClick={() => setStep(N_QUIZ + 3)} disabled={isSubmitting} className="text-white/40 hover:text-white t-body transition-colors disabled:opacity-50">Back</button>
           </div>
         </form>
       </FadeUp>
@@ -2982,33 +2982,33 @@ const StrategicEngine = ({ navigate }) => {
         <div className="rounded-[23px] p-8 md:p-14 relative overflow-hidden text-left shadow-[0_50px_100px_rgba(0,0,0,0.8)] print:p-0 print:shadow-none print:rounded-none print:overflow-visible print-blueprint-container print:!bg-white print:!text-[#010d54]" style={{ backgroundColor: '#010d54' }}>
           <div className="flex flex-col md:flex-row justify-between items-start border-b border-white/10 pb-8 mb-10 relative z-10 gap-6 w-full print:break-inside-avoid">
             <div>
-              <div className="text-[17px] md:text-[22px] font-medium text-white/50 uppercase tracking-widest mb-3 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><FileText className="w-4 h-4" /> {finalSettings.assessmentPage?.scopeSnapshotLabel || 'Official Scope Snapshot'}</div>
-              <h2 className="text-3xl md:text-5xl font-light text-white mb-2 font-primary leading-tight">{leadForm.company || 'Your Brand'}</h2>
+              <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-3 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><FileText className="w-4 h-4" /> {finalSettings.assessmentPage?.scopeSnapshotLabel || 'Official Scope Snapshot'}</div>
+              <h2 className="t-display font-light text-white mb-2 font-primary leading-tight">{leadForm.company || 'Your Brand'}</h2>
               <p className="t-body text-white/50">Prepared for {leadForm.name || 'Client'}</p>
             </div>
             <div className="md:text-right">
-              <div className="text-[17px] md:text-[22px] text-white/30 uppercase tracking-widest mb-1 font-primary">Date Generated</div>
-              <div className="text-[17px] md:text-[22px] font-medium text-white/70 font-secondary">{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+              <div className="t-body text-white/30 uppercase tracking-widest mb-1 font-primary">Date Generated</div>
+              <div className="t-body font-medium text-white/70 font-secondary">{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
             </div>
           </div>
 
           <div className="flex flex-col md:flex-row gap-16 relative z-10 w-full print:block">
             <div className="space-y-10 w-full md:w-1/2 print:w-full print:mb-8">
               <div className="bg-white/[0.02] border border-white/5 rounded-[16px] p-8 mb-8 relative overflow-hidden w-full print:break-inside-avoid print:overflow-visible">
-                <h4 className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/40 mb-8 font-primary print:break-after-avoid">Brand Alignment Profile</h4>
+                <h4 className="t-body uppercase tracking-widest text-white/40 mb-8 font-primary print:break-after-avoid">Brand Alignment Profile</h4>
                 <BrandHealthRadar clusters={clusters} />
               </div>
 
               <div className="w-full print:break-inside-avoid print:mb-8">
-                <h4 className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Recommended Ecosystems</h4>
+                <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Recommended Ecosystems</h4>
                 <div className="flex flex-wrap gap-2 w-full">
-                  {selectedRoutes.map(r => <span key={r} className="ecosystem-pill px-3 py-1.5 bg-white/5 text-white/70 text-[17px] md:text-[22px] border border-white/10 rounded-full flex items-center gap-2 font-secondary print:!bg-[#d4cefc] print:!text-[#010d54] print:!border-[#6865fa]">{ROUTES_INFO[r]?.icon} {ROUTES_INFO[r]?.title}</span>)}
+                  {selectedRoutes.map(r => <span key={r} className="ecosystem-pill px-3 py-1.5 bg-white/5 text-white/70 t-body border border-white/10 rounded-full flex items-center gap-2 font-secondary print:!bg-[#d4cefc] print:!text-[#010d54] print:!border-[#6865fa]">{ROUTES_INFO[r]?.icon} {ROUTES_INFO[r]?.title}</span>)}
                 </div>
               </div>
 
               <div className="w-full print:break-inside-avoid print:mb-8">
-                <h4 className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Execution Context</h4>
-                <div className="text-[17px] md:text-[22px] text-white/70 font-light space-y-3 bg-white/[0.02] p-6 rounded-[12px] border border-white/5 font-secondary w-full print:!bg-[#f4f3ff] print:!border-[#d4cefc] print:!text-[#010d54]">
+                <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Execution Context</h4>
+                <div className="t-body text-white/70 font-light space-y-3 bg-white/[0.02] p-6 rounded-[12px] border border-white/5 font-secondary w-full print:!bg-[#f4f3ff] print:!border-[#d4cefc] print:!text-[#010d54]">
                   <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">Brand Stage</span> <span className="text-right">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : 'Not Selected'}</span></p>
                   <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">Expected Commencement Date</span> <span className="text-right">{context.duration}</span></p>
                   <p className="flex justify-between"><span className="text-white/40 text-left print:!text-[#6865fa]">Suggested Starting Point</span> <span className="starting-point text-right text-[#6865FA] print:!text-[#010d54]">{computeSuggestedStartingPoint(selectedDeliverables, priorities)}</span></p>
@@ -3017,7 +3017,7 @@ const StrategicEngine = ({ navigate }) => {
             </div>
 
             <div className="w-full md:w-1/2 relative print:w-full print:mt-8 print:block">
-              <h4 className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Selected Deliverables Blueprint</h4>
+              <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Selected Deliverables Blueprint</h4>
               <div className="relative w-full">
                 <ul className="space-y-3 w-full max-h-[350px] md:max-h-[450px] overflow-y-auto custom-scrollbar pr-3 pb-8 print:max-h-none print:overflow-visible print:pr-0 print:pb-0">
                   {selectedDeliverables.map(id => DELIVERABLES_BY_ID.get(id)).filter(Boolean).map(d => (
@@ -3025,9 +3025,9 @@ const StrategicEngine = ({ navigate }) => {
                       <div className="flex items-start gap-3 w-full">
                         <div className="p-1.5 rounded-md shrink-0 mt-0.5 print:!bg-[#010d54]" style={{ backgroundColor: hexToRgba(palette.blue, 0.2) }}><CheckSquare className="w-4 h-4 print:!stroke-white print:!text-white" style={{ color: palette.blue }} /></div>
                         <div className="w-full">
-                          <div className="text-[17px] md:text-[22px] font-medium text-white font-secondary flex items-center justify-between print:!text-[#010d54]">
+                          <div className="t-body font-medium text-white font-secondary flex items-center justify-between print:!text-[#010d54]">
                             <span>{d.name} {warnings.includes(d.id) && <AlertCircle className="w-3 h-3 inline text-yellow-400 ml-1" />}</span>
-                            <span className="text-[17px] md:text-[22px] uppercase tracking-widest text-white/40 print:!text-[#6865fa]">{priorities[d.id] || 'Standard'}</span>
+                            <span className="t-body uppercase tracking-widest text-white/40 print:!text-[#6865fa]">{priorities[d.id] || 'Standard'}</span>
                           </div>
                         </div>
                       </div>
@@ -3070,8 +3070,8 @@ const StrategicEngine = ({ navigate }) => {
               <X className="w-5 h-5" />
             </button>
             <div className={`w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 shadow-sm`} style={{ backgroundColor: palette[readMorePopup.type] || palette.primary, color: palette.bgDeep }}>{readMorePopup.icon}</div>
-            <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">{readMorePopup.title}</h3>
-            <div className="mt-6 text-[17px] md:text-[22px] text-white/60 font-secondary font-light leading-relaxed flex flex-col gap-4 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
+            <h3 className="t-display font-light mb-4 text-white">{readMorePopup.title}</h3>
+            <div className="mt-6 t-body text-white/60 font-secondary font-light leading-relaxed flex flex-col gap-4 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
               {(readMorePopup.expandedDesc || readMorePopup.desc).split('\n').map((paragraph, idx) => (
                 paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
               ))}
@@ -3088,35 +3088,35 @@ const StrategicEngine = ({ navigate }) => {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 p-8 rounded-[24px] max-w-lg w-full shadow-2xl">
             {dependencyModal.type === 'add' ? (
               <>
-                <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Missing Prerequisites</h3>
+                <h3 className="t-display font-light mb-4 text-white">Missing Prerequisites</h3>
                 <p className="t-body text-white/60 mb-6">This deliverable requires {dependencyModal.related.length} other foundation(s) to be executed properly:</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
-                    return <li key={id} className="text-[17px] md:text-[22px] text-white/80 flex items-center gap-2"><ArrowRight className="w-3 h-3 text-[#6865FA] shrink-0" /> {name}</li>;
+                    return <li key={id} className="t-body text-white/80 flex items-center gap-2"><ArrowRight className="w-3 h-3 text-[#6865FA] shrink-0" /> {name}</li>;
                   })}
                 </ul>
                 <div className="flex flex-col gap-3 font-secondary">
                   <button onClick={() => {
                     setSelectedDeliverables(prev => [...new Set([...prev, dependencyModal.deliverable, ...dependencyModal.related])]);
                     setDependencyModal(null);
-                  }} className="bg-[#6865FA] text-white py-3 rounded-[8px] font-medium text-[17px] md:text-[22px] hover:brightness-110">Add all required prerequisites</button>
+                  }} className="bg-[#6865FA] text-white py-3 rounded-[8px] font-medium t-body hover:brightness-110">Add all required prerequisites</button>
                   <button onClick={() => {
                     setSelectedDeliverables(prev => [...prev, dependencyModal.deliverable]);
                     setWarnings(prev => [...prev, dependencyModal.deliverable]);
                     setDependencyModal(null);
-                  }} className="bg-white/5 border border-white/10 text-white py-3 rounded-[8px] font-medium text-[17px] md:text-[22px] hover:bg-white/10">Keep this deliverable with a warning</button>
-                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 text-[17px] md:text-[22px] hover:text-white">Cancel</button>
+                  }} className="bg-white/5 border border-white/10 text-white py-3 rounded-[8px] font-medium t-body hover:bg-white/10">Keep this deliverable with a warning</button>
+                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 t-body hover:text-white">Cancel</button>
                 </div>
               </>
             ) : (
               <>
-                <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Warning: Breaking Dependencies</h3>
+                <h3 className="t-display font-light mb-4 text-white">Warning: Breaking Dependencies</h3>
                 <p className="t-body text-white/60 mb-6">Removing this will also break the foundation for {dependencyModal.related.length} dependent deliverable(s):</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
-                    return <li key={id} className="text-[17px] md:text-[22px] text-white/80 flex items-center gap-2"><X className="w-3 h-3 text-red-400 shrink-0" /> {name}</li>;
+                    return <li key={id} className="t-body text-white/80 flex items-center gap-2"><X className="w-3 h-3 text-red-400 shrink-0" /> {name}</li>;
                   })}
                 </ul>
                 <div className="flex flex-col gap-3 font-secondary">
@@ -3124,8 +3124,8 @@ const StrategicEngine = ({ navigate }) => {
                     setSelectedDeliverables(prev => prev.filter(x => x !== dependencyModal.deliverable && !dependencyModal.related.includes(x)));
                     setWarnings(prev => prev.filter(x => x !== dependencyModal.deliverable && !dependencyModal.related.includes(x)));
                     setDependencyModal(null);
-                  }} className="bg-red-500/20 border border-red-500/30 text-red-400 py-3 rounded-[8px] font-medium text-[17px] md:text-[22px] hover:bg-red-500/30">Remove this and all dependents</button>
-                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 text-[17px] md:text-[22px] hover:text-white">Cancel (Keep in scope)</button>
+                  }} className="bg-red-500/20 border border-red-500/30 text-red-400 py-3 rounded-[8px] font-medium t-body hover:bg-red-500/30">Remove this and all dependents</button>
+                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 t-body hover:text-white">Cancel (Keep in scope)</button>
                 </div>
               </>
             )}
@@ -3135,7 +3135,7 @@ const StrategicEngine = ({ navigate }) => {
 
       {step === 0 && (
         <div className="fixed top-28 left-[3%] z-50 flex items-center gap-3 print:hidden">
-          <button onClick={() => navigate('home')} className="flex items-center gap-2.5 text-[17px] md:text-[22px] uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
+          <button onClick={() => navigate('home')} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
             <ArrowLeft className="w-4 h-4" /> Home
           </button>
         </div>
@@ -3145,17 +3145,17 @@ const StrategicEngine = ({ navigate }) => {
         <div className="fixed top-[72px] md:top-[88px] left-0 w-full z-30 print:hidden flex items-center bg-black/40 backdrop-blur-xl border-b border-white/10 px-4 md:px-8 py-4 shadow-lg shadow-black/20">
           <button 
             onClick={() => setStep(step - 1)} 
-            className="flex items-center gap-2.5 text-[17px] md:text-[22px] uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md shrink-0"
+            className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md shrink-0"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
           
           <div className="flex-1 ml-6 md:ml-10 flex flex-col gap-2 relative max-w-4xl">
             <div className="flex justify-between items-end px-1">
-              <span className="text-[17px] md:text-[22px] uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
+              <span className="t-body uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
                 {step <= N_QUIZ ? 'Phase 1 // Diagnosis' : step <= N_QUIZ + 1 ? 'Phase 2 // Scope Architecture' : step <= N_QUIZ + 3 ? 'Phase 3 // Details & Context' : 'Final Verification'}
               </span>
-              <span className="text-[17px] md:text-[22px] font-bold text-white/50 font-secondary tracking-wider">
+              <span className="t-body font-bold text-white/50 font-secondary tracking-wider">
                 {Math.round((step / (N_QUIZ + 4)) * 100)}%
               </span>
             </div>
@@ -3218,7 +3218,7 @@ const StrategicEngine = ({ navigate }) => {
       </div>
       {step > 0 && step < (N_QUIZ + 5) && (
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 w-full">
-          <button onClick={() => setIsMobilePreviewOpen(!isMobilePreviewOpen)} className="w-full border-t border-white/10 p-4 flex items-center justify-between text-[17px] md:text-[22px] font-medium backdrop-blur-xl font-secondary" style={{ backgroundColor: palette.panel }}>
+          <button onClick={() => setIsMobilePreviewOpen(!isMobilePreviewOpen)} className="w-full border-t border-white/10 p-4 flex items-center justify-between t-body font-medium backdrop-blur-xl font-secondary" style={{ backgroundColor: palette.panel }}>
             <span className="flex items-center gap-2"><FileText className="w-4 h-4" style={{ color: palette.primary }} /> View Live Scope {selectedDeliverables.length > 0 && `(${selectedDeliverables.length})`}</span>
             {isMobilePreviewOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
           </button>
@@ -3346,9 +3346,9 @@ const Header = ({ navigate, current }) => {
     <div className="flex gap-12 text-left w-full">
       <div className="w-1/3 pr-12 border-r border-white/5 flex flex-col items-start">
         <div className="w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 border" style={{ backgroundColor: palette.primary, borderColor: hexToRgba(palette.primary, 0.2), color: palette.bgDeep }}><Layers className="w-6 h-6" /></div>
-        <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Consulting Ecosystems</h3>
+        <h3 className="t-display font-light mb-4 text-white">Consulting Ecosystems</h3>
         <p className="t-body text-white/50 mb-8">We deliver across three distinct pillars depending on your growth stage and communication gaps.</p>
-        <button onClick={() => { navigate('services'); setActiveMenu(null); }} className="text-[17px] md:text-[22px] text-white/70 hover:text-white flex items-center gap-2 group mt-auto font-medium font-secondary">View All Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
+        <button onClick={() => { navigate('services'); setActiveMenu(null); }} className="t-body text-white/70 hover:text-white flex items-center gap-2 group mt-auto font-medium font-secondary">View All Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
       </div>
       <div className="w-2/3 grid grid-cols-3 gap-6">
         {Object.values(ROUTES_INFO).map(route => {
@@ -3356,7 +3356,7 @@ const Header = ({ navigate, current }) => {
           return (
             <MenuHoverCard key={route.id} color={rColor} onClick={() => { navigate(`service-detail/${route.id.toLowerCase()}`); setActiveMenu(null); }}>
               <motion.div variants={{ initial: { y: 0, scale: 1 }, hover: { y: -4, scale: 1.05 } }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className="w-12 h-12 rounded-[12px] border border-white/10 flex items-center justify-center mb-5 shadow-inner" style={{ backgroundColor: rColor, color: palette.bgDeep, border: 'none' }}>{route.icon}</motion.div>
-              <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">{route.title}</h4>
+              <h4 className="t-display font-medium text-white mb-2">{route.title}</h4>
               <p className="t-body text-white/40">{route.desc}</p>
             </MenuHoverCard>
           )
@@ -3415,27 +3415,27 @@ const Header = ({ navigate, current }) => {
               
               {/* Default state — hidden on hover */}
               <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent group-hover:opacity-0 transition-opacity duration-300 flex flex-col justify-end">
-                 <span className="text-[17px] md:text-[22px] tracking-widest uppercase mb-1 block font-medium font-primary text-white/70">{cs.sector || cs.route}</span>
-                 <h4 className="text-white font-medium text-[17px] md:text-[22px] font-secondary leading-tight">{cs.client}</h4>
+                 <span className="t-body tracking-widest uppercase mb-1 block font-medium font-primary text-white/70">{cs.sector || cs.route}</span>
+                 <h4 className="text-white font-medium t-body font-secondary leading-tight">{cs.client}</h4>
               </div>
               
               {/* Hover panel — slides up from bottom */}
               <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
                 <div className="bg-gradient-to-t from-black/90 to-black/40 backdrop-blur-xl border-t border-white/10 px-4 py-4 text-left">
-                  <h3 className="font-primary text-white text-[17px] md:text-[22px] font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
+                  <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
                   {(cs.preview || cs.challenge) && (
                     <p className="t-body text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
                   )}
                   {cs.tags && cs.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-2.5">
                       {cs.tags.slice(0,2).map(t => (
-                        <span key={t} className="px-2 py-0.5 rounded-full border border-white/25 bg-white/10 text-white/75 text-[11px] font-secondary tracking-wide uppercase backdrop-blur-sm">
+                        <span key={t} className="px-2 py-0.5 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">
                           {t}
                         </span>
                       ))}
                     </div>
                   )}
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5C518]/90 text-black text-[13px] font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
                     View Case Study
                   </span>
                 </div>
@@ -3473,9 +3473,9 @@ const Header = ({ navigate, current }) => {
     <div className="flex gap-12 text-left w-full">
       <div className="w-1/3 pr-12 border-r border-white/5 flex flex-col items-start">
         <div className="w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 border" style={{ backgroundColor: palette.blue, borderColor: hexToRgba(palette.blue, 0.2), color: palette.bgDeep }}><Briefcase className="w-6 h-6" /></div>
-        <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Selected Work</h3>
+        <h3 className="t-display font-light mb-4 text-white">Selected Work</h3>
         <p className="t-body text-white/60 mb-8 max-w-xl">Case studies and full visual archive proving our thinking across strategy, identity, and campaigns.</p>
-        <button onClick={() => { navigate('work'); setActiveMenu(null); }} className="text-[17px] md:text-[22px] text-white/70 hover:text-white flex items-center gap-2 group mt-auto font-medium font-secondary">View Full Archive <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
+        <button onClick={() => { navigate('work'); setActiveMenu(null); }} className="t-body text-white/70 hover:text-white flex items-center gap-2 group mt-auto font-medium font-secondary">View Full Archive <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
       </div>
       <div className="w-2/3">
         <WorkMegaMenuCarousel 
@@ -3490,24 +3490,24 @@ const Header = ({ navigate, current }) => {
     <div className="flex gap-12 text-left w-full">
       <div className="w-1/3 pr-12 border-r border-white/5 flex flex-col items-start">
         <div className="w-12 h-12 rounded-[12px] flex items-center justify-center mb-6 border" style={{ backgroundColor: palette.primary, borderColor: hexToRgba(palette.primary, 0.2), color: palette.bgDeep }}><Dna className="w-6 h-6" /></div>
-        <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">Who We Are</h3>
+        <h3 className="t-display font-light mb-4 text-white">Who We Are</h3>
         <p className="t-body text-white/50 mb-8">A Brand Communication Studio which co-creates brands backed by cutting-edge innovation; with a SciArt-Driven Approach.</p>
       </div>
       <div className="w-2/3 grid grid-cols-2 gap-6 w-full">
         <MenuHoverCard color={palette.primary} onClick={() => { navigate('about'); setActiveMenu(null); }}>
-          <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">About PBH</h4>
+          <h4 className="t-display font-medium text-white mb-2">About PBH</h4>
           <p className="t-body text-white/40">Our Vision, Mission, and Core Values.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.blue} onClick={() => { navigate('method'); setActiveMenu(null); }}>
-          <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">The PBH Method</h4>
+          <h4 className="t-display font-medium text-white mb-2">The PBH Method</h4>
           <p className="t-body text-white/40">Our step-by-step strategic process.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.accent} onClick={() => { navigate('story'); setActiveMenu(null); }}>
-          <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">Our Story</h4>
+          <h4 className="t-display font-medium text-white mb-2">Our Story</h4>
           <p className="t-body text-white/40">How art and science collided.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.purple} onClick={() => { navigate('team'); setActiveMenu(null); }}>
-          <h4 className="text-xl md:text-2xl font-medium text-white mb-2 font-primary">The Team</h4>
+          <h4 className="t-display font-medium text-white mb-2">The Team</h4>
           <p className="t-body text-white/40">The innovators behind the curtain.</p>
         </MenuHoverCard>
       </div>
@@ -3531,12 +3531,12 @@ const Header = ({ navigate, current }) => {
       }}
     >
       <div className="w-full px-[3%] flex justify-between items-center relative z-[10001]">
-        <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 'text-xl md:text-2xl' : 'text-xl'}`} onClick={() => navigate('home')}>
+        <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
           <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6' : 'h-8'}`} />
           PurpleBlue House
         </div>
 
-        <nav className="hidden lg:flex items-center gap-2 text-[17px] md:text-[22px] font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-5 py-3 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
+        <nav className="hidden lg:flex items-center gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-5 py-3 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
           <NavLink onClick={() => { navigate('work'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('work')} active={current.startsWith('work') || activeMenu === 'work'}>{finalSettings.navigation?.navWork || 'Work'}</NavLink>
           <NavLink onClick={() => { navigate('services'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('services')} active={current.startsWith('services') || activeMenu === 'services'}>{finalSettings.navigation?.navServices || 'Services'}</NavLink>
           <NavLink onClick={() => { navigate('about'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('about')} active={['about', 'method', 'story', 'team'].includes(current) || activeMenu === 'about'}>{finalSettings.navigation?.navAbout || 'About Us'}</NavLink>
@@ -3545,11 +3545,11 @@ const Header = ({ navigate, current }) => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] text-[17px] md:text-[22px] font-secondary shadow-lg">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}</PremiumButton>
+          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body font-secondary shadow-lg">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}</PremiumButton>
         </div>
 
         <div className="lg:hidden flex items-center gap-3">
-          <button onClick={() => navigate('assessment')} className="text-[17px] md:text-[22px] font-medium text-white px-4 py-2 rounded-[6px] uppercase tracking-widest shadow-md font-secondary" style={{ backgroundColor: '#6865fa' }}>{finalSettings.navigation?.navCtaMobile || 'Build Scope'}</button>
+          <button onClick={() => navigate('assessment')} className="t-body font-medium text-white px-4 py-2 rounded-[6px] uppercase tracking-widest shadow-md font-secondary" style={{ backgroundColor: '#6865fa' }}>{finalSettings.navigation?.navCtaMobile || 'Build Scope'}</button>
           <button
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle navigation menu"
@@ -3595,7 +3595,7 @@ const Header = ({ navigate, current }) => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.25, delay: i * 0.045, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => { navigate(item.page); setMobileMenuOpen(false); }}
-                  className={`text-left text-2xl font-light py-4 border-b border-white/5 transition-colors ${
+                  className={`text-left t-display font-light py-4 border-b border-white/5 transition-colors ${
                     current === item.page || current.startsWith(item.page)
                       ? 'text-white'
                       : 'text-white/50 hover:text-white'
@@ -3613,7 +3613,7 @@ const Header = ({ navigate, current }) => {
             >
               <button
                 onClick={() => { navigate('assessment'); setMobileMenuOpen(false); }}
-                className="w-full py-4 rounded-[12px] text-lg font-semibold text-white font-secondary uppercase tracking-widest"
+                className="w-full py-4 rounded-[12px] t-body font-semibold text-white font-secondary uppercase tracking-widest"
                 style={{ backgroundColor: palette.primary }}
               >
                 {finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}
@@ -3761,7 +3761,7 @@ const SelectedCollaboratorsSection = () => {
       <div className="w-full h-px mb-20 md:mb-28" style={{ background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0.08) 70%, transparent)' }} />
 
       <div className="w-full max-w-[90rem] mx-auto px-[5%] mb-16 md:mb-24 flex items-center gap-6">
-        <h3 className="text-[17px] md:text-[22px] uppercase tracking-[0.35em] font-primary text-white/25 font-medium shrink-0">
+        <h3 className="t-body uppercase tracking-[0.35em] font-primary text-white/25 font-medium shrink-0">
           Selected Collaborations
         </h3>
         <div className="flex-1 h-px" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.08), transparent)' }} />
@@ -3931,11 +3931,11 @@ const HomePage = ({ navigate }) => {
             <div className="absolute inset-0" style={{  }} />
             <div className="flex gap-6 items-center z-10">
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` }}>
-                <span className="text-xl md:text-2xl font-primary tracking-tight text-white/90">SCI</span>
+                <span className="t-display tracking-tight text-white/90">SCI</span>
               </div>
               <Plus className="w-6 h-6 md:w-8 md:h-8 opacity-40" style={{ color: palette.bgDeep }} />
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` }}>
-                <span className="text-xl md:text-2xl font-primary tracking-tight text-white/90">ART</span>
+                <span className="t-display tracking-tight text-white/90">ART</span>
               </div>
             </div>
           </FadeUp>
@@ -3957,9 +3957,9 @@ const HomePage = ({ navigate }) => {
                 <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
                   <div className="border rounded-[24px] p-10 h-full flex flex-col hover:border-black/10 transition-all duration-500 w-full" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
                     <div className="w-14 h-14 rounded-[12px] flex items-center justify-center mb-8 shadow-lg" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
-                    <h4 className="font-primary text-xl font-semibold leading-snug mb-4" style={{ color: palette.bgDeep }}>{route.title}</h4>
+                    <h4 className="font-primary t-body font-semibold leading-snug mb-4" style={{ color: palette.bgDeep }}>{route.title}</h4>
                     <p className="t-body mb-10 flex-grow" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
-                    <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start px-0 group hover:bg-transparent !text-[13px] md:!text-sm" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                    <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start px-0 group hover:bg-transparent t-label" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                   </div>
                 </SpotlightCard>
               </StaggerItem>
@@ -4021,7 +4021,7 @@ const HomePage = ({ navigate }) => {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-primary italic text-white/10 text-5xl">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
+                        <span className="font-primary italic text-white/10 t-display">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
                       </div>
                     )}
                   </div>
@@ -4029,20 +4029,20 @@ const HomePage = ({ navigate }) => {
                   {/* Hover panel — slides up from bottom */}
                   <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
                     <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left">
-                      <h3 className="font-primary text-white text-xl font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
+                      <h3 className="font-primary text-white t-body font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
                         <p className="t-body text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
                       )}
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
                           {visibleTags.map(t => (
-                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-[17px] md:text-[22px] font-secondary tracking-wide uppercase backdrop-blur-sm">
+                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">
                               {t}
                             </span>
                           ))}
                         </div>
                       )}
-                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black text-sm font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
+                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black t-label shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
                         View Case Study
                       </span>
                     </div>
@@ -4303,22 +4303,22 @@ const AboutPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Section 1: Hero */}
         <FadeUp>
-          <h2 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.aboutPage?.pageLabel || "About PurpleBlue House"}</h2>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-12 tracking-tight max-w-5xl font-primary">{renderWithItalics(SITE_SETTINGS?.aboutPage?.heroTitle || "We build breakthrough brands backed by cutting-edge innovation, powered by a *SciArt approach.*")}</h1>
+          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.aboutPage?.pageLabel || "About PurpleBlue House"}</h2>
+          <h1 className="t-display font-light mb-12 tracking-tight max-w-5xl">{renderWithItalics(SITE_SETTINGS?.aboutPage?.heroTitle || "We build breakthrough brands backed by cutting-edge innovation, powered by a *SciArt approach.*")}</h1>
         </FadeUp>
 
         {/* Section 2: Vision & Mission */}
         <FadeUp delay={0.2} className="grid md:grid-cols-2 gap-16 border-t border-white/10 pt-24 mb-24 w-full">
           <div>
-            <h3 className="text-[17px] md:text-[22px] tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.visionLabel || "Our Vision"}</h3>
-            <h2 className="text-xl md:text-2xl font-light font-primary leading-tight text-white/90">{SITE_SETTINGS?.aboutPage?.visionText || "To be the defining strategic partner for the world's most ambitious breakthrough innovations, shaping the next era of global progress."}</h2>
+            <h3 className="t-body tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.visionLabel || "Our Vision"}</h3>
+            <h2 className="t-display font-light leading-tight text-white/90">{SITE_SETTINGS?.aboutPage?.visionText || "To be the defining strategic partner for the world's most ambitious breakthrough innovations, shaping the next era of global progress."}</h2>
           </div>
           <div>
-            <h3 className="text-[17px] md:text-[22px] tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.missionLabel || "Our Mission"}</h3>
+            <h3 className="t-body tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.missionLabel || "Our Mission"}</h3>
             <p className="t-body text-white/60">{SITE_SETTINGS?.aboutPage?.missionText || "We empower forward-thinking organizations globally, translating complex capabilities into compelling narratives. By championing breakthrough ideas, we build resilient brand systems that scale across the next decade and beyond."}</p>
           </div>
         </FadeUp>
@@ -4326,12 +4326,12 @@ const AboutPage = ({ navigate }) => {
         {/* Section 3: Purpose */}
         <FadeUp className="border border-white/10 rounded-[24px] p-8 md:p-16 mb-24 text-center relative overflow-hidden w-full" style={{ backgroundColor: palette.panel }}>
           <div className="absolute inset-0 opacity-10 mix-blend-screen pointer-events-none w-full" style={{  }} />
-          <h3 className="text-[17px] md:text-[22px] tracking-widest uppercase mb-6 font-primary" style={{ color: palette.blue }}>{SITE_SETTINGS?.aboutPage?.purposeLabel || "Our Purpose"}</h3>
-          <h2 className="text-2xl md:text-5xl font-light font-primary leading-tight max-w-4xl mx-auto text-white/90">{renderWithItalics(SITE_SETTINGS?.aboutPage?.purposeText || "We exist to turn complex innovations into undeniable *market breakthroughs.*")}</h2>
+          <h3 className="t-body tracking-widest uppercase mb-6 font-primary" style={{ color: palette.blue }}>{SITE_SETTINGS?.aboutPage?.purposeLabel || "Our Purpose"}</h3>
+          <h2 className="t-display font-light leading-tight max-w-4xl mx-auto text-white/90">{renderWithItalics(SITE_SETTINGS?.aboutPage?.purposeText || "We exist to turn complex innovations into undeniable *market breakthroughs.*")}</h2>
         </FadeUp>
 
         {/* Section 4: Core Values */}
-        <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary border-b border-white/10 pb-6">{SITE_SETTINGS?.coreValuesHeader || "Our Core Values"}</h3></FadeUp>
+        <FadeUp><h3 className="t-display font-light mb-12 border-b border-white/10 pb-6">{SITE_SETTINGS?.coreValuesHeader || "Our Core Values"}</h3></FadeUp>
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-32 w-full">
           {CORE_VALUES.map((v, i) => {
             const Icon = i === 0 ? <Users /> : i === 1 ? <Dna /> : i === 2 ? <Zap /> : <Globe />;
@@ -4339,7 +4339,7 @@ const AboutPage = ({ navigate }) => {
               <StaggerItem key={i}>
                 <div className="bg-white/[0.02] border border-white/5 rounded-[16px] p-8 hover:bg-white/[0.04] transition-colors h-full w-full">
                   <div className="mb-6 w-12 h-12 rounded-[12px] flex items-center justify-center bg-white/5" style={{ color: palette.primary }}>{Icon}</div>
-                  <h4 className="text-xl font-medium mb-4 text-white font-primary">{v.title}</h4>
+                  <h4 className="t-body font-medium mb-4 text-white">{v.title}</h4>
                   <p className="t-body text-white/50">{v.description}</p>
                 </div>
               </StaggerItem>
@@ -4350,8 +4350,8 @@ const AboutPage = ({ navigate }) => {
         {/* Section 5: The SciArt Philosophy */}
         <FadeUp className="border border-white/5 rounded-[32px] overflow-hidden grid md:grid-cols-2 mb-32 bg-[#050B2E] w-full">
           <div className="p-8 md:p-16 flex flex-col justify-center w-full">
-            <h3 className="text-[17px] md:text-[22px] tracking-widest uppercase mb-6 font-primary" style={{ color: palette.accent }}>{SITE_SETTINGS?.aboutPage?.philosophyLabel || "Our Philosophy"}</h3>
-            <h2 className="text-xl md:text-2xl font-light mb-6 font-primary">{SITE_SETTINGS?.aboutPage?.philosophyTitle || "The Fusion of Logic and Aesthetics."}</h2>
+            <h3 className="t-body tracking-widest uppercase mb-6 font-primary" style={{ color: palette.accent }}>{SITE_SETTINGS?.aboutPage?.philosophyLabel || "Our Philosophy"}</h3>
+            <h2 className="t-display font-light mb-6">{SITE_SETTINGS?.aboutPage?.philosophyTitle || "The Fusion of Logic and Aesthetics."}</h2>
             <p className="t-body text-white/60 mb-8">
               {SITE_SETTINGS?.aboutPage?.philosophyText || "True innovation requires more than a beautiful facade. It demands rigorous strategic thinking coupled with compelling emotional resonance. Science gives us the framework, the data, and the logic. Art gives us the empathy, the visual impact, and the connection. Together, they create brands that are unbreakable."}
             </p>
@@ -4360,11 +4360,11 @@ const AboutPage = ({ navigate }) => {
             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
             <div className="flex gap-4 items-center z-10">
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="text-xl md:text-2xl font-primary tracking-tight text-white/80">SCI</span>
+                <span className="t-display tracking-tight text-white/80">SCI</span>
               </div>
               <Plus className="w-8 h-8 text-white/20" />
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="text-xl md:text-2xl font-primary tracking-tight text-white/80">ART</span>
+                <span className="t-display tracking-tight text-white/80">ART</span>
               </div>
             </div>
           </div>
@@ -4373,7 +4373,7 @@ const AboutPage = ({ navigate }) => {
         {/* Section 6: Indian Heritage on a Global Stage */}
         <FadeUp className="text-center w-full mb-32">
           <Globe className="w-12 h-12 mx-auto mb-8 opacity-40" style={{ color: palette.blue }} />
-          <h2 className="text-2xl md:text-5xl font-light mb-8 font-primary leading-tight max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
+          <h2 className="t-display font-light mb-8 leading-tight max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
           <p className="t-body text-white/50 max-w-3xl mx-auto">
             {SITE_SETTINGS?.aboutPage?.globalText || "We are rooted in the rich scientific and artistic heritage of India. Our ambition is to help local breakthrough innovators communicate with the precision and premium aesthetic required to compete and lead globally."}
           </p>
@@ -4381,7 +4381,7 @@ const AboutPage = ({ navigate }) => {
 
         {/* Section 7: Final CTA */}
         <FadeUp className="text-center pt-16 border-t border-white/10 w-full">
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 text-xl md:text-2xl">{SITE_SETTINGS?.aboutPage?.ctaButton || "Co-create your brand scope"}</PremiumButton>
+          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 t-body">{SITE_SETTINGS?.aboutPage?.ctaButton || "Co-create your brand scope"}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -4408,7 +4408,7 @@ const EcosystemCarousel = ({ items }) => {
 
   return (
     <div className="w-full mb-32 overflow-hidden relative">
-      <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary text-center">Ecosystem Highlights</h3></FadeUp>
+      <FadeUp><h3 className="t-display font-light mb-12 text-center">Ecosystem Highlights</h3></FadeUp>
       
       <div className="relative w-full" style={{ paddingBottom: '20px' }}>
         <MediaRibbon3D media={ribbonMedia} isArise={true} />
@@ -4432,17 +4432,17 @@ const OurStoryPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Section 1: Hero */}
         <FadeUp>
-          <h2 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-16 tracking-tight font-primary">{SITE_SETTINGS?.storyPage?.heroTitle || "Where Science Meets Art."}</h1>
+          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2>
+          <h1 className="t-display font-light mb-16 tracking-tight">{SITE_SETTINGS?.storyPage?.heroTitle || "Where Science Meets Art."}</h1>
         </FadeUp>
 
         {/* Section 2: The Spark */}
-        <StaggerGroup className="space-y-8 text-xl md:text-2xl font-light text-white/70 font-secondary leading-relaxed mb-32 w-full">
-          <StaggerItem><p className="text-xl md:text-2xl text-white mb-10 leading-tight max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</p></StaggerItem>
+        <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 w-full">
+          <StaggerItem><p className="t-body text-white mb-10 leading-tight max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara2 || "We observed that visionary teams often struggle to translate complex, cutting-edge technology into clear, scalable narratives. They engineer incredible products, but the strategic story gets lost in execution."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara3 || "Meanwhile, standard creative approaches focus heavily on surface-level aesthetics without grasping the underlying functional truths. This disconnect limits long-term growth and dilutes the breakthrough."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara4 || "We built a collaborative ecosystem where rigorous logic and strategic imagination drive every decision, ensuring tomorrow's breakthroughs communicate with clarity today."}</p></StaggerItem>
@@ -4455,7 +4455,7 @@ const OurStoryPage = ({ navigate }) => {
             <div className="w-16 h-32 rounded-full" style={{ backgroundColor: palette.blue }} />
           </div>
           <div className="md:w-2/3">
-            <h3 className="text-xl md:text-2xl font-light mb-6 font-primary">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
+            <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
             <p className="t-body text-white/70 mb-4">
               <strong className="text-white">Purple</strong> {SITE_SETTINGS?.storyPage?.purpleDesc || "represents Art. It is the color of imagination, creativity, emotion, and the boundless creator spirit."}
             </p>
@@ -4473,7 +4473,7 @@ const OurStoryPage = ({ navigate }) => {
 
         {/* Section 4: The Timeline */}
         <div className="mb-32 w-full">
-          <FadeUp><h3 className="text-xl md:text-2xl font-light mb-16 font-primary text-center">{SITE_SETTINGS?.ourJourneyHeader || "Our Journey"}</h3></FadeUp>
+          <FadeUp><h3 className="t-display font-light mb-16 text-center">{SITE_SETTINGS?.ourJourneyHeader || "Our Journey"}</h3></FadeUp>
           <StaggerGroup className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent w-full">
             {TIMELINE.map((milestone, idx) => (
               <StaggerItem key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active w-full">
@@ -4482,9 +4482,9 @@ const OurStoryPage = ({ navigate }) => {
                 </div>
                 <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-[16px] border border-white/5 bg-white/[0.02]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-primary text-[17px] md:text-[22px] tracking-widest uppercase" style={{ color: palette.primary }}>{milestone.year}</span>
+                    <span className="font-primary t-body tracking-widest uppercase" style={{ color: palette.primary }}>{milestone.year}</span>
                   </div>
-                  <h4 className="text-xl font-medium text-white mb-2 font-primary">{milestone.title}</h4>
+                  <h4 className="t-body font-medium text-white mb-2">{milestone.title}</h4>
                   <p className="t-body text-white/50">{milestone.description}</p>
                 </div>
               </StaggerItem>
@@ -4494,7 +4494,7 @@ const OurStoryPage = ({ navigate }) => {
 
         {/* Section 5: The Future */}
         <FadeUp className="text-center mb-24 w-full">
-          <h3 className="text-xl md:text-2xl font-light mb-8 font-primary">{SITE_SETTINGS?.storyPage?.lookingAheadTitle || "Looking Ahead"}</h3>
+          <h3 className="t-display font-light mb-8">{SITE_SETTINGS?.storyPage?.lookingAheadTitle || "Looking Ahead"}</h3>
           <p className="t-body text-white/60 max-w-3xl mx-auto">
             {SITE_SETTINGS?.storyPage?.lookingAheadText || "Our story is just beginning. We will continue to champion creators, disrupt traditional agency models, and build visual expressions that bridge the past and the future."}
           </p>
@@ -4502,7 +4502,7 @@ const OurStoryPage = ({ navigate }) => {
 
         {/* Section 6: CTA */}
         <FadeUp className="text-center pt-16 border-t border-white/10 w-full">
-          <PremiumButton onClick={() => navigate('contact')} className="px-12 py-5 text-xl md:text-2xl">{SITE_SETTINGS?.storyPage?.ctaButton || "Be part of our story"}</PremiumButton>
+          <PremiumButton onClick={() => navigate('contact')} className="px-12 py-5 t-body">{SITE_SETTINGS?.storyPage?.ctaButton || "Be part of our story"}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -4577,8 +4577,8 @@ const TeamPage = ({ navigate }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: colDelay + 0.5, ease: [0.25, 1, 0.5, 1] }}
           >
-            <h3 className="text-xl font-semibold text-white font-primary tracking-tight leading-tight">{member.name}</h3>
-            <p className="text-[17px] md:text-[22px] uppercase tracking-[0.2em] text-white/40 font-primary mt-1.5 font-medium">{member.role}</p>
+            <h3 className="t-body font-semibold text-white tracking-tight leading-tight">{member.name}</h3>
+            <p className="t-body uppercase tracking-[0.2em] text-white/40 font-primary mt-1.5 font-medium">{member.role}</p>
           </motion.div>
         </div>
       </div>
@@ -4593,16 +4593,16 @@ const TeamPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Hero */}
         <FadeUp>
-          <h2 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.teamPage?.pageLabel || "The Team"}</h2>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-24 tracking-tight font-primary">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
+          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.teamPage?.pageLabel || "The Team"}</h2>
+          <h1 className="t-display font-light mb-24 tracking-tight">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
         </FadeUp>
 
         {/* Leadership Label */}
-        <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3></FadeUp>
+        <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3></FadeUp>
 
         {/* ── TOP ROW: 5 columns with alternating vertical offsets ── */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-24 w-full items-start">
@@ -4614,7 +4614,7 @@ const TeamPage = ({ navigate }) => {
         </div>
 
         {/* Core House Label */}
-        <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
+        <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
 
         {/* ── BOTTOM ROW: 5 columns with alternating vertical offsets ── */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-32 w-full items-start">
@@ -4627,21 +4627,21 @@ const TeamPage = ({ navigate }) => {
 
         {/* Our Culture */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 mb-32 w-full" >
-          <h3 className="text-xl md:text-2xl font-light mb-10 font-primary text-center">{SITE_SETTINGS?.teamPage?.cultureTitle || "Our Culture"}</h3>
+          <h3 className="t-display font-light mb-10 text-center">{SITE_SETTINGS?.teamPage?.cultureTitle || "Our Culture"}</h3>
           <StaggerGroup className="grid md:grid-cols-3 gap-8 w-full">
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Globe className="w-5 h-5 text-white/70" /></div>
-              <h4 className="text-xl md:text-2xl font-medium text-white mb-3 font-primary">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.title || "No Silos"}</h4>
+              <h4 className="t-display font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.title || "No Silos"}</h4>
               <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.description || "Strategy, design, and execution sit at the same table. We believe in cross-pollination of ideas."}</p>
             </StaggerItem>
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Zap className="w-5 h-5 text-white/70" /></div>
-              <h4 className="text-xl md:text-2xl font-medium text-white mb-3 font-primary">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.title || "Creator-First"}</h4>
+              <h4 className="t-display font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.title || "Creator-First"}</h4>
               <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.description || "We empower our team to take ownership, innovate fearlessly, and challenge the status quo."}</p>
             </StaggerItem>
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><BookOpen className="w-5 h-5 text-white/70" /></div>
-              <h4 className="text-xl md:text-2xl font-medium text-white mb-3 font-primary">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.title || "Continuous Learning"}</h4>
+              <h4 className="t-display font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.title || "Continuous Learning"}</h4>
               <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.description || "In a world driven by rapid innovation, we are perpetual students of science, art, and human behavior."}</p>
             </StaggerItem>
           </StaggerGroup>
@@ -4650,11 +4650,11 @@ const TeamPage = ({ navigate }) => {
         {/* Join the House CTA */}
         <FadeUp className="text-center pt-32 pb-16 border-t border-white/10 w-full flex flex-col items-center">
           <div className="w-3 h-3 rounded-full bg-[#FDE68A] mb-8 shadow-[0_0_20px_#FDE68A]" />
-          <h3 className="text-xl md:text-2xl font-light mb-6 font-primary text-white">{SITE_SETTINGS?.teamPage?.joinTitle || "Want to join the House?"}</h3>
+          <h3 className="t-display font-light mb-6 text-white">{SITE_SETTINGS?.teamPage?.joinTitle || "Want to join the House?"}</h3>
           <p className="t-body text-white/50 mb-10 max-w-2xl mx-auto">{SITE_SETTINGS?.teamPage?.joinSubtext || "We are always looking for visionary strategists and artists."}</p>
           <button
             onClick={() => setShowCareers(true)}
-            className="px-8 py-3 rounded-[12px] border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-all text-white text-[17px] md:text-[22px] font-medium font-secondary"
+            className="px-8 py-3 rounded-[12px] border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-all text-white t-body font-medium font-secondary"
           >
             {SITE_SETTINGS?.teamPage?.joinButton || "View Open Roles"}
           </button>
@@ -4673,50 +4673,50 @@ const MethodPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Section 1: Hero */}
         <FadeUp>
-          <h2 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.methodPage?.pageLabel || "The PBH Method"}</h2>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-24 tracking-tight font-primary max-w-4xl">{renderWithItalics(SITE_SETTINGS?.methodPage?.heroTitle || "The blueprint for *breakthrough brands.*")}</h1>
+          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.methodPage?.pageLabel || "The PBH Method"}</h2>
+          <h1 className="t-display font-light mb-24 tracking-tight max-w-4xl">{renderWithItalics(SITE_SETTINGS?.methodPage?.heroTitle || "The blueprint for *breakthrough brands.*")}</h1>
         </FadeUp>
 
         {/* Section 2: Traditional vs PBH */}
         <FadeUp className="grid md:grid-cols-2 gap-8 w-full mb-32">
           <div className="border border-white/5 rounded-[24px] p-10 relative overflow-hidden w-full" style={{ backgroundColor: palette.panel }}>
-            <h3 className="text-white/40 text-[17px] md:text-[22px] tracking-widest uppercase mb-8 font-primary">{SITE_SETTINGS?.methodPage?.traditionalTitle || "The Traditional Model"}</h3>
+            <h3 className="text-white/40 t-body tracking-widest uppercase mb-8 font-primary">{SITE_SETTINGS?.methodPage?.traditionalTitle || "The Traditional Model"}</h3>
             <ul className="space-y-6 font-secondary">
-              <li className="flex gap-4 text-white/50 font-light text-[17px] md:text-[22px]"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[0] || "Execution disconnected from core business objectives."}</span></li>
-              <li className="flex gap-4 text-white/50 font-light text-[17px] md:text-[22px]"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[1] || "Short-term aesthetic fixes over long-term systems."}</span></li>
-              <li className="flex gap-4 text-white/50 font-light text-[17px] md:text-[22px]"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[2] || "Disjointed touchpoints that dilute brand potential."}</span></li>
+              <li className="flex gap-4 text-white/50 font-light t-body"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[0] || "Execution disconnected from core business objectives."}</span></li>
+              <li className="flex gap-4 text-white/50 font-light t-body"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[1] || "Short-term aesthetic fixes over long-term systems."}</span></li>
+              <li className="flex gap-4 text-white/50 font-light t-body"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[2] || "Disjointed touchpoints that dilute brand potential."}</span></li>
             </ul>
           </div>
           <div className="border rounded-[24px] p-10 relative overflow-hidden w-full" style={{ background: `linear-gradient(to bottom right, ${hexToRgba(palette.primary, 0.1)}, transparent)`, borderColor: hexToRgba(palette.primary, 0.2) }}>
-            <h3 className="text-[17px] md:text-[22px] tracking-widest uppercase mb-8 font-medium relative z-10 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.methodPage?.pbhMethodTitle || "The PBH Method"}</h3>
+            <h3 className="t-body tracking-widest uppercase mb-8 font-medium relative z-10 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.methodPage?.pbhMethodTitle || "The PBH Method"}</h3>
             <ul className="space-y-6 relative z-10 font-secondary">
-              <li className="flex gap-4 text-white/90 font-light text-[17px] md:text-[22px]"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[0] || "Mapping the root business gap before designing anything."}</span></li>
-              <li className="flex gap-4 text-white/90 font-light text-[17px] md:text-[22px]"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[1] || "Modular scoping based on exact strategic requirements."}</span></li>
-              <li className="flex gap-4 text-white/90 font-light text-[17px] md:text-[22px]"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[2] || "Building connected systems where strategy dictates execution."}</span></li>
+              <li className="flex gap-4 text-white/90 font-light t-body"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[0] || "Mapping the root business gap before designing anything."}</span></li>
+              <li className="flex gap-4 text-white/90 font-light t-body"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[1] || "Modular scoping based on exact strategic requirements."}</span></li>
+              <li className="flex gap-4 text-white/90 font-light t-body"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[2] || "Building connected systems where strategy dictates execution."}</span></li>
             </ul>
           </div>
         </FadeUp>
 
         {/* Section 3: The 4 Steps */}
-        <FadeUp><h3 className="text-xl md:text-2xl font-light mb-16 font-primary text-center">{SITE_SETTINGS?.frameworkHeader || "Our 4-Step Framework"}</h3></FadeUp>
+        <FadeUp><h3 className="t-display font-light mb-16 text-center">{SITE_SETTINGS?.frameworkHeader || "Our 4-Step Framework"}</h3></FadeUp>
         <StaggerGroup className="space-y-24 mb-32 w-full">
           {FRAMEWORK.map((s, i) => (
             <StaggerItem key={i}>
               <div className="grid md:grid-cols-12 gap-8 border-t border-white/5 pt-12 relative w-full">
                 <div className="absolute top-0 left-0 w-1/4 h-[1px]"  />
-                <div className="md:col-span-1 text-xl md:text-2xl font-primary italic text-white/30">0{s.stepNumber}</div>
+                <div className="md:col-span-1 t-display italic text-white/30">0{s.stepNumber}</div>
                 <div className="md:col-span-6 pr-8">
-                  <h3 className="text-xl md:text-2xl font-light mb-4 font-primary">{s.title}</h3>
+                  <h3 className="t-display font-light mb-4">{s.title}</h3>
                   <p className="t-body text-white/50 max-w-2xl">{s.description}</p>
                 </div>
                 <div className="md:col-span-5 md:pl-12 md:border-l border-white/5 mt-6 md:mt-0">
-                  <h4 className="text-[17px] md:text-[22px] font-medium text-white/30 uppercase tracking-widest mb-6 font-primary">Key Outputs</h4>
+                  <h4 className="t-body font-medium text-white/30 uppercase tracking-widest mb-6 font-primary">Key Outputs</h4>
                   <ul className="space-y-3 font-secondary">
-                    {s.outputs?.map((out, j) => <li key={j} className="flex items-center gap-3 text-white/70 font-light text-[17px] md:text-[22px] bg-white/[0.02] border border-white/5 px-4 py-3 rounded-[8px]"><Check className="w-4 h-4 shrink-0" style={{ color: palette.accent }} /> {out}</li>)}
+                    {s.outputs?.map((out, j) => <li key={j} className="flex items-center gap-3 text-white/70 font-light t-body bg-white/[0.02] border border-white/5 px-4 py-3 rounded-[8px]"><Check className="w-4 h-4 shrink-0" style={{ color: palette.accent }} /> {out}</li>)}
                   </ul>
                 </div>
               </div>
@@ -4726,14 +4726,14 @@ const MethodPage = ({ navigate }) => {
 
         {/* Section 4: The SciArt Application */}
         <FadeUp className="border border-white/10 rounded-[24px] p-12 mb-32 text-center w-full" style={{ backgroundColor: palette.panel }}>
-          <h3 className="text-xl md:text-2xl font-light mb-6 font-primary">{SITE_SETTINGS?.methodPage?.appliedSciArtTitle || "Applied SciArt"}</h3>
+          <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.methodPage?.appliedSciArtTitle || "Applied SciArt"}</h3>
           <p className="t-body text-white/60">
             {SITE_SETTINGS?.methodPage?.appliedSciArtText || "Throughout every step of this method, we apply the SciArt filter. Does the strategy hold up to logical scrutiny (Science)? Does the execution evoke the right human emotion (Art)? If an output fails either test, it does not leave the House."}
           </p>
         </FadeUp>
 
         {/* Section 5: Timeline Overview */}
-        <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary text-center">{SITE_SETTINGS?.timelineHeader || "Typical Engagement Timeline"}</h3></FadeUp>
+        <FadeUp><h3 className="t-display font-light mb-12 text-center">{SITE_SETTINGS?.timelineHeader || "Typical Engagement Timeline"}</h3></FadeUp>
         <StaggerGroup className="grid md:grid-cols-4 gap-4 mb-32 w-full">
           {[
             { phase: "Weeks 1-2", focus: "Discovery & Alignment", color: palette.primary },
@@ -4743,7 +4743,7 @@ const MethodPage = ({ navigate }) => {
           ].map((t, idx) => (
             <StaggerItem key={idx}>
               <div className="p-6 border border-white/5 rounded-[16px] text-center h-full w-full" style={{ backgroundColor: palette.bgDeep }}>
-                <div className="text-[17px] md:text-[22px] uppercase tracking-widest mb-3 font-primary font-medium" style={{ color: t.color }}>{t.phase}</div>
+                <div className="t-body uppercase tracking-widest mb-3 font-primary font-medium" style={{ color: t.color }}>{t.phase}</div>
                 <div className="text-white font-secondary font-light">{t.focus}</div>
               </div>
             </StaggerItem>
@@ -4752,7 +4752,7 @@ const MethodPage = ({ navigate }) => {
 
         {/* Section 6: Final CTA */}
         <FadeUp className="pt-16 border-t border-white/10 text-center w-full">
-          <h2 className="text-xl md:text-2xl font-light mb-8 font-primary">{SITE_SETTINGS?.methodPage?.finalCTA || "Experience the method yourself."}</h2>
+          <h2 className="t-display font-light mb-8">{SITE_SETTINGS?.methodPage?.finalCTA || "Experience the method yourself."}</h2>
           <PremiumButton onClick={() => navigate('assessment')}>Build My Brand Scope</PremiumButton>
         </FadeUp>
       </div>
@@ -4765,8 +4765,8 @@ const ServicesPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
-        <RevealText><h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight max-w-4xl font-primary whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.servicesHeader || "Three strategic routes.\n*One connected brand system.*")}</h1></RevealText>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <RevealText><h1 className="t-display font-light mb-6 tracking-tight max-w-4xl whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.servicesHeader || "Three strategic routes.\n*One connected brand system.*")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/50 mb-24 max-w-3xl">{SITE_SETTINGS?.servicesSubtext || "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution."}</p></FadeUp>
 
         <StaggerGroup className="grid gap-12 mb-32 w-full">
@@ -4778,20 +4778,20 @@ const ServicesPage = ({ navigate }) => {
                   <div className="border rounded-[32px] p-10 md:p-16 flex flex-col lg:flex-row gap-12 lg:gap-16 transition-colors w-full relative overflow-hidden" style={{ backgroundColor: palette.lightBlue, borderColor: hexToRgba(palette.primary, 0.15) }}>
                     <div className="lg:w-5/12 flex flex-col">
                       <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-8 lg:mb-10 shadow-lg shrink-0" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
-                      <h3 className="text-xl md:text-2xl font-light mb-4 lg:mb-6 font-primary" style={{ color: palette.bgDeep }}>{route.title}</h3>
+                      <h3 className="t-display font-light mb-4 lg:mb-6" style={{ color: palette.bgDeep }}>{route.title}</h3>
                       <p className="t-body mb-8 lg:mb-10 max-w-md" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
 
                       <div className="mt-auto pt-4 border-t border-black/10 lg:border-none lg:pt-0">
-                        <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="px-0 py-0 hover:bg-transparent group font-secondary text-[17px] md:text-[22px]" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.servicesExploreButton || "Explore Route Details"} <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" /></PremiumButton>
+                        <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="px-0 py-0 hover:bg-transparent group font-secondary t-body" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.servicesExploreButton || "Explore Route Details"} <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" /></PremiumButton>
                       </div>
                     </div>
 
                     <div className="lg:w-7/12 flex flex-col gap-10 font-secondary">
                       <div>
-                        <h4 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-6 font-primary flex items-center gap-3" style={{ color: hexToRgba(palette.bgDeep, 0.6) }}><Layers className="w-4 h-4" /> Core Line Items</h4>
+                        <h4 className="t-body font-medium uppercase tracking-widest mb-6 font-primary flex items-center gap-3" style={{ color: hexToRgba(palette.bgDeep, 0.6) }}><Layers className="w-4 h-4" /> Core Line Items</h4>
                         <ul className="grid sm:grid-cols-2 gap-4">
                           {route.lineItems.map(li => (
-                            <li key={li.id} className="text-[17px] md:text-[22px] font-medium flex items-start gap-3 border p-5 rounded-[16px] shadow-sm" style={{ backgroundColor: hexToRgba(palette.bgDeep, 0.02), borderColor: hexToRgba(palette.bgDeep, 0.05), color: palette.bgDeep }}>
+                            <li key={li.id} className="t-body font-medium flex items-start gap-3 border p-5 rounded-[16px] shadow-sm" style={{ backgroundColor: hexToRgba(palette.bgDeep, 0.02), borderColor: hexToRgba(palette.bgDeep, 0.05), color: palette.bgDeep }}>
                               <Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} />
                               <span className="leading-snug">{li.name}</span>
                             </li>
@@ -4800,7 +4800,7 @@ const ServicesPage = ({ navigate }) => {
                       </div>
 
                       <div className="border rounded-[24px] p-8 flex flex-col h-full relative overflow-hidden mt-auto shadow-inner" style={{ backgroundColor: hexToRgba(palette.bgDeep, 0.03), borderColor: hexToRgba(palette.bgDeep, 0.05) }}>
-                        <h4 className="text-[17px] md:text-[22px] font-medium uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10" style={{ color: hexToRgba(palette.bgDeep, 0.6) }}><Target className="w-4 h-4" /> Best For</h4>
+                        <h4 className="t-body font-medium uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10" style={{ color: hexToRgba(palette.bgDeep, 0.6) }}><Target className="w-4 h-4" /> Best For</h4>
                         <p className="t-body relative z-10" style={{ color: hexToRgba(palette.bgDeep, 0.8) }}>{route.bestFor}</p>
                       </div>
                     </div>
@@ -4813,7 +4813,7 @@ const ServicesPage = ({ navigate }) => {
 
         {/* FAQ for Services */}
         <div className="w-full border-t border-white/10 pt-16 mb-24">
-          <FadeUp><h3 className="text-xl md:text-2xl font-light mb-8 font-primary text-center">{SITE_SETTINGS?.serviceFaqs?.title || "Service FAQs"}</h3></FadeUp>
+          <FadeUp><h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.serviceFaqs?.title || "Service FAQs"}</h3></FadeUp>
           <StaggerGroup className="space-y-4 font-secondary max-w-4xl mx-auto">
             <StaggerItem>
               <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
@@ -4833,7 +4833,7 @@ const ServicesPage = ({ navigate }) => {
         </div>
 
         <FadeUp className="text-center w-full">
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 text-xl md:text-2xl">Build Your Scope</PremiumButton>
+          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 t-body">Build Your Scope</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -4852,28 +4852,28 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('services')} className="text-white/40 hover:text-white text-[17px] md:text-[22px] transition-colors flex items-center gap-2 group mb-12 font-secondary"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
+        <button onClick={() => navigate('services')} className="text-white/40 hover:text-white t-body transition-colors flex items-center gap-2 group mb-12 font-secondary"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
         <FadeUp>
           <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary text-white">{route.title}</h1>
+          <h1 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h1>
           <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
         </FadeUp>
 
         <FadeUp className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 mb-16 max-w-4xl relative overflow-hidden shadow-inner">
           <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
-          <h4 className="text-[17px] md:text-[22px] font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
-          <p className="text-xl font-light text-white/90 leading-relaxed relative z-10">{route.bestFor}</p>
+          <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
+          <p className="t-body text-white/90 relative z-10">{route.bestFor}</p>
         </FadeUp>
 
-        <FadeUp><h3 className="text-xl md:text-2xl font-light mb-10 border-b border-white/10 pb-6 font-primary text-white">What's Included</h3></FadeUp>
+        <FadeUp><h3 className="t-display font-light mb-10 border-b border-white/10 pb-6 text-white">What's Included</h3></FadeUp>
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 w-full">
           {route.lineItems.map((li, i) => (
             <StaggerItem key={li.id}>
               <div className="border border-white/5 rounded-[24px] p-8 h-full w-full bg-white/[0.02] hover:bg-white/[0.04] transition-colors shadow-lg">
-                <h4 className="text-xl md:text-2xl font-medium mb-8 text-white font-primary">{li.name}</h4>
+                <h4 className="t-display font-medium mb-8 text-white">{li.name}</h4>
                 <ul className="space-y-4 font-secondary">
                   {DELIVERABLES_MASTER.filter(d => d.lineItem === li.id).map(d => (
-                    <li key={d.id} className="text-[17px] md:text-[22px] font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
+                    <li key={d.id} className="t-body font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
                   ))}
                 </ul>
               </div>
@@ -4883,7 +4883,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
 
         <FadeUp className="border border-white/10 rounded-[24px] p-12 text-center w-full relative overflow-hidden" >
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
-          <h2 className="text-xl md:text-2xl font-light mb-6 font-primary relative z-10 text-white">Find the right scope for your breakthrough.</h2>
+          <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
           <PremiumButton onClick={() => navigate('assessment')} className="relative z-10">Build A Scope</PremiumButton>
         </FadeUp>
       </div>
@@ -4919,23 +4919,23 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
 
         <div className="px-8 md:px-16 pb-16 -mt-10 relative z-10">
           <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
-          <h2 className="text-3xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary text-white">{route.title}</h2>
+          <h2 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h2>
           <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
 
           <div className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 mb-16 max-w-4xl relative overflow-hidden shadow-inner">
             <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
-            <h4 className="text-[17px] md:text-[22px] font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
-            <p className="text-xl font-light text-white/90 leading-relaxed relative z-10">{route.bestFor}</p>
+            <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
+            <p className="t-body text-white/90 relative z-10">{route.bestFor}</p>
           </div>
 
-          <h3 className="text-xl md:text-2xl font-light mb-10 border-b border-white/10 pb-6 font-primary text-white">What's Included</h3>
+          <h3 className="t-display font-light mb-10 border-b border-white/10 pb-6 text-white">What's Included</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 w-full">
             {route.lineItems.map((li, i) => (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }} key={li.id} className="border border-white/5 rounded-[24px] p-8 h-full w-full bg-white/[0.02] hover:bg-white/[0.04] transition-colors shadow-lg">
-                <h4 className="text-xl md:text-2xl font-medium mb-8 text-white font-primary">{li.name}</h4>
+                <h4 className="t-display font-medium mb-8 text-white">{li.name}</h4>
                 <ul className="space-y-4 font-secondary">
                   {DELIVERABLES_MASTER.filter(d => d.lineItem === li.id).map(d => (
-                    <li key={d.id} className="text-[17px] md:text-[22px] font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
+                    <li key={d.id} className="t-body font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
                   ))}
                 </ul>
               </motion.div>
@@ -4944,7 +4944,7 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="border border-white/10 rounded-[24px] p-12 text-center w-full relative overflow-hidden" >
             <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
-            <h2 className="text-xl md:text-2xl font-light mb-6 font-primary relative z-10 text-white">Find the right scope for your breakthrough.</h2>
+            <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
             <PremiumButton onClick={() => { onClose(); navigate('assessment'); }} className="relative z-10">Build A Scope</PremiumButton>
           </motion.div>
         </div>
@@ -4961,7 +4961,7 @@ const WorkPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
         <RevealText><h1 className="t-display mb-6 whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.workPageHeader || "Our Work.")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/60 mb-16 max-w-3xl">{SITE_SETTINGS?.workPageSubtext || "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns."}</p></FadeUp>
 
@@ -4984,22 +4984,22 @@ const WorkPage = ({ navigate }) => {
               )}
             </div>
             <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
-              <span className="font-secondary text-[17px] md:text-[22px] tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {caseStudies[0].sector}</span>
+              <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {caseStudies[0].sector}</span>
               <h3 className="t-display mb-6">{caseStudies[0].client}</h3>
               <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">{caseStudies[0].challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
-                {getVisibleCaseStudyTags(caseStudies[0]).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-[17px] md:text-[22px] font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
+                {getVisibleCaseStudyTags(caseStudies[0]).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
-              <div className="mt-auto flex items-center gap-2 font-secondary text-[16px] md:text-[17px] font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
+              <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
             </div>
           </div>
         </FadeUp>
 
         <FadeUp delay={0.2} className="flex gap-4 mb-12 border-b border-white/10 pb-6 overflow-x-auto font-secondary w-full custom-scrollbar">
-          <button className="px-3 py-1 rounded-full border border-white text-white text-[17px] md:text-[22px] tracking-wide uppercase shrink-0">{SITE_SETTINGS?.allProjectsButton || "All Projects"}</button>
-          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 text-[17px] md:text-[22px] tracking-wide uppercase shrink-0 hover:bg-white/5">Brand Boulevard</button>
-          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 text-[17px] md:text-[22px] tracking-wide uppercase shrink-0 hover:bg-white/5">SciArt Saga</button>
-          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 text-[17px] md:text-[22px] tracking-wide uppercase shrink-0 hover:bg-white/5">Storytelling Corner</button>
+          <button className="px-3 py-1 rounded-full border border-white text-white t-body tracking-wide uppercase shrink-0">{SITE_SETTINGS?.allProjectsButton || "All Projects"}</button>
+          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 t-body tracking-wide uppercase shrink-0 hover:bg-white/5">Brand Boulevard</button>
+          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 t-body tracking-wide uppercase shrink-0 hover:bg-white/5">SciArt Saga</button>
+          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 t-body tracking-wide uppercase shrink-0 hover:bg-white/5">Storytelling Corner</button>
         </FadeUp>
 
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
@@ -5023,7 +5023,7 @@ const WorkPage = ({ navigate }) => {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-primary italic text-white/10 text-5xl">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
+                        <span className="font-primary italic text-white/10 t-display">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
                       </div>
                     )}
                   </div>
@@ -5031,20 +5031,20 @@ const WorkPage = ({ navigate }) => {
                   {/* Hover panel — slides up from bottom */}
                   <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
                     <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left">
-                      <h3 className="font-primary text-white text-xl font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
+                      <h3 className="font-primary text-white t-body font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
                         <p className="t-body text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
                       )}
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
                           {visibleTags.map(t => (
-                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-[17px] md:text-[22px] font-secondary tracking-wide uppercase backdrop-blur-sm">
+                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">
                               {t}
                             </span>
                           ))}
                         </div>
                       )}
-                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black text-sm font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
+                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black t-label shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
                         View Case Study
                       </span>
                     </div>
@@ -5058,7 +5058,7 @@ const WorkPage = ({ navigate }) => {
 
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 text-center bg-[#010825] relative overflow-hidden w-full">
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20" style={{ backgroundColor: palette.blue }} />
-          <h3 className="text-xl md:text-2xl font-light mb-6 font-primary text-white">Ready to start your project?</h3>
+          <h3 className="t-display font-light mb-6 text-white">Ready to start your project?</h3>
           <p className="t-body text-white/50 mb-10 max-w-xl mx-auto">Skip the generic agency pitch. Map your brand needs instantly using our Scope Builder.</p>
           <PremiumButton onClick={() => navigate('assessment')} className="px-10 py-4">Build My Brand Scope</PremiumButton>
         </FadeUp>
@@ -5084,18 +5084,18 @@ const JournalPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
-        <RevealText><h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalHeader || "The Journal.")}</h1></RevealText>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <RevealText><h1 className="t-display font-light mb-6 tracking-tight whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalHeader || "The Journal.")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalSubtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
 
         {/* Featured Article */}
         <FadeUp delay={0.1} className="mb-24 w-full">
           <div onClick={() => navigate('article/' + JOURNAL_ARTICLES[0].id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
             <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
-              <span className="text-[17px] md:text-[22px] font-medium tracking-widest uppercase block mb-6 font-primary" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
-              <h3 className="text-xl md:text-2xl font-light mb-8 font-primary group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
+              <span className="t-body font-medium tracking-widest uppercase block mb-6 font-primary" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
+              <h3 className="t-display font-light mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
               <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{JOURNAL_ARTICLES[0].excerpt}</p>
-              <div className="mt-auto flex items-center justify-between font-secondary text-[17px] md:text-[22px] border-t border-white/5 pt-6 text-white/40">
+              <div className="mt-auto flex items-center justify-between font-secondary t-body border-t border-white/5 pt-6 text-white/40">
                 <span>{JOURNAL_ARTICLES[0].author}</span>
                 <span>{JOURNAL_ARTICLES[0].time}</span>
               </div>
@@ -5112,7 +5112,7 @@ const JournalPage = ({ navigate }) => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded-full border text-[17px] md:text-[22px] tracking-[0.3em] uppercase shrink-0 transition-colors ${activeTab === tab ? 'border-white text-white' : 'border-white/10 text-white/50 hover:bg-white/5'}`}
+              className={`px-4 py-2 rounded-full border t-body tracking-[0.3em] uppercase shrink-0 transition-colors ${activeTab === tab ? 'border-white text-white' : 'border-white/10 text-white/50 hover:bg-white/5'}`}
             >
               {tab}
             </button>
@@ -5124,9 +5124,9 @@ const JournalPage = ({ navigate }) => {
             <StaggerItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="border border-white/10 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: palette.panel }}>
                 <div className="t-label mb-6" style={{ color: palette[article.type] || palette.primary }}>{article.tag}</div>
-                <h4 className="text-xl md:text-2xl font-light text-white mb-6 group-hover:text-white/80 transition-colors leading-snug font-primary">{article.title}</h4>
+                <h4 className="t-display font-light text-white mb-6 group-hover:text-white/80 transition-colors leading-snug">{article.title}</h4>
                 <p className="t-body text-white/50 line-clamp-3 mb-8">{article.excerpt}</p>
-                <div className="mt-auto flex justify-between items-center text-[17px] md:text-[22px] text-white/40 font-secondary pt-6 border-t border-white/5">
+                <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary pt-6 border-t border-white/5">
                   <span>{article.time}</span>
                   <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 group-hover:bg-white/5 transition-all">
                     <ArrowRight className="w-3 h-3 group-hover:text-white" />
@@ -5144,7 +5144,7 @@ const JournalPage = ({ navigate }) => {
         {/* Newsletter CTA */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 flex flex-col md:flex-row gap-12 items-center w-full" >
           <div className="md:w-1/2">
-            <h3 className="text-xl md:text-2xl font-light mb-4 font-primary text-white">Get insights in your inbox.</h3>
+            <h3 className="t-display font-light mb-4 text-white">Get insights in your inbox.</h3>
             <p className="t-body text-white/50 max-w-lg">Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking.</p>
           </div>
           <div className="md:w-1/2 w-full">
@@ -5167,12 +5167,12 @@ const ArticlePage = ({ navigate, articleId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('journal')} className="text-white/40 hover:text-white text-[17px] md:text-[22px] transition-colors flex items-center gap-2 group mb-16 font-secondary"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Journal</button>
+        <button onClick={() => navigate('journal')} className="text-white/40 hover:text-white t-body transition-colors flex items-center gap-2 group mb-16 font-secondary"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Journal</button>
 
         <FadeUp className="w-full max-w-4xl mx-auto">
-          <div className="text-[17px] md:text-[22px] tracking-widest uppercase mb-6 font-primary font-medium" style={{ color: artColor }}>{article.tag}</div>
-          <h1 className="text-3xl md:text-7xl lg:text-8xl font-light tracking-tight mb-8 font-primary leading-tight">{article.title}</h1>
-          <div className="flex items-center gap-6 text-white/40 font-secondary text-[17px] md:text-[22px] mb-16 pb-8 border-b border-white/10">
+          <div className="t-body tracking-widest uppercase mb-6 font-primary font-medium" style={{ color: artColor }}>{article.tag}</div>
+          <h1 className="t-display font-light tracking-tight mb-8 leading-tight">{article.title}</h1>
+          <div className="flex items-center gap-6 text-white/40 font-secondary t-body mb-16 pb-8 border-b border-white/10">
             <span>By {article.author}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.date}</span>
@@ -5192,7 +5192,7 @@ const ArticlePage = ({ navigate, articleId }) => {
             <p>This is a placeholder for the rich text content of the article. In a fully implemented CMS, this section would parse Markdown or HTML blocks representing the body of the perspective.</p>
           </StaggerItem>
           <StaggerItem>
-            <h3 className="text-xl md:text-2xl font-primary text-white mt-12 mb-6">The Strategic Imperative</h3>
+            <h3 className="t-display text-white mt-12 mb-6">The Strategic Imperative</h3>
             <p>Every brand faces a moment where aesthetics alone are no longer enough to carry the narrative. This is where the structural integrity of science—the underlying logic of your product—must marry the emotional resonance of art.</p>
           </StaggerItem>
           <StaggerItem>
@@ -5206,13 +5206,13 @@ const ArticlePage = ({ navigate, articleId }) => {
         </StaggerGroup>
 
         <div className="border-t border-white/10 pt-16 mt-16 w-full">
-          <h3 className="text-xl md:text-2xl font-light mb-8 font-primary text-center">More from the Journal</h3>
+          <h3 className="t-display font-light mb-8 text-center">More from the Journal</h3>
           <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
             {JOURNAL_ARTICLES.filter(a => a.id !== article.id).slice(0, 2).map((a, i) => (
               <div key={i} onClick={() => navigate('article/' + a.id)} className="border border-white/10 rounded-[16px] p-6 flex flex-col hover:-translate-y-1 transition-transform cursor-pointer group w-full" style={{ backgroundColor: palette.panel }}>
-                <div className="text-[17px] md:text-[22px] tracking-widest uppercase mb-4 font-primary" style={{ color: palette[a.type] || palette.primary }}>{a.tag}</div>
-                <h4 className="text-xl md:text-2xl font-medium text-white mb-6 font-primary group-hover:text-white/80">{a.title}</h4>
-                <div className="mt-auto flex justify-between items-center text-[17px] md:text-[22px] text-white/40 font-secondary">
+                <div className="t-body tracking-widest uppercase mb-4 font-primary" style={{ color: palette[a.type] || palette.primary }}>{a.tag}</div>
+                <h4 className="t-display font-medium text-white mb-6 group-hover:text-white/80">{a.title}</h4>
+                <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary">
                   <span>{a.time}</span>
                   <ArrowRight className="w-3 h-3 group-hover:text-white" />
                 </div>
@@ -5396,11 +5396,11 @@ const ContactPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Section 1: Hero */}
         <FadeUp>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-light mb-6 tracking-tight font-primary">{finalSettings.forms?.contactFormTitle || 'Start with a conversation.'} <br /><AnimatedItalic className="text-white/50">{finalSettings.forms?.contactFormTitleItalic || 'Or start with clarity.'}</AnimatedItalic></h1>
+          <h1 className="t-display font-light mb-6 tracking-tight">{finalSettings.forms?.contactFormTitle || 'Start with a conversation.'} <br /><AnimatedItalic className="text-white/50">{finalSettings.forms?.contactFormTitleItalic || 'Or start with clarity.'}</AnimatedItalic></h1>
           <p className="t-body text-white/50 mb-20 t-body max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
         </FadeUp>
 
@@ -5408,7 +5408,7 @@ const ContactPage = ({ navigate }) => {
         <FadeUp className="grid md:grid-cols-2 gap-8 mb-24 w-full">
           <div className="border border-white/10 rounded-[24px] p-10 flex flex-col justify-between w-full" style={{ backgroundColor: palette.panel }}>
             <div>
-              <h3 className="text-xl md:text-2xl font-light mb-4 font-primary">{finalSettings.forms?.directContactTitle || 'I know what I need.'}</h3>
+              <h3 className="t-display font-light mb-4">{finalSettings.forms?.directContactTitle || 'I know what I need.'}</h3>
               <p className="t-body text-white/50 mb-8 max-w-md">{finalSettings.forms?.directContactText || 'Skip the discovery flow and send us a direct message outlining your requirements.'}</p>
             </div>
             <form className="space-y-4 text-left w-full font-secondary" onSubmit={handleSubmit}>
@@ -5416,8 +5416,8 @@ const ContactPage = ({ navigate }) => {
               <input required type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} placeholder={finalSettings.forms?.emailPlaceholder || "Work Email"} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none transition-colors focus:border-white/30" />
               <textarea required value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })} placeholder={finalSettings.forms?.messagePlaceholder || "Tell us about your project..."} rows="4" className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none transition-colors focus:border-white/30 resize-none custom-scrollbar" />
 
-              {status === 'success' && <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-[12px] text-[17px] md:text-[22px]">{finalSettings.forms?.successMessage || "Message sent successfully! We'll be in touch soon."}</div>}
-              {status === 'error' && <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-[12px] text-[17px] md:text-[22px]">{finalSettings.forms?.errorMessage || "Failed to send message. Please try again."}</div>}
+              {status === 'success' && <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-[12px] t-body">{finalSettings.forms?.successMessage || "Message sent successfully! We'll be in touch soon."}</div>}
+              {status === 'error' && <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-[12px] t-body">{finalSettings.forms?.errorMessage || "Failed to send message. Please try again."}</div>}
 
               <PremiumButton type="submit" disabled={isSubmitting} className="w-full">
                 {isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Sending...</> : (finalSettings.forms?.submitButtonText || 'Send Message')}
@@ -5426,7 +5426,7 @@ const ContactPage = ({ navigate }) => {
           </div>
           <div className="border rounded-[24px] p-10 flex flex-col justify-center text-center items-center relative overflow-hidden w-full" style={{ background: `linear-gradient(to bottom right, ${hexToRgba(palette.primary, 0.1)}, transparent)`, borderColor: hexToRgba(palette.primary, 0.2) }}>
             <div className="w-16 h-16 rounded-[16px] flex items-center justify-center mb-6" style={{ backgroundColor: hexToRgba(palette.primary, 0.2), color: palette.primary }}><Fingerprint className="w-8 h-8" /></div>
-            <h3 className="text-xl md:text-2xl font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
+            <h3 className="t-display font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
             <p className="t-body text-white/70 mb-8 max-w-sm">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
             <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}</PremiumButton>
           </div>
@@ -5435,27 +5435,27 @@ const ContactPage = ({ navigate }) => {
         {/* Section 3 & 4: Direct Info & Map */}
         <FadeUp className="grid md:grid-cols-2 gap-8 mb-24 md:h-[400px] w-full">
           <div className="border border-white/10 rounded-[24px] p-10 flex flex-col justify-center w-full" style={{ backgroundColor: palette.panel }}>
-            <h3 className="text-xl md:text-2xl font-light mb-8 font-primary">{finalSettings.forms?.directContactSectionTitle || 'Direct Contact'}</h3>
+            <h3 className="t-display font-light mb-8">{finalSettings.forms?.directContactSectionTitle || 'Direct Contact'}</h3>
             <div className="space-y-6 font-secondary">
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><Mail className="w-4 h-4 text-white/70" /></div>
                 <div>
-                  <p className="text-[17px] md:text-[22px] text-white/40 uppercase tracking-widest mb-1">Email</p>
-                  <p className="text-xl md:text-2xl text-white">{SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}</p>
+                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Email</p>
+                  <p className="t-body text-white">{SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><Phone className="w-4 h-4 text-white/70" /></div>
                 <div>
-                  <p className="text-[17px] md:text-[22px] text-white/40 uppercase tracking-widest mb-1">Phone</p>
-                  <p className="text-xl md:text-2xl text-white">{SITE_SETTINGS?.contactPhone || '+91 (123) 456-7890'}</p>
+                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Phone</p>
+                  <p className="t-body text-white">{SITE_SETTINGS?.contactPhone || '+91 (123) 456-7890'}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
-                  <p className="text-[17px] md:text-[22px] text-white/40 uppercase tracking-widest mb-1">Global HQ</p>
-                  <p className="text-xl md:text-2xl text-white">{SITE_SETTINGS?.contactAddress || 'Nehru Place, Delhi, IN'}</p>
+                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Global HQ</p>
+                  <p className="t-body text-white">{SITE_SETTINGS?.contactAddress || 'Nehru Place, Delhi, IN'}</p>
                 </div>
               </div>
             </div>
@@ -5467,7 +5467,7 @@ const ContactPage = ({ navigate }) => {
 
         {/* Section 5: What Happens Next */}
         <div className="mb-24 w-full">
-          <FadeUp><h3 className="text-xl md:text-2xl font-light mb-12 font-primary text-center">What happens next?</h3></FadeUp>
+          <FadeUp><h3 className="t-display font-light mb-12 text-center">What happens next?</h3></FadeUp>
           <StaggerGroup className="grid md:grid-cols-3 gap-6 w-full">
             {[
               { num: "01", title: "Review", desc: "Our strategy team reviews your message or Scope Blueprint within 24 hours.", icon: <CheckSquare /> },
@@ -5476,9 +5476,9 @@ const ContactPage = ({ navigate }) => {
             ].map((step, idx) => (
               <StaggerItem key={idx}>
                 <div className="border border-white/5 bg-white/[0.02] rounded-[16px] p-8 text-center relative overflow-hidden group h-full w-full">
-                  <div className="absolute top-0 right-0 p-4 text-4xl md:text-7xl lg:text-8xl font-primary italic text-white/5 group-hover:text-white/10 transition-colors">{step.num}</div>
+                  <div className="absolute top-0 right-0 p-4 t-display italic text-white/5 group-hover:text-white/10 transition-colors">{step.num}</div>
                   <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5 relative z-10" style={{ color: palette.primary }}>{step.icon}</div>
-                  <h4 className="text-xl font-medium text-white mb-3 font-primary relative z-10">{step.title}</h4>
+                  <h4 className="t-body font-medium text-white mb-3 relative z-10">{step.title}</h4>
                   <p className="t-body text-white/50 relative z-10 max-w-sm mx-auto">{step.desc}</p>
                 </div>
               </StaggerItem>
@@ -5488,13 +5488,13 @@ const ContactPage = ({ navigate }) => {
 
         {/* Section 6: FAQ */}
         <div className="w-full border-t border-white/10 pt-16">
-          <FadeUp><h3 className="text-xl md:text-2xl font-light mb-8 font-primary text-center">Frequently Asked Questions</h3></FadeUp>
+          <FadeUp><h3 className="t-display font-light mb-8 text-center">Frequently Asked Questions</h3></FadeUp>
           <StaggerGroup className="space-y-4 font-secondary max-w-4xl mx-auto w-full">
             {FAQS.map((faq, i) => (
               <StaggerItem key={i}>
                 <div className="p-6 border border-white/10 rounded-[12px] bg-white/[0.01] w-full">
                   <h4 className="font-medium text-white mb-2">{faq.question}</h4>
-                  <p className="text-[17px] md:text-[22px] text-white/50">{faq.answer}</p>
+                  <p className="t-body text-white/50">{faq.answer}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -5512,15 +5512,15 @@ const AdminDashboard = ({ navigate }) => {
       <div className="w-full px-[3%]">
         <div className="flex justify-between items-end mb-12">
           <div>
-            <h1 className="text-xl md:text-2xl font-light mb-2 font-primary">Lead Intelligence Dashboard</h1>
+            <h1 className="t-display font-light mb-2">Lead Intelligence Dashboard</h1>
             <p className="t-body text-white/40">Brand discoveries captured via Brand Scope Builder.</p>
           </div>
           <PremiumButton variant="ghost" onClick={() => navigate('home')} className="px-0 font-secondary">Exit System <ArrowRight className="w-4 h-4 ml-2" /></PremiumButton>
         </div>
         <div className="border border-white/10 rounded-[16px] overflow-hidden" style={{ backgroundColor: palette.panel }}>
           <div className="overflow-x-auto font-secondary">
-            <table className="w-full text-left text-[17px] md:text-[22px]">
-              <thead className="bg-white/[0.02] border-b border-white/10 text-white/40 uppercase tracking-widest text-[17px] md:text-[22px]">
+            <table className="w-full text-left t-body">
+              <thead className="bg-white/[0.02] border-b border-white/10 text-white/40 uppercase tracking-widest t-body">
                 <tr>
                   <th className="p-6 font-medium">Lead Context</th>
                   <th className="p-6 font-medium">Brand Stage</th>
@@ -5536,12 +5536,12 @@ const AdminDashboard = ({ navigate }) => {
                 ) : (
                   GLOBAL_LEADS.map((lead, i) => (
                     <tr key={i} className="hover:bg-white/[0.01] transition-colors group">
-                      <td className="p-6"><div className="font-medium text-white mb-1">{lead.company}</div><div className="text-[17px] md:text-[22px] text-white/50 flex items-center gap-2"><User className="w-3 h-3" /> {lead.name}</div></td>
+                      <td className="p-6"><div className="font-medium text-white mb-1">{lead.company}</div><div className="t-body text-white/50 flex items-center gap-2"><User className="w-3 h-3" /> {lead.name}</div></td>
                       <td className="p-6 text-white/70 font-light">{lead.stage}</td>
-                      <td className="p-6"><span className="px-3 py-1 rounded-full text-[17px] md:text-[22px] border" style={{ backgroundColor: hexToRgba(palette.primary, 0.1), color: palette.primary, borderColor: hexToRgba(palette.primary, 0.2) }}>{lead.clusters[0]}</span></td>
-                      <td className="p-6 text-[17px] md:text-[22px] text-white/60 font-light">{lead.routes.join(', ')}</td>
+                      <td className="p-6"><span className="px-3 py-1 rounded-full t-body border" style={{ backgroundColor: hexToRgba(palette.primary, 0.1), color: palette.primary, borderColor: hexToRgba(palette.primary, 0.2) }}>{lead.clusters[0]}</span></td>
+                      <td className="p-6 t-body text-white/60 font-light">{lead.routes.join(', ')}</td>
                       <td className="p-6 text-center"><span className={`font-secondary ${lead.score > 80 ? 'text-green-400' : 'text-yellow-400'}`}>{lead.score}</span></td>
-                      <td className="p-6"><span className="px-3 py-1 rounded-full bg-white/5 text-white/70 text-[17px] md:text-[22px] uppercase tracking-widest border border-white/10">New</span></td>
+                      <td className="p-6"><span className="px-3 py-1 rounded-full bg-white/5 text-white/70 t-body uppercase tracking-widest border border-white/10">New</span></td>
                     </tr>
                   )).reverse()
                 )}
@@ -5562,7 +5562,7 @@ const LatestCredentialsPage = ({ navigate }) => {
       <div className="w-full max-w-5xl mx-auto text-left">
         <FadeUp>
           <div className="w-16 h-16 border border-white/10 rounded-[16px] flex items-center justify-center mb-8 bg-white/5"><Fingerprint className="w-8 h-8 text-white" /></div>
-          <h1 className="text-3xl md:text-7xl lg:text-8xl font-light tracking-tight mb-6 font-primary leading-tight">Credentials & Selected Work.</h1>
+          <h1 className="t-display font-light tracking-tight mb-6 leading-tight">Credentials & Selected Work.</h1>
           <p className="t-body text-white/50 mb-16 max-w-2xl">A curated selection of breakthroughs. How we partner with visionary teams to build clear, scalable brand systems.</p>
         </FadeUp>
 
@@ -5571,10 +5571,10 @@ const LatestCredentialsPage = ({ navigate }) => {
             <StaggerItem key={study.id}>
               <div data-pbh-copy-ignore onClick={() => navigate('work/' + study.id)} className="group cursor-pointer border border-white/10 rounded-[24px] overflow-hidden flex flex-col md:flex-row bg-[#0A0A10] hover:border-white/20 transition-colors">
                 <div className="md:w-1/3 p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-center">
-                  <div className="text-[17px] md:text-[22px] tracking-widest uppercase mb-4 font-primary" style={{ color: palette[study.category] || palette.primary }}>{study.category}</div>
-                  <h3 className="text-xl md:text-2xl font-light mb-4 text-white group-hover:text-white/80 transition-colors font-primary">{study.client}</h3>
+                  <div className="t-body tracking-widest uppercase mb-4 font-primary" style={{ color: palette[study.category] || palette.primary }}>{study.category}</div>
+                  <h3 className="t-display font-light mb-4 text-white group-hover:text-white/80 transition-colors">{study.client}</h3>
                   <p className="t-body text-white/50 line-clamp-3">{study.preview}</p>
-                  <div className="mt-8 flex items-center gap-2 text-[17px] md:text-[22px] text-white/40 group-hover:text-white transition-colors font-secondary">View Case Study <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" /></div>
+                  <div className="mt-8 flex items-center gap-2 t-body text-white/40 group-hover:text-white transition-colors font-secondary">View Case Study <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" /></div>
                 </div>
                 <div className="md:w-2/3 h-[250px] md:h-[350px] relative overflow-hidden bg-[#05050A]">
                   {(study.bannerVideo || study.fullStory?.heroVideo || study.bannerImage || study.fullStory?.heroImg || study.imageUrl) ? (
@@ -5595,9 +5595,9 @@ const LatestCredentialsPage = ({ navigate }) => {
           <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center mb-6 bg-white/5">
             <Mail className="w-5 h-5 text-white/70" />
           </div>
-          <h3 className="text-xl md:text-2xl font-light mb-4 font-primary text-white">Ready to start?</h3>
+          <h3 className="t-display font-light mb-4 text-white">Ready to start?</h3>
           <p className="t-body text-white/50 mb-8">You can reach out <a href="mailto:prerita@purplebluehouse.com" className="text-white hover:underline transition-all">prerita@purplebluehouse.com</a></p>
-          <button onClick={() => navigate('assessment')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors text-[17px] md:text-[22px] font-medium font-secondary">Build Your Brand Scope</button>
+          <button onClick={() => navigate('assessment')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors t-body font-medium font-secondary">Build Your Brand Scope</button>
         </FadeUp>
       </div>
     </div>
@@ -5617,7 +5617,7 @@ const Footer = ({ navigate }) => {
       <div className="relative z-10 w-full">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-8 mb-16 w-full">
           <div className="md:col-span-2 flex flex-col items-start pr-8">
-            <div className="font-primary flex items-center gap-3 text-xl font-medium tracking-wide mb-6 cursor-pointer" onClick={() => navigate('home')}>
+            <div className="font-primary flex items-center gap-3 t-body font-medium tracking-wide mb-6 cursor-pointer" onClick={() => navigate('home')}>
               <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className="h-8 w-auto object-contain shrink-0" />
               {SITE_SETTINGS?.title || "PurpleBlue House"}
             </div>
@@ -5632,8 +5632,8 @@ const Footer = ({ navigate }) => {
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
-            <h4 className="text-white/80 font-medium mb-6 text-[17px] md:text-[22px]">{SITE_SETTINGS?.navigation?.footerStudioLabel || 'Studio'}</h4>
-            <div className="flex flex-col space-y-4 text-white/40 text-[17px] md:text-[22px] font-light">
+            <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerStudioLabel || 'Studio'}</h4>
+            <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
               <button onClick={() => navigate('home')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navHome || 'Home'}</button>
               <button onClick={() => navigate('about')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navAbout || 'About Us'}</button>
               <button onClick={() => navigate('method')} className="hover:text-white transition-colors text-left">The PBH Method</button>
@@ -5643,8 +5643,8 @@ const Footer = ({ navigate }) => {
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
-            <h4 className="text-white/80 font-medium mb-6 text-[17px] md:text-[22px]">{SITE_SETTINGS?.navigation?.footerServicesLabel || 'Services'}</h4>
-            <div className="flex flex-col space-y-4 text-white/40 text-[17px] md:text-[22px] font-light">
+            <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerServicesLabel || 'Services'}</h4>
+            <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
               <button onClick={() => navigate('services')} className="hover:text-white transition-colors text-left">Overview</button>
               <button onClick={() => navigate('service-detail/bb')} className="hover:text-white transition-colors text-left">Brand Boulevard</button>
               <button onClick={() => navigate('service-detail/sas')} className="hover:text-white transition-colors text-left">SciArt Saga</button>
@@ -5652,14 +5652,14 @@ const Footer = ({ navigate }) => {
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
-            <h4 className="text-white/80 font-medium mb-6 text-[17px] md:text-[22px]">{SITE_SETTINGS?.navigation?.footerConnectLabel || 'Connect'}</h4>
-            <div className="flex flex-col space-y-4 text-white/40 text-[17px] md:text-[22px] font-light">
+            <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerConnectLabel || 'Connect'}</h4>
+            <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
               <button onClick={() => navigate('contact')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</button>
               <button onClick={() => navigate('assessment')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navCtaDesktop || 'Build Brand Scope'}</button>
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 text-[17px] md:text-[22px] sm:text-[17px] md:text-[22px] font-medium text-white/30 uppercase tracking-widest gap-4 font-secondary w-full">
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 t-body sm:t-body font-medium text-white/30 uppercase tracking-widest gap-4 font-secondary w-full">
           <p>{SITE_SETTINGS?.footerCopyright || `© ${new Date().getFullYear()} PurpleBlue House. All rights reserved.`}</p>
           <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</span></div>
         </div>

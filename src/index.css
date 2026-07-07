@@ -39,9 +39,6 @@
   .t-display {
     @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
   }
-  .t-subtitle {
-    @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
-  }
   .t-body {
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
   }
