@@ -234,19 +234,19 @@ const PremiumThreadHero = ({ media, eyebrow, title, subtitle, className = '' }) 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col items-center px-6 pt-28 text-center md:pt-32">
           {eyebrow && (
             <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-5 text-[11px] uppercase tracking-[0.5em] text-white/55" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
+              className="mb-5 t-label text-white/55">
               {eyebrow}
             </motion.span>
           )}
           {title && (
             <motion.h1 initial={{ opacity: 0, y: 16, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1.1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.5)] md:text-6xl" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
+              className="max-w-4xl t-display text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
               {title}
             </motion.h1>
           )}
           {subtitle && (
             <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-xl text-base text-white/55 md:text-lg" style={{ fontFamily: '"Karla", sans-serif' }}>
+              className="mt-5 max-w-xl t-body text-white/55">
               {subtitle}
             </motion.p>
           )}

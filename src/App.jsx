@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef, createContext, useContext, lazy, Suspense, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { jsPDF } from 'jspdf';
-import ExcelJS from 'exceljs';
 import { useSanity } from './lib/useSanity';
 import { useEditableUiCopy } from './lib/useEditableUiCopy';
 import { CASE_STUDIES_QUERY, GET_JOURNAL_ARTICLES, GET_PROBLEM_DATA, GET_QUIZ_QUESTIONS, GET_ROUTES_INFO, GET_DELIVERABLES, GET_SITE_SETTINGS, GET_TEAM_MEMBERS, GET_CORE_VALUES, GET_TIMELINE, GET_FRAMEWORK, GET_FAQS } from './lib/sanityQueries';
@@ -826,23 +824,6 @@ const BrandAura = () => {
       aria-hidden="true"
       style={{ isolation: 'isolate', contain: 'layout style' }}
     >
-      <style>{`
-        @keyframes auraFloat1 {
-          0%, 100% { transform: translate(-4%, -3%); }
-          50% { transform: translate(4%, 3%); }
-        }
-        @keyframes auraFloat2 {
-          0%, 100% { transform: translate(4%, 3%); }
-          50% { transform: translate(-4%, -3%); }
-        }
-        @keyframes auraFloat3 {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.12); }
-        }
-        .aura-blob-1 { animation: auraFloat1 26s infinite ease-in-out; }
-        .aura-blob-2 { animation: auraFloat2 32s infinite ease-in-out 3s; }
-        .aura-blob-3 { animation: auraFloat3 22s infinite ease-in-out 1.5s; }
-      `}</style>
       <div className="absolute inset-0 mix-blend-screen">
         <div
           className={`absolute -top-[18%] -left-[12%] w-[60vw] h-[60vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'} ${noAnimate ? '' : 'aura-blob-1'}`}
@@ -1078,7 +1059,7 @@ const InteractiveHowItWorks = () => {
                 <div className={`w-3 h-3 rounded-full transition-all duration-500 ${isActive ? 'scale-100' : 'bg-white/20 scale-50'}`} style={{ backgroundColor: isActive ? 'white' : '' }} />
               </div>
               <div className="w-full">
-                <h3 className={`t-subtitle mb-2 transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/40'}`}>{s.num}. {s.title}</h3>
+                <h3 className={`t-body font-medium font-primary mb-2 transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/40'}`}>{s.num}. {s.title}</h3>
                 <AnimatePresence>
                   {isActive && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="t-body text-white/50 overflow-hidden">{s.desc}</motion.p>}
                 </AnimatePresence>
@@ -1663,7 +1644,8 @@ const StrategicEngine = ({ navigate }) => {
       </div>
     `;
 
-    // Generate Comprehensive PDF Attachment
+    // Generate Comprehensive PDF Attachment (loaded on demand — not needed for initial page load)
+    const { jsPDF } = await import('jspdf');
     const doc = new jsPDF({ unit: 'pt', format: 'a4' });
     const pageW = doc.internal.pageSize.getWidth();
     const pageH = doc.internal.pageSize.getHeight();
@@ -1957,8 +1939,9 @@ const StrategicEngine = ({ navigate }) => {
     const pdfBase64Content = pdfDataUri.split(',')[1];
     const attachments = [{ filename: `PBH_ScopeOfWork_${safeCompanyName}.pdf`, content: pdfBase64Content }];
 
-    // Generate Comprehensive Excel Sheet Attachment
+    // Generate Comprehensive Excel Sheet Attachment (loaded on demand — not needed for initial page load)
     try {
+      const { default: ExcelJS } = await import('exceljs');
       const workbook = new ExcelJS.Workbook();
       workbook.creator = 'PurpleBlue House';
       const sheet = workbook.addWorksheet('Scope of Work', { views: [{ showGridLines: false }] });
@@ -3778,23 +3761,6 @@ const SelectedCollaboratorsSection = () => {
 
       {/* Bottom rule */}
       <div className="w-full h-px mt-20 md:mt-28" style={{ background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0.08) 70%, transparent)' }} />
-
-      <style>{`
-        @keyframes collab-marquee {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-collab-marquee {
-          animation: collab-marquee 18s linear infinite;
-        }
-        .logo-item img, .logo-item div {
-          filter: drop-shadow(0 0 0px transparent);
-          transition: filter 0.5s ease;
-        }
-        .logo-item:hover img, .logo-item:hover div {
-          filter: drop-shadow(0 0 18px rgba(255,255,255,0.15));
-        }
-      `}</style>
     </section>
   );
 };
@@ -4074,7 +4040,7 @@ const HomePage = ({ navigate }) => {
                 <div className="absolute inset-0 rounded-[24px] pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, white 0px, white 1px, transparent 1px, transparent 10px)', mixBlendMode: 'overlay' }} />
                 <div className="relative z-10 flex flex-col h-full">
                   <span className="t-label mb-6 px-3 py-1 rounded-full w-fit" style={{ color: articleColor, border: `2px solid ${articleColor}30`, backgroundColor: `${articleColor}10` }}>{article.tag}</span>
-                  <h4 className="t-subtitle text-white mb-12 group-hover:text-white/80 transition-colors">{article.title}</h4>
+                  <h4 className="t-body font-medium font-primary text-white mb-12 group-hover:text-white/80 transition-colors">{article.title}</h4>
                   <div className="mt-auto flex justify-between items-center t-label text-white/40 pt-6 w-full" style={{ borderTop: `2px solid rgba(104, 101, 250, 0.1)` }}>
                     <span>{article.time}</span>
                     <div className="w-9 h-9 rounded-full flex items-center justify-center group-hover:bg-white/10 transition-all" style={{ border: `2px solid rgba(255,255,255,0.15)` }}>
@@ -4105,21 +4071,25 @@ const HomePage = ({ navigate }) => {
         <FadeUp className="relative z-10 w-full flex flex-col items-center">
           <h2 className="t-label mb-6" style={{ color: '#ffcd00' }}>{SITE_SETTINGS?.homePage?.finalCtaEyebrow || "Start with clarity."}</h2>
           <h1 className="t-display mb-12">{SITE_SETTINGS?.homePage?.finalCtaTitle || "Build your brand scope"} <br /><AnimatedItalic className="text-white/60">{SITE_SETTINGS?.homePage?.finalCtaTitleItalic || "before the first call."}</AnimatedItalic></h1>
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-6 t-subtitle w-full sm:w-auto">{SITE_SETTINGS?.homePage?.finalCtaButton || "Begin Brand Discovery"}</PremiumButton>
+          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-6 t-body font-medium font-primary w-full sm:w-auto">{SITE_SETTINGS?.homePage?.finalCtaButton || "Begin Brand Discovery"}</PremiumButton>
         </FadeUp>
       </section>
     </motion.div>
   );
 };
 
-const BrandBoulevardMarquee = ({ images, client, bgHex }) => {
-  if (!images || images.length === 0) return null;
-
+const BrandBoulevardMarquee = React.memo(({ images, client, bgHex }) => {
   // Duplicate the array enough times to ensure it fills ultra-wide screens seamlessly
-  let displayImages = [...images];
-  while (displayImages.length < 12) {
-    displayImages = [...displayImages, ...images];
-  }
+  const displayImages = useMemo(() => {
+    if (!images || images.length === 0) return [];
+    let result = [...images];
+    while (result.length < 12) {
+      result = [...result, ...images];
+    }
+    return result;
+  }, [images]);
+
+  if (displayImages.length === 0) return null;
 
   // Animation variants for smooth pausing on hover
   const marqueeVariants = {
@@ -4171,7 +4141,7 @@ const BrandBoulevardMarquee = ({ images, client, bgHex }) => {
       </motion.div>
     </div>
   );
-};
+});
 
 const WorkDetailPage = ({ navigate, projectId }) => {
   const { CASE_STUDIES, FAQS } = useContext(GlobalContext);
@@ -4588,7 +4558,6 @@ const TeamPage = ({ navigate }) => {
   // Alternating column offsets for masonry stagger (Jolly's signature look)
   // Odd columns (1, 3) are pushed down to create the cascade
   const colOffsets5 = [0, 60, 0, 60, 0]; // px
-  const colOffsets4 = [0, 60, 0, 60];
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
@@ -4607,7 +4576,7 @@ const TeamPage = ({ navigate }) => {
         {/* ── TOP ROW: 5 columns with alternating vertical offsets ── */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-24 w-full items-start">
           {topRow.map((member, i) => (
-            <div key={member.id || i} style={{ marginTop: window.innerWidth >= 768 ? colOffsets5[i] : 0 }}>
+            <div key={member.id || i} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
               <JollyCard member={member} colIndex={i} globalIndex={i} />
             </div>
           ))}
@@ -4619,7 +4588,7 @@ const TeamPage = ({ navigate }) => {
         {/* ── BOTTOM ROW: 5 columns with alternating vertical offsets ── */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-32 w-full items-start">
           {bottomRow.map((member, i) => (
-            <div key={member.id || i} style={{ marginTop: window.innerWidth >= 768 ? colOffsets5[i] : 0 }}>
+            <div key={member.id || i} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
               <JollyCard member={member} colIndex={i} globalIndex={5 + i} />
             </div>
           ))}
@@ -5401,7 +5370,7 @@ const ContactPage = ({ navigate }) => {
         {/* Section 1: Hero */}
         <FadeUp>
           <h1 className="t-display font-light mb-6 tracking-tight">{finalSettings.forms?.contactFormTitle || 'Start with a conversation.'} <br /><AnimatedItalic className="text-white/50">{finalSettings.forms?.contactFormTitleItalic || 'Or start with clarity.'}</AnimatedItalic></h1>
-          <p className="t-body text-white/50 mb-20 t-body max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
+          <p className="t-body text-white/50 mb-20 max-w-2xl">{finalSettings.forms?.contactFormText || 'Have a project in mind? Choose how you want to begin your journey with PurpleBlue House.'}</p>
         </FadeUp>
 
         {/* Section 2: Contact Options */}
@@ -6112,40 +6081,6 @@ export default function App() {
   return (
     <GlobalContext.Provider value={globalData}>
       <div className="min-h-screen text-[#F4F4F5] w-full selection:text-white font-secondary" style={{ backgroundColor: palette.bgDeep, scrollBehavior: 'smooth', '--tw-selection-color': palette.primary + '4D' }}>
-        <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap');
-        
-        body { overflow-x: clip; }
-
-        .font-primary { font-family: ${palette.fonts.primary} !important; }
-        .font-secondary { font-family: ${palette.fonts.secondary} !important; }
-        
-        h1, h2, h3, h4, h5, h6 {
-            font-family: ${palette.fonts.primary};
-        }
-
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; } 
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; } 
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; } 
-        html { scroll-behavior: smooth; }
-        ::selection { background-color: var(--tw-selection-color); color: white; }
-        
-        /* Leaflet custom map tweaks */
-        .leaflet-container { background: #05050A !important; font-family: ${palette.fonts.secondary} !important; }
-        .leaflet-popup-content-wrapper { background: #0C185C !important; color: white !important; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px !important; }
-        .leaflet-popup-tip { background: #0C185C !important; }
-
-        html.mega-menu-open #site-blur-layer {
-          filter: blur(10px) brightness(0.55) saturate(0.85);
-          transform: scale(1.015);
-          pointer-events: none;
-          user-select: none;
-        }
-
-        html.mega-menu-open body {
-          overflow-x: hidden;
-        }
-      `}</style>
         <GlobalFilmGrain />
         <BrandAura />
         <CustomCursor />

@@ -71,7 +71,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
     >
       {/* Giant index numeral bleeding behind the panel */}
       <span
-        className={`absolute -top-12 md:-top-20 ${rightAlign ? 'right-0 md:-right-6' : 'left-0 md:-left-6'} t-subtitle  font-primary font-bold leading-none pointer-events-none select-none`}
+        className={`absolute -top-12 md:-top-20 ${rightAlign ? 'right-0 md:-right-6' : 'left-0 md:-left-6'} t-body font-medium font-primary  font-primary font-bold leading-none pointer-events-none select-none`}
         style={{ color: a.dim, zIndex: 0 }}
       >
         {index}
@@ -336,7 +336,7 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
       
       {hasIntro && (
         <div className="text-center mb-12 px-4">
-          {title && <h2 className="t-subtitle font-primary text-white mb-4">{title}</h2>}
+          {title && <h2 className="t-body font-medium font-primary text-white mb-4">{title}</h2>}
           {subtext && <p className="t-body uppercase tracking-[0.3em] text-white/50">{subtext}</p>}
           <div className="w-12 h-[1px] bg-white/30 mx-auto mt-5" />
         </div>
@@ -581,7 +581,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                     className={`col-span-1 ${stats.length === 1 ? 'lg:col-span-12' : 'lg:col-span-5'} flex flex-col justify-center border-t border-white/10 pt-12 ${index === 1 ? 'lg:mt-32' : ''}`}
                   >
                      <div className="flex items-baseline gap-6 mb-6">
-                        <span className={`t-subtitle  font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl`}>
+                        <span className={`t-body font-medium font-primary  font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl`}>
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         {stat.label && <h4 className="text-[16px] md:text-[17px] font-bold uppercase tracking-[0.4em] text-white/80">{stat.label}</h4>}

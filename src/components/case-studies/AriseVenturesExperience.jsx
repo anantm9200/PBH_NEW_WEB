@@ -527,7 +527,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
             <motion.h1 
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              className="font-primary t-subtitle leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
+              className="font-primary t-body font-medium leading-[0.9] text-transparent bg-clip-text tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
               style={{ 
                 backgroundImage: `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, ${activeTheme.secondary} 45%, ${activeTheme.primary} 50%, ${activeTheme.secondary} 55%, #FFFFFF 70%, #FFFFFF 100%)`,
                 backgroundSize: '300% auto',
@@ -683,7 +683,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
         <section className="relative w-full z-10">
           <div className="pb-20 px-6 md:px-12 max-w-[1400px] mx-auto relative">
             <ElegantFade className="mb-12 pb-6 flex items-center justify-between">
-              <h2 className="font-primary t-subtitle text-white tracking-tight">
+              <h2 className="font-primary t-body font-medium text-white tracking-tight">
                 {project?.deliverablesHeading || SITE_SETTINGS?.csEcosystemHighlights || "Ecosystem Highlights"}
               </h2>
             </ElegantFade>
@@ -708,7 +708,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
             </p>
             <motion.h2 
               onClick={() => navigate('work')} 
-              className="font-primary t-subtitle text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
+              className="font-primary t-body font-medium text-white cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
             >
               <ArrowLeft className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20" /> {SITE_SETTINGS?.csAllProjects || 'All Case Studies'}
             </motion.h2>

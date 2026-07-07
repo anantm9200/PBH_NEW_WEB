@@ -55,7 +55,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="t-subtitle font-primary tracking-tight leading-none mb-6 font-semibold"
+            className="t-body font-medium font-primary tracking-tight leading-none mb-6 font-semibold"
           >
             {project.client}
           </motion.h1>

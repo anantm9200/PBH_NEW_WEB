@@ -33,14 +33,11 @@
 
 @layer components {
   /* ═══════════════════════════════════════════════════════════════
-     TYPE SCALE — exactly four sizes (brand system)
-     Display (hero titles) · Subtitle (headings) · Body (copy) · Label (tags)
+     TYPE SCALE — exactly three sizes (brand system)
+     Display (hero titles) · Body (copy) · Label (tags)
      ═══════════════════════════════════════════════════════════════ */
   .t-display {
     @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
-  }
-  .t-subtitle {
-    @apply font-primary text-2xl md:text-3xl font-medium tracking-tight;
   }
   .t-body {
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
@@ -251,6 +248,74 @@
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL RUNTIME STYLES — moved out of inline <style> tags in App.jsx
+   so they're parsed once instead of re-injected on every render.
+   ═══════════════════════════════════════════════════════════════ */
+body { overflow-x: clip; }
+
+.font-primary { font-family: 'Space Grotesk', sans-serif !important; }
+.font-secondary { font-family: 'Karla', sans-serif !important; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+html { scroll-behavior: smooth; }
+::selection { background-color: var(--tw-selection-color); color: white; }
+
+/* Leaflet custom map tweaks */
+.leaflet-container { background: #05050A !important; font-family: 'Karla', sans-serif !important; }
+.leaflet-popup-content-wrapper { background: #0C185C !important; color: white !important; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px !important; }
+.leaflet-popup-tip { background: #0C185C !important; }
+
+html.mega-menu-open #site-blur-layer {
+  filter: blur(10px) brightness(0.55) saturate(0.85);
+  transform: scale(1.015);
+  pointer-events: none;
+  user-select: none;
+}
+
+html.mega-menu-open body {
+  overflow-x: hidden;
+}
+
+@keyframes auraFloat1 {
+  0%, 100% { transform: translate(-4%, -3%); }
+  50% { transform: translate(4%, 3%); }
+}
+@keyframes auraFloat2 {
+  0%, 100% { transform: translate(4%, 3%); }
+  50% { transform: translate(-4%, -3%); }
+}
+@keyframes auraFloat3 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.aura-blob-1 { animation: auraFloat1 26s infinite ease-in-out; }
+.aura-blob-2 { animation: auraFloat2 32s infinite ease-in-out 3s; }
+.aura-blob-3 { animation: auraFloat3 22s infinite ease-in-out 1.5s; }
+
+@keyframes collab-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-collab-marquee {
+  animation: collab-marquee 18s linear infinite;
+}
+.logo-item img, .logo-item div {
+  filter: drop-shadow(0 0 0px transparent);
+  transition: filter 0.5s ease;
+}
+.logo-item:hover img, .logo-item:hover div {
+  filter: drop-shadow(0 0 18px rgba(255,255,255,0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-blob-1, .aura-blob-2, .aura-blob-3, .animate-collab-marquee {
+    animation: none !important;
   }
 }
 
