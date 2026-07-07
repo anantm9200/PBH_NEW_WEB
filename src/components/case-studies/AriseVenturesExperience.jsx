@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
 import CaseStudyVideoHero, { hasVideoHeroSource, toComparableVideoUrl } from './CaseStudyVideoHero';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import MediaRibbon3D from './MediaRibbon3D';
+import { useInViewport } from '../../lib/useInViewport';
+import PreVideoMedia from './PreVideoMedia';
 
 const palettes = {
   default: {
@@ -311,7 +313,11 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const spring = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-  
+
+  // PERF: motionGraphic is an infinitely-animating decorative element —
+  // only keep it mounted while this tall, scroll-jacked section is near view.
+  const isInView = useInView(ref, { margin: '200px' });
+
   // Phase 1: Title appears and holds (0 → 0.25), then fades out (0.25 → 0.35)
   const titleOpacity = useTransform(spring, [0, 0.05, 0.25, 0.35], [0, 1, 1, 0]);
   const titleScale = useTransform(spring, [0, 0.05, 0.25, 0.35], [0.9, 1, 1, 1.15]);
@@ -328,12 +334,12 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
   const theme = React.useContext(ThemeContext);
 
   return (
-    <section ref={ref} className="h-[250vh] relative w-full">
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-        
+    <section ref={ref} className="h-[250dvh] relative w-full">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
+
         {/* Circular graphic — scales dramatically from small to huge */}
         <motion.div style={{ scale: graphicScale, opacity: graphicOpacity }} className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-          {motionGraphic}
+          {isInView && motionGraphic}
         </motion.div>
 
         {/* Ambient Edge Masking */}
@@ -386,6 +392,9 @@ const EcosystemCarousel = ({ media }) => {
   const firstSetRef = useRef(null);
   const [paused, setPaused] = useState(false);
 
+  // PERF: pause the rAF scroll loop when this carousel is off-screen.
+  const isVisible = useInViewport(containerRef);
+
   useEffect(() => {
     let raf;
     let last = performance.now();
@@ -394,7 +403,7 @@ const EcosystemCarousel = ({ media }) => {
       const dt = time - last;
       last = time;
       const el = containerRef.current;
-      if (el && !paused) {
+      if (el && !paused && isVisible.current) {
         el.scrollLeft += speed * (dt / 16);
         const w = firstSetRef.current?.offsetWidth || 0;
         if (w > 0 && el.scrollLeft >= w) el.scrollLeft -= w; // seamless wrap
@@ -403,7 +412,7 @@ const EcosystemCarousel = ({ media }) => {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [paused]);
+  }, [paused, isVisible]);
 
   if (!media || media.length === 0) return null;
 
@@ -489,7 +498,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
 
       {/* Navigation */}
       <div className="fixed top-0 left-0 w-full z-50 px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 flex items-center gap-3 pointer-events-none">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[16px] md:text-[17px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </div>
@@ -527,7 +536,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
             <motion.h1 
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              className="font-primary t-body font-medium leading-[0.9] text-transparent bg-clip-text tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
+              className="font-primary t-display font-medium leading-[0.9] text-transparent bg-clip-text tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
               style={{ 
                 backgroundImage: `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, ${activeTheme.secondary} 45%, ${activeTheme.primary} 50%, ${activeTheme.secondary} 55%, #FFFFFF 70%, #FFFFFF 100%)`,
                 backgroundSize: '300% auto',
@@ -586,41 +595,11 @@ const AriseVenturesExperience = ({ navigate, project }) => {
       )}
 
       {/* ── 5.4 OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
-      {(() => {
-        const media = project?.preVideoMedia;
-        const legacyImage = project?.preVideoImage;
-        const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-        if (!hasMedia) return null;
-
-        const altText = media?.alt || 'Pre-video hero media';
-        const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-
-        return (
-          <section className="relative w-full z-10 pb-16 pt-8">
-            <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
-              {isVideo ? (
-                <video
-                  src={media.videoUrl}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                  aria-label={altText}
-                />
-              ) : (
-                <CaseStudyMedia
-                  src={media?.imageUrl || legacyImage}
-                  alt={altText}
-                  className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                  sizes="100vw"
-                />
-              )}
-            </div>
-          </section>
-        );
-      })()}
+      <PreVideoMedia
+        project={project}
+        mediaClassName="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
+        sizes="100vw"
+      />
 
       {/* ── 5.5 OPTIONAL VIDEO SECTION ── */}
       {(() => {
@@ -703,7 +682,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
       <section className="pt-12 pb-20 px-6 md:px-12 text-center relative z-10">
         <div className="max-w-[1200px] mx-auto">
           <ElegantFade>
-            <p className="text-[12px] md:text-[13px] tracking-[0.4em] uppercase mb-6 font-medium font-primary" style={{ color: activeTheme.secondary }}>
+            <p className="text-[12px] md:text-[13px] tracking-[0.4em] uppercase mb-6 font-medium font-secondary" style={{ color: activeTheme.secondary }}>
               {SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}
             </p>
             <motion.h2 

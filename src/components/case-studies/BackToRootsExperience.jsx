@@ -7,6 +7,7 @@ import CaseStudyVideoHero from './CaseStudyVideoHero';
 import CaseStudySectorPill from './CaseStudySectorPill';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import { DEFAULT_STORY_CHAPTERS } from '../../lib/defaultStoryChapters';
+import PreVideoMedia from './PreVideoMedia';
 
 // ── Palette ───────────────────────────────────────────────────────────────
 const C = {
@@ -200,7 +201,7 @@ const Narrative = ({ project }) => {
                 initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-12%' }}
                 transition={{ duration: 1, delay: i * 0.08, ease: C.ease }}>
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="font-primary text-[17px] md:text-[19px]" style={{ color: C.terra }}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-primary text-[17px] md:text-[22px]" style={{ color: C.terra }}>{String(i + 1).padStart(2, '0')}</span>
                   <span className="h-px w-10" style={{ backgroundColor: `${C.terra}88` }} />
                   <h3 className="t-body font-primary tracking-tight" style={{ color: C.terra }}>{b.k}</h3>
                 </div>
@@ -225,7 +226,7 @@ const Narrative = ({ project }) => {
             
             <div className="relative z-10">
               <div className="flex items-center justify-center gap-3 mb-8">
-                <span className="font-primary text-[17px] md:text-[19px]" style={{ color: C.terra }}>{String(topBeats.length + 1).padStart(2, '0')}</span>
+                <span className="font-primary text-[17px] md:text-[22px]" style={{ color: C.terra }}>{String(topBeats.length + 1).padStart(2, '0')}</span>
                 <span className="h-px w-10" style={{ backgroundColor: `${C.terra}88` }} />
                 <h3 className="t-body font-primary tracking-tight" style={{ color: C.terra }}>{solution.k}</h3>
               </div>
@@ -240,7 +241,7 @@ const Narrative = ({ project }) => {
           <motion.blockquote className="mt-24 md:mt-32 text-center"
             initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-12%' }} transition={{ duration: 1.1, ease: C.ease }}>
             <span className="block font-primary mb-4 t-body" style={{ color: C.terra, lineHeight: 1 }}>“</span>
-            <p className="font-primary font-light leading-snug mx-auto max-w-3xl t-body" style={{ color: C.cream }}>
+            <p className="font-light leading-snug mx-auto max-w-3xl t-body" style={{ color: C.cream }}>
               {project.fullStory.execution}
             </p>
             <div className="w-16 h-px mx-auto mt-10" style={{ backgroundColor: C.terra }} />
@@ -431,7 +432,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
       {/* Global Top Navigation */}
       <motion.div className="fixed top-0 left-0 w-full z-[100] flex items-center gap-3 px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 pointer-events-none"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 3.2 }}>
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </motion.div>
@@ -440,40 +441,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
       <StoryChapterCarousel images={images} project={project} SITE_SETTINGS={SITE_SETTINGS} />
 
       {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
-      {(() => {
-        const media = project?.preVideoMedia;
-        const legacyImage = project?.preVideoImage;
-        const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-        if (!hasMedia) return null;
-
-        const altText = media?.alt || 'Pre-video hero media';
-        const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-
-        return (
-          <section className="relative w-full z-10 pb-16 pt-8">
-            <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
-              {isVideo ? (
-                <video
-                  src={media.videoUrl}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                  aria-label={altText}
-                />
-              ) : (
-                <CaseStudyMedia
-                  src={media?.imageUrl || legacyImage}
-                  alt={altText}
-                  className="w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                />
-              )}
-            </div>
-          </section>
-        );
-      })()}
+      <PreVideoMedia project={project} />
 
       {/* ── OPTIONAL VIDEO SECTION ── */}
       {(() => {

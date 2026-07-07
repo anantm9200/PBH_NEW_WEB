@@ -191,7 +191,7 @@ const CaseStudyMedia = ({
     className,
     loading: priority ? 'eager' : 'lazy',
     decoding: 'async',
-    fetchPriority: priority ? 'high' : undefined,
+    fetchpriority: priority ? 'high' : undefined,
     srcSet: buildResponsiveSrcSet(url, gif),
     sizes: gif ? undefined : sizes,
     ...props,

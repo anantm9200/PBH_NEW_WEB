@@ -5,6 +5,7 @@ import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
+import PreVideoMedia from './PreVideoMedia';
 
 const LegacyExperience = ({ project, navigate, palette }) => {
   const hexColor = palette[project.type] || palette.primary;
@@ -15,7 +16,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
     <div className="min-h-screen text-[#F4F4F5] w-full" style={{ backgroundColor: hexColor }}>
       {/* Global Top Navigation */}
       <div className="fixed top-0 left-0 w-full z-[100] px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 flex flex-wrap items-center gap-3 pointer-events-none">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[16px] md:text-[17px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </div>
@@ -79,18 +80,18 @@ const LegacyExperience = ({ project, navigate, palette }) => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           <div className="lg:col-span-4 flex flex-col gap-12">
             <div className="p-8 rounded-2xl bg-black/20 border border-white/10 shadow-inner">
-              <h3 className="t-body uppercase tracking-widest text-white/60 mb-4">The Challenge</h3>
-              <p className="t-body font-primary leading-snug">{project.challenge}</p>
+              <h3 className="t-body uppercase tracking-widest text-white/60 mb-4 font-primary">The Challenge</h3>
+              <p className="t-body leading-snug">{project.challenge}</p>
             </div>
             {project.route && (
               <div>
-                <h3 className="t-body uppercase tracking-widest text-white/60 mb-3">Strategy Route</h3>
+                <h3 className="t-body uppercase tracking-widest text-white/60 mb-3 font-primary">Strategy Route</h3>
                 <p className="t-body">{project.route}</p>
               </div>
             )}
             {project.roles && (
               <div>
-                <h3 className="t-body uppercase tracking-widest text-white/60 mb-3">Capabilities</h3>
+                <h3 className="t-body uppercase tracking-widest text-white/60 mb-3 font-primary">Capabilities</h3>
                 <ul className="flex flex-col gap-2">
                   {project.roles.map((r, i) => (
                     <li key={i} className="t-body border-l-2 pl-3 border-white/20">{r}</li>
@@ -142,40 +143,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
       </section>
 
       {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
-      {(() => {
-        const media = project?.preVideoMedia;
-        const legacyImage = project?.preVideoImage;
-        const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-        if (!hasMedia) return null;
-
-        const altText = media?.alt || 'Pre-video hero media';
-        const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-
-        return (
-          <section className="relative w-full z-10 pb-16 pt-8">
-            <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
-              {isVideo ? (
-                <video
-                  src={media.videoUrl}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                  aria-label={altText}
-                />
-              ) : (
-                <CaseStudyMedia
-                  src={media?.imageUrl || legacyImage}
-                  alt={altText}
-                  className="w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                />
-              )}
-            </div>
-          </section>
-        );
-      })()}
+      <PreVideoMedia project={project} />
 
       {/* ── CINEMATIC VIDEO HERO & ADDITIONAL VIDEOS ── */}
       {(() => {
@@ -228,7 +196,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <button 
             onClick={() => navigate('work')}
-            className="group flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 hover:bg-white hover:text-black transition-all duration-300 font-secondary uppercase tracking-widest text-[16px] md:text-[17px]"
+            className="group flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 hover:bg-white hover:text-black transition-all duration-300 font-secondary uppercase tracking-widest text-[17px] md:text-[22px]"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             All Case Studies

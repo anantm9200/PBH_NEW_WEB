@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import { memo, useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import {
   motion,
   useMotionValue,
@@ -30,7 +30,7 @@ const getMediaAspect = (m) => {
   return clamp(ar, 0.45, 3.0);
 };
 
-const Panel = ({ media, index, step, radius, height, rotation, isActive, onHoverChange, theme }) => {
+const Panel = memo(({ media, index, step, radius, height, rotation, isActive, onHoverChange, theme }) => {
   const aspect = getMediaAspect(media);
   const width = height * aspect;
   const baseAngle = index * step;
@@ -93,11 +93,11 @@ const Panel = ({ media, index, step, radius, height, rotation, isActive, onHover
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    onHoverChange?.(true);
+    onHoverChange?.(index, true);
   };
   const handleMouseLeave = () => {
     setIsHovered(false);
-    onHoverChange?.(false);
+    onHoverChange?.(index, false);
   };
 
   const useVideoTag = media?.isVideo;
@@ -170,7 +170,7 @@ const Panel = ({ media, index, step, radius, height, rotation, isActive, onHover
       </motion.div>
     </div>
   );
-};
+});
 
 const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = false }) => {
   const items = useMemo(
@@ -287,10 +287,13 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
     setActiveIndex((prev) => (prev === idx ? prev : idx));
   });
 
-  const handlePanelHoverChange = (entering, index) => {
+  // PERF: stable reference (empty deps — only touches refs + setters) so
+  // Panel's onHoverChange prop doesn't change every render, letting
+  // React.memo(Panel) actually skip re-rendering unaffected panels.
+  const handlePanelHoverChange = useCallback((index, entering) => {
     hoverCount.current = Math.max(0, hoverCount.current + (entering ? 1 : -1));
     setHoverPaused(hoverCount.current > 0);
-    
+
     if (entering) {
       clearTimeout(hoverTimeout.current);
       setExpandedMediaIndex(index);
@@ -299,7 +302,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
         setExpandedMediaIndex(null);
       }, 150); // Small delay prevents flicker when moving to overlay
     }
-  };
+  }, []);
 
   const handlePointerDown = (e) => {
     isDragging.current = true;
@@ -403,7 +406,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 rotation={rotation}
                 isActive={i === activeIndex}
                 theme={theme}
-                onHoverChange={(entering) => handlePanelHoverChange(entering, i)}
+                onHoverChange={handlePanelHoverChange}
               />
             ))}
           </motion.div>

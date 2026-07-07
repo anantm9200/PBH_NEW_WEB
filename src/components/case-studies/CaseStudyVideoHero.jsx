@@ -4,6 +4,15 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
 import { getEmbedThumbnailUrl, getSafeEmbedUrl } from '../../lib/videoUtils';
+import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
+
+// PERF: the small circular preview video keeps looping even after the user
+// scrolls far past it — only play it while it's near/in the viewport.
+const HeroThumbVideo = (props) => {
+  const ref = useRef(null);
+  useAutoPlayInView(ref);
+  return <video ref={ref} {...props} />;
+};
 
 /**
  * CaseStudyVideoHero — reusable, CMS-driven cinematic video hero.
@@ -331,7 +340,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
     }
     
     return (
-      <div className="absolute inset-0 grid place-items-center bg-black text-white/40 text-[17px] md:text-[19px] tracking-widest uppercase">
+      <div className="absolute inset-0 grid place-items-center bg-black text-white/40 text-[17px] md:text-[22px] tracking-widest uppercase">
         No video source
       </div>
     );
@@ -392,10 +401,9 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
                       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                     >
                       {activeUploadSrc ? (
-                        <video
+                        <HeroThumbVideo
                           src={activeUploadSrc}
                           poster={vThumb || vEmbedThumb || undefined}
-                          autoPlay
                           loop
                           muted
                           playsInline
@@ -457,7 +465,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
           </svg>
         </div>
         
-        <h2 className="text-[17px] md:text-[19px] text-white font-primary font-medium tracking-tight mb-2">
+        <h2 className="text-[17px] md:text-[22px] text-white font-primary font-medium tracking-tight mb-2">
           {heroVideos[0]?.videoTitle || 'Watch Video'}
         </h2>
         <p className="t-body text-white/60 max-w-[300px]">

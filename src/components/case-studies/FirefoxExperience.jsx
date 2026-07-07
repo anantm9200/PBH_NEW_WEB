@@ -6,25 +6,24 @@ import CaseStudyMedia, { normalizeMediaItems, getMediaUrl } from './CaseStudyMed
 import MediaRibbon3D from './MediaRibbon3D';
 import CaseStudySectorPill from './CaseStudySectorPill';
 
-// Import all Firefox Flow Images
-import observationMap from '../../assets/firefox/observation_map.png';
-import insightMapping from '../../assets/firefox/insight_mapping.png';
-import themeMapping from '../../assets/firefox/theme_mapping.png';
-import starGazerSketch from '../../assets/firefox/star_gazer_sketch.png';
-import sketches1 from '../../assets/firefox/sketches_1.png';
-import sketches2 from '../../assets/firefox/sketches_2.png';
-import sketches3 from '../../assets/firefox/sketches_3.png';
-import sketches4 from '../../assets/firefox/sketches_4.png';
-import dreamerBikesLeft from '../../assets/firefox/dreamer_bikes_left.png';
-import dreamerBikesRight from '../../assets/firefox/dreamer_bikes_right.png';
-import stargazerBikesLeft from '../../assets/firefox/stargazer_bikes_left.png';
-import stargazerBikesRight from '../../assets/firefox/stargazer_bikes_right.png';
-import stellarBikesLeft from '../../assets/firefox/stellar_bikes_left.png';
-import stellarBikesRight from '../../assets/firefox/stellar_bikes_right.png';
-import ecosystem1 from '../../assets/firefox/ecosystem_1_v2.png';
-import ecosystem2 from '../../assets/firefox/ecosystem_2_v2.png';
-import ecosystem3 from '../../assets/firefox/ecosystem_3_v2.png';
-import lifestyleGrid from '../../assets/firefox/lifestyle_grid.png';
+// Import all Firefox Flow Images (WebP — re-encoded from source PNGs for ~90% smaller payload)
+import observationMap from '../../assets/firefox/observation_map.webp';
+import insightMapping from '../../assets/firefox/insight_mapping.webp';
+import themeMapping from '../../assets/firefox/theme_mapping.webp';
+import starGazerSketch from '../../assets/firefox/star_gazer_sketch.webp';
+import sketches1 from '../../assets/firefox/sketches_1.webp';
+import sketches2 from '../../assets/firefox/sketches_2.webp';
+import sketches3 from '../../assets/firefox/sketches_3.webp';
+import sketches4 from '../../assets/firefox/sketches_4.webp';
+import dreamerBikesLeft from '../../assets/firefox/dreamer_bikes_left.webp';
+import dreamerBikesRight from '../../assets/firefox/dreamer_bikes_right.webp';
+import stargazerBikesLeft from '../../assets/firefox/stargazer_bikes_left.webp';
+import stargazerBikesRight from '../../assets/firefox/stargazer_bikes_right.webp';
+import stellarBikesLeft from '../../assets/firefox/stellar_bikes_left.webp';
+import stellarBikesRight from '../../assets/firefox/stellar_bikes_right.webp';
+import ecosystem1 from '../../assets/firefox/ecosystem_1_v2.webp';
+import ecosystem2 from '../../assets/firefox/ecosystem_2_v2.webp';
+import ecosystem3 from '../../assets/firefox/ecosystem_3_v2.webp';
 
 /* ── Arise Visual DNA (palette, utilities) ─────────────────────────── */
 const palette = {
@@ -116,7 +115,7 @@ const ParallaxImage = ({ src, alt, item, delay = 0, yOffset = 20, className = ''
 const SectionTitle = ({ children, label, className = '' }) => (
   <ElegantFade className={className}>
     {label && (
-      <div className="inline-flex items-center gap-3 mb-6 px-4 py-1.5 rounded-full bg-[#f5c240]/10 text-[#f5c240] text-[15px] md:text-[17px] font-bold tracking-widest uppercase backdrop-blur-md font-primary">
+      <div className="inline-flex items-center gap-3 mb-6 px-4 py-1.5 rounded-full bg-[#f5c240]/10 text-[#f5c240] text-[17px] md:text-[22px] font-bold tracking-widest uppercase backdrop-blur-md font-primary">
         <span className="w-2 h-2 rounded-full bg-[#f5c240] animate-pulse shadow-[0_0_10px_#f5c240]" />
         {label}
       </div>
@@ -291,7 +290,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
         
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
           <motion.div style={{ opacity: contentOpacity, y: contentY }} className="w-full max-w-4xl px-6 md:px-12 text-center flex flex-col items-center pointer-events-auto">
-            <h3 className="text-[17px] md:text-[19px] tracking-widest uppercase text-[#f5c240] mb-6 md:mb-8 font-bold font-primary">
+            <h3 className="text-[17px] md:text-[22px] tracking-widest uppercase text-[#f5c240] mb-6 md:mb-8 font-bold font-primary">
                {title}
             </h3>
             <div className="space-y-6">
@@ -357,7 +356,7 @@ const FirefoxExperience = ({ navigate, project }) => {
 
       {/* Navigation */}
       <div className="fixed top-0 left-0 w-full z-50 px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 flex items-center gap-3 pointer-events-none">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </div>
@@ -384,7 +383,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         <div className="relative z-20 flex flex-col items-center text-center px-4 mt-12 md:mt-16">
           <ElegantFade delay={0.4} className="mb-6 flex flex-wrap justify-center gap-4">
             {(project?.tags || ['Product Graphics', 'Illustration', 'Visual Strategy']).map((tag, i) => (
-              <span key={i} className="px-6 py-2 rounded-full border border-white/10 text-[17px] md:text-[19px] tracking-widest uppercase font-bold text-white/80 bg-white/5 backdrop-blur-md shadow-lg font-primary">
+              <span key={i} className="px-6 py-2 rounded-full border border-white/10 text-[17px] md:text-[22px] tracking-widest uppercase font-bold text-white/80 bg-white/5 backdrop-blur-md shadow-lg font-primary">
                 {tag}
               </span>
             ))}
@@ -440,11 +439,13 @@ const FirefoxExperience = ({ navigate, project }) => {
         <ElegantFade delay={0.2} className="w-full flex justify-center">
           <div className="relative w-full max-w-[1200px] bg-white/5 rounded-xl border border-white/10 shadow-2xl p-4 md:p-6">
             <div className="w-full relative overflow-hidden rounded-lg">
-              <img 
-                src={imgStrategy} 
-                alt="Observation Map Diagram" 
-                className="w-full h-auto" 
+              <img
+                src={imgStrategy}
+                alt="Observation Map Diagram"
+                className="w-full h-auto"
                 draggable="false"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -486,11 +487,13 @@ const FirefoxExperience = ({ navigate, project }) => {
         {/* Standalone Star Gazer Image */}
         <ElegantFade delay={0.2} className="w-full flex justify-center mb-16 md:mb-24">
           <div className="w-full max-w-[1000px] rounded-xl shadow-2xl overflow-hidden border border-white/5">
-            <img 
-              src={imgStargazer} 
-              alt="Star Gazer Sketch" 
-              className="w-full h-auto object-contain drop-shadow-md" 
-              draggable="false" 
+            <img
+              src={imgStargazer}
+              alt="Star Gazer Sketch"
+              className="w-full h-auto object-contain drop-shadow-md"
+              draggable="false"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </ElegantFade>
@@ -593,7 +596,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Ecosystem */}
           <div className="relative w-full flex flex-col items-center">
             <ElegantFade className="w-full mb-10 md:mb-14 text-center">
-              <div className="text-white font-primary t-body font-medium font-bold leading-relaxed max-w-4xl mx-auto mb-6">
+              <div className="text-white t-body font-medium font-bold leading-relaxed max-w-4xl mx-auto mb-6">
                 <p>From bicycles to accessories, packaging, and future products, every element belonged to the same universe.</p>
               </div>
             </ElegantFade>
@@ -644,7 +647,7 @@ const FirefoxExperience = ({ navigate, project }) => {
       <section className="pt-12 pb-20 px-6 md:px-12 text-center relative z-10">
         <div className="max-w-[1200px] mx-auto">
           <ElegantFade>
-            <p className="text-[17px] md:text-[19px] tracking-widest uppercase text-[#f5c240] mb-6 font-medium font-primary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
+            <p className="text-[17px] md:text-[22px] tracking-widest uppercase text-[#f5c240] mb-6 font-medium font-secondary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
             <motion.h2
               onClick={() => navigate('work')}
               className="font-primary t-display text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"

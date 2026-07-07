@@ -5,7 +5,7 @@ import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
-import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
+import PreVideoMedia from './PreVideoMedia';
 
 // --- PLANETARY SWARM COMPONENT (World Map Background, Full Screen, Tap to cycle) ---
 const asOptionalText = (value) => {
@@ -72,7 +72,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
     >
       {/* Giant index numeral bleeding behind the panel */}
       <span
-        className={`absolute -top-12 md:-top-20 ${rightAlign ? 'right-0 md:-right-6' : 'left-0 md:-left-6'} t-body font-medium font-primary  font-primary font-bold leading-none pointer-events-none select-none`}
+        className={`absolute -top-12 md:-top-20 ${rightAlign ? 'right-0 md:-right-6' : 'left-0 md:-left-6'} t-body font-medium font-primary font-bold leading-none pointer-events-none select-none`}
         style={{ color: a.dim, zIndex: 0 }}
       >
         {index}
@@ -105,9 +105,9 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
           transition={{ duration: 0.8, delay: 0.25 }}
           className={`relative flex items-center gap-4 mb-10 md:mb-12 ${rightAlign ? 'flex-row-reverse text-right' : ''}`}
         >
-          <span className="text-[16px] md:text-[17px] font-primary font-bold tabular-nums" style={{ color: a.label, opacity: 0.55 }}>{index}</span>
+          <span className="text-[17px] md:text-[22px] font-primary font-bold tabular-nums" style={{ color: a.label, opacity: 0.55 }}>{index}</span>
           <span className="h-[2px] w-10 rounded-full" style={{ background: `linear-gradient(90deg, ${a.line}, transparent)` }} />
-          <span className="text-[16px] md:text-[17px] uppercase tracking-[0.5em] font-primary" style={{ color: a.label }}>{label}</span>
+          <span className="text-[17px] md:text-[22px] uppercase tracking-[0.5em] font-primary" style={{ color: a.label }}>{label}</span>
         </motion.div>
 
         {/* Two-column balanced body */}
@@ -123,7 +123,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className={`whitespace-pre-line text-[16px] md:text-[17px] font-secondary leading-[1.85] text-white/95 tracking-wide md:pr-2 ${right ? '' : 'md:col-span-2 md:max-w-3xl'}`}
+            className={`whitespace-pre-line text-[17px] md:text-[22px] font-secondary leading-[1.85] text-white/95 tracking-wide md:pr-2 ${right ? '' : 'md:col-span-2 md:max-w-3xl'}`}
           >
             {left}
           </motion.p>
@@ -232,6 +232,7 @@ const StickyScrollytellingGrid = ({ content }) => {
   });
 
   const activeData = sections[activeIndex];
+  const isSolutionSection = activeData?.id === 'solution';
   const [isOrbHovered, setIsOrbHovered] = useState(false);
 
   return (
@@ -311,7 +312,7 @@ const StickyScrollytellingGrid = ({ content }) => {
           </div>
 
           {/* ASYMMETRICAL EDITORIAL CONTENT BLOCK (Spatial Orbital) */}
-          <div className="w-full h-full flex items-center lg:justify-end relative z-20 pointer-events-none lg:-mr-4 xl:-mr-8">
+          <div className={`h-full flex items-center relative z-20 pointer-events-none ${isSolutionSection ? 'w-screen left-1/2 -translate-x-1/2 justify-end px-4 md:px-8 lg:px-12' : 'w-full lg:justify-end lg:-mr-4 xl:-mr-8'}`}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeData.id}
@@ -319,11 +320,11 @@ const StickyScrollytellingGrid = ({ content }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -40 }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[780px] pointer-events-auto relative lg:translate-x-0"
+                className={`w-full pointer-events-auto relative ${isSolutionSection ? 'max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)] lg:max-w-[1080px] xl:max-w-[1180px] 2xl:max-w-[1260px]' : 'max-w-[780px] lg:translate-x-0'}`}
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
               >
-                <div className="relative z-10 px-4 sm:px-8 py-8 sm:py-12 w-full rounded-[2rem] bg-[#050a15]/40 backdrop-blur-md shadow-2xl border border-white/5">
+                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] bg-[#050a15]/40 backdrop-blur-md shadow-2xl border border-white/5 ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
                   <SpatialOrbitalText activeData={activeData} isHovered={isOrbHovered} />
                 </div>
               </motion.div>
@@ -453,47 +454,6 @@ const FlowConnection = ({ d }) => {
   );
 };
 
-// --- OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ---
-const PreVideoMedia = ({ project }) => {
-  const videoRef = useRef(null);
-  const media = project?.preVideoMedia;
-  const legacyImage = project?.preVideoImage;
-  const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-  const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-
-  // PERF: only play this large autoplay video while it's near/in view.
-  useAutoPlayInView(videoRef);
-
-  if (!hasMedia) return null;
-
-  const altText = media?.alt || 'Pre-video hero media';
-
-  return (
-    <section className="relative w-full z-10 pb-16 pt-8">
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
-        {isVideo ? (
-          <video
-            ref={videoRef}
-            src={media.videoUrl}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-            aria-label={altText}
-          />
-        ) : (
-          <CaseStudyMedia
-            src={media?.imageUrl || legacyImage}
-            alt={altText}
-            className="w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-          />
-        )}
-      </div>
-    </section>
-  );
-};
-
 // --- BENTO DASHBOARD LAYOUT ---
 const SnowLeopardExperience = ({ navigate, project }) => {
   const images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
@@ -524,7 +484,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className="min-h-screen w-full relative overflow-clip bg-[#001e2e] text-[#F4F4F5] font-primary selection:bg-teal-500/30">
+    <div className="min-h-screen w-full relative overflow-clip bg-[#001e2e] text-[#F4F4F5] font-secondary selection:bg-teal-500/30">
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -556,7 +516,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
 
       {/* --- NAVIGATION --- */}
       <div className="fixed top-28 left-8 z-50 flex items-center gap-3">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[16px] md:text-[17px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </div>
@@ -630,10 +590,10 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                     className={`col-span-1 ${stats.length === 1 ? 'lg:col-span-12' : 'lg:col-span-5'} flex flex-col justify-center border-t border-white/10 pt-12 ${index === 1 ? 'lg:mt-32' : ''}`}
                   >
                      <div className="flex items-baseline gap-6 mb-6">
-                        <span className={`t-body font-medium font-primary  font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl`}>
+                        <span className={`t-body font-medium font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl`}>
                           {String(index + 1).padStart(2, '0')}
                         </span>
-                        {stat.label && <h4 className="text-[16px] md:text-[17px] font-bold uppercase tracking-[0.4em] text-white/80">{stat.label}</h4>}
+                        {stat.label && <h4 className="text-[17px] md:text-[22px] font-bold uppercase tracking-[0.4em] text-white/80 font-primary">{stat.label}</h4>}
                      </div>
                      {stat.value && <p className="t-body text-white/60">{stat.value}</p>}
                   </motion.div>
@@ -790,7 +750,7 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className={`t-body  font-primary tracking-tight ${activeData.textColor}`}
+          className={`t-body font-primary tracking-tight ${activeData.textColor}`}
         >
           {activeData.subtitle}
         </motion.h3>

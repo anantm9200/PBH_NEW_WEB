@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
 import CaseStudyVideoHero, { hasVideoHeroSource, toComparableVideoUrl } from './CaseStudyVideoHero';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
+import PreVideoMedia from './PreVideoMedia';
 
 const palette = {
   bgDeep: '#001525',
@@ -242,22 +243,26 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const spring = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-  
+
+  // PERF: motionGraphic is an infinitely-animating decorative element —
+  // only keep it mounted while this tall, scroll-jacked section is near view.
+  const isInView = useInView(ref, { margin: '200px' });
+
   const titleOpacity = useTransform(spring, [0, 0.15], [1, 0]);
   const titleScale = useTransform(spring, [0, 0.15], [1, 1.2]);
   const titleY = useTransform(spring, [0, 0.15], [0, -30]);
-  
+
   // Fade content in from 0.05 to 0.25, hold until 0.9, then fade out quickly by 1.0
   const contentOpacity = useTransform(spring, [0.05, 0.25, 0.9, 1], [0, 1, 1, 0]);
   const contentY = useTransform(spring, [0.05, 0.25, 0.9, 1], [30, 0, 0, -30]);
   const graphicScale = useTransform(spring, [0, 1], [1, 1.5]);
 
   return (
-    <section ref={ref} className="h-[200vh] relative w-full">
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-        
+    <section ref={ref} className="h-[200dvh] relative w-full">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
+
         <motion.div style={{ scale: graphicScale }} className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-          {motionGraphic}
+          {isInView && motionGraphic}
         </motion.div>
 
         {/* Ambient Edge Masking (Prevents graphics from hard-cutting at the top/bottom of the screen) */}
@@ -324,7 +329,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
 
       {/* Navigation */}
       <div className="fixed top-0 left-0 w-full z-50 px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 flex items-center gap-3 pointer-events-none">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </div>
@@ -358,7 +363,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
         <div className="relative z-20 flex flex-col items-center text-center px-4 mt-12 md:mt-16">
           <ElegantFade delay={0.4} className="mb-6 flex flex-wrap justify-center gap-4">
             {(project?.tags?.length > 0 ? project.tags : (project?.roles?.length > 0 ? project.roles : (project?.sector ? [project.sector] : ['Branding', 'Visual Identity', 'Collateral']))).map((tag, i) => (
-              <span key={i} className="px-6 py-2 rounded-full border border-white/10 text-[17px] md:text-[19px] tracking-widest uppercase font-bold text-white/80 bg-white/5 backdrop-blur-md shadow-lg font-primary">
+              <span key={i} className="px-6 py-2 rounded-full border border-white/10 text-[17px] md:text-[22px] tracking-widest uppercase font-bold text-white/80 bg-white/5 backdrop-blur-md shadow-lg font-primary">
                 {tag}
               </span>
             ))}
@@ -381,40 +386,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
       </section>
 
       {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
-      {(() => {
-        const media = project?.preVideoMedia;
-        const legacyImage = project?.preVideoImage;
-        const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-        if (!hasMedia) return null;
-
-        const altText = media?.alt || 'Pre-video hero media';
-        const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-
-        return (
-          <section className="relative w-full z-10 pb-16 pt-8">
-            <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
-              {isVideo ? (
-                <video
-                  src={media.videoUrl}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                  aria-label={altText}
-                />
-              ) : (
-                <CaseStudyMedia
-                  src={media?.imageUrl || legacyImage}
-                  alt={altText}
-                  className="w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                />
-              )}
-            </div>
-          </section>
-        );
-      })()}
+      <PreVideoMedia project={project} />
 
       {/* ── 1.5 CASE STUDY VIDEO HERO (CMS-driven, reusable) ── */}
       <CaseStudyVideoHero videoHero={videoHeroData} fallbackName={project?.client || 'Arise Ventures'} />
@@ -573,7 +545,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
       <section className="pt-12 pb-20 px-6 md:px-12 text-center relative z-10">
         <div className="max-w-[1200px] mx-auto">
           <ElegantFade>
-            <p className="text-[17px] md:text-[19px] tracking-widest uppercase text-[#7adcf0] mb-6 font-medium font-primary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
+            <p className="text-[17px] md:text-[22px] tracking-widest uppercase text-[#7adcf0] mb-6 font-medium font-secondary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
             <motion.h2 
               onClick={() => navigate('work')} 
               className="font-primary t-display text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"

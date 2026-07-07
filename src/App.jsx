@@ -485,15 +485,15 @@ const QUIZ_QUESTIONS = [
 // Default blueprint deliverables auto-selected per route
 const ROUTE_BLUEPRINTS = {
   'BB':  ['D001','D002','D003','D004','D005','D006','D007','D008','D009','D010','D011','D012','D013','D014','D015','D016','D017','D018','D019','D020','D021','D022','D023','D024','D025','D026','D027'],
-  'SAS': ['D037','D038','D039','D040','D041','D042','D043','D044','D045','D046','D047','D048','D049','D050','D051','D054','D055','D056','D057','D058','D059','D060','D061','D062','D063','D064','D065'],
-  'STC': ['D066','D067','D068','D069','D070','D071','D072','D073','D074','D075','D077','D078','D079','D080','D081','D082','D083','D084','D087','D088','D089','D090','D091','D092','D094'],
+  'SAS': ['D037','D038','D039','D040','D041','D042','D043','D044','D045','D046','D047','D048','D049','D050','D051','D054','D055','D056','D057','D058','D062','D064','D065'],
+  'STC': ['D066','D067','D068','D069','D070','D072','D073','D074','D075','D077','D078','D079','D080','D081','D082','D083','D084','D087','D088','D089','D090','D091','D092','D094'],
 };
 
 // 3-month: foundational deliverables only (one route, max 8 items)
 const ROUTE_BLUEPRINTS_3M = {
   'BB':  ['D001','D002','D003','D004','D005','D006','D007','D008'],
   'SAS': ['D037','D038','D039','D040','D041','D042','D043','D058'],
-  'STC': ['D066','D067','D068','D069','D070','D071','D087','D088'],
+  'STC': ['D066','D067','D068','D069','D070','D087','D088','D072'],
 };
 
 const TEAM_MEMBERS_MASTER = [
@@ -534,9 +534,9 @@ const FAQS_MASTER = [
 ];
 
 const ROUTES_INFO = {
-  'BB': { id: 'BB', title: 'Brand Boulevard', desc: 'Identity, positioning, messaging, and comprehensive brand systems.', expandedDesc: `You know that moment when your website says one thing, your pitch says another, and your product feels like a third story altogether.\n\nAnd somewhere in between, you're still trying to explain what you really do.\n\nThat feeling doesn't go away by designing one more thing.\n\nBrand Boulevard is where we sit with that discomfort.\n\nWe ask what hasn't been asked.\nWe align what your brand actually stands for.\nAnd then we build systems that carry that clarity everywhere.\n\nFrom Brand Workshops & Audits to Identity Systems to Design Systems to Collaterals that don't feel like an afterthought.\n\nFor Firefox Bicycles, this didn't stay on paper. It became a toddler product universe, where the brand started shaping the product itself.\n\nBecause when things align, you don't have to keep explaining. People just get it.`, icon: <Fingerprint className="w-6 h-6" />, type: 'primary', bestFor: 'Companies seeking a complete structural overhaul, from foundational positioning to a scalable visual identity system.', lineItems: [{ id: 'BB1', name: 'Brand workshop and Audit', desc: 'In-depth collaborative sessions to uncover core business gaps.' }, { id: 'BB2', name: 'Brand identity system', desc: 'Comprehensive visual and verbal identity creation.' }, { id: 'BB3', name: 'Design system', desc: 'Scalable component libraries for consistent execution.' }, { id: 'BB4', name: 'Giveaways, and collaterals', desc: 'Physical touchpoints that reinforce brand presence.' }] },
+  'BB': { id: 'BB', title: 'Brand Boulevard', desc: 'Identity, positioning, messaging, and comprehensive brand systems.', expandedDesc: `You know that moment when your website says one thing, your pitch says another, and your product feels like a third story altogether.\n\nAnd somewhere in between, you're still trying to explain what you really do.\n\nThat feeling doesn't go away by designing one more thing.\n\nBrand Boulevard is where we sit with that discomfort.\n\nWe ask what hasn't been asked.\nWe align what your brand actually stands for.\nAnd then we build systems that carry that clarity everywhere.\n\nFrom Brand Workshops & Audits to Identity Systems to Design Systems to Collaterals that don't feel like an afterthought.\n\nFor Firefox Bicycles, this didn't stay on paper. It became a toddler product universe, where the brand started shaping the product itself.\n\nBecause when things align, you don't have to keep explaining. People just get it.`, icon: <Fingerprint className="w-6 h-6" />, type: 'primary', bestFor: 'Companies seeking a complete structural overhaul, from foundational positioning to a scalable visual identity system.', lineItems: [{ id: 'BB1', name: 'Brand workshop and Audit', desc: 'In-depth collaborative sessions to uncover core business gaps.' }, { id: 'BB2', name: 'Brand identity system', desc: 'Comprehensive visual and verbal identity creation.' }, { id: 'BB3', name: 'Design system', desc: 'Scalable component libraries for consistent execution.' }, { id: 'BB4', name: 'Giveaways, and collaterals', desc: 'Physical touchpoints that reinforce brand presence.' }, { id: 'BB5', name: 'Environmental branding', desc: 'Physical space branding, signage, and wayfinding for offices and events.' }] },
   'SAS': { id: 'SAS', title: 'Sci- Art Saga', desc: 'Storytelling, innovation communication, and experience-led narratives.', expandedDesc: `You know that kind of work people find fascinating but can't fully hold on to?\n\nThey understand it in the meeting. They nod. They ask the right questions.\n\nBut a few days later, the idea hasn't travelled.\n\nNot because the work isn't strong. Because it hasn't found its breakthrough expression yet.\n\nThat's where SciArt Saga comes in.\n\nWe bring logic and imagination together. Structure and story. Complex thinking and human feeling.\n\nWe take your work apart carefully through Innovation & Science Frameworks, then rebuild it into something people can understand, remember, and respond to.\n\nWe shape experiences and IP, build product stories that stay, and define Go-To-Market communication that carries the idea forward.\n\nFor Snow Leopard Trust, this meant making conservation feel closer, not distant.\n\nFor IIT Delhi's Centre of Excellence in Regulatory Affairs, it means translating electricity regulation into something people can navigate, not just read.\n\nBecause when something is truly understood, it doesn't need to be simplified.\n\nIt needs the right expression.`, icon: <Lightbulb className="w-6 h-6" />, type: 'blue', bestFor: 'Deep-tech or highly complex innovations needing to translate technical features into compelling, human-centric stories.', lineItems: [{ id: 'SS1', name: 'Innovation frameworks', desc: 'Structuring complex ideas into digestible core concepts.' }, { id: 'SS2', name: 'Experience and IP strategy', desc: 'Mapping user journeys and protecting core narratives.' }, { id: 'SS3', name: 'Product storytelling', desc: 'Translating technical features into compelling human stories.' }, { id: 'SS4', name: 'GTM communication', desc: 'Strategic messaging for successful market entry.' }] },
-  'STC': { id: 'STC', title: 'Storytelling corner', desc: 'Campaign ideas, creative direction, and execution-ready content.', expandedDesc: `You're showing up everywhere. But it doesn't feel like the same brand.\n\nYour social feels one way. Your website, another. Your events feel like they belong to a different world.\n\nAnd you can sense it. Even if you can't fully explain it.\n\nThat gap? That's where trust quietly drops.\n\nStorytelling Corner is where we bring it all together.\n\nWe define how your brand should feel - through Creative Direction\n- shape how it speaks through Social & Influencer Strategy\n- structure how it's experienced through Website Frameworks\n- and carry it into the real world through Event Branding\n\nFor Observer Research Foundation's Raisina Dialogue 2026, this meant creating a single, cohesive experience across a global stage.\n\nFor National Stock Exchange of India, our work focuses on building design and information systems across collaterals, so everything feels like it comes from one place.\n\nBecause people don't remember isolated moments. They remember how consistently you showed up.`, icon: <Rocket className="w-6 h-6" />, type: 'purple', bestFor: 'Established brands looking for high-impact campaign execution, continuous content systems, and creative direction.', lineItems: [{ id: 'SC1', name: 'Creative direction', desc: 'Guiding the overarching artistic vision for campaigns.' }, { id: 'SC2', name: 'Social and influencer website framework', desc: 'Dynamic content strategies and digital home structuring.' }, { id: 'SC4', name: 'Event branding', desc: 'Immersive environmental design for physical activations.' }] }
+  'STC': { id: 'STC', title: 'Storytelling corner', desc: 'Campaign ideas, creative direction, and execution-ready content.', expandedDesc: `You're showing up everywhere. But it doesn't feel like the same brand.\n\nYour social feels one way. Your website, another. Your events feel like they belong to a different world.\n\nAnd you can sense it. Even if you can't fully explain it.\n\nThat gap? That's where trust quietly drops.\n\nStorytelling Corner is where we bring it all together.\n\nWe define how your brand should feel - through Creative Direction\n- shape how it speaks through Social & Influencer Strategy\n- structure how it's experienced through Website Frameworks\n- and carry it into the real world through Event Branding\n\nFor Observer Research Foundation's Raisina Dialogue 2026, this meant creating a single, cohesive experience across a global stage.\n\nFor National Stock Exchange of India, our work focuses on building design and information systems across collaterals, so everything feels like it comes from one place.\n\nBecause people don't remember isolated moments. They remember how consistently you showed up.`, icon: <Rocket className="w-6 h-6" />, type: 'purple', bestFor: 'Established brands looking for high-impact campaign execution, continuous content systems, and creative direction.', lineItems: [{ id: 'SC1', name: 'Creative direction', desc: 'Guiding the overarching artistic vision for campaigns.' }, { id: 'SC2', name: 'Social and influencer', desc: 'Dynamic content strategies and community engagement.' }, { id: 'SC3', name: 'Website framework', desc: 'Structuring the digital home, from information architecture to UI.' }, { id: 'SC4', name: 'Event branding', desc: 'Immersive environmental design for physical activations.' }] }
 };
 
 const DELIVERABLES_MASTER = [
@@ -576,6 +576,18 @@ const DELIVERABLES_MASTER = [
   { id: 'D034', lineItem: 'BB4', name: 'Event Collaterals', interdependence: 'D014' },
   { id: 'D035', lineItem: 'BB4', name: 'Packaging Design', interdependence: 'D013, D014' },
   { id: 'D036', lineItem: 'BB4', name: 'Packaging System', interdependence: 'D035' },
+  { id: 'D095', lineItem: 'BB5', name: 'Main Entrance Signage', interdependence: 'D017' },
+  { id: 'D096', lineItem: 'BB5', name: 'Reception or Welcome Wall', interdependence: 'D095' },
+  { id: 'D097', lineItem: 'BB5', name: 'Office / Studio Wall Graphics', interdependence: 'D095' },
+  { id: 'D098', lineItem: 'BB5', name: 'Direction Signs Inside the Space', interdependence: 'D095' },
+  { id: 'D099', lineItem: 'BB5', name: 'Room or Zone Names', interdependence: 'D095' },
+  { id: 'D100', lineItem: 'BB5', name: 'Brand Message Walls', interdependence: 'D014' },
+  { id: 'D101', lineItem: 'BB5', name: 'Glass Stickers or Partition Graphics', interdependence: 'D095' },
+  { id: 'D102', lineItem: 'BB5', name: 'Posters or Framed Visuals', interdependence: 'D014' },
+  { id: 'D103', lineItem: 'BB5', name: 'Pantry / Common Area Branding', interdependence: 'D095' },
+  { id: 'D104', lineItem: 'BB5', name: 'Workshop or Event Corner Branding', interdependence: 'D095' },
+  { id: 'D105', lineItem: 'BB5', name: 'Print-Ready Files for Vendors', interdependence: 'D095-D104' },
+  { id: 'D106', lineItem: 'BB5', name: 'Installation Guidance', interdependence: 'D105' },
   { id: 'D037', lineItem: 'SS1', name: 'Innovation Framework', interdependence: 'None' },
   { id: 'D038', lineItem: 'SS1', name: 'Policy/Whitepaper Templates', interdependence: 'D037' },
   { id: 'D039', lineItem: 'SS1', name: 'Publication Templates', interdependence: 'D038' },
@@ -594,41 +606,44 @@ const DELIVERABLES_MASTER = [
   { id: 'D054', lineItem: 'SS3', name: 'Product Positioning', interdependence: 'D051' },
   { id: 'D055', lineItem: 'SS3', name: 'Product Nomenclature', interdependence: 'D054' },
   { id: 'D056', lineItem: 'SS3', name: 'Packaging Story', interdependence: 'D051' },
-  { id: 'D057', lineItem: 'SS3', name: 'Product Story Deck', interdependence: 'D051-D056' },
+  { id: 'D057', lineItem: 'SS3', name: 'Product Story Deck', interdependence: 'D051, D054, D055, D056' },
   { id: 'D058', lineItem: 'SS4', name: 'Go-To Market Strategy', interdependence: 'D051' },
-  { id: 'D062', lineItem: 'SS4', name: 'Product Launch Strategy', interdependence: 'D061' },
+  { id: 'D062', lineItem: 'SS4', name: 'Product Launch Strategy', interdependence: 'D058' },
   { id: 'D064', lineItem: 'SS4', name: 'Launch & PR Kit', interdependence: 'D058' },
-  { id: 'D065', lineItem: 'SS4', name: 'GTM Playbook', interdependence: 'D058-D064' },
-  { id: 'D066', lineItem: 'SC1', name: 'Campaign Concepts & Strategy', interdependence: 'D061' },
+  { id: 'D065', lineItem: 'SS4', name: 'GTM Playbook', interdependence: 'D058, D062, D064' },
+  { id: 'D066', lineItem: 'SC1', name: 'Campaign Concepts & Strategy', interdependence: 'D058' },
   { id: 'D067', lineItem: 'SC1', name: 'Visual Direction Boards', interdependence: 'D014' },
   { id: 'D068', lineItem: 'SC1', name: 'Content Themes', interdependence: 'D072' },
   { id: 'D069', lineItem: 'SC1', name: 'Art Direction', interdependence: 'D067' },
   { id: 'D070', lineItem: 'SC1', name: 'Shoot Direction', interdependence: 'D069' },
-  { id: 'D072', lineItem: 'SC2', name: 'Content Strategy', interdependence: 'D059' },
+  { id: 'D072', lineItem: 'SC2', name: 'Content Strategy', interdependence: 'D058' },
   { id: 'D073', lineItem: 'SC2', name: 'Content Buckets', interdependence: 'D072' },
   { id: 'D074', lineItem: 'SC2', name: 'Monthly Plan', interdependence: 'D073' },
   { id: 'D075', lineItem: 'SC2', name: 'Influencer Strategy', interdependence: 'D072' },
   { id: 'D077', lineItem: 'SC2', name: 'Post/Reel Directions', interdependence: 'D072' },
   { id: 'D078', lineItem: 'SC2', name: 'Engagement Hooks', interdependence: 'D072' },
-  { id: 'D079', lineItem: 'SC2', name: 'Social Playbook', interdependence: 'D072-D078' },
-  { id: 'D080', lineItem: 'SC2', name: 'Information Architecture', interdependence: 'D058' },
-  { id: 'D081', lineItem: 'SC2', name: 'Website Audit and Page Flow', interdependence: 'D080' },
-  { id: 'D082', lineItem: 'SC2', name: 'User Journey Mapping', interdependence: 'D080' },
-  { id: 'D083', lineItem: 'SC2', name: 'Website Copywriting', interdependence: 'D058' },
-  { id: 'D084', lineItem: 'SC2', name: 'Website UI/UX', interdependence: 'D081' },
+  { id: 'D079', lineItem: 'SC2', name: 'Social Playbook', interdependence: 'D072, D073, D074, D075, D077, D078' },
+  { id: 'D080', lineItem: 'SC3', name: 'Information Architecture', interdependence: 'D058' },
+  { id: 'D081', lineItem: 'SC3', name: 'Website Audit and Page Flow', interdependence: 'D080' },
+  { id: 'D082', lineItem: 'SC3', name: 'User Journey Mapping', interdependence: 'D080' },
+  { id: 'D083', lineItem: 'SC3', name: 'Website Copywriting', interdependence: 'D058' },
+  { id: 'D084', lineItem: 'SC3', name: 'Website UI/UX', interdependence: 'D081' },
   { id: 'D087', lineItem: 'SC4', name: 'Event Theme', interdependence: 'D058' },
   { id: 'D088', lineItem: 'SC4', name: 'Event Identity', interdependence: 'D087' },
   { id: 'D089', lineItem: 'SC4', name: 'Stage Design', interdependence: 'D088' },
   { id: 'D090', lineItem: 'SC4', name: 'Collateral System', interdependence: 'D088' },
   { id: 'D091', lineItem: 'SC4', name: 'Delegate Kits', interdependence: 'D090' },
   { id: 'D092', lineItem: 'SC4', name: 'Signage System', interdependence: 'D090' },
-  { id: 'D094', lineItem: 'SC4', name: 'Event Toolkit', interdependence: 'D087-D093' }
+  { id: 'D094', lineItem: 'SC4', name: 'Event Toolkit', interdependence: 'D087, D088, D089, D090, D091, D092' }
 ];
 
 // O(1) lookup map — avoids repeated .find() across renders
 const DELIVERABLES_BY_ID = new Map(DELIVERABLES_MASTER.map(d => [d.id, d]));
-const DELIVERABLE_NAME_FALLBACKS = {
-  ...Object.fromEntries(DELIVERABLES_MASTER.map(d => [d.id, d.name])),
+// Deliverables intentionally retired from the active masterlist (per the
+// CHANGE-spreadsheet sync). Some of these still exist as un-deleted documents
+// in Sanity, so `finalDeliverables` explicitly excludes them below — otherwise
+// the ID-union merge with CMS data would silently resurrect them.
+const RETIRED_DELIVERABLE_NAMES = {
   D052: 'Feature-Benefit Mapping',
   D053: 'Use-case Storytelling',
   D059: 'Messaging Framework',
@@ -640,6 +655,12 @@ const DELIVERABLE_NAME_FALLBACKS = {
   D085: 'CTA Strategy',
   D086: 'Developer Brief',
   D093: 'Hybrid Integration'
+};
+const RETIRED_DELIVERABLE_IDS = new Set(Object.keys(RETIRED_DELIVERABLE_NAMES));
+
+const DELIVERABLE_NAME_FALLBACKS = {
+  ...Object.fromEntries(DELIVERABLES_MASTER.map(d => [d.id, d.name])),
+  ...RETIRED_DELIVERABLE_NAMES
 };
 
 const CASE_STUDIES = [
@@ -1157,7 +1178,7 @@ const InteractiveHowItWorks = () => {
                 <div className={`w-3 h-3 rounded-full transition-all duration-500 ${isActive ? 'scale-100' : 'bg-white/20 scale-50'}`} style={{ backgroundColor: isActive ? 'white' : '' }} />
               </div>
               <div className="w-full">
-                <h3 className={`t-body font-medium font-primary mb-2 transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/40'}`}>{s.num}. {s.title}</h3>
+                <h3 className={`t-body font-primary font-medium mb-2 transition-colors duration-500 ${isActive ? 'text-white' : 'text-white/40'}`}>{s.num}. {s.title}</h3>
                 <AnimatePresence>
                   {isActive && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="t-body text-white/50 overflow-hidden">{s.desc}</motion.p>}
                 </AnimatePresence>
@@ -3437,8 +3458,8 @@ const Header = ({ navigate, current }) => {
           return (
             <MenuHoverCard key={route.id} color={rColor} onClick={() => { navigate(`service-detail/${route.id.toLowerCase()}`); setActiveMenu(null); }}>
               <motion.div variants={{ initial: { y: 0, scale: 1 }, hover: { y: -4, scale: 1.05 } }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className="w-12 h-12 rounded-[12px] border border-white/10 flex items-center justify-center mb-5 shadow-inner" style={{ backgroundColor: rColor, color: palette.bgDeep, border: 'none' }}>{route.icon}</motion.div>
-              <h4 className="t-display font-medium text-white mb-2">{route.title}</h4>
-              <p className="t-body text-white/40">{route.desc}</p>
+              <h4 className="t-body font-primary font-medium text-white mb-2">{route.title}</h4>
+              <p className="t-body text-[15px] md:text-[17px] text-white/40">{route.desc}</p>
             </MenuHoverCard>
           )
         })}
@@ -3497,7 +3518,7 @@ const Header = ({ navigate, current }) => {
               {/* Default state — hidden on hover */}
               <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent group-hover:opacity-0 transition-opacity duration-300 flex flex-col justify-end">
                  <span className="t-body tracking-widest uppercase mb-1 block font-medium font-primary text-white/70">{cs.sector || cs.route}</span>
-                 <h4 className="text-white font-medium t-body font-secondary leading-tight">{cs.client}</h4>
+                 <h4 className="text-white font-medium t-body font-primary leading-tight">{cs.client}</h4>
               </div>
               
               {/* Hover panel — slides up from bottom */}
@@ -3576,19 +3597,19 @@ const Header = ({ navigate, current }) => {
       </div>
       <div className="w-2/3 grid grid-cols-2 gap-6 w-full">
         <MenuHoverCard color={palette.primary} onClick={() => { navigate('about'); setActiveMenu(null); }}>
-          <h4 className="t-body font-medium font-primary text-white mb-2">About PBH</h4>
+          <h4 className="t-body font-primary font-medium text-white mb-2">About PBH</h4>
           <p className="t-body text-white/40">Our Vision, Mission, and Core Values.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.blue} onClick={() => { navigate('method'); setActiveMenu(null); }}>
-          <h4 className="t-body font-medium font-primary text-white mb-2">The PBH Method</h4>
+          <h4 className="t-body font-primary font-medium text-white mb-2">The PBH Method</h4>
           <p className="t-body text-white/40">Our step-by-step strategic process.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.accent} onClick={() => { navigate('story'); setActiveMenu(null); }}>
-          <h4 className="t-body font-medium font-primary text-white mb-2">Our Story</h4>
+          <h4 className="t-body font-primary font-medium text-white mb-2">Our Story</h4>
           <p className="t-body text-white/40">How art and science collided.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.purple} onClick={() => { navigate('team'); setActiveMenu(null); }}>
-          <h4 className="t-body font-medium font-primary text-white mb-2">The Team</h4>
+          <h4 className="t-body font-primary font-medium text-white mb-2">The Team</h4>
           <p className="t-body text-white/40">The innovators behind the curtain.</p>
         </MenuHoverCard>
       </div>
@@ -4138,7 +4159,7 @@ const HomePage = ({ navigate }) => {
                 <div className="absolute inset-0 rounded-[24px] pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, white 0px, white 1px, transparent 1px, transparent 10px)', mixBlendMode: 'overlay' }} />
                 <div className="relative z-10 flex flex-col h-full">
                   <span className="t-label mb-6 px-3 py-1 rounded-full w-fit" style={{ color: articleColor, border: `2px solid ${articleColor}30`, backgroundColor: `${articleColor}10` }}>{article.tag}</span>
-                  <h4 className="t-body font-medium font-primary text-white mb-12 group-hover:text-white/80 transition-colors">{article.title}</h4>
+                  <h4 className="t-body font-primary font-medium text-white mb-12 group-hover:text-white/80 transition-colors">{article.title}</h4>
                   <div className="mt-auto flex justify-between items-center t-label text-white/40 pt-6 w-full" style={{ borderTop: `2px solid rgba(104, 101, 250, 0.1)` }}>
                     <span>{article.time}</span>
                     <div className="w-9 h-9 rounded-full flex items-center justify-center group-hover:bg-white/10 transition-all" style={{ border: `2px solid rgba(255,255,255,0.15)` }}>
@@ -4169,7 +4190,7 @@ const HomePage = ({ navigate }) => {
         <FadeUp className="relative z-10 w-full flex flex-col items-center">
           <h2 className="t-label mb-6" style={{ color: '#ffcd00' }}>{SITE_SETTINGS?.homePage?.finalCtaEyebrow || "Start with clarity."}</h2>
           <h1 className="t-display mb-12">{SITE_SETTINGS?.homePage?.finalCtaTitle || "Build your brand scope"} <br /><AnimatedItalic className="text-white/60">{SITE_SETTINGS?.homePage?.finalCtaTitleItalic || "before the first call."}</AnimatedItalic></h1>
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-6 t-body font-medium font-primary w-full sm:w-auto">{SITE_SETTINGS?.homePage?.finalCtaButton || "Begin Brand Discovery"}</PremiumButton>
+          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-6 t-body font-medium w-full sm:w-auto">{SITE_SETTINGS?.homePage?.finalCtaButton || "Begin Brand Discovery"}</PremiumButton>
         </FadeUp>
       </section>
     </motion.div>
@@ -4583,8 +4604,8 @@ const TeamPage = ({ navigate }) => {
   const [showCareers, setShowCareers] = useState(false);
 
   const allMembers = TEAM_MEMBERS || [];
-  const topRow = allMembers.slice(0, 5);
-  const bottomRow = allMembers.slice(5, 9);
+  const leadershipMember = allMembers.length > 0 ? allMembers[0] : null;
+  const coreHouseMembers = allMembers.length > 1 ? allMembers.slice(1) : [];
 
   /* ── Jolly-style team card ──────────────────────────────────────────────
      Exact Jolly Creative Agency "Meet the Team" behavior (Refined):
@@ -4646,7 +4667,7 @@ const TeamPage = ({ navigate }) => {
             transition={{ duration: 0.6, delay: colDelay + 0.5, ease: [0.25, 1, 0.5, 1] }}
           >
             <h3 className="t-body font-semibold text-white tracking-tight leading-tight">{member.name}</h3>
-            <p className="t-body uppercase tracking-[0.2em] text-white/40 font-primary mt-1.5 font-medium">{member.role}</p>
+            <p className="t-label text-white/40 mt-1.5">{member.role}</p>
           </motion.div>
         </div>
       </div>
@@ -4668,29 +4689,41 @@ const TeamPage = ({ navigate }) => {
           <h1 className="t-display font-light mb-24 tracking-tight">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
         </FadeUp>
 
-        {/* Leadership Label */}
-        <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3></FadeUp>
-
-        {/* ── TOP ROW: 5 columns with alternating vertical offsets ── */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-24 w-full items-start">
-          {topRow.map((member, i) => (
-            <div key={member.id || i} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
-              <JollyCard member={member} colIndex={i} globalIndex={i} />
+        {/* Leadership Section */}
+        {leadershipMember && (
+          <FadeUp className="mb-32">
+            <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
+            <div className="flex flex-col md:flex-row gap-8 lg:gap-16 items-start w-full">
+              {/* One photo template */}
+              <div className="w-full md:w-1/3 lg:w-1/4 shrink-0">
+                <JollyCard member={leadershipMember} colIndex={0} globalIndex={0} />
+              </div>
+              {/* Text box supporting the subsection */}
+              <div className="w-full md:flex-1 flex flex-col justify-center border border-white/10 rounded-[24px] p-8 md:p-12 md:mt-0 mt-8" style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}>
+                <h4 className="t-body font-primary font-medium text-white mb-6">About Our Leadership</h4>
+                <p className="t-body text-white/60">
+                  {SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
+                </p>
+              </div>
             </div>
-          ))}
-        </div>
+          </FadeUp>
+        )}
 
         {/* Core House Label */}
-        <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
+        {coreHouseMembers.length > 0 && (
+          <>
+            <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
 
-        {/* ── BOTTOM ROW: 5 columns with alternating vertical offsets ── */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-32 w-full items-start">
-          {bottomRow.map((member, i) => (
-            <div key={member.id || i} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
-              <JollyCard member={member} colIndex={i} globalIndex={5 + i} />
+            {/* ── CORE HOUSE GRID ── */}
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-32 w-full items-start">
+              {coreHouseMembers.map((member, i) => (
+                <div key={member.id || i} className={colOffsets5[i % 5] ? 'md:mt-[60px]' : ''}>
+                  <JollyCard member={member} colIndex={i % 5} globalIndex={i + 1} />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         {/* Our Culture */}
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 mb-32 w-full" >
@@ -4698,17 +4731,17 @@ const TeamPage = ({ navigate }) => {
           <StaggerGroup className="grid md:grid-cols-3 gap-8 w-full">
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Globe className="w-5 h-5 text-white/70" /></div>
-              <h4 className="t-display font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.title || "No Silos"}</h4>
+              <h4 className="t-body font-primary font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.title || "No Silos"}</h4>
               <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.description || "Strategy, design, and execution sit at the same table. We believe in cross-pollination of ideas."}</p>
             </StaggerItem>
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Zap className="w-5 h-5 text-white/70" /></div>
-              <h4 className="t-display font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.title || "Creator-First"}</h4>
+              <h4 className="t-body font-primary font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.title || "Creator-First"}</h4>
               <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.description || "We empower our team to take ownership, innovate fearlessly, and challenge the status quo."}</p>
             </StaggerItem>
             <StaggerItem className="text-center">
               <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><BookOpen className="w-5 h-5 text-white/70" /></div>
-              <h4 className="t-display font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.title || "Continuous Learning"}</h4>
+              <h4 className="t-body font-primary font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.title || "Continuous Learning"}</h4>
               <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.description || "In a world driven by rapid innovation, we are perpetual students of science, art, and human behavior."}</p>
             </StaggerItem>
           </StaggerGroup>
@@ -5188,8 +5221,8 @@ const JournalPage = ({ navigate }) => {
         <FadeUp delay={0.1} className="mb-24 w-full">
           <div onClick={() => navigate('article/' + JOURNAL_ARTICLES[0].id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
             <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
-              <span className="t-body font-medium tracking-widest uppercase block mb-6 font-primary" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
-              <h3 className="t-body font-medium font-primary mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
+              <span className="t-label tracking-widest block mb-6" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
+              <h3 className="t-body font-primary font-medium mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
               <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{JOURNAL_ARTICLES[0].excerpt}</p>
               <div className="mt-auto flex items-center justify-between font-secondary t-body border-t border-white/5 pt-6 text-white/40">
                 <span>{JOURNAL_ARTICLES[0].author}</span>
@@ -5220,7 +5253,7 @@ const JournalPage = ({ navigate }) => {
             <StaggerItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="border border-white/10 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: palette.panel }}>
                 <div className="t-label mb-6" style={{ color: palette[article.type] || palette.primary }}>{article.tag}</div>
-                <h4 className="t-body font-medium font-primary text-white mb-6 group-hover:text-white/80 transition-colors leading-snug">{article.title}</h4>
+                <h4 className="t-body font-primary font-medium text-white mb-6 group-hover:text-white/80 transition-colors leading-snug">{article.title}</h4>
                 <p className="t-body text-white/50 line-clamp-3 mb-8">{article.excerpt}</p>
                 <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary pt-6 border-t border-white/5">
                   <span>{article.time}</span>
@@ -5306,8 +5339,8 @@ const ArticlePage = ({ navigate, articleId }) => {
           <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
             {JOURNAL_ARTICLES.filter(a => a.id !== article.id).slice(0, 2).map((a, i) => (
               <div key={i} onClick={() => navigate('article/' + a.id)} className="border border-white/10 rounded-[16px] p-6 flex flex-col hover:-translate-y-1 transition-transform cursor-pointer group w-full" style={{ backgroundColor: palette.panel }}>
-                <div className="t-body tracking-widest uppercase mb-4 font-primary" style={{ color: palette[a.type] || palette.primary }}>{a.tag}</div>
-                <h4 className="t-display font-medium text-white mb-6 group-hover:text-white/80">{a.title}</h4>
+                <div className="t-label mb-4" style={{ color: palette[a.type] || palette.primary }}>{a.tag}</div>
+                <h4 className="t-body font-primary font-medium text-white mb-6 group-hover:text-white/80">{a.title}</h4>
                 <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary">
                   <span>{a.time}</span>
                   <ArrowRight className="w-3 h-3 group-hover:text-white" />
@@ -5792,7 +5825,12 @@ const mergeDeliverablesWithFallback = (masterArray, sanityArray) => {
   (sanityArray || []).forEach(item => {
     const id = normalizeDeliverableId(item?.id);
     if (!id) return;
-    mergedById.set(id, { ...(mergedById.get(id) || {}), ...item, id });
+    const local = mergedById.get(id);
+    // The local masterlist is authoritative for any id it already defines —
+    // it's the up-to-date CHANGE-spreadsheet sync, while Sanity's `deliverable`
+    // documents can lag behind (stale names/interdependence from before a
+    // rename/removal). Only take Sanity's data as-is for ids it uniquely adds.
+    mergedById.set(id, local ? { ...item, ...local, id } : { ...item, id });
   });
 
   return Array.from(mergedById.values()).sort((a, b) => {
@@ -5909,6 +5947,21 @@ export default function App() {
   };
   useEditableUiCopy(finalSettings?.uiCopy);
 
+  // Union lineItems by id rather than letting Sanity's array wholesale-replace
+  // the local one — otherwise a lineItem added locally (e.g. a new route
+  // sub-group) but not yet added in the CMS would silently disappear whenever
+  // Sanity is reachable, since object-spreading `lineItems` picks one array or
+  // the other, not a merge of both. Mirrors the ID-union approach already used
+  // for DELIVERABLES_MASTER via mergeDeliverablesWithFallback.
+  const mergeRouteLineItems = (localItems, sanityItems) => {
+    const byId = new Map((localItems || []).map(li => [li.id, li]));
+    (sanityItems || []).forEach(li => {
+      if (!li?.id) return;
+      byId.set(li.id, { ...(byId.get(li.id) || {}), ...li });
+    });
+    return Array.from(byId.values());
+  };
+
   const { data: sanityRoutes } = useSanity(GET_ROUTES_INFO);
   const finalRoutes = sanityRoutes?.length > 0 ? (() => {
     const sortedAcc = {};
@@ -5918,6 +5971,7 @@ export default function App() {
         sortedAcc[key] = {
           ...ROUTES_INFO[key],
           ...r,
+          lineItems: mergeRouteLineItems(ROUTES_INFO[key].lineItems, r.lineItems),
           icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
             r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
         };
@@ -5930,6 +5984,7 @@ export default function App() {
         sortedAcc[r.id] = {
           ...ROUTES_INFO[r.id],
           ...r,
+          lineItems: mergeRouteLineItems(ROUTES_INFO[r.id]?.lineItems, r.lineItems),
           icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
             r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
         };
@@ -5939,10 +5994,20 @@ export default function App() {
   })() : ROUTES_INFO;
 
   const { data: sanityDeliverables } = useSanity(GET_DELIVERABLES);
-  const finalDeliverables = sanityDeliverables?.length > 0 ? mergeDeliverablesWithFallback(DELIVERABLES_MASTER, sanityDeliverables) : DELIVERABLES_MASTER;
+  const finalDeliverables = (sanityDeliverables?.length > 0
+    ? mergeDeliverablesWithFallback(DELIVERABLES_MASTER, sanityDeliverables)
+    : DELIVERABLES_MASTER
+  ).filter(d => !RETIRED_DELIVERABLE_IDS.has(d.id));
 
   const { data: sanityQuiz } = useSanity(GET_QUIZ_QUESTIONS);
-  const finalQuiz = sanityQuiz?.length > 0 ? sortByRef(sanityQuiz, QUIZ_QUESTIONS).map((q, index) => {
+  // Only trust Sanity's quiz content if at least one of its question ids matches
+  // the current local schema (id, multiSelect, routes-based weighting). Older CMS
+  // content predates that schema (different ids, flat `weight`+`cluster` fields,
+  // no `routes` array) and merging it positionally produces a mismatched quiz —
+  // safer to fall back to the local questions entirely until the CMS is updated.
+  const localQuizIds = new Set(QUIZ_QUESTIONS.map(q => q.id));
+  const isQuizCmsCompatible = sanityQuiz?.length > 0 && sanityQuiz.some(q => localQuizIds.has(q.id));
+  const finalQuiz = isQuizCmsCompatible ? sortByRef(sanityQuiz, QUIZ_QUESTIONS).map((q, index) => {
     const fallbackQ = QUIZ_QUESTIONS.find(fq => fq.id === q.id || fq.title === q.title) || QUIZ_QUESTIONS[index];
     if (!fallbackQ) return q;
     return {

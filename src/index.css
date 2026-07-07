@@ -43,7 +43,7 @@
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
   }
   .t-label {
-    @apply font-primary text-[12px] md:text-[13px] tracking-[0.4em] uppercase font-bold;
+    @apply font-secondary text-[12px] md:text-[13px] tracking-[0.2em] uppercase font-bold;
   }
 
   /* ── Auto-center orphaned grid items (Brick Alignment) ──
