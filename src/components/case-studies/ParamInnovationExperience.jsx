@@ -270,7 +270,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
             <motion.h2 
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-              className="font-primary text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(0,184,217,0.5)]" 
+              className="font-primary t-display font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(0,184,217,0.5)]" 
               style={{ 
                 backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #00b8d9 45%, #7adcf0 50%, #00b8d9 55%, #FFFFFF 70%, #FFFFFF 100%)',
                 backgroundSize: '300% auto',
@@ -284,7 +284,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
         {/* Content Container */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
           <motion.div style={{ opacity: contentOpacity, y: contentY }} className="w-full max-w-4xl px-6 md:px-12 text-center flex flex-col items-center pointer-events-auto">
-            <h3 className="text-xl md:text-2xl font-primary tracking-tight text-[#7adcf0] mb-6 md:mb-8">
+            <h3 className="t-body font-primary tracking-tight text-[#7adcf0] mb-6 md:mb-8">
                {title}
             </h3>
             <div className="space-y-6">
@@ -368,7 +368,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
             <motion.h1 
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              className="font-primary text-5xl md:text-7xl lg:text-8xl leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
+              className="font-primary t-display leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
               style={{ 
                 backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #7adcf0 45%, #00b8d9 50%, #7adcf0 55%, #FFFFFF 70%, #FFFFFF 100%)',
                 backgroundSize: '300% auto',
@@ -449,7 +449,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
         <section className="py-16 px-6 md:px-12 text-center relative z-10">
           <div className="max-w-[1000px] mx-auto">
             <ElegantFade>
-              <h2 className="font-primary text-xl md:text-2xl leading-[1.4] text-white tracking-tight">
+              <h2 className="font-primary t-body leading-[1.4] text-white tracking-tight">
                 "{project.results[0]}"
               </h2>
             </ElegantFade>
@@ -514,7 +514,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
         <section className="relative w-full z-10">
           <div className="pb-20 px-6 md:px-12 max-w-[1400px] mx-auto relative">
             <ElegantFade className="mb-12 pb-6 flex items-center justify-between">
-              <h2 className="font-primary text-5xl md:text-7xl lg:text-8xl text-white tracking-tight">
+              <h2 className="font-primary t-display text-white tracking-tight">
                 {project?.deliverablesHeading || "Ecosystem Highlights"}
               </h2>
             </ElegantFade>
@@ -576,7 +576,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
             <p className="text-[17px] md:text-[19px] tracking-widest uppercase text-[#7adcf0] mb-6 font-medium font-primary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
             <motion.h2 
               onClick={() => navigate('work')} 
-              className="font-primary text-5xl md:text-7xl lg:text-8xl text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
+              className="font-primary t-display text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
             >
               <ArrowLeft className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20" /> {SITE_SETTINGS?.csAllProjects || 'All Case Studies'}
             </motion.h2>

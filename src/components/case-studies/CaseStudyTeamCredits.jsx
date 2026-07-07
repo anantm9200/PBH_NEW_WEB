@@ -65,7 +65,7 @@ const CaseStudyTeamCredits = ({ project }) => {
                 Credits & Architecture
               </span>
             </div>
-            <h2 className="text-5xl md:text-7xl lg:text-8xl md:text-7xl lg:text-8xl font-primary font-medium tracking-tighter leading-[0.9] text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/30 drop-shadow-2xl">
+            <h2 className="t-display font-primary font-medium tracking-tighter leading-[0.9] text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/30 drop-shadow-2xl">
               {heading.split(' ').map((word, i) => (
                  <span key={i} className="block">{word}</span>
               ))}
@@ -98,7 +98,7 @@ const CaseStudyTeamCredits = ({ project }) => {
                   </p>
                 )}
                 {m.name && (
-                  <p className="text-white text-2xl md:text-xl md:text-2xl lg:text-xl md:text-2xl font-primary leading-tight mt-auto group-hover:text-white transition-colors duration-300 drop-shadow-md">
+                  <p className="text-white t-subtitle font-primary leading-tight mt-auto group-hover:text-white transition-colors duration-300 drop-shadow-md">
                     {m.name}
                   </p>
                 )}

@@ -33,11 +33,14 @@
 
 @layer components {
   /* ═══════════════════════════════════════════════════════════════
-     TYPE SCALE — exactly three sizes (brand system)
-     Display (headings) · Body (copy) · Label (eyebrows/captions)
+     TYPE SCALE — exactly four sizes (brand system)
+     Display (hero titles) · Subtitle (headings) · Body (copy) · Label (tags)
      ═══════════════════════════════════════════════════════════════ */
   .t-display {
     @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
+  }
+  .t-subtitle {
+    @apply font-primary text-2xl md:text-3xl font-medium tracking-tight;
   }
   .t-body {
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;

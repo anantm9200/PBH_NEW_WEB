@@ -55,7 +55,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-4xl md:text-5xl font-primary tracking-tight leading-none mb-6 font-semibold"
+            className="t-subtitle font-primary tracking-tight leading-none mb-6 font-semibold"
           >
             {project.client}
           </motion.h1>
@@ -80,12 +80,12 @@ const LegacyExperience = ({ project, navigate, palette }) => {
           <div className="lg:col-span-4 flex flex-col gap-12">
             <div className="p-8 rounded-2xl bg-black/20 border border-white/10 shadow-inner">
               <h3 className="t-body uppercase tracking-widest text-white/60 mb-4">The Challenge</h3>
-              <p className="text-xl md:text-2xl font-primary leading-snug">{project.challenge}</p>
+              <p className="t-body font-primary leading-snug">{project.challenge}</p>
             </div>
             {project.route && (
               <div>
                 <h3 className="t-body uppercase tracking-widest text-white/60 mb-3">Strategy Route</h3>
-                <p className="t-body ">{project.route}</p>
+                <p className="t-body">{project.route}</p>
               </div>
             )}
             {project.roles && (
@@ -102,12 +102,12 @@ const LegacyExperience = ({ project, navigate, palette }) => {
           
           <div className="lg:col-span-8 flex flex-col gap-16">
             <div className="t-body flex flex-col gap-6 max-w-none text-white/90">
-              <h2 className="text-xl md:text-2xl font-primary font-semibold">Overview</h2>
+              <h2 className="t-body font-primary font-semibold">Overview</h2>
               <p>{project.overview}</p>
               
               <div className="h-px w-24 bg-white/20 my-2" />
               
-              <h2 className="text-xl md:text-2xl font-primary font-semibold">The Approach</h2>
+              <h2 className="t-body font-primary font-semibold">The Approach</h2>
               <p>{project.solution}</p>
             </div>
             

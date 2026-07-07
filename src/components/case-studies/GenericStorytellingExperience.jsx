@@ -200,7 +200,7 @@ const Narrative = ({ project, c }) => {
             
             {/* Absolute Centering */}
             <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-8 md:px-16 text-center">
-              <h2 className="text-xl md:text-2xl md:text-4xl md:text-5xl font-primary tracking-tight text-[#f5f0ff] drop-shadow-lg">The Story</h2>
+              <h2 className="t-body font-primary tracking-tight text-[#f5f0ff] drop-shadow-lg">The Story</h2>
               <div className="w-16 h-px mx-auto mt-6 bg-[#d8cbf255]" />
             </div>
             
@@ -219,7 +219,7 @@ const Narrative = ({ project, c }) => {
                 <div className="flex items-center justify-center gap-4 mb-10 w-full">
                   <span className="font-primary text-[16px] md:text-[17px] md:text-[16px] md:text-[17px] text-[#b091f0]">{String(i + 1).padStart(2, '0')}</span>
                   <span className="h-px w-12 bg-[#b091f0]/40" />
-                  <h3 className="text-2xl md:text-xl md:text-2xl font-primary tracking-tight text-[#f5f0ff] drop-shadow-md">{p.k}</h3>
+                  <h3 className="t-subtitle font-primary tracking-tight text-[#f5f0ff] drop-shadow-md">{p.k}</h3>
                 </div>
                 <p className="t-body max-w-3xl drop-shadow-sm">
                   {p.v}
@@ -235,7 +235,7 @@ const Narrative = ({ project, c }) => {
           {/* BACK COVER / BLANK */}
           <Page className="flex items-center justify-center relative overflow-hidden h-full w-full" style={{ backgroundColor: '#0d0714' }}>
              <div className="w-full h-full absolute inset-0 opacity-5 bg-repeat" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
-             <span className="font-primary text-5xl opacity-10 tracking-widest text-[#d8cbf2]">PBH</span>
+             <span className="font-primary t-display opacity-10 tracking-widest text-[#d8cbf2]">PBH</span>
           </Page>
         </HTMLFlipBook>
       </div>
@@ -243,8 +243,8 @@ const Narrative = ({ project, c }) => {
       {/* Testimonial Section sits fixed over the flip so it floats elegantly */}
       {project.fullStory?.execution && (
         <div className="absolute bottom-12 inset-x-0 z-50 text-center px-[7%] pointer-events-none mix-blend-screen opacity-70">
-          <span className="block font-primary mb-2 text-xl md:text-2xl drop-shadow-lg" style={{ color: '#b091f0', lineHeight: 1 }}>“</span>
-          <p className="font-primary font-light leading-snug mx-auto max-w-4xl text-xl md:text-2xl drop-shadow-md" style={{ color: '#f5f0ff' }}>
+          <span className="block font-primary mb-2 t-body drop-shadow-lg" style={{ color: '#b091f0', lineHeight: 1 }}>“</span>
+          <p className="font-primary font-light leading-snug mx-auto max-w-4xl t-body drop-shadow-md" style={{ color: '#f5f0ff' }}>
             {project.fullStory.execution}
           </p>
         </div>
@@ -364,12 +364,12 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
               </p>
             )}
             {ch.t && (
-              <h4 className="text-xl md:text-2xl font-primary mb-3" style={{ color: c.cream }}>
+              <h4 className="t-body font-primary mb-3" style={{ color: c.cream }}>
                 {ch.t}
               </h4>
             )}
             {ch.l && (
-              <p className="t-body " style={{ color: `${c.cream}AA` }}>
+              <p className="t-body" style={{ color: `${c.cream}AA` }}>
                 {ch.l}
               </p>
             )}
@@ -384,7 +384,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
       <div className="absolute inset-0 pointer-events-none mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '120px', opacity: 0.1 }} />
 
       <div className="text-center mb-16 px-[6%] relative z-10">
-        <h3 className="font-primary text-2xl md:text-xl md:text-2xl" style={{ color: c.terra }}>{project?.carouselTitle || SITE_SETTINGS?.csCarouselFallbackTitle || 'The Unfolding Story'}</h3>
+        <h3 className="font-primary t-subtitle" style={{ color: c.terra }}>{project?.carouselTitle || SITE_SETTINGS?.csCarouselFallbackTitle || 'The Unfolding Story'}</h3>
         <p className="t-body uppercase tracking-[0.3em] mt-4" style={{ color: `${c.cream}66` }}>{project?.carouselSubtext || SITE_SETTINGS?.csCarouselFallbackSubtitle || 'Scroll or drag to explore'}</p>
       </div>
 

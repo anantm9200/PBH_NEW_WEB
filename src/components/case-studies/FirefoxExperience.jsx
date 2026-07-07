@@ -124,7 +124,7 @@ const SectionTitle = ({ children, label, className = '' }) => (
     <motion.h2
       animate={{ backgroundPosition: ['200% center', '-200% center'] }}
       transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-      className="font-primary text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.3)]"
+      className="font-primary t-subtitle font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.3)]"
       style={{
         backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #e8800a 45%, #f5c240 50%, #e8800a 55%, #FFFFFF 70%, #FFFFFF 100%)',
         backgroundSize: '300% auto',
@@ -309,7 +309,7 @@ const UniverseCard = ({ title, description, images, index }) => {
       <ElegantFade>
         <div className="px-6 md:px-12 mb-12 md:mb-16 text-center max-w-4xl mx-auto">
           <motion.h3
-            className="font-primary text-4xl md:text-6xl text-white mb-6 font-medium tracking-tight"
+            className="font-primary t-subtitle text-white mb-6 font-medium tracking-tight"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -408,7 +408,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
             <motion.h2 
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-              className="font-primary text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.5)]" 
+              className="font-primary t-display font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.5)]" 
               style={{ 
                 backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #e8800a 45%, #f5c240 50%, #e8800a 55%, #FFFFFF 70%, #FFFFFF 100%)',
                 backgroundSize: '300% auto',
@@ -524,7 +524,7 @@ const FirefoxExperience = ({ navigate, project }) => {
             <motion.h1
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              className="font-primary text-5xl md:text-7xl lg:text-8xl leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+              className="font-primary t-display leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
               style={{
                 backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #f5c240 45%, #e8800a 50%, #f5c240 55%, #FFFFFF 70%, #FFFFFF 100%)',
                 backgroundSize: '300% auto',
@@ -554,7 +554,7 @@ const FirefoxExperience = ({ navigate, project }) => {
       <section className="relative w-full z-10 py-16 md:py-24 px-6 md:px-12 max-w-[1400px] mx-auto">
         <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20">
           <ElegantFade delay={0.1}>
-            <h2 className="font-primary text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-8 md:mb-10 tracking-tight">
+            <h2 className="font-primary t-subtitle font-bold text-white mb-8 md:mb-10 tracking-tight">
               Our Creative Strategy
             </h2>
             
@@ -664,11 +664,11 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Dreamer */}
           <div className="relative w-full flex flex-col items-center mb-24 md:mb-32">
             <ElegantFade className="z-20 w-full max-w-[800px] mx-auto mb-10 md:mb-14 text-center">
-              <h2 className="text-white font-primary text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Dreamer, Stargazer & Stellar</h2>
+              <h2 className="text-white font-primary t-subtitle font-bold mb-6">Dreamer, Stargazer & Stellar</h2>
               <p className="t-body text-white/80 mb-10 md:mb-14">
                 To translate the strategy into products, we created three distinct worlds within the lilFox universe.
               </p>
-              <h3 className="text-white font-primary text-2xl md:text-3xl font-bold mb-4">Dreamer</h3>
+              <h3 className="text-white font-primary t-subtitle font-bold mb-4">Dreamer</h3>
               <p className="t-body text-white/80">
                 A world of wonder, optimism, stars, clouds, and limitless imagination.
               </p>
@@ -687,7 +687,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Stargazer */}
           <div className="relative w-full flex flex-col items-center mb-24 md:mb-32">
             <ElegantFade className="w-full max-w-[800px] mx-auto text-center mb-10 md:mb-14">
-              <h3 className="text-white font-primary text-2xl md:text-3xl font-bold mb-4">Stargazer</h3>
+              <h3 className="text-white font-primary t-subtitle font-bold mb-4">Stargazer</h3>
               <p className="t-body text-white/80">
                 A world inspired by curiosity, celestial discovery, and exploration.
               </p>
@@ -705,7 +705,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Stellar */}
           <div className="relative w-full flex flex-col items-center mb-24 md:mb-32">
             <ElegantFade className="w-full max-w-[800px] mx-auto text-center mb-10 md:mb-14">
-              <h3 className="text-white font-primary text-2xl md:text-3xl font-bold mb-4">Stellar</h3>
+              <h3 className="text-white font-primary t-subtitle font-bold mb-4">Stellar</h3>
               <p className="t-body text-white/80">
                 A vibrant universe built around movement, adventure, and big dreams.
               </p>
@@ -723,7 +723,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           {/* Ecosystem */}
           <div className="relative w-full flex flex-col items-center">
             <ElegantFade className="w-full mb-10 md:mb-14 text-center">
-              <div className="text-white font-primary text-2xl md:text-3xl font-bold leading-relaxed max-w-4xl mx-auto mb-6">
+              <div className="text-white font-primary t-subtitle font-bold leading-relaxed max-w-4xl mx-auto mb-6">
                 <p>From bicycles to accessories, packaging, and future products, every element belonged to the same universe.</p>
               </div>
             </ElegantFade>
@@ -759,7 +759,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         <section className="relative w-full z-10 overflow-hidden">
           <div className="pb-20 w-full relative">
             <ElegantFade className="mb-12 pb-6 px-6 md:px-12 max-w-[1400px] mx-auto">
-              <h2 className="font-primary text-5xl md:text-7xl lg:text-8xl text-white tracking-tight">
+              <h2 className="font-primary t-display text-white tracking-tight">
                 {project?.deliverablesHeading || 'Ecosystem Highlights'}
               </h2>
             </ElegantFade>
@@ -777,7 +777,7 @@ const FirefoxExperience = ({ navigate, project }) => {
             <p className="text-[17px] md:text-[19px] tracking-widest uppercase text-[#f5c240] mb-6 font-medium font-primary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
             <motion.h2
               onClick={() => navigate('work')}
-              className="font-primary text-5xl md:text-7xl lg:text-8xl text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
+              className="font-primary t-display text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
             >
               <ArrowLeft className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20" /> {SITE_SETTINGS?.csAllProjects || 'All Case Studies'}
             </motion.h2>

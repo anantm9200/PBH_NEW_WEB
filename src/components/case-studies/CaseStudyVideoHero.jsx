@@ -411,7 +411,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
                         />
                       ) : (
                         <div className="w-full h-full grid place-items-center" style={{ background: `radial-gradient(circle at 50% 35%, rgba(255,255,255,0.16), rgba(255,255,255,0.035) 58%, ${theme?.bgDeep || '#010836'}3d)` }}>
-                          <span className="text-white/18 text-5xl md:text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight font-primary">
+                          <span className="text-white/18 t-display font-black uppercase tracking-tight font-primary">
                             {fallbackLabel}
                           </span>
                         </div>
@@ -457,7 +457,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
           </svg>
         </div>
         
-        <h2 className="text-[17px] md:text-[19px] md:text-2xl text-white font-primary font-medium tracking-tight mb-2">
+        <h2 className="text-[17px] md:text-[19px] text-white font-primary font-medium tracking-tight mb-2">
           {heroVideos[0]?.videoTitle || 'Watch Video'}
         </h2>
         <p className="t-body text-white/60 max-w-[300px]">

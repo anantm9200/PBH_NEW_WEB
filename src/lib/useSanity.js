@@ -1,6 +1,23 @@
 import { useState, useEffect } from 'react';
 import { sanityClient } from './sanityClient';
 
+// Shared across all useSanity() call sites so repeated mounts of the same
+// query (e.g. site settings, nav data) reuse an in-flight/cached fetch
+// instead of re-hitting the network.
+const requestCache = new Map();
+
+function fetchCached(query, params) {
+  const key = query + JSON.stringify(params);
+  if (!requestCache.has(key)) {
+    const promise = sanityClient.fetch(query, params).catch((err) => {
+      requestCache.delete(key);
+      throw err;
+    });
+    requestCache.set(key, promise);
+  }
+  return requestCache.get(key);
+}
+
 export function useSanity(query, fallbackData = null, params = {}) {
   const [data, setData] = useState(fallbackData);
   const [loading, setLoading] = useState(true);
@@ -11,7 +28,7 @@ export function useSanity(query, fallbackData = null, params = {}) {
 
     async function fetchData() {
       try {
-        const result = await sanityClient.fetch(query, params);
+        const result = await fetchCached(query, params);
         if (isMounted) {
           if (result && (Array.isArray(result) ? result.length > 0 : Object.keys(result).length > 0)) {
             let finalResult = result;
