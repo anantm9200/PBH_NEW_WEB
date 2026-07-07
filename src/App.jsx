@@ -4520,20 +4520,18 @@ const TeamPage = ({ navigate }) => {
 
   /* ── Jolly-style team card ──────────────────────────────────────────────
      Exact recreation of the Jolly Creative Agency "Meet the Team" section:
-     • clip-path wipe-up reveal (inset from bottom)
-     • per-column stagger delay (waterfall cascade L→R)
-     • scale 0.92→1 during reveal
-     • B&W photos (CSS grayscale filter, not desaturated source)
-     • on hover: slight upward float + grayscale lifts to color
-     • quote cards: warm beige (#d4cec4), separate delayed clip reveal
+     • clip-path wipe-up reveal on scroll (image entrance)
+     • B&W photo → full color on hover
+     • on hover: image floats up ~12px
+     • on hover: content (quote + name + role) fades in below the image
+     • content is HIDDEN by default, only visible on hover
   ──────────────────────────────────────────────────────────────────────── */
   const JollyCard = ({ member, colIndex, hasQuote }) => {
-    // Column-based stagger: each column adds 0.15s delay for the cascade
     const colDelay = colIndex * 0.15;
 
     return (
       <div className="group relative">
-        {/* Photo card — clip-path wipe-up reveal */}
+        {/* Photo card — clip-path wipe-up reveal on scroll, floats up on hover */}
         <motion.div
           initial={{ clipPath: 'inset(100% 0 0 0)', scale: 0.92, opacity: 0 }}
           whileInView={{ clipPath: 'inset(0% 0 0 0)', scale: 1, opacity: 1 }}
@@ -4543,62 +4541,43 @@ const TeamPage = ({ navigate }) => {
             scale: { duration: 1.4, delay: colDelay, ease: [0.25, 1, 0.5, 1] },
             opacity: { duration: 0.6, delay: colDelay },
           }}
-          className="relative overflow-hidden will-change-transform"
+          className="relative overflow-hidden will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:-translate-y-3"
           style={{ aspectRatio: '3/4' }}
         >
-          {/* Hover float */}
-          <motion.div
-            className="w-full h-full"
-            whileHover={{ y: -8, scale: 1.02 }}
-            transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
-          >
-            {member.image ? (
-              <img
-                src={member.image}
-                alt={member.name}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700 ease-out"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#e8e2d8]">
-                <User className="w-16 h-16 text-[#c4b9a8]" />
-              </div>
-            )}
-          </motion.div>
-        </motion.div>
-
-        {/* Quote card — separate delayed clip reveal, overlaps bottom of photo */}
-        {hasQuote && member.quote && (
-          <motion.div
-            initial={{ clipPath: 'inset(100% 0 0 0)', opacity: 0 }}
-            whileInView={{ clipPath: 'inset(0% 0 0 0)', opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{
-              clipPath: { duration: 1.0, delay: colDelay + 0.35, ease: [0.77, 0, 0.175, 1] },
-              opacity: { duration: 0.5, delay: colDelay + 0.35 },
-            }}
-            className="relative -mt-14 mx-3 md:mx-5 z-10"
-          >
-            <div className="p-5 md:p-7" style={{ backgroundColor: '#d4cec4' }}>
-              <p className="text-[14px] md:text-[16px] leading-relaxed text-[#2a2a2a] font-secondary italic">
-                "{member.quote}"
-              </p>
+          {member.image ? (
+            <img
+              src={member.image}
+              alt={member.name}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700 ease-out"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-[#e8e2d8]">
+              <User className="w-16 h-16 text-[#c4b9a8]" />
             </div>
-          </motion.div>
-        )}
-
-        {/* Name & Role — fade in after card reveals */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: colDelay + 0.5, ease: [0.25, 1, 0.5, 1] }}
-          className="pt-5 pb-2"
-        >
-          <h3 className="text-lg md:text-xl font-semibold text-white font-primary tracking-tight leading-tight">{member.name}</h3>
-          <p className="text-[12px] md:text-[13px] uppercase tracking-[0.2em] text-white/40 font-primary mt-1.5 font-medium">{member.role}</p>
+          )}
         </motion.div>
+
+        {/* ── Content below image: HIDDEN by default, appears on hover ── */}
+        <div className="opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] delay-75">
+          {/* Quote card — beige background, only if member has a quote */}
+          {hasQuote && member.quote && (
+            <div className="mt-3 mx-1 md:mx-2">
+              <div className="p-4 md:p-5" style={{ backgroundColor: '#d4cec4' }}>
+                <p className="text-[13px] md:text-[15px] leading-relaxed text-[#2a2a2a] font-secondary italic">
+                  "{member.quote}"
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Name & Role */}
+          <div className="pt-4 pb-2">
+            <h3 className="text-lg md:text-xl font-semibold text-white font-primary tracking-tight leading-tight">{member.name}</h3>
+            <p className="text-[12px] md:text-[13px] uppercase tracking-[0.2em] text-white/40 font-primary mt-1.5 font-medium">{member.role}</p>
+          </div>
+        </div>
       </div>
     );
   };
@@ -5811,13 +5790,17 @@ export default function App() {
   const finalJournal = sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES;
 
   const { data: sanityProblems } = useSanity(GET_PROBLEM_DATA);
-  const finalProblems = sanityProblems?.length > 0 ? sortByRef(sanityProblems, PROBLEM_DATA, 'title').map(p => ({
-    ...p,
-    icon: p.iconName === 'MessageSquare' ? <MessageSquare className="w-5 h-5" /> :
-      p.iconName === 'Fingerprint' ? <Fingerprint className="w-5 h-5" /> :
-        p.iconName === 'Activity' ? <Activity className="w-5 h-5" /> :
-          p.iconName === 'Layers' ? <Layers className="w-5 h-5" /> : <Command className="w-5 h-5" />
-  })) : PROBLEM_DATA;
+  const finalProblems = sanityProblems?.length > 0 ? sortByRef(sanityProblems, PROBLEM_DATA, 'title').map(p => {
+    const localItem = PROBLEM_DATA.find(pd => pd.title === p.title);
+    return {
+      ...p,
+      type: localItem?.type || p.type || 'primary',
+      icon: p.iconName === 'MessageSquare' ? <MessageSquare className="w-5 h-5" /> :
+        p.iconName === 'Fingerprint' ? <Fingerprint className="w-5 h-5" /> :
+          p.iconName === 'Activity' ? <Activity className="w-5 h-5" /> :
+            p.iconName === 'Layers' ? <Layers className="w-5 h-5" /> : <Command className="w-5 h-5" />
+    };
+  }) : PROBLEM_DATA;
 
   const { data: sanitySettings } = useSanity(GET_SITE_SETTINGS);
   const finalSettings = sanitySettings || {
