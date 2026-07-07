@@ -5,6 +5,7 @@ import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
+import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
 // --- PLANETARY SWARM COMPONENT (World Map Background, Full Screen, Tap to cycle) ---
 const asOptionalText = (value) => {
@@ -149,12 +150,17 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
 // ── PINNED SCROLL JACKED LAYOUT ──
 const StickyScrollytellingGrid = ({ content }) => {
   const containerRef = useRef(null);
-  
+
   // Track scroll progress purely within this specific section container
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
+
+  // PERF: the ambient particle/light layers below run infinite CSS/JS
+  // animations; only render them while this (very tall) section is actually
+  // near the viewport so they don't keep animating once scrolled past.
+  const isSectionInView = useInView(containerRef, { margin: '200px' });
 
   const [activeIndex, setActiveIndex] = useState(0);
   
@@ -230,37 +236,39 @@ const StickyScrollytellingGrid = ({ content }) => {
 
   return (
     // The physical tall container that lets the user scroll. (e.g. 3 sections = 300vh)
-    <section 
-      ref={containerRef} 
-      className="w-full relative" 
-      style={{ height: `${sections.length * 100}vh`, clipPath: 'inset(0)' }}
+    <section
+      ref={containerRef}
+      className="w-full relative"
+      style={{ height: `${sections.length * 100}dvh`, clipPath: 'inset(0)' }}
     >
-      
+
       {/* ── THE PINNED/STICKY VIEWPORT ── */}
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-        
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
+
         {/* SMOOTH DARKENING OVERLAY */}
         <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
-        
+
         {/* SUBTLE GRID OVERLAY */}
         <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
 
-        {/* VOLUMETRIC LIGHT & PARTICLES */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          {/* Star particles */}
-          <motion.div 
-            animate={{ y: [0, -100] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIwLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjI1MCIgcj0iMC41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjMiLz48Y2lyY2xlIGN4PSIyODAiIGN5PSIxMjAiIHI9IjAuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44Ii8+PGNpcmNsZSBjeD0iMzIwIiBjeT0iMzIwIiByPSIwLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPjwvc3ZnPg==')] opacity-40 mix-blend-screen h-[200%]" 
-          />
-          
-          <motion.div 
-            animate={{ opacity: [0.05, 0.1, 0.05], scale: [1, 1.05, 1] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-0 left-1/4 w-[50vw] h-[100vh] bg-gradient-to-b from-blue-400/5 to-transparent blur-[120px] transform -rotate-12"
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02)_0%,transparent_80%)]" />
-        </div>
+        {/* VOLUMETRIC LIGHT & PARTICLES — PERF: only animate while in/near view */}
+        {isSectionInView && (
+          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            {/* Star particles */}
+            <motion.div
+              animate={{ y: [0, -100] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIwLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjI1MCIgcj0iMC41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjMiLz48Y2lyY2xlIGN4PSIyODAiIGN5PSIxMjAiIHI9IjAuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44Ii8+PGNpcmNsZSBjeD0iMzIwIiBjeT0iMzIwIiByPSIwLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPjwvc3ZnPg==')] opacity-40 mix-blend-screen h-[200%]"
+            />
+
+            <motion.div
+              animate={{ opacity: [0.05, 0.1, 0.05], scale: [1, 1.05, 1] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-0 left-1/4 w-[50vw] h-[100vh] bg-gradient-to-b from-blue-400/5 to-transparent blur-[120px] transform -rotate-12"
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02)_0%,transparent_80%)]" />
+          </div>
+        )}
 
         {/* GIANT BACKGROUND TYPOGRAPHY — completely visible behind content */}
         <div className="absolute inset-0 z-0 flex items-center justify-start pointer-events-none pl-6 md:pl-8 lg:pl-10 xl:pl-12 overflow-visible">
@@ -445,6 +453,47 @@ const FlowConnection = ({ d }) => {
   );
 };
 
+// --- OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ---
+const PreVideoMedia = ({ project }) => {
+  const videoRef = useRef(null);
+  const media = project?.preVideoMedia;
+  const legacyImage = project?.preVideoImage;
+  const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
+  const isVideo = media?.mediaType === 'video' && media?.videoUrl;
+
+  // PERF: only play this large autoplay video while it's near/in view.
+  useAutoPlayInView(videoRef);
+
+  if (!hasMedia) return null;
+
+  const altText = media?.alt || 'Pre-video hero media';
+
+  return (
+    <section className="relative w-full z-10 pb-16 pt-8">
+      <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
+        {isVideo ? (
+          <video
+            ref={videoRef}
+            src={media.videoUrl}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
+            aria-label={altText}
+          />
+        ) : (
+          <CaseStudyMedia
+            src={media?.imageUrl || legacyImage}
+            alt={altText}
+            className="w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
+          />
+        )}
+      </div>
+    </section>
+  );
+};
+
 // --- BENTO DASHBOARD LAYOUT ---
 const SnowLeopardExperience = ({ navigate, project }) => {
   const images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
@@ -607,40 +656,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         )}
 
         {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
-        {(() => {
-          const media = project?.preVideoMedia;
-          const legacyImage = project?.preVideoImage;
-          const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-          if (!hasMedia) return null;
-
-          const altText = media?.alt || 'Pre-video hero media';
-          const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-
-          return (
-            <section className="relative w-full z-10 pb-16 pt-8">
-              <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
-                {isVideo ? (
-                  <video
-                    src={media.videoUrl}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                    aria-label={altText}
-                  />
-                ) : (
-                  <CaseStudyMedia
-                    src={media?.imageUrl || legacyImage}
-                    alt={altText}
-                    className="w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
-                  />
-                )}
-              </div>
-            </section>
-          );
-        })()}
+        <PreVideoMedia project={project} />
 
         {/* ── CINEMATIC VIDEO HERO & ADDITIONAL VIDEOS ── */}
         {(() => {
@@ -793,7 +809,7 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
           className={`absolute left-[-2.5px] w-[6px] h-[6px] rounded-full shadow-[0_0_15px_rgba(255,255,255,1)] ${activeData.dotColor}`}
           style={{ top: useTransform(orbProgress, [0, 1], ['0%', '100%']) }}
         >
-          <div className={`absolute inset-0 w-full h-full rounded-full blur-[2px] ${activeData.dotColor} shadow-[0_0_12px_${activeData.textColor}]`} />
+          <div className={`absolute inset-0 w-full h-full rounded-full blur-[2px] ${activeData.dotColor} ${activeData.dotShadow}`} />
         </motion.div>
         
         {/* Local Background Reaction Glow */}
@@ -822,23 +838,23 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
   );
 };
 
-const ParagraphItem = ({ paragraph, center, orbProgress }) => {
+const ParagraphItem = React.memo(({ paragraph, center, orbProgress }) => {
   // Orb is nearby when within +/- 0.25 of the paragraph's center to ensure smooth overlapping fades
   const range = [Math.max(0, center - 0.25), center, Math.min(1, center + 0.25)];
-  
+
   const opacity = useTransform(orbProgress, range, [0.5, 1, 0.5]);
   const color = useTransform(orbProgress, range, ['#cbd5e1', '#ffffff', '#cbd5e1']);
   const y = useTransform(orbProgress, range, [10, 0, 10]);
   const textShadow = useTransform(orbProgress, range, ['none', '0 0 24px rgba(255,255,255,0.25)', 'none']);
 
   return (
-    <motion.p 
+    <motion.p
       style={{ opacity, color, y, textShadow }}
       className="inline-block transition-colors duration-700 m-0 whitespace-pre-line"
     >
       {paragraph}
     </motion.p>
   );
-};
+});
 
 export default SnowLeopardExperience;

@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
 import CaseStudyMedia, { normalizeMediaItems, getMediaUrl } from './CaseStudyMedia';
@@ -213,141 +213,6 @@ const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'te
   );
 };
 
-/* ── Aesthetic Horizontal Carousel ─────────────────────────────────── */
-const AestheticCarousel = ({ images, heightClass = "h-[350px] md:h-[500px]" }) => {
-  const containerRef = useRef(null);
-  const firstSetRef = useRef(null);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    let raf;
-    let last = performance.now();
-    const speed = 0.25; // Slower, more elegant speed
-    const loop = (time) => {
-      const dt = time - last;
-      last = time;
-      const el = containerRef.current;
-      if (el && !paused) {
-        el.scrollLeft += speed * (dt / 16);
-        const w = firstSetRef.current?.offsetWidth || 0;
-        if (w > 0 && el.scrollLeft >= w) el.scrollLeft -= w; // seamless wrap
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [paused]);
-
-  const renderCard = (img, idx, prefix) => (
-    <div 
-      key={`${prefix}-${idx}`} 
-      className="flex-none w-[60vw] max-w-[160px] md:max-w-[200px] relative group shrink-0 px-4 py-16"
-    >
-      {/* 
-        Hover wrapper:
-        Very smooth scaling and vertical shift for the sophisticated pop-up effect.
-      */}
-      <div className="w-full relative rounded-2xl transition-all duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.15] group-hover:-translate-y-6 z-10 group-hover:z-50">
-        
-        {/* Glow effect behind the card */}
-        <div className="absolute inset-0 bg-white/20 blur-3xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-[900ms] ease-out -z-10" />
-
-        <div className="w-full rounded-2xl overflow-hidden bg-white/5 border border-white/10 group-hover:border-white/30 transition-all duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] shadow-[0_10px_30px_rgba(0,0,0,0.3)] group-hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
-          <img 
-            src={img.url || img} 
-            alt={img.alt || `Carousel item ${idx + 1}`} 
-            className="w-full aspect-[4/5] object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-105"
-            draggable="false"
-          />
-        </div>
-      </div>
-      
-      {/* Title fades in below image on hover */}
-      {img.alt && (
-        <div className="absolute bottom-4 left-0 right-0 text-center opacity-0 translate-y-4 transition-all duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:opacity-100 group-hover:translate-y-0 z-50 pointer-events-none">
-          <p className="t-body text-white/80 tracking-[0.25em] uppercase drop-shadow-md">
-            {img.alt}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-
-  return (
-    <div 
-      className="relative w-full overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setPaused(false)}
-    >
-      <div 
-        ref={containerRef}
-        className="flex overflow-x-auto items-center eco-hide-scrollbar"
-        style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}
-      >
-        <div ref={firstSetRef} className="flex gap-2 md:gap-4 pr-2 md:pr-4 shrink-0">
-          {images.map((img, idx) => renderCard(img, idx, 'a'))}
-        </div>
-        <div className="flex gap-2 md:gap-4 pr-2 md:pr-4 shrink-0" aria-hidden="true">
-          {images.map((img, idx) => renderCard(img, idx, 'b'))}
-        </div>
-      </div>
-      
-      {/* Edge Fades for elegance */}
-      <div className="absolute left-0 top-0 bottom-0 w-8 md:w-48 bg-gradient-to-r from-[#0d0600] via-[#0d0600]/80 to-transparent pointer-events-none z-40" />
-      <div className="absolute right-0 top-0 bottom-0 w-8 md:w-48 bg-gradient-to-l from-[#0d0600] via-[#0d0600]/80 to-transparent pointer-events-none z-40" />
-      <style dangerouslySetInnerHTML={{ __html: '.eco-hide-scrollbar::-webkit-scrollbar{display:none}' }} />
-    </div>
-  );
-};
-
-/* ── Universe Card — text block + carousel ────────────────────────── */
-const UniverseCard = ({ title, description, images, index }) => {
-  return (
-    <div className="mb-24 md:mb-40 last:mb-0">
-      <ElegantFade>
-        <div className="px-6 md:px-12 mb-12 md:mb-16 text-center max-w-4xl mx-auto">
-          <motion.h3
-            className="font-primary t-body font-medium text-white mb-6 tracking-tight"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            {title}
-          </motion.h3>
-          {description && (
-            <p className="t-body text-white/70 font-normal">
-              {description}
-            </p>
-          )}
-        </div>
-      </ElegantFade>
-      
-      <ElegantFade delay={0.2}>
-        <div className="px-6 md:px-12 max-w-[1400px] mx-auto">
-          <div className={`grid grid-cols-1 ${images.length > 1 ? 'md:grid-cols-2' : ''} gap-8 md:gap-12`}>
-            {images.map((img, idx) => (
-              <div 
-                key={idx} 
-                className="w-full rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-700 hover:scale-[1.01] hover:border-white/20 flex items-center justify-center relative group"
-              >
-                <img 
-                  src={img.url || img} 
-                  alt={img.alt || `${title} view ${idx + 1}`} 
-                  className="w-full h-auto object-contain p-6 md:p-12 transition-transform duration-1000 group-hover:scale-105"
-                  draggable="false"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </ElegantFade>
-    </div>
-  );
-};
-
 /* ── Dramatic Scrollytelling Sections ─────────────────────────────────────── */
 const AboutGraphic = () => (
   <>
@@ -383,21 +248,26 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const spring = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-  
+
+  // PERF: the motionGraphic prop is an infinitely-animating decorative
+  // element — only keep it mounted while this (tall, scroll-jacked) section
+  // is actually near the viewport.
+  const isInView = useInView(ref, { margin: '200px' });
+
   const titleOpacity = useTransform(spring, [0, 0.15], [1, 0]);
   const titleScale = useTransform(spring, [0, 0.15], [1, 1.2]);
   const titleY = useTransform(spring, [0, 0.15], [0, -30]);
-  
+
   const contentOpacity = useTransform(spring, [0.05, 0.25, 0.9, 1], [0, 1, 1, 0]);
   const contentY = useTransform(spring, [0.05, 0.25, 0.9, 1], [30, 0, 0, -30]);
   const graphicScale = useTransform(spring, [0, 1], [1, 1.5]);
 
   return (
-    <section ref={ref} className="h-[200vh] relative w-full z-10">
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-        
+    <section ref={ref} className="h-[200dvh] relative w-full z-10">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
+
         <motion.div style={{ scale: graphicScale }} className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-          {motionGraphic}
+          {isInView && motionGraphic}
         </motion.div>
 
         <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#0d0600] to-transparent z-0 pointer-events-none" />
@@ -631,12 +501,12 @@ const FirefoxExperience = ({ navigate, project }) => {
           <div className="flex flex-col gap-6 md:gap-10">
             <ElegantFade delay={0.1}>
               <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
-                <img src={imgSketch1} alt="Sketch 1" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
+                <img src={imgSketch1} alt="Sketch 1" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" loading="lazy" decoding="async" />
               </div>
             </ElegantFade>
             <ElegantFade delay={0.3}>
               <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
-                <img src={imgSketch3} alt="Sketch 3" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
+                <img src={imgSketch3} alt="Sketch 3" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" loading="lazy" decoding="async" />
               </div>
             </ElegantFade>
           </div>
@@ -645,12 +515,12 @@ const FirefoxExperience = ({ navigate, project }) => {
           <div className="flex flex-col gap-6 md:gap-10 md:pt-16">
             <ElegantFade delay={0.2}>
               <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
-                <img src={imgSketch2} alt="Sketch 2" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
+                <img src={imgSketch2} alt="Sketch 2" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" loading="lazy" decoding="async" />
               </div>
             </ElegantFade>
             <ElegantFade delay={0.4}>
               <div className="w-full rounded-xl overflow-hidden shadow-xl border border-white/5">
-                <img src={imgSketch4} alt="Sketch 4" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" />
+                <img src={imgSketch4} alt="Sketch 4" className="w-full h-auto object-contain drop-shadow-sm" draggable="false" loading="lazy" decoding="async" />
               </div>
             </ElegantFade>
           </div>
@@ -676,10 +546,10 @@ const FirefoxExperience = ({ navigate, project }) => {
             
             <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
               <ElegantFade delay={0.1}>
-                <img src={imgDreamerLeft} alt="Dreamer visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                <img src={imgDreamerLeft} alt="Dreamer visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
               </ElegantFade>
               <ElegantFade delay={0.2}>
-                <img src={imgDreamerRight} alt="Dreamer visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                <img src={imgDreamerRight} alt="Dreamer visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
               </ElegantFade>
             </div>
           </div>
@@ -694,10 +564,10 @@ const FirefoxExperience = ({ navigate, project }) => {
             </ElegantFade>
             <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
               <ElegantFade delay={0.1}>
-                <img src={imgStargazerLeft} alt="Stargazer visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                <img src={imgStargazerLeft} alt="Stargazer visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
               </ElegantFade>
               <ElegantFade delay={0.2}>
-                <img src={imgStargazerRight} alt="Stargazer visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                <img src={imgStargazerRight} alt="Stargazer visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
               </ElegantFade>
             </div>
           </div>
@@ -712,10 +582,10 @@ const FirefoxExperience = ({ navigate, project }) => {
             </ElegantFade>
             <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
               <ElegantFade delay={0.1}>
-                <img src={imgStellarLeft} alt="Stellar visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                <img src={imgStellarLeft} alt="Stellar visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
               </ElegantFade>
               <ElegantFade delay={0.2}>
-                <img src={imgStellarRight} alt="Stellar visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                <img src={imgStellarRight} alt="Stellar visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
               </ElegantFade>
             </div>
           </div>
@@ -730,15 +600,15 @@ const FirefoxExperience = ({ navigate, project }) => {
             <div className="w-full flex flex-col items-center gap-6">
               <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
                 <ElegantFade delay={0.1}>
-                  <img src={imgEcosystem1} alt="Ecosystem visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                  <img src={imgEcosystem1} alt="Ecosystem visual 1" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
                 </ElegantFade>
                 <ElegantFade delay={0.2}>
-                  <img src={imgEcosystem2} alt="Ecosystem visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                  <img src={imgEcosystem2} alt="Ecosystem visual 2" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
                 </ElegantFade>
               </div>
               <ElegantFade delay={0.3} className="w-full flex justify-center">
                 <div className="w-full md:w-1/2">
-                  <img src={imgEcosystem3} alt="Ecosystem visual 3" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" />
+                  <img src={imgEcosystem3} alt="Ecosystem visual 3" className="w-full h-auto object-cover rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" draggable="false" loading="lazy" decoding="async" />
                 </div>
               </ElegantFade>
             </div>

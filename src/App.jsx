@@ -70,6 +70,104 @@ const getCaseStudyThumbnailMediaProps = (caseStudy) => {
   };
 };
 
+const WORK_PAGE_FILTERS = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'brand-boulevard', label: 'Brand Boulevard' },
+  { id: 'sci-art-saga', label: 'SciArt Saga' },
+  { id: 'storytelling-corner', label: 'Storytelling Corner' },
+];
+
+const normalizeWorkCategoryText = (value) => (
+  String(value || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+);
+
+const includesAnyWorkTerm = (value, terms) => (
+  terms.some((term) => value.includes(term))
+);
+
+const getCaseStudyWorkCategory = (caseStudy) => {
+  const route = normalizeWorkCategoryText(caseStudy?.route);
+
+  if (includesAnyWorkTerm(route, ['brand boulevard', 'visual identity', 'brand strategy'])) {
+    return 'brand-boulevard';
+  }
+  if (includesAnyWorkTerm(route, ['sciart saga', 'sci art saga', 'sciart', 'sci art', 'innovation'])) {
+    return 'sci-art-saga';
+  }
+  if (includesAnyWorkTerm(route, ['storytelling corner', 'storytelling', 'narrative', 'campaign'])) {
+    return 'storytelling-corner';
+  }
+
+  const client = normalizeWorkCategoryText(caseStudy?.client);
+  const tags = normalizeCaseStudyTags(caseStudy?.tags).join(' ');
+  const context = normalizeWorkCategoryText([
+    caseStudy?.client,
+    caseStudy?.sector,
+    caseStudy?.type,
+    caseStudy?.template,
+    tags,
+  ].filter(Boolean).join(' '));
+
+  if (includesAnyWorkTerm(client, [
+    'snow leopard',
+    'sayre',
+    'fermentech',
+    'hale',
+    'veauli',
+    'american chemical',
+    'india global forum',
+  ])) {
+    return 'sci-art-saga';
+  }
+
+  if (includesAnyWorkTerm(client, [
+    'observer research',
+    'orf',
+    'creators connect',
+    'back to roots',
+    'leverage edu',
+    'best iu',
+    'world forum',
+    'leading business family',
+  ])) {
+    return 'storytelling-corner';
+  }
+
+  if (includesAnyWorkTerm(client, [
+    'arise',
+    'firefox',
+    'hero lectro',
+    'bellavita',
+    'chien de luxe',
+    'kafe 57',
+    'kanti sweets',
+    'earthy souls',
+    'navankur',
+    'sunburst',
+    'piston',
+    'param',
+  ])) {
+    return 'brand-boulevard';
+  }
+
+  if (includesAnyWorkTerm(context, ['event', 'campaign', 'storytelling', 'motion', 'community', 'thought leadership', 'communication', 'narrative'])) {
+    return 'storytelling-corner';
+  }
+  if (includesAnyWorkTerm(context, ['science', 'sciart', 'sci art', 'biotech', 'therapeutics', 'chemical', 'healthcare', 'conservation', 'research', 'regulatory', 'innovation', 'deep tech'])) {
+    return 'sci-art-saga';
+  }
+  if (includesAnyWorkTerm(context, ['branding', 'brand', 'identity', 'packaging', 'product graphics', 'illustration', 'visual', 'collateral', 'nomenclature'])) {
+    return 'brand-boulevard';
+  }
+
+  return null;
+};
+
 // --- RESEND CONFIGURATION ---
 // Configuration moved to Vercel environment variables securely.
 // See api/send-email.js
@@ -3478,19 +3576,19 @@ const Header = ({ navigate, current }) => {
       </div>
       <div className="w-2/3 grid grid-cols-2 gap-6 w-full">
         <MenuHoverCard color={palette.primary} onClick={() => { navigate('about'); setActiveMenu(null); }}>
-          <h4 className="t-display font-medium text-white mb-2">About PBH</h4>
+          <h4 className="t-body font-medium font-primary text-white mb-2">About PBH</h4>
           <p className="t-body text-white/40">Our Vision, Mission, and Core Values.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.blue} onClick={() => { navigate('method'); setActiveMenu(null); }}>
-          <h4 className="t-display font-medium text-white mb-2">The PBH Method</h4>
+          <h4 className="t-body font-medium font-primary text-white mb-2">The PBH Method</h4>
           <p className="t-body text-white/40">Our step-by-step strategic process.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.accent} onClick={() => { navigate('story'); setActiveMenu(null); }}>
-          <h4 className="t-display font-medium text-white mb-2">Our Story</h4>
+          <h4 className="t-body font-medium font-primary text-white mb-2">Our Story</h4>
           <p className="t-body text-white/40">How art and science collided.</p>
         </MenuHoverCard>
         <MenuHoverCard color={palette.purple} onClick={() => { navigate('team'); setActiveMenu(null); }}>
-          <h4 className="t-display font-medium text-white mb-2">The Team</h4>
+          <h4 className="t-body font-medium font-primary text-white mb-2">The Team</h4>
           <p className="t-body text-white/40">The innovators behind the curtain.</p>
         </MenuHoverCard>
       </div>
@@ -4924,9 +5022,16 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
 
 const WorkPage = ({ navigate }) => {
   const { SITE_SETTINGS, CASE_STUDIES } = useContext(GlobalContext);
+  const [activeWorkFilter, setActiveWorkFilter] = useState('all');
   const caseStudies = [
     ...CASE_STUDIES
   ];
+  const filteredCaseStudies = activeWorkFilter === 'all'
+    ? caseStudies
+    : caseStudies.filter((caseStudy) => getCaseStudyWorkCategory(caseStudy) === activeWorkFilter);
+  const featuredCaseStudy = filteredCaseStudies[0];
+  const gridCaseStudies = filteredCaseStudies.slice(1);
+
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
@@ -4935,44 +5040,61 @@ const WorkPage = ({ navigate }) => {
         <FadeUp><p className="t-body text-white/60 mb-16 max-w-3xl">{SITE_SETTINGS?.workPageSubtext || "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns."}</p></FadeUp>
 
         {/* Featured Case Study Hero */}
+        {featuredCaseStudy && (
         <FadeUp delay={0.1} className="mb-24 w-full">
-          <div data-pbh-copy-ignore onClick={() => navigate('work/' + caseStudies[0].id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto cursor-pointer w-full shadow-2xl transition-all duration-700 hover:border-white/30" style={{ backgroundColor: palette.panel }}>
+          <div data-pbh-copy-ignore onClick={() => navigate('work/' + featuredCaseStudy.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto cursor-pointer w-full shadow-2xl transition-all duration-700 hover:border-white/30" style={{ backgroundColor: palette.panel }}>
             <div className="w-full lg:w-[55%] shrink-0 relative overflow-hidden bg-[#0a0a0a]">
-              {(caseStudies[0].bannerVideo || caseStudies[0].fullStory?.heroVideo || caseStudies[0].bannerImage || caseStudies[0].fullStory?.heroImg || caseStudies[0].imageUrl) ? (
+              {(featuredCaseStudy.bannerVideo || featuredCaseStudy.fullStory?.heroVideo || featuredCaseStudy.bannerImage || featuredCaseStudy.fullStory?.heroImg || featuredCaseStudy.imageUrl) ? (
                 <CaseStudyMedia 
-                  src={caseStudies[0].bannerVideo || caseStudies[0].fullStory?.heroVideo || caseStudies[0].bannerImage || caseStudies[0].fullStory?.heroImg || caseStudies[0].imageUrl} 
-                  alt={caseStudies[0].client} 
+                  src={featuredCaseStudy.bannerVideo || featuredCaseStudy.fullStory?.heroVideo || featuredCaseStudy.bannerImage || featuredCaseStudy.fullStory?.heroImg || featuredCaseStudy.imageUrl} 
+                  alt={featuredCaseStudy.client} 
                   className="w-full h-full min-h-[350px] object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                  style={isSnowLeopardCaseStudy(caseStudies[0]) ? { objectPosition: '14% center' } : undefined}
+                  style={isSnowLeopardCaseStudy(featuredCaseStudy) ? { objectPosition: '14% center' } : undefined}
                 />
               ) : (
                 <>
                   <div className="absolute inset-0 opacity-30 mix-blend-screen transition-transform duration-1000 ease-out group-hover:scale-105"  />
-                  <div className="absolute inset-0 flex items-center justify-center"><span className="t-display italic text-white/10">{caseStudies[0].client ? caseStudies[0].client.split(' ')[0] : 'Work'}</span></div>
+                  <div className="absolute inset-0 flex items-center justify-center"><span className="t-display italic text-white/10">{featuredCaseStudy.client ? featuredCaseStudy.client.split(' ')[0] : 'Work'}</span></div>
                 </>
               )}
             </div>
             <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
-              <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {caseStudies[0].sector}</span>
-              <h3 className="t-display mb-6">{caseStudies[0].client}</h3>
-              <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">{caseStudies[0].challenge}</p>
+              <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {featuredCaseStudy.sector}</span>
+              <h3 className="t-display mb-6">{featuredCaseStudy.client}</h3>
+              <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">{featuredCaseStudy.challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
-                {getVisibleCaseStudyTags(caseStudies[0]).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
+                {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
               <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
             </div>
           </div>
         </FadeUp>
+        )}
 
         <FadeUp delay={0.2} className="flex gap-4 mb-12 border-b border-white/10 pb-6 overflow-x-auto font-secondary w-full custom-scrollbar">
-          <button className="px-3 py-1 rounded-full border border-white text-white t-body tracking-wide uppercase shrink-0">{SITE_SETTINGS?.allProjectsButton || "All Projects"}</button>
-          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 t-body tracking-wide uppercase shrink-0 hover:bg-white/5">Brand Boulevard</button>
-          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 t-body tracking-wide uppercase shrink-0 hover:bg-white/5">SciArt Saga</button>
-          <button className="px-3 py-1 rounded-full border border-white/10 text-white/50 t-body tracking-wide uppercase shrink-0 hover:bg-white/5">Storytelling Corner</button>
+          {WORK_PAGE_FILTERS.map((filter) => {
+            const isActive = activeWorkFilter === filter.id;
+            const label = filter.id === 'all'
+              ? SITE_SETTINGS?.allProjectsButton || filter.label
+              : filter.label;
+
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveWorkFilter(filter.id)}
+                className={`px-3 py-1 rounded-full border t-body tracking-wide uppercase shrink-0 transition-colors ${isActive ? 'border-white text-white' : 'border-white/10 text-white/50 hover:bg-white/5 hover:text-white/80'}`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </FadeUp>
 
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
-          {caseStudies.slice(1).map((cs, i) => {
+        {filteredCaseStudies.length > 0 ? (
+          <StaggerGroup key={activeWorkFilter} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
+          {gridCaseStudies.map((cs, i) => {
             const secondaryColors = [palette.lavender, palette.medBlue, palette.lightBlue, palette.primary];
             const hexColor = secondaryColors[i % secondaryColors.length];
             const visibleTags = getVisibleCaseStudyTags(cs);
@@ -5024,6 +5146,11 @@ const WorkPage = ({ navigate }) => {
             )
           })}
         </StaggerGroup>
+        ) : (
+          <FadeUp className="mb-32 rounded-[24px] border border-white/10 bg-white/[0.03] px-8 py-16 text-center">
+            <p className="t-body text-white/60">No case studies are assigned to this route yet.</p>
+          </FadeUp>
+        )}
 
         <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 text-center bg-[#010825] relative overflow-hidden w-full">
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20" style={{ backgroundColor: palette.blue }} />
@@ -5062,7 +5189,7 @@ const JournalPage = ({ navigate }) => {
           <div onClick={() => navigate('article/' + JOURNAL_ARTICLES[0].id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
             <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
               <span className="t-body font-medium tracking-widest uppercase block mb-6 font-primary" style={{ color: palette.primary }}>Featured • {JOURNAL_ARTICLES[0].tag}</span>
-              <h3 className="t-display font-light mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
+              <h3 className="t-body font-medium font-primary mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{JOURNAL_ARTICLES[0].title}</h3>
               <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{JOURNAL_ARTICLES[0].excerpt}</p>
               <div className="mt-auto flex items-center justify-between font-secondary t-body border-t border-white/5 pt-6 text-white/40">
                 <span>{JOURNAL_ARTICLES[0].author}</span>
@@ -5093,7 +5220,7 @@ const JournalPage = ({ navigate }) => {
             <StaggerItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="border border-white/10 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: palette.panel }}>
                 <div className="t-label mb-6" style={{ color: palette[article.type] || palette.primary }}>{article.tag}</div>
-                <h4 className="t-display font-light text-white mb-6 group-hover:text-white/80 transition-colors leading-snug">{article.title}</h4>
+                <h4 className="t-body font-medium font-primary text-white mb-6 group-hover:text-white/80 transition-colors leading-snug">{article.title}</h4>
                 <p className="t-body text-white/50 line-clamp-3 mb-8">{article.excerpt}</p>
                 <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary pt-6 border-t border-white/5">
                   <span>{article.time}</span>
