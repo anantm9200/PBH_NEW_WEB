@@ -40,13 +40,13 @@
     @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
   }
   .t-subtitle {
-    @apply font-primary text-xl md:text-2xl font-medium tracking-tight;
+    @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
   }
   .t-body {
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
   }
   .t-label {
-    @apply font-primary text-[17px] md:text-[22px] tracking-[0.4em] uppercase font-bold;
+    @apply font-primary text-[12px] md:text-[13px] tracking-[0.4em] uppercase font-bold;
   }
 
   /* ── Auto-center orphaned grid items (Brick Alignment) ──

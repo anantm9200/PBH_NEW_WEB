@@ -122,7 +122,7 @@ const HighlightText = ({ text, bolds = [], className = '' }) => {
 
 /* ── Label ───────────────────────────────────────────── */
 const Label = ({ index, children, light = false }) => (
-  <div className={`flex items-center gap-4 text-[17px] uppercase tracking-[0.35em] font-primary ${light ? 'text-black/35' : 'text-white/35'}`}>
+  <div className={`flex items-center gap-4 text-[10px] uppercase tracking-[0.35em] font-primary ${light ? 'text-black/35' : 'text-white/35'}`}>
     <span style={{ color: C.gold }}>{index}</span>
     <span>{children}</span>
   </div>

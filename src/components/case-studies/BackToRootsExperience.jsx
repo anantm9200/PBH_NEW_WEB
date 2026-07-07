@@ -176,7 +176,7 @@ const Narrative = ({ project }) => {
                 initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-12%' }}
                 transition={{ duration: 1, delay: i * 0.08, ease: C.ease }}>
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="font-primary text-[17px] md:text-[22px]" style={{ color: C.terra }}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-primary text-[17px] md:text-[19px]" style={{ color: C.terra }}>{String(i + 1).padStart(2, '0')}</span>
                   <span className="h-px w-10" style={{ backgroundColor: `${C.terra}88` }} />
                   <h3 className="text-xl md:text-2xl font-primary tracking-tight" style={{ color: C.terra }}>{b.k}</h3>
                 </div>
@@ -201,7 +201,7 @@ const Narrative = ({ project }) => {
             
             <div className="relative z-10">
               <div className="flex items-center justify-center gap-3 mb-8">
-                <span className="font-primary text-[17px] md:text-[22px]" style={{ color: C.terra }}>{String(topBeats.length + 1).padStart(2, '0')}</span>
+                <span className="font-primary text-[17px] md:text-[19px]" style={{ color: C.terra }}>{String(topBeats.length + 1).padStart(2, '0')}</span>
                 <span className="h-px w-10" style={{ backgroundColor: `${C.terra}88` }} />
                 <h3 className="text-xl md:text-2xl font-primary tracking-tight" style={{ color: C.terra }}>{solution.k}</h3>
               </div>
@@ -407,7 +407,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
       {/* Global Top Navigation */}
       <motion.div className="fixed top-0 left-0 w-full z-[100] flex items-center gap-3 px-6 pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 pointer-events-none"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 3.2 }}>
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[19px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </motion.div>
