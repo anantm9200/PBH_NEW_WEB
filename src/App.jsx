@@ -657,7 +657,7 @@ const JOURNAL_ARTICLES = [
 const PROBLEM_DATA = [
   { title: "Unclear messaging", icon: <MessageSquare className="w-5 h-5" />, type: 'primary' },
   { title: "Generic visual identity", icon: <Fingerprint className="w-5 h-5" />, type: 'blue' },
-  { title: "Low campaign engagement", icon: <Activity className="w-5 h-5" />, type: 'secondary' },
+  { title: "Low campaign engagement", icon: <Activity className="w-5 h-5" />, type: 'green' },
   { title: "Disconnected teams", icon: <Layers className="w-5 h-5" />, type: 'purple' },
   { title: "No repeatable brand system", icon: <Command className="w-5 h-5" />, type: 'primary' }
 ];
