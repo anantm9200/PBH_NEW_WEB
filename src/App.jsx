@@ -3459,7 +3459,7 @@ const Header = ({ navigate, current }) => {
             <MenuHoverCard key={route.id} color={rColor} onClick={() => { navigate(`service-detail/${route.id.toLowerCase()}`); setActiveMenu(null); }}>
               <motion.div variants={{ initial: { y: 0, scale: 1 }, hover: { y: -4, scale: 1.05 } }} transition={{ type: "spring", stiffness: 400, damping: 15 }} className="w-12 h-12 rounded-[12px] border border-white/10 flex items-center justify-center mb-5 shadow-inner" style={{ backgroundColor: rColor, color: palette.bgDeep, border: 'none' }}>{route.icon}</motion.div>
               <h4 className="t-body font-primary font-medium text-white mb-2">{route.title}</h4>
-              <p className="t-body text-[15px] md:text-[17px] text-white/40">{route.desc}</p>
+              <p className="t-body text-white/40">{route.desc}</p>
             </MenuHoverCard>
           )
         })}
@@ -4404,7 +4404,7 @@ const AboutPage = ({ navigate }) => {
         <FadeUp delay={0.2} className="grid md:grid-cols-2 gap-16 border-t border-white/10 pt-24 mb-24 w-full">
           <div>
             <h3 className="t-body tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.visionLabel || "Our Vision"}</h3>
-            <h2 className="t-display font-light leading-tight text-white/90">{SITE_SETTINGS?.aboutPage?.visionText || "To be the defining strategic partner for the world's most ambitious breakthrough innovations, shaping the next era of global progress."}</h2>
+            <p className="t-body text-white/60">{SITE_SETTINGS?.aboutPage?.visionText || "To be the defining strategic partner for the world's most ambitious breakthrough innovations, shaping the next era of global progress."}</p>
           </div>
           <div>
             <h3 className="t-body tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.missionLabel || "Our Mission"}</h3>
@@ -4616,7 +4616,9 @@ const TeamPage = ({ navigate }) => {
   ──────────────────────────────────────────────────────────────────────── */
   const JollyCard = ({ member, colIndex, globalIndex }) => {
     const colDelay = colIndex * 0.15;
-    const dummyQuote = "Movement is the language of emotion. I bring static ideas to life.";
+    const quoteText = typeof member.quote === 'string' ? member.quote.trim() : '';
+    const bioText = typeof member.bio === 'string' ? member.bio.trim() : '';
+    const hoverText = quoteText || bioText;
 
     // Robust fallback: try id match → name match → index match → hardcoded fallback
     const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === member.id)
@@ -4654,11 +4656,13 @@ const TeamPage = ({ navigate }) => {
         {/* Name, Role & Quote Wrapper */}
         <div className="relative z-0 pt-5">
           {/* Quote text — Appears in the gap when image moves up */}
-          <div className="absolute bottom-full left-0 right-0 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-[700ms] ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none px-1">
-            <p className="t-body text-white/70 italic line-clamp-3">
-              "{member.quote || dummyQuote}"
-            </p>
-          </div>
+          {hoverText && (
+            <div className="absolute bottom-full left-0 right-0 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-[700ms] ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none px-1">
+              <p className="t-body text-white/70 line-clamp-3">
+                {quoteText ? `"${hoverText}"` : hoverText}
+              </p>
+            </div>
+          )}
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -4693,17 +4697,24 @@ const TeamPage = ({ navigate }) => {
         {leadershipMember && (
           <FadeUp className="mb-32">
             <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
-            <div className="flex flex-col md:flex-row gap-8 lg:gap-16 items-start w-full">
-              {/* One photo template */}
-              <div className="w-full md:w-1/3 lg:w-1/4 shrink-0">
-                <JollyCard member={leadershipMember} colIndex={0} globalIndex={0} />
+            <div className="relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto w-full shadow-2xl" style={{ backgroundColor: palette.panel }}>
+              {/* Left — Image (55% width like SLT) */}
+              <div className="w-full lg:w-[55%] shrink-0 relative overflow-hidden bg-[#0a0a0a] min-h-[350px]">
+                <img
+                  src={leadershipMember.image || "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1600"}
+                  alt={leadershipMember.name || "Leadership"}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: 'center 20%' }}
+                />
               </div>
-              {/* Text box supporting the subsection */}
-              <div className="w-full md:flex-1 flex flex-col justify-center border border-white/10 rounded-[24px] p-8 md:p-12 md:mt-0 mt-8" style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}>
-                <h4 className="t-body font-primary font-medium text-white mb-6">About Our Leadership</h4>
-                <p className="t-body text-white/60">
+              {/* Right — Content (45% width like SLT) */}
+              <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
+                <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{leadershipMember.role || "Chief Executive Officer"}</span>
+                <h3 className="t-display mb-6">{leadershipMember.name || "Founder Name"}</h3>
+                <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">
                   {SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
                 </p>
+                <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 hover:text-white transition-colors cursor-pointer">Read Full Bio <ArrowRight className="w-5 h-5 transition-transform translate-x-0" /></div>
               </div>
             </div>
           </FadeUp>
