@@ -1182,7 +1182,7 @@ const BrandHealthRadar = ({ clusters }) => {
         {data.map((d, i) => <motion.text key={i} x={getPoint(1.25, i, data.length).x} y={getPoint(1.25, i, data.length).y} fill="rgba(255,255,255,0.5)" fontSize="10" textAnchor="middle" alignmentBaseline="middle" className="uppercase tracking-widest font-medium font-primary" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>{d.label}</motion.text>)}
       </svg>
       <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2 }} className="score-circle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center backdrop-blur-md w-16 h-16 rounded-full justify-center border border-white/10 shadow-xl" style={{ backgroundColor: `${palette.bgDeep}CC` }}>
-        <span className="score-value text-xl font-light text-white leading-none font-primary">{overallScore}</span><span className="score-label text-[8px] uppercase tracking-widest" style={{ color: palette.primary }}>Index</span>
+        <span className="score-value text-xl font-light text-white leading-none font-primary">{overallScore}</span><span className="score-label text-[17px] uppercase tracking-widest" style={{ color: palette.primary }}>Index</span>
       </motion.div>
     </div>
   );
@@ -2519,7 +2519,7 @@ const StrategicEngine = ({ navigate }) => {
                             </svg>
                           </div>
                           <div>
-                            <div className="text-[15px] font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
+                            <div className="text-[17px] font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
                             <div className="text-[17px] md:text-[22px] font-bold uppercase tracking-[0.2em] mt-1.5 flex items-center gap-1.5" style={{ color: palette.blue }}>
                               <div className="w-1 h-1 rounded-full" style={{ backgroundColor: palette.blue }} />
                               Directive Verified
@@ -2629,7 +2629,7 @@ const StrategicEngine = ({ navigate }) => {
                 <div className="absolute top-full left-0 mt-2 w-full md:top-1/2 md:-translate-y-1/2 md:left-[calc(100%+24px)] md:mt-0 md:w-[360px] bg-black/60 backdrop-blur-2xl border border-white/10 rounded-[20px] shadow-[0_0_80px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.05)] z-[100] overflow-hidden">
                   <div className="px-5 py-4 border-b border-white/10 bg-white/[0.02] flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-white/40" />
-                    <span className="text-[13px] text-white/50 uppercase tracking-widest font-primary">Select your Sector</span>
+                    <span className="text-[17px] text-white/50 uppercase tracking-widest font-primary">Select your Sector</span>
                   </div>
                   <div className="max-h-[260px] overflow-y-auto custom-scrollbar p-2 space-y-1">
                     {SECTORS.map((s, idx) => (
@@ -3429,13 +3429,13 @@ const Header = ({ navigate, current }) => {
                   {cs.tags && cs.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-2.5">
                       {cs.tags.slice(0,2).map(t => (
-                        <span key={t} className="px-2 py-0.5 rounded-full border border-white/25 bg-white/10 text-white/75 text-[11px] font-secondary tracking-wide uppercase backdrop-blur-sm">
+                        <span key={t} className="px-2 py-0.5 rounded-full border border-white/25 bg-white/10 text-white/75 text-[17px] font-secondary tracking-wide uppercase backdrop-blur-sm">
                           {t}
                         </span>
                       ))}
                     </div>
                   )}
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5C518]/90 text-black text-[13px] font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#F5C518]/90 text-black text-[17px] font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
                     View Case Study
                   </span>
                 </div>
@@ -3613,7 +3613,7 @@ const Header = ({ navigate, current }) => {
             >
               <button
                 onClick={() => { navigate('assessment'); setMobileMenuOpen(false); }}
-                className="w-full py-4 rounded-[12px] text-lg font-semibold text-white font-secondary uppercase tracking-widest"
+                className="w-full py-4 rounded-[12px] text-[17px] md:text-[22px] font-semibold text-white font-secondary uppercase tracking-widest"
                 style={{ backgroundColor: palette.primary }}
               >
                 {finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}
@@ -3959,7 +3959,7 @@ const HomePage = ({ navigate }) => {
                     <div className="w-14 h-14 rounded-[12px] flex items-center justify-center mb-8 shadow-lg" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
                     <h4 className="font-primary text-xl font-semibold leading-snug mb-4" style={{ color: palette.bgDeep }}>{route.title}</h4>
                     <p className="t-body mb-10 flex-grow" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
-                    <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start px-0 group hover:bg-transparent !text-[13px] md:!text-sm" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                    <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start px-0 group hover:bg-transparent" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                   </div>
                 </SpotlightCard>
               </StaggerItem>
@@ -4042,7 +4042,7 @@ const HomePage = ({ navigate }) => {
                           ))}
                         </div>
                       )}
-                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black text-sm font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
+                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black text-[17px] md:text-[22px] font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
                         View Case Study
                       </span>
                     </div>
@@ -4990,7 +4990,7 @@ const WorkPage = ({ navigate }) => {
               <div className="flex gap-4 mb-12 flex-wrap">
                 {getVisibleCaseStudyTags(caseStudies[0]).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-[17px] md:text-[22px] font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
-              <div className="mt-auto flex items-center gap-2 font-secondary text-[16px] md:text-[17px] font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
+              <div className="mt-auto flex items-center gap-2 font-secondary text-[17px] md:text-[17px] font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
             </div>
           </div>
         </FadeUp>
@@ -5044,7 +5044,7 @@ const WorkPage = ({ navigate }) => {
                           ))}
                         </div>
                       )}
-                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black text-sm font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
+                      <span className="inline-block px-5 py-2 rounded-full bg-[#F5C518]/90 text-black text-[17px] md:text-[22px] font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)]">
                         View Case Study
                       </span>
                     </div>

@@ -234,7 +234,7 @@ const PremiumThreadHero = ({ media, eyebrow, title, subtitle, className = '' }) 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col items-center px-6 pt-28 text-center md:pt-32">
           {eyebrow && (
             <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-5 text-[11px] uppercase tracking-[0.5em] text-white/55" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
+              className="mb-5 text-[17px] md:text-[22px] uppercase tracking-[0.5em] text-white/55" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
               {eyebrow}
             </motion.span>
           )}
@@ -246,7 +246,7 @@ const PremiumThreadHero = ({ media, eyebrow, title, subtitle, className = '' }) 
           )}
           {subtitle && (
             <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-xl text-base text-white/55 md:text-lg" style={{ fontFamily: '"Karla", sans-serif' }}>
+              className="mt-5 max-w-xl text-[17px] md:text-[22px] text-white/55" style={{ fontFamily: '"Karla", sans-serif' }}>
               {subtitle}
             </motion.p>
           )}

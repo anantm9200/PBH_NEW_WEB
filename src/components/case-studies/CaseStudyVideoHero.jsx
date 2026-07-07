@@ -306,7 +306,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
               href={permalink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full max-w-[420px] flex items-center justify-center gap-2 py-3 bg-white rounded-b-[1rem] text-[14px] text-[#00376b] font-medium hover:underline"
+              className="w-full max-w-[420px] flex items-center justify-center gap-2 py-3 bg-white rounded-b-[1rem] text-[17px] text-[#00376b] font-medium hover:underline"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
               View on Instagram
@@ -331,7 +331,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
     }
     
     return (
-      <div className="absolute inset-0 grid place-items-center bg-black text-white/40 text-[17px] md:text-[19px] tracking-widest uppercase">
+      <div className="absolute inset-0 grid place-items-center bg-black text-white/40 text-[17px] md:text-[22px] tracking-widest uppercase">
         No video source
       </div>
     );
@@ -457,7 +457,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
           </svg>
         </div>
         
-        <h2 className="text-[17px] md:text-[19px] md:text-2xl text-white font-primary font-medium tracking-tight mb-2">
+        <h2 className="text-[17px] md:text-[22px] md:text-2xl text-white font-primary font-medium tracking-tight mb-2">
           {heroVideos[0]?.videoTitle || 'Watch Video'}
         </h2>
         <p className="t-body text-white/60 max-w-[300px]">

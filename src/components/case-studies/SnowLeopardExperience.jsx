@@ -104,9 +104,9 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
           transition={{ duration: 0.8, delay: 0.25 }}
           className={`relative flex items-center gap-4 mb-10 md:mb-12 ${rightAlign ? 'flex-row-reverse text-right' : ''}`}
         >
-          <span className="text-[16px] md:text-[17px] font-primary font-bold tabular-nums" style={{ color: a.label, opacity: 0.55 }}>{index}</span>
+          <span className="text-[17px] md:text-[22px] font-primary font-bold tabular-nums" style={{ color: a.label, opacity: 0.55 }}>{index}</span>
           <span className="h-[2px] w-10 rounded-full" style={{ background: `linear-gradient(90deg, ${a.line}, transparent)` }} />
-          <span className="text-[16px] md:text-[17px] uppercase tracking-[0.5em] font-primary" style={{ color: a.label }}>{label}</span>
+          <span className="text-[17px] md:text-[22px] uppercase tracking-[0.5em] font-primary" style={{ color: a.label }}>{label}</span>
         </motion.div>
 
         {/* Two-column balanced body */}
@@ -122,7 +122,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className={`whitespace-pre-line text-[16px] md:text-[17px] font-secondary leading-[1.85] text-white/95 tracking-wide md:pr-2 ${right ? '' : 'md:col-span-2 md:max-w-3xl'}`}
+            className={`whitespace-pre-line text-[17px] md:text-[22px] font-secondary leading-[1.85] text-white/95 tracking-wide md:pr-2 ${right ? '' : 'md:col-span-2 md:max-w-3xl'}`}
           >
             {left}
           </motion.p>
@@ -523,7 +523,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
 
       {/* --- NAVIGATION --- */}
       <div className="fixed top-28 left-8 z-50 flex items-center gap-3">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[16px] md:text-[17px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back
         </button>
       </div>
@@ -600,7 +600,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                         <span className={`text-4xl md:text-5xl font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl`}>
                           {String(index + 1).padStart(2, '0')}
                         </span>
-                        {stat.label && <h4 className="text-[16px] md:text-[17px] font-bold uppercase tracking-[0.4em] text-white/80">{stat.label}</h4>}
+                        {stat.label && <h4 className="text-[17px] md:text-[22px] font-bold uppercase tracking-[0.4em] text-white/80">{stat.label}</h4>}
                      </div>
                      {stat.value && <p className="t-body text-white/60">{stat.value}</p>}
                   </motion.div>
