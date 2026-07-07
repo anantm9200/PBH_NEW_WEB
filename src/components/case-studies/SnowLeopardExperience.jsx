@@ -345,10 +345,6 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
       <div 
         onClick={() => setCurrentAssetIndex(prev => (prev + 1) % images.length)}
         className="w-full h-[100vh] relative bg-transparent overflow-hidden flex items-center justify-center cursor-pointer group"
-        style={{ 
-          maskImage: 'linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)', 
-          WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)' 
-        }}
       >
         {/* SciArt HUD Architectural Grid & Radar Scanlines */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#22d3ee05_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
@@ -371,16 +367,9 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] bg-teal-500/8 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vw] bg-cyan-400/10 blur-[100px] rounded-full pointer-events-none" />
 
-        {/* The Orbiting Image Nodes */}
+        {/* The Centered Image Nodes */}
         {images.map((img, i) => {
           const isActive = i === currentAssetIndex;
-          
-          // Calculate elliptical orbital positions across the full width screen
-          const angle = (i / images.length) * Math.PI * 2;
-          const radiusX = 20 + (i % 3) * 8; // X spread (20% to 36% from center)
-          const radiusY = 15 + (i % 3) * 8; // Y spread (15% to 31% from center)
-          const swarmX = `calc(50% + ${Math.cos(angle) * radiusX}%)`;
-          const swarmY = `calc(50% + ${Math.sin(angle) * radiusY}%)`;
 
           return (
             <motion.div
@@ -388,37 +377,32 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
               layout
               initial={false}
               animate={{
-                left: isActive ? '50%' : swarmX,
-                top: isActive ? '50%' : swarmY,
+                left: '50%',
+                top: '50%',
                 x: '-50%',
                 y: '-50%',
-                scale: isActive ? 1 : 0.4,
-                opacity: isActive ? 1 : 0.4,
-                filter: isActive ? 'blur(0px)' : 'blur(5px)',
+                scale: isActive ? 1 : 0.95,
+                opacity: isActive ? 1 : 0,
                 zIndex: isActive ? 50 : 10,
-                rotateZ: isActive ? 0 : (i % 2 === 0 ? 5 : -5)
               }}
               transition={{
-                type: "spring",
-                stiffness: 80,
-                damping: 15,
-                mass: 1.2,
+                duration: 0.8,
+                ease: [0.16, 1, 0.3, 1]
               }}
-              className={`absolute overflow-hidden ${isActive ? 'p-4 bg-black/60 backdrop-blur-3xl rounded-2xl border border-white/20 shadow-2xl' : 'bg-transparent border border-white/10 rounded-lg'}`}
+              className={`absolute overflow-hidden ${isActive ? 'p-4 bg-black/60 backdrop-blur-3xl rounded-2xl border border-white/20 shadow-2xl' : 'pointer-events-none'}`}
               style={{
-                 // Guaranteed not to crop when active!
-                 width: isActive ? 'auto' : '200px',
-                 height: isActive ? 'auto' : '200px',
-                 maxWidth: isActive ? '80vw' : '200px',
-                 maxHeight: isActive ? '75vh' : '200px',
+                 width: 'auto',
+                 height: 'auto',
+                 maxWidth: '90vw',
+                 maxHeight: '85vh',
               }}
             >
               <CaseStudyMedia
                  item={img}
                  alt={img.alt || `Memory Node ${i + 1}`}
-                 className={`w-full h-full object-contain ${isActive ? 'max-h-[70vh] rounded-xl drop-shadow-2xl' : 'rounded-md opacity-80 mix-blend-screen'}`}
+                 className={`w-full h-full object-contain max-h-[75vh] ${isActive ? 'rounded-xl drop-shadow-2xl' : 'rounded-md opacity-80 mix-blend-screen'}`}
                  draggable={false}
-                 sizes={isActive ? '80vw' : '200px'}
+                 sizes="80vw"
               />
             </motion.div>
           );
