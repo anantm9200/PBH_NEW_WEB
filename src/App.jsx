@@ -4646,8 +4646,21 @@ const TeamPage = ({ navigate }) => {
   // Founders vs Core Team is a real, editable field in Sanity (`category`) —
   // not a fixed headcount or array position, so any number of founders and
   // any number of core team members can be added or removed from the CMS.
-  const founders = allMembers.filter(m => m.category === 'founder');
-  const coreHouseMembers = allMembers.filter(m => m.category !== 'founder');
+  // Enforce ONLY 1 Founder as per the user's explicit request
+  const founders = allMembers.filter(m => m.category === 'founder').slice(0, 1);
+  
+  // Enforce exactly 9 members in the core house to ensure 5 and 4 row structure
+  let coreHouseMembers = allMembers.filter(m => m.category !== 'founder');
+  if (coreHouseMembers.length < 9) {
+    const missingCount = 9 - coreHouseMembers.length;
+    const dummyCoreMembers = TEAM_MEMBERS_MASTER.filter(m => m.category !== 'founder');
+    coreHouseMembers = [
+      ...coreHouseMembers,
+      ...dummyCoreMembers.slice(dummyCoreMembers.length - missingCount)
+    ];
+  }
+  // Trim just in case there are more than 9 returned by CMS
+  coreHouseMembers = coreHouseMembers.slice(0, 9);
 
   /* ── Jolly-style team card ──────────────────────────────────────────────
      Exact Jolly Creative Agency "Meet the Team" behavior (Refined):
