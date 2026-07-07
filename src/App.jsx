@@ -4697,24 +4697,48 @@ const TeamPage = ({ navigate }) => {
         {leadershipMember && (
           <FadeUp className="mb-32">
             <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
-            <div className="relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto w-full shadow-2xl" style={{ backgroundColor: palette.panel }}>
-              {/* Left — Image (55% width like SLT) */}
-              <div className="w-full lg:w-[55%] shrink-0 relative overflow-hidden bg-[#0a0a0a] min-h-[350px]">
-                <img
-                  src={leadershipMember.image || "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1600"}
-                  alt={leadershipMember.name || "Leadership"}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{ objectPosition: 'center 20%' }}
-                />
+            <div className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12 w-full">
+              {/* Left Image with Motion Graphics */}
+              <div
+                className="w-full max-w-[380px] lg:max-w-none shrink-0 overflow-hidden shadow-2xl group cursor-pointer"
+                style={{ aspectRatio: '3 / 4', width: 'clamp(300px, calc((100vw - 6vw - 6rem) / 5), 380px)' }}
+              >
+                <motion.div
+                  initial={{ clipPath: 'inset(100% 0 0 0)', scale: 0.95 }}
+                  whileInView={{ clipPath: 'inset(0% 0 0 0)', scale: 1 }}
+                  viewport={{ once: true, margin: "-10%" }}
+                  transition={{ duration: 1.2, ease: [0.77, 0, 0.175, 1] }}
+                  className="w-full h-full relative bg-[#0a0a0a]"
+                >
+                  <img
+                    src={leadershipMember.image || "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"}
+                    alt={leadershipMember.name || "Leadership"}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[1000ms] ease-[0.25,1,0.5,1] group-hover:scale-105"
+                    style={{ objectPosition: 'center 20%' }}
+                  />
+                </motion.div>
               </div>
-              {/* Right — Content (45% width like SLT) */}
-              <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
-                <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{leadershipMember.role || "Chief Executive Officer"}</span>
-                <h3 className="t-display mb-6">{leadershipMember.name || "Founder Name"}</h3>
-                <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">
-                  {SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
-                </p>
-                <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 hover:text-white transition-colors cursor-pointer">Read Full Bio <ArrowRight className="w-5 h-5 transition-transform translate-x-0" /></div>
+
+              {/* Right Content with Staggered Fade Up */}
+              <div className="w-full lg:flex-1 min-h-[420px] rounded-[32px] border border-white/10 p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-2xl relative overflow-hidden" style={{ backgroundColor: palette.panel }}>
+                <StaggerGroup className="relative z-10 h-full flex flex-col">
+                  <StaggerItem>
+                    <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{leadershipMember.role || "Chief Executive Officer"}</span>
+                  </StaggerItem>
+                  <StaggerItem>
+                    <h3 className="t-display mb-6">{leadershipMember.name || "Founder Name"}</h3>
+                  </StaggerItem>
+                  <StaggerItem>
+                    <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">
+                      {leadershipMember.bio || SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
+                    </p>
+                  </StaggerItem>
+                  <StaggerItem className="mt-auto">
+                    <div className="flex items-center gap-2 font-secondary t-body font-semibold text-white/70 hover:text-white transition-colors cursor-pointer group/link">Read Full Bio <ArrowRight className="w-5 h-5 transition-transform group-hover/link:translate-x-2" /></div>
+                  </StaggerItem>
+                </StaggerGroup>
               </div>
             </div>
           </FadeUp>
