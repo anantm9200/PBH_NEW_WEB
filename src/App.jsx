@@ -4529,6 +4529,9 @@ const TeamPage = ({ navigate }) => {
     const colDelay = colIndex * 0.15;
     const dummyQuote = "Movement is the language of emotion. I bring static ideas to life.";
 
+    const dummyImage = TEAM_MEMBERS_MASTER.find(m => m.id === member.id)?.image || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800";
+    const finalImage = member.image || dummyImage;
+
     return (
       <div className="group relative">
         {/* Photo — Moves UP on hover. Increased distance to 140px to ensure the larger t-body quote never gets cut by the image */}
@@ -4545,19 +4548,13 @@ const TeamPage = ({ navigate }) => {
             className="relative overflow-hidden"
             style={{ aspectRatio: '3/4' }}
           >
-            {member.image ? (
-              <img
-                src={member.image}
-                alt={member.name}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-[700ms] ease-out"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#e8e2d8]">
-                <User className="w-16 h-16 text-[#c4b9a8]" />
-              </div>
-            )}
+            <img
+              src={finalImage}
+              alt={member.name}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-[700ms] ease-out"
+            />
           </motion.div>
         </div>
 
