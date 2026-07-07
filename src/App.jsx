@@ -4704,14 +4704,16 @@ const TeamPage = ({ navigate }) => {
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-[700ms] ease-out"
             />
             {/* Animated LinkedIn Overlay */}
-            {masterMatch?.linkedin && (
+            {(member.linkedin || masterMatch?.linkedin) && (
               <a 
-                href={masterMatch.linkedin}
+                href={member.linkedin || masterMatch?.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/20 text-white opacity-0 group-hover/image:opacity-100 transition-all duration-[700ms] ease-out hover:scale-110 hover:bg-black/60 translate-y-4 group-hover/image:translate-y-0"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#0077b5] flex items-center justify-center text-white opacity-0 group-hover/image:opacity-100 transition-all duration-[700ms] ease-out hover:scale-110 hover:bg-[#005582] translate-y-4 group-hover/image:translate-y-0 shadow-lg"
               >
-                <Linkedin className="w-4 h-4" />
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
               </a>
             )}
           </motion.div>
