@@ -6,6 +6,12 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'id',
+      title: 'Unique ID',
+      type: 'string',
+      description: 'A unique identifier for matching (e.g., leader_1, creator_1). Must match the code master list.',
+    }),
+    defineField({
       name: 'name',
       title: 'Name',
       type: 'string',
@@ -30,7 +36,7 @@ export default defineType({
       name: 'quote',
       title: 'Quote',
       type: 'text',
-      description: 'Optional quote to display on the team card (shows in a beige box below the photo).',
+      description: 'Quote displayed on hover — the image lifts up to reveal this text underneath.',
     }),
     defineField({
       name: 'bio',
