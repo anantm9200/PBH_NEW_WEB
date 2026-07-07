@@ -4711,7 +4711,8 @@ const TeamPage = ({ navigate }) => {
                   className="w-full h-full relative bg-[#0a0a0a]"
                 >
                   <img
-                    src={leadershipMember.image || "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"}
+                    // Forcing the dummy image as requested
+                    src={"https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"}
                     alt={leadershipMember.name || "Leadership"}
                     loading="lazy"
                     decoding="async"
