@@ -4687,8 +4687,8 @@ const TeamPage = ({ navigate }) => {
 
     return (
       <div className="group relative">
-        {/* Photo — Moves UP on hover. Increased distance to 140px to ensure the larger t-body quote never gets cut by the image */}
-        <div className="relative z-10 transition-transform duration-[700ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:-translate-y-[140px]">
+        {/* Photo — Remains stationary on hover */}
+        <div className="relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -4717,17 +4717,8 @@ const TeamPage = ({ navigate }) => {
           </motion.div>
         </div>
 
-        {/* Name, Role & Quote Wrapper */}
+        {/* Name & Role Wrapper */}
         <div className="relative z-0 pt-5">
-          {/* Quote text — Appears in the gap when image moves up */}
-          {hoverText && (
-            <div className="absolute bottom-full left-0 right-0 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-[700ms] ease-[cubic-bezier(0.25,1,0.5,1)] pointer-events-none px-1">
-              <p className="t-body text-white/70 line-clamp-3">
-                {quoteText ? `"${hoverText}"` : hoverText}
-              </p>
-            </div>
-          )}
-
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
