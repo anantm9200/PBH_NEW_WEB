@@ -166,7 +166,19 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
   homeExploreButton, servicesExploreButton, assessmentButton, allProjectsButton, homeSection3Subtitle, homePage, backToHomeLabel,
   workPageHeader, workPageSubtext, methodPageHeader, methodPageSubtext, teamPageHeader, teamPageSubtext,
   coreValuesHeader, ourJourneyHeader, frameworkHeader, timelineHeader,
-  aboutPage, storyPage, teamPage, methodPage, serviceFaqs, footerTagline, footerCopyright,
+  aboutPage,
+  "storyPage": storyPage {
+    ...,
+    "nameSectionMedia": nameSectionMedia {
+      mediaType,
+      alt,
+      "imageUrl": image.asset->url,
+      "videoUrl": video.asset->url,
+      "imageMimeType": image.asset->mimeType,
+      "videoMimeType": video.asset->mimeType
+    }
+  },
+  teamPage, methodPage, serviceFaqs, footerTagline, footerCopyright,
   uiCopy[] { key, label, source, value, location },
   csBackToWork, csSeeMoreWork, csAllProjects, csScrollStory, csTheApproach,
   defaultStoryChapters, csCarouselFallbackTitle, csCarouselFallbackSubtitle, csOurRole, csTheProcess, csResults,
@@ -180,7 +192,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
   }
 }`;
 
-export const GET_TEAM_MEMBERS = `*[_type == "teamMember" ] | order(order asc) { id, name, role, bio, quote, "image": image.asset->url }`;
+export const GET_TEAM_MEMBERS = `*[_type == "teamMember" ] | order(order asc) { _id, id, name, role, category, bio, quote, linkedin, "image": image.asset->url }`;
 export const GET_CORE_VALUES = `*[_type == "coreValue" ] | order(order asc) { id, title, description }`;
 
 export const GET_TIMELINE = `*[_type == "timelineEvent" ] | order(order asc) { id, year, title, description }`;

@@ -9,7 +9,22 @@ export default defineType({
       name: 'id',
       title: 'Unique ID',
       type: 'string',
-      description: 'A unique identifier for matching (e.g., leader_1, creator_1). Must match the code master list.',
+      description: 'Optional. Only needed if you want this document to match/update one of the original placeholder team members from code. Leave blank for anyone new — they will still show up correctly.',
+    }),
+    defineField({
+      name: 'category',
+      title: 'Founder or Core Team?',
+      type: 'string',
+      description: 'Founders appear individually in the featured Leadership section (any number of founders is supported). Everyone else appears in the Core House grid.',
+      options: {
+        list: [
+          { title: 'Founder', value: 'founder' },
+          { title: 'Core Team', value: 'coreTeam' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'coreTeam',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'name',
@@ -37,6 +52,12 @@ export default defineType({
       title: 'Quote',
       type: 'text',
       description: 'Quote displayed on hover — the image lifts up to reveal this text underneath.',
+    }),
+    defineField({
+      name: 'linkedin',
+      title: 'LinkedIn URL',
+      type: 'url',
+      description: 'Link to the member\'s LinkedIn profile.',
     }),
     defineField({
       name: 'bio',

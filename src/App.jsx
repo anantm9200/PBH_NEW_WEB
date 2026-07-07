@@ -13,7 +13,7 @@ import {
   ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Check, Briefcase, FileText, User, Users, Activity,
   Shield, Lock, Scale, Target, BarChart2, Command, ArrowUpRight, CheckSquare,
   Quote, Printer, Download, MonitorPlay, MapPin, Phone, Clock, Plus, Loader2, AlertCircle,
-  UploadCloud, Paperclip
+  UploadCloud, Paperclip, Linkedin
 } from 'lucide-react';
 const BackToRootsExperience = lazy(() => import('./components/case-studies/BackToRootsExperience'));
 const ParamInnovationExperience = lazy(() => import('./components/case-studies/ParamInnovationExperience'));
@@ -497,15 +497,16 @@ const ROUTE_BLUEPRINTS_3M = {
 };
 
 const TEAM_MEMBERS_MASTER = [
-  { id: "leader_1", name: "Founder Name", role: "Chief Executive Officer", bio: "Visionary leader driving the SciArt philosophy and global strategy.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends." },
-  { id: "leader_2", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800", quote: "Design is not decoration — it's communication at its most refined." },
-  { id: "creator_1", name: "Creator One", role: "Brand Strategist", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800", quote: null },
-  { id: "creator_2", name: "Creator Two", role: "Lead Designer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800", quote: "Every pixel should earn its place on the screen." },
-  { id: "creator_3", name: "Creator Three", role: "Storyteller", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=800", quote: null },
-  { id: "creator_4", name: "Creator Four", role: "Digital Architect", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=800", quote: null },
-  { id: "creator_5", name: "Creator Five", role: "Motion Designer", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=800", quote: "Movement is the language of emotion." },
-  { id: "creator_6", name: "Creator Six", role: "Content Strategist", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800", quote: null },
-  { id: "creator_7", name: "Creator Seven", role: "UX Researcher", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800", quote: null }
+  { id: "leader_1", category: "founder", name: "Founder Name", role: "Chief Executive Officer", bio: "Visionary leader driving the SciArt philosophy and global strategy.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends.", linkedin: "https://linkedin.com" },
+  { id: "leader_2", category: "founder", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800", quote: "Design is not decoration — it's communication at its most refined.", linkedin: "https://linkedin.com" },
+  { id: "creator_1", category: "coreTeam", name: "Creator One", role: "Brand Strategist", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_2", category: "coreTeam", name: "Creator Two", role: "Lead Designer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800", quote: "Every pixel should earn its place on the screen.", linkedin: "https://linkedin.com" },
+  { id: "creator_3", category: "coreTeam", name: "Creator Three", role: "Storyteller", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_4", category: "coreTeam", name: "Creator Four", role: "Digital Architect", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_5", category: "coreTeam", name: "Creator Five", role: "Motion Designer", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=800", quote: "Movement is the language of emotion.", linkedin: "https://linkedin.com" },
+  { id: "creator_6", category: "coreTeam", name: "Creator Six", role: "Content Strategist", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_7", category: "coreTeam", name: "Creator Seven", role: "UX Researcher", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_8", category: "coreTeam", name: "Creator Eight", role: "Creative Producer", image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" }
 ];
 
 const CORE_VALUES_MASTER = [
@@ -2850,7 +2851,7 @@ const StrategicEngine = ({ navigate }) => {
       );
     }),
 
-    // N+1: Diagnosis Result
+    // N+1: Brand Audit Result
     <div key="diag" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
         <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><Sparkles className="w-4 h-4" /> {finalSettings.assessmentPage?.diagPhaseLabel || 'Discovery Insights'}</div>
@@ -4506,6 +4507,44 @@ const EcosystemCarousel = ({ items }) => {
   );
 };
 
+const StoryNameMedia = ({ media }) => {
+  const mediaType = media?.mediaType;
+  const imageUrl = media?.imageUrl;
+  const videoUrl = media?.videoUrl;
+  const alt = media?.alt || 'Purple and Blue visual';
+
+  return (
+    <div className="relative w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
+      {mediaType === 'video' && videoUrl ? (
+        <video
+          src={videoUrl}
+          className="h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label={alt}
+        />
+      ) : imageUrl ? (
+        <img
+          src={imageUrl}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_62%)]">
+          <div className="flex gap-4">
+            <div className="h-32 w-16 rounded-full" style={{ backgroundColor: palette.primary }} />
+            <div className="h-32 w-16 rounded-full" style={{ backgroundColor: palette.blue }} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const OurStoryPage = ({ navigate }) => {
   const { SITE_SETTINGS, TIMELINE } = useContext(GlobalContext);
   
@@ -4539,9 +4578,8 @@ const OurStoryPage = ({ navigate }) => {
 
         {/* Section 3: The Meaning Behind the Name */}
         <FadeUp className="border border-white/5 rounded-[24px] p-8 md:p-16 mb-32 flex flex-col md:flex-row gap-12 items-center w-full" style={{ backgroundColor: palette.panel }}>
-          <div className="flex gap-4 md:w-1/3 justify-center">
-            <div className="w-16 h-32 rounded-full" style={{ backgroundColor: palette.primary }} />
-            <div className="w-16 h-32 rounded-full" style={{ backgroundColor: palette.blue }} />
+          <div className="flex md:w-1/3 justify-center">
+            <StoryNameMedia media={SITE_SETTINGS?.storyPage?.nameSectionMedia} />
           </div>
           <div className="md:w-2/3">
             <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
@@ -4604,8 +4642,12 @@ const TeamPage = ({ navigate }) => {
   const [showCareers, setShowCareers] = useState(false);
 
   const allMembers = TEAM_MEMBERS || [];
-  const leadershipMember = allMembers.length > 0 ? allMembers[0] : null;
-  const coreHouseMembers = allMembers.length > 1 ? allMembers.slice(1) : [];
+
+  // Founders vs Core Team is a real, editable field in Sanity (`category`) —
+  // not a fixed headcount or array position, so any number of founders and
+  // any number of core team members can be added or removed from the CMS.
+  const founders = allMembers.filter(m => m.category === 'founder');
+  const coreHouseMembers = allMembers.filter(m => m.category !== 'founder');
 
   /* ── Jolly-style team card ──────────────────────────────────────────────
      Exact Jolly Creative Agency "Meet the Team" behavior (Refined):
@@ -4624,23 +4666,21 @@ const TeamPage = ({ navigate }) => {
     const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === member.id)
       || TEAM_MEMBERS_MASTER.find(m => m.name === member.name)
       || TEAM_MEMBERS_MASTER[globalIndex];
+      
     const dummyImage = masterMatch?.image || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800";
-    const finalImage = member.image || dummyImage;
+    
+    // Ensure finalImage is a valid string. If member.image is an object or invalid, force dummyImage.
+    const finalImage = (typeof member.image === 'string' && member.image.trim() !== '') ? member.image : dummyImage;
 
     return (
       <div className="group relative">
         {/* Photo — Moves UP on hover. Increased distance to 140px to ensure the larger t-body quote never gets cut by the image */}
         <div className="relative z-10 transition-transform duration-[700ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:-translate-y-[140px]">
           <motion.div
-            initial={{ clipPath: 'inset(100% 0 0 0)', scale: 0.92, opacity: 0 }}
-            whileInView={{ clipPath: 'inset(0% 0 0 0)', scale: 1, opacity: 1 }}
-            viewport={{ once: true, margin: "-8%" }}
-            transition={{
-              clipPath: { duration: 1.2, delay: colDelay, ease: [0.77, 0, 0.175, 1] },
-              scale: { duration: 1.4, delay: colDelay, ease: [0.25, 1, 0.5, 1] },
-              opacity: { duration: 0.6, delay: colDelay },
-            }}
-            className="relative overflow-hidden"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: colDelay, ease: [0.25, 1, 0.5, 1] }}
+            className="relative overflow-hidden group/image"
             style={{ aspectRatio: '3/4' }}
           >
             <img
@@ -4650,6 +4690,17 @@ const TeamPage = ({ navigate }) => {
               decoding="async"
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-[700ms] ease-out"
             />
+            {/* Animated LinkedIn Overlay */}
+            {masterMatch?.linkedin && (
+              <a 
+                href={masterMatch.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/20 text-white opacity-0 group-hover/image:opacity-100 transition-all duration-[700ms] ease-out hover:scale-110 hover:bg-black/60 translate-y-4 group-hover/image:translate-y-0"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            )}
           </motion.div>
         </div>
 
@@ -4693,43 +4744,51 @@ const TeamPage = ({ navigate }) => {
           <h1 className="t-display font-light mb-24 tracking-tight">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
         </FadeUp>
 
-        {/* Leadership Section */}
-        {leadershipMember && (
+        {/* Leadership Section — any number of founders, each rendered the same way */}
+        {founders.length > 0 && (
           <FadeUp className="mb-32">
             <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
-            <div className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12 w-full">
-              {/* Left Image with Hover Effects */}
-              <div
-                className="w-full max-w-[380px] lg:max-w-none shrink-0 overflow-hidden shadow-2xl group cursor-pointer relative bg-[#0a0a0a]"
-                style={{ aspectRatio: '3 / 4', width: 'clamp(300px, calc((100vw - 6vw - 6rem) / 5), 380px)' }}
-              >
-                <img
-                  // Forcing the dummy image as requested
-                  src={"https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800"}
-                  alt={leadershipMember.name || "Leadership"}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[1000ms] ease-[0.25,1,0.5,1] group-hover:scale-105"
-                  style={{ objectPosition: 'center 20%' }}
-                />
-              </div>
+            <div className="flex flex-col gap-16 w-full">
+              {founders.map((founder, i) => {
+                const founderImage = (typeof founder.image === 'string' && founder.image.trim() !== '')
+                  ? founder.image
+                  : "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800";
+                return (
+                  <div key={founder.id || i} className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12 w-full">
+                    {/* Left Image with Hover Effects */}
+                    <div
+                      className="w-full max-w-[380px] lg:max-w-none shrink-0 overflow-hidden shadow-2xl group cursor-pointer relative bg-[#0a0a0a]"
+                      style={{ aspectRatio: '3 / 4', width: 'clamp(300px, calc((100vw - 6vw - 6rem) / 5), 380px)' }}
+                    >
+                      <img
+                        src={founderImage}
+                        alt={founder.name || "Leadership"}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[1000ms] ease-[0.25,1,0.5,1] group-hover:scale-105"
+                        style={{ objectPosition: 'center 20%' }}
+                      />
+                    </div>
 
-              {/* Right Content with Staggered Fade Up */}
-              <div className="w-full lg:flex-1 min-h-[420px] rounded-[32px] border border-white/10 p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-2xl relative overflow-hidden" style={{ backgroundColor: palette.panel }}>
-                <StaggerGroup className="relative z-10 h-full flex flex-col justify-center">
-                  <StaggerItem>
-                    <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{leadershipMember.role || "Chief Executive Officer"}</span>
-                  </StaggerItem>
-                  <StaggerItem>
-                    <h3 className="t-display mb-6">{leadershipMember.name || "Founder Name"}</h3>
-                  </StaggerItem>
-                  <StaggerItem>
-                    <p className="t-body text-white/60 max-w-lg leading-snug">
-                      {leadershipMember.bio || SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
-                    </p>
-                  </StaggerItem>
-                </StaggerGroup>
-              </div>
+                    {/* Right Content with Staggered Fade Up */}
+                    <div className="w-full lg:flex-1 min-h-[420px] rounded-[32px] border border-white/10 p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-2xl relative overflow-hidden" style={{ backgroundColor: palette.panel }}>
+                      <StaggerGroup className="relative z-10 h-full flex flex-col justify-center">
+                        <StaggerItem>
+                          <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{founder.role || "Chief Executive Officer"}</span>
+                        </StaggerItem>
+                        <StaggerItem>
+                          <h3 className="t-display mb-6">{founder.name || "Founder Name"}</h3>
+                        </StaggerItem>
+                        <StaggerItem>
+                          <p className="t-body text-white/60 max-w-lg leading-snug">
+                            {founder.bio || SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
+                          </p>
+                        </StaggerItem>
+                      </StaggerGroup>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </FadeUp>
         )}
@@ -5905,6 +5964,39 @@ const mergeWithFallback = (masterArray, sanityArray, sectionName) => {
   });
 };
 
+// Team members need a different merge strategy than mergeWithFallback: that
+// function only maps over the local master array, so a brand-new person added
+// in Sanity Studio (one that doesn't match an existing placeholder by id/name)
+// would be silently dropped and never appear on the site. This unions by id
+// instead (falling back to Sanity's own `_id` for anyone without the optional
+// custom id set) so editors can freely add or remove team members from Sanity.
+const mergeTeamMembersWithFallback = (masterArray, sanityArray) => {
+  const byKey = new Map();
+  (masterArray || []).forEach(item => {
+    byKey.set(item.id, { ...item });
+  });
+
+  (sanityArray || []).forEach(sItem => {
+    // Reconcile against an existing local placeholder by id, or (for legacy
+    // entries created before the id field was filled in) by exact name match.
+    const localMatch = (masterArray || []).find(m => m.id && sItem.id && m.id === sItem.id)
+      || (sItem.name ? (masterArray || []).find(m => m.name === sItem.name) : null);
+
+    const key = localMatch?.id || sItem.id || sItem._id;
+    if (!key) return;
+
+    const base = byKey.get(key) || {};
+    const merged = { ...base, ...sItem, id: key, category: sItem.category || base.category || 'coreTeam' };
+    byKey.set(key, merged);
+  });
+
+  return Array.from(byKey.values()).sort((a, b) => {
+    const orderA = typeof a.order === 'number' ? a.order : 999;
+    const orderB = typeof b.order === 'number' ? b.order : 999;
+    return orderA - orderB;
+  });
+};
+
 const assertParity = (masterArray, finalArray, sectionName) => {
   if (process.env.NODE_ENV === 'development') {
     if (masterArray.length !== finalArray.length) {
@@ -6074,8 +6166,10 @@ export default function App() {
     });
 
   const { data: sanityTeamMembers } = useSanity(GET_TEAM_MEMBERS);
-  const finalTeamMembers = mergeWithFallback(TEAM_MEMBERS_MASTER, sanityTeamMembers, "Team");
-  assertParity(TEAM_MEMBERS_MASTER, finalTeamMembers, "Team");
+  // Team members support free add/remove from Sanity (unlike the other fixed-
+  // roster sections), so this intentionally doesn't call assertParity — a
+  // different team-member count than the local placeholder list is expected.
+  const finalTeamMembers = mergeTeamMembersWithFallback(TEAM_MEMBERS_MASTER, sanityTeamMembers);
 
   const { data: sanityCoreValues } = useSanity(GET_CORE_VALUES);
   const finalCoreValues = mergeWithFallback(CORE_VALUES_MASTER, sanityCoreValues, "Core Values");
