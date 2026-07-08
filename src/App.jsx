@@ -59,6 +59,10 @@ const isSnowLeopardCaseStudy = (caseStudy) => (
   /snow\s*leopard/i.test(`${caseStudy?.client || ''} ${caseStudy?.id || ''}`)
 );
 
+const isCreatorsConnectCaseStudy = (caseStudy) => (
+  /creators\s*connect/i.test(`${caseStudy?.client || ''} ${caseStudy?.id || ''}`)
+);
+
 const getCaseStudyThumbnailMediaProps = (caseStudy) => {
   const clientName = (caseStudy?.client || '').toLowerCase();
   const isSamskara = clientName.includes('observer research') || clientName.includes('samskara') || clientName.includes('samskāra') || clientName.includes('orf');
@@ -541,101 +545,101 @@ const ROUTES_INFO = {
 };
 
 const DELIVERABLES_MASTER = [
-  { id: 'D001', lineItem: 'BB1', name: 'Brand Discovery Workshop', interdependence: 'None' },
-  { id: 'D002', lineItem: 'BB1', name: 'Brand Audit', interdependence: 'None' },
-  { id: 'D003', lineItem: 'BB1', name: 'Stakeholder Interviews Summary', interdependence: 'D001' },
-  { id: 'D004', lineItem: 'BB1', name: 'Competitor Landscape Mapping', interdependence: 'D002' },
-  { id: 'D005', lineItem: 'BB1', name: 'Audience Understanding Snapshot', interdependence: 'D001' },
-  { id: 'D006', lineItem: 'BB1', name: 'Brand Gap Analysis', interdependence: 'D002, D003, D004' },
-  { id: 'D007', lineItem: 'BB1', name: 'Positioning Territories', interdependence: 'D006' },
-  { id: 'D008', lineItem: 'BB1', name: 'Workshop Summary Deck', interdependence: 'D001, D006' },
-  { id: 'D009', lineItem: 'BB2', name: 'Logo (Primary), Variants and Usage', interdependence: 'D007' },
-  { id: 'D010', lineItem: 'BB2', name: 'Brand Values, Tone & Voice', interdependence: 'D009' },
-  { id: 'D011', lineItem: 'BB2', name: 'Brand Personality Mapping', interdependence: 'D009' },
-  { id: 'D012', lineItem: 'BB2', name: 'Typography System', interdependence: 'D007' },
-  { id: 'D013', lineItem: 'BB2', name: 'Color Palette', interdependence: 'D007' },
-  { id: 'D014', lineItem: 'BB2', name: 'Visual Language', interdependence: 'D009, D013' },
-  { id: 'D015', lineItem: 'BB2', name: 'Iconography Style', interdependence: 'D014' },
-  { id: 'D016', lineItem: 'BB2', name: 'Imagery & Photography', interdependence: 'D014' },
-  { id: 'D017', lineItem: 'BB2', name: 'Brand Guidelines', interdependence: 'D009, D012, D013, D014' },
-  { id: 'D018', lineItem: 'BB2', name: 'Mission & Vision', interdependence: 'D017' },
-  { id: 'D019', lineItem: 'BB3', name: 'Layout Grid System', interdependence: 'D017' },
-  { id: 'D020', lineItem: 'BB3', name: 'Typography Hierarchy', interdependence: 'D012' },
-  { id: 'D021', lineItem: 'BB3', name: 'Color Application Rules', interdependence: 'D013' },
-  { id: 'D022', lineItem: 'BB3', name: 'Visual Consistency Rules', interdependence: 'D014' },
-  { id: 'D023', lineItem: 'BB3', name: 'Social Templates', interdependence: 'D019, D021' },
-  { id: 'D024', lineItem: 'BB3', name: 'Presentation Templates', interdependence: 'D019' },
-  { id: 'D025', lineItem: 'BB3', name: 'Document Templates', interdependence: 'D019' },
-  { id: 'D026', lineItem: 'BB3', name: 'UI Components', interdependence: 'D019, D014' },
-  { id: 'D027', lineItem: 'BB3', name: 'Design System Manual', interdependence: 'D019-D026' },
-  { id: 'D028', lineItem: 'BB4', name: 'Visiting Cards', interdependence: 'D017' },
-  { id: 'D029', lineItem: 'BB4', name: 'Letterheads', interdependence: 'D017' },
-  { id: 'D030', lineItem: 'BB4', name: 'Email Signatures', interdependence: 'D017' },
-  { id: 'D031', lineItem: 'BB4', name: 'Merchandise', interdependence: 'D014' },
-  { id: 'D032', lineItem: 'BB4', name: 'Brochures / Flyers', interdependence: 'D017' },
-  { id: 'D033', lineItem: 'BB4', name: 'Lanyards / Badges', interdependence: 'D034' },
-  { id: 'D034', lineItem: 'BB4', name: 'Event Collaterals', interdependence: 'D014' },
-  { id: 'D035', lineItem: 'BB4', name: 'Packaging Design', interdependence: 'D013, D014' },
-  { id: 'D036', lineItem: 'BB4', name: 'Packaging System', interdependence: 'D035' },
-  { id: 'D095', lineItem: 'BB5', name: 'Main Entrance Signage', interdependence: 'D017' },
-  { id: 'D096', lineItem: 'BB5', name: 'Reception or Welcome Wall', interdependence: 'D095' },
-  { id: 'D097', lineItem: 'BB5', name: 'Office / Studio Wall Graphics', interdependence: 'D095' },
-  { id: 'D098', lineItem: 'BB5', name: 'Direction Signs Inside the Space', interdependence: 'D095' },
-  { id: 'D099', lineItem: 'BB5', name: 'Room or Zone Names', interdependence: 'D095' },
-  { id: 'D100', lineItem: 'BB5', name: 'Brand Message Walls', interdependence: 'D014' },
-  { id: 'D101', lineItem: 'BB5', name: 'Glass Stickers or Partition Graphics', interdependence: 'D095' },
-  { id: 'D102', lineItem: 'BB5', name: 'Posters or Framed Visuals', interdependence: 'D014' },
-  { id: 'D103', lineItem: 'BB5', name: 'Pantry / Common Area Branding', interdependence: 'D095' },
-  { id: 'D104', lineItem: 'BB5', name: 'Workshop or Event Corner Branding', interdependence: 'D095' },
-  { id: 'D105', lineItem: 'BB5', name: 'Print-Ready Files for Vendors', interdependence: 'D095-D104' },
-  { id: 'D106', lineItem: 'BB5', name: 'Installation Guidance', interdependence: 'D105' },
-  { id: 'D037', lineItem: 'SS1', name: 'Innovation Framework', interdependence: 'None' },
-  { id: 'D038', lineItem: 'SS1', name: 'Policy/Whitepaper Templates', interdependence: 'D037' },
-  { id: 'D039', lineItem: 'SS1', name: 'Publication Templates', interdependence: 'D038' },
-  { id: 'D040', lineItem: 'SS1', name: 'Brand Nomenclature', interdependence: 'D037' },
-  { id: 'D041', lineItem: 'SS1', name: 'Innovative Leave-Behinds', interdependence: 'D040' },
-  { id: 'D042', lineItem: 'SS1', name: 'SciArt Brand Architecture', interdependence: 'D037' },
-  { id: 'D043', lineItem: 'SS1', name: 'Innovation Storytelling Deck', interdependence: 'D037-D042' },
-  { id: 'D044', lineItem: 'SS2', name: 'Brand IP Concepts', interdependence: 'D040' },
-  { id: 'D045', lineItem: 'SS2', name: 'Experience Concepts', interdependence: 'D044' },
-  { id: 'D046', lineItem: 'SS2', name: 'Interactive Installations', interdependence: 'D044' },
-  { id: 'D047', lineItem: 'SS2', name: 'Experience Booths', interdependence: 'D044' },
-  { id: 'D048', lineItem: 'SS2', name: 'Kiosk Design', interdependence: 'D044' },
-  { id: 'D049', lineItem: 'SS2', name: 'Curated Community Building', interdependence: 'D040' },
-  { id: 'D050', lineItem: 'SS2', name: 'Micro-Events Strategy', interdependence: 'D044-D049' },
-  { id: 'D051', lineItem: 'SS3', name: 'Product Narrative', interdependence: 'D040' },
-  { id: 'D054', lineItem: 'SS3', name: 'Product Positioning', interdependence: 'D051' },
-  { id: 'D055', lineItem: 'SS3', name: 'Product Nomenclature', interdependence: 'D054' },
-  { id: 'D056', lineItem: 'SS3', name: 'Packaging Story', interdependence: 'D051' },
-  { id: 'D057', lineItem: 'SS3', name: 'Product Story Deck', interdependence: 'D051, D054, D055, D056' },
-  { id: 'D058', lineItem: 'SS4', name: 'Go-To Market Strategy', interdependence: 'D051' },
-  { id: 'D062', lineItem: 'SS4', name: 'Product Launch Strategy', interdependence: 'D058' },
-  { id: 'D064', lineItem: 'SS4', name: 'Launch & PR Kit', interdependence: 'D058' },
-  { id: 'D065', lineItem: 'SS4', name: 'GTM Playbook', interdependence: 'D058, D062, D064' },
-  { id: 'D066', lineItem: 'SC1', name: 'Campaign Concepts & Strategy', interdependence: 'D058' },
-  { id: 'D067', lineItem: 'SC1', name: 'Visual Direction Boards', interdependence: 'D014' },
-  { id: 'D068', lineItem: 'SC1', name: 'Content Themes', interdependence: 'D072' },
-  { id: 'D069', lineItem: 'SC1', name: 'Art Direction', interdependence: 'D067' },
-  { id: 'D070', lineItem: 'SC1', name: 'Shoot Direction', interdependence: 'D069' },
-  { id: 'D072', lineItem: 'SC2', name: 'Content Strategy', interdependence: 'D058' },
-  { id: 'D073', lineItem: 'SC2', name: 'Content Buckets', interdependence: 'D072' },
-  { id: 'D074', lineItem: 'SC2', name: 'Monthly Plan', interdependence: 'D073' },
-  { id: 'D075', lineItem: 'SC2', name: 'Influencer Strategy', interdependence: 'D072' },
-  { id: 'D077', lineItem: 'SC2', name: 'Post/Reel Directions', interdependence: 'D072' },
-  { id: 'D078', lineItem: 'SC2', name: 'Engagement Hooks', interdependence: 'D072' },
-  { id: 'D079', lineItem: 'SC2', name: 'Social Playbook', interdependence: 'D072, D073, D074, D075, D077, D078' },
-  { id: 'D080', lineItem: 'SC3', name: 'Information Architecture', interdependence: 'D058' },
-  { id: 'D081', lineItem: 'SC3', name: 'Website Audit and Page Flow', interdependence: 'D080' },
-  { id: 'D082', lineItem: 'SC3', name: 'User Journey Mapping', interdependence: 'D080' },
-  { id: 'D083', lineItem: 'SC3', name: 'Website Copywriting', interdependence: 'D058' },
-  { id: 'D084', lineItem: 'SC3', name: 'Website UI/UX', interdependence: 'D081' },
-  { id: 'D087', lineItem: 'SC4', name: 'Event Theme', interdependence: 'D058' },
-  { id: 'D088', lineItem: 'SC4', name: 'Event Identity', interdependence: 'D087' },
-  { id: 'D089', lineItem: 'SC4', name: 'Stage Design', interdependence: 'D088' },
-  { id: 'D090', lineItem: 'SC4', name: 'Collateral System', interdependence: 'D088' },
-  { id: 'D091', lineItem: 'SC4', name: 'Delegate Kits', interdependence: 'D090' },
-  { id: 'D092', lineItem: 'SC4', name: 'Signage System', interdependence: 'D090' },
-  { id: 'D094', lineItem: 'SC4', name: 'Event Toolkit', interdependence: 'D087, D088, D089, D090, D091, D092' }
+  { id: 'D001', lineItem: 'BB1', name: 'Brand Discovery Workshop', interdependence: 'None', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D002', lineItem: 'BB1', name: 'Brand Audit', interdependence: 'None', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D003', lineItem: 'BB1', name: 'Stakeholder Interviews Summary', interdependence: 'D001', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D004', lineItem: 'BB1', name: 'Competitor Landscape Mapping', interdependence: 'D002', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D005', lineItem: 'BB1', name: 'Audience Understanding Snapshot', interdependence: 'D001', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D006', lineItem: 'BB1', name: 'Brand Gap Analysis', interdependence: 'D002, D003, D004', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D007', lineItem: 'BB1', name: 'Positioning Territories', interdependence: 'D006', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D008', lineItem: 'BB1', name: 'Workshop Summary Deck', interdependence: 'D001, D006', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D009', lineItem: 'BB2', name: 'Logo (Primary), Variants and Usage', interdependence: 'D007', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D010', lineItem: 'BB2', name: 'Brand Values, Tone & Voice', interdependence: 'D009', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D011', lineItem: 'BB2', name: 'Brand Personality Mapping', interdependence: 'D009', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D012', lineItem: 'BB2', name: 'Typography System', interdependence: 'D007', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D013', lineItem: 'BB2', name: 'Color Palette', interdependence: 'D007', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D014', lineItem: 'BB2', name: 'Visual Language', interdependence: 'D009, D013', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D015', lineItem: 'BB2', name: 'Iconography Style', interdependence: 'D014', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D016', lineItem: 'BB2', name: 'Imagery & Photography', interdependence: 'D014', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D017', lineItem: 'BB2', name: 'Brand Guidelines', interdependence: 'D009, D012, D013, D014', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D018', lineItem: 'BB2', name: 'Mission & Vision', interdependence: 'D017', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D019', lineItem: 'BB3', name: 'Layout Grid System', interdependence: 'D017', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D020', lineItem: 'BB3', name: 'Typography Hierarchy', interdependence: 'D012', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D021', lineItem: 'BB3', name: 'Color Application Rules', interdependence: 'D013', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D022', lineItem: 'BB3', name: 'Visual Consistency Rules', interdependence: 'D014', primaryRouteDefault: 'BB', blueprintTier: '3-month' },
+  { id: 'D023', lineItem: 'BB3', name: 'Social Templates', interdependence: 'D019, D021', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D024', lineItem: 'BB3', name: 'Presentation Templates', interdependence: 'D019', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D025', lineItem: 'BB3', name: 'Document Templates', interdependence: 'D019', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D026', lineItem: 'BB3', name: 'UI Components', interdependence: 'D019, D014', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D027', lineItem: 'BB3', name: 'Design System Manual', interdependence: 'D019-D026', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D028', lineItem: 'BB4', name: 'Visiting Cards', interdependence: 'D017', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D029', lineItem: 'BB4', name: 'Letterheads', interdependence: 'D017', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D030', lineItem: 'BB4', name: 'Email Signatures', interdependence: 'D017', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D031', lineItem: 'BB4', name: 'Merchandise', interdependence: 'D014', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D032', lineItem: 'BB4', name: 'Brochures / Flyers', interdependence: 'D017', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D033', lineItem: 'BB4', name: 'Lanyards / Badges', interdependence: 'D034', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D034', lineItem: 'BB4', name: 'Event Collaterals', interdependence: 'D014', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D035', lineItem: 'BB4', name: 'Packaging Design', interdependence: 'D013, D014', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D036', lineItem: 'BB4', name: 'Packaging System', interdependence: 'D035', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D095', lineItem: 'BB5', name: 'Main Entrance Signage', interdependence: 'D017', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D096', lineItem: 'BB5', name: 'Reception or Welcome Wall', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D097', lineItem: 'BB5', name: 'Office / Studio Wall Graphics', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D098', lineItem: 'BB5', name: 'Direction Signs Inside the Space', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D099', lineItem: 'BB5', name: 'Room or Zone Names', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D100', lineItem: 'BB5', name: 'Brand Message Walls', interdependence: 'D014', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D101', lineItem: 'BB5', name: 'Glass Stickers or Partition Graphics', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D102', lineItem: 'BB5', name: 'Posters or Framed Visuals', interdependence: 'D014', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D103', lineItem: 'BB5', name: 'Pantry / Common Area Branding', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D104', lineItem: 'BB5', name: 'Workshop or Event Corner Branding', interdependence: 'D095', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D105', lineItem: 'BB5', name: 'Print-Ready Files for Vendors', interdependence: 'D095-D104', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D106', lineItem: 'BB5', name: 'Installation Guidance', interdependence: 'D105', primaryRouteDefault: 'BB', phaseTwoFor6M: true },
+  { id: 'D037', lineItem: 'SS1', name: 'Innovation Framework', interdependence: 'None', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D038', lineItem: 'SS1', name: 'Policy/Whitepaper Templates', interdependence: 'D037', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D039', lineItem: 'SS1', name: 'Publication Templates', interdependence: 'D038', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D040', lineItem: 'SS1', name: 'Brand Nomenclature', interdependence: 'D037', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D041', lineItem: 'SS1', name: 'Innovative Leave-Behinds', interdependence: 'D040', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D042', lineItem: 'SS1', name: 'SciArt Brand Architecture', interdependence: 'D037', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D043', lineItem: 'SS1', name: 'Innovation Storytelling Deck', interdependence: 'D037-D042', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D044', lineItem: 'SS2', name: 'Brand IP Concepts', interdependence: 'D040', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D045', lineItem: 'SS2', name: 'Experience Concepts', interdependence: 'D044', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D046', lineItem: 'SS2', name: 'Interactive Installations', interdependence: 'D044', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D047', lineItem: 'SS2', name: 'Experience Booths', interdependence: 'D044', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D048', lineItem: 'SS2', name: 'Kiosk Design', interdependence: 'D044', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D049', lineItem: 'SS2', name: 'Curated Community Building', interdependence: 'D040', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D050', lineItem: 'SS2', name: 'Micro-Events Strategy', interdependence: 'D044-D049', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D051', lineItem: 'SS3', name: 'Product Narrative', interdependence: 'D040', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D054', lineItem: 'SS3', name: 'Product Positioning', interdependence: 'D051', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D055', lineItem: 'SS3', name: 'Product Nomenclature', interdependence: 'D054', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D056', lineItem: 'SS3', name: 'Packaging Story', interdependence: 'D051', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D057', lineItem: 'SS3', name: 'Product Story Deck', interdependence: 'D051, D054, D055, D056', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D058', lineItem: 'SS4', name: 'Go-To Market Strategy', interdependence: 'D051', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D062', lineItem: 'SS4', name: 'Product Launch Strategy', interdependence: 'D058', primaryRouteDefault: 'SAS', blueprintTier: '3-month' },
+  { id: 'D064', lineItem: 'SS4', name: 'Launch & PR Kit', interdependence: 'D058', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D065', lineItem: 'SS4', name: 'GTM Playbook', interdependence: 'D058, D062, D064', primaryRouteDefault: 'SAS', phaseTwoFor6M: true },
+  { id: 'D066', lineItem: 'SC1', name: 'Campaign Concepts & Strategy', interdependence: 'D058', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D067', lineItem: 'SC1', name: 'Visual Direction Boards', interdependence: 'D014', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D068', lineItem: 'SC1', name: 'Content Themes', interdependence: 'D072', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D069', lineItem: 'SC1', name: 'Art Direction', interdependence: 'D067', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D070', lineItem: 'SC1', name: 'Shoot Direction', interdependence: 'D069', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D072', lineItem: 'SC2', name: 'Content Strategy', interdependence: 'D058', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D073', lineItem: 'SC2', name: 'Content Buckets', interdependence: 'D072', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D074', lineItem: 'SC2', name: 'Monthly Plan', interdependence: 'D073', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D075', lineItem: 'SC2', name: 'Influencer Strategy', interdependence: 'D072', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D077', lineItem: 'SC2', name: 'Post/Reel Directions', interdependence: 'D072', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D078', lineItem: 'SC2', name: 'Engagement Hooks', interdependence: 'D072', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D079', lineItem: 'SC2', name: 'Social Playbook', interdependence: 'D072, D073, D074, D075, D077, D078', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D080', lineItem: 'SC3', name: 'Information Architecture', interdependence: 'D058', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D081', lineItem: 'SC3', name: 'Website Audit and Page Flow', interdependence: 'D080', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D082', lineItem: 'SC3', name: 'User Journey Mapping', interdependence: 'D080', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D083', lineItem: 'SC3', name: 'Website Copywriting', interdependence: 'D058', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D084', lineItem: 'SC3', name: 'Website UI/UX', interdependence: 'D081', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D087', lineItem: 'SC4', name: 'Event Theme', interdependence: 'D058', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D088', lineItem: 'SC4', name: 'Event Identity', interdependence: 'D087', primaryRouteDefault: 'STC', blueprintTier: '3-month' },
+  { id: 'D089', lineItem: 'SC4', name: 'Stage Design', interdependence: 'D088', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D090', lineItem: 'SC4', name: 'Collateral System', interdependence: 'D088', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D091', lineItem: 'SC4', name: 'Delegate Kits', interdependence: 'D090', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D092', lineItem: 'SC4', name: 'Signage System', interdependence: 'D090', primaryRouteDefault: 'STC', phaseTwoFor6M: true },
+  { id: 'D094', lineItem: 'SC4', name: 'Event Toolkit', interdependence: 'D087, D088, D089, D090, D091, D092', primaryRouteDefault: 'STC', phaseTwoFor6M: true }
 ];
 
 // O(1) lookup map — avoids repeated .find() across renders
@@ -1552,25 +1556,34 @@ const StrategicEngine = ({ navigate }) => {
 
     const maxScore = sortedRoutes[0]?.[1] || 0;
 
-    let recRoutes;
-    if (durationId === 'q6_o3') {
-      // 3-month: top route only, focused blueprint
-      recRoutes = sortedRoutes.slice(0, 1).map(([id]) => id);
-    } else if (durationId === 'q6_o1') {
-      // 6-month: primary + supporting routes (score >= 30% of max)
-      recRoutes = sortedRoutes.filter(([, score]) => score >= maxScore * 0.3).map(([id]) => id);
+    let recRoutes = [];
+    if (sortedRoutes.length > 0) {
+      const primaryRoute = sortedRoutes[0][0];
+      recRoutes.push(primaryRoute);
+      
+      if (durationId === 'q6_o3') {
+        // 3-month: top route only, focused blueprint
+      } else if (durationId === 'q6_o1' || durationId === 'q6_o2') {
+        // 6-month & 1-year: primary + supporting routes (score >= 30% of max)
+        const supporting = sortedRoutes.filter(([id, score]) => id !== primaryRoute && score >= maxScore * 0.3).map(([id]) => id);
+        recRoutes = [...recRoutes, ...supporting];
+      }
     } else {
-      // 1-year: all routes with meaningful scores
-      recRoutes = sortedRoutes.map(([id]) => id);
+      recRoutes = ['BB'];
     }
 
-    if (recRoutes.length === 0) recRoutes = ['BB'];
-
     // Auto-select deliverables based on routes and duration
-    const blueprintMap = durationId === 'q6_o3' ? ROUTE_BLUEPRINTS_3M : ROUTE_BLUEPRINTS;
     const autoSelected = new Set();
-    recRoutes.forEach(r => {
-      (blueprintMap[r] || []).forEach(d => autoSelected.add(d));
+    DELIVERABLES_MASTER.forEach(d => {
+       if (d.primaryRouteDefault && recRoutes.includes(d.primaryRouteDefault)) {
+          if (durationId === 'q6_o3') {
+             if (d.blueprintTier === '3-month') {
+                autoSelected.add(d.id);
+             }
+          } else {
+             autoSelected.add(d.id);
+          }
+       }
     });
 
     setRoutes(recRoutes);
@@ -2427,7 +2440,7 @@ const StrategicEngine = ({ navigate }) => {
 
   const calculateCompleteness = () => {
     let score = 50;
-    if (answers.stage && answers.stage.length > 0) score += 20;
+    if (answers.q1_stage) score += 20;
     if (clusters.length > 0) score += 15;
     if (selectedDeliverables.length > 0) score += 15;
     return score;
@@ -2513,7 +2526,7 @@ const StrategicEngine = ({ navigate }) => {
                 />
                 
                 <AnimatePresence mode="popLayout">
-                  {answers.stage && answers.stage.length > 0 ? (
+                  {answers.q1_stage ? (
                     <motion.div 
                       key="stage-selected"
                       initial={{ opacity: 0, x: -20 }}
@@ -2522,9 +2535,9 @@ const StrategicEngine = ({ navigate }) => {
                     >
                       <div className="flex justify-between items-start mb-2">
                         <div className="t-body text-white font-primary tracking-tight">{sb.liveBlueprintSidebar?.activeProfileLabel || 'Active Profile'}</div>
-                        <div className="t-body font-secondary text-white/40 tracking-widest uppercase">{sb.liveBlueprintSidebar?.idPrefixLabel || 'ID:'} {(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage[0].id : 'SYS-001'}</div>
+                        <div className="t-body font-secondary text-white/40 tracking-widest uppercase">{sb.liveBlueprintSidebar?.idPrefixLabel || 'ID:'} {answers.q1_stage ? answers.q1_stage.id : 'SYS-001'}</div>
                       </div>
-                      <div className="t-body font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : (sb.liveBlueprintSidebar?.evaluatingMetricsText || 'Evaluating profile metrics...')}</div>
+                      <div className="t-body font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{answers.q1_stage ? answers.q1_stage.label : (sb.liveBlueprintSidebar?.evaluatingMetricsText || 'Evaluating profile metrics...')}</div>
                     </motion.div>
                   ) : (
                     <motion.div
@@ -2950,7 +2963,7 @@ const StrategicEngine = ({ navigate }) => {
                                 <div className="flex items-start gap-4 cursor-pointer" onClick={() => handleDeliverableToggle(d.id)}>
                                   <div className={`w-4 h-4 rounded-sm border mt-1 flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#2A97D9] border-[#2A97D9]' : 'border-white/30'}`}>{isSelected && <Check className="w-3 h-3 text-white" />}</div>
                                   <div className="flex-1 text-left">
-                                    <div className={`font-medium t-body mb-1 ${isSelected ? 'text-white' : 'text-white/70'}`}>{d.name} {isWarning && <span className="ml-2 t-body bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/30">{sb.deliverablesScreen?.missingPrereqsBadge || 'Missing Prereqs'}</span>}</div>
+                                    <div className={`font-medium t-body mb-1 ${isSelected ? 'text-white' : 'text-white/70'}`}>{d.name} {isWarning && <span className="ml-2 t-body bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/30">{sb.deliverablesScreen?.missingPrereqsBadge || 'Missing Prereqs'}</span>} {answers['q6_duration']?.id === 'q6_o1' && d.phaseTwoFor6M && <span className="ml-2 t-body bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded border border-purple-500/30">Phase 2</span>}</div>
                                     {d.interdependence !== 'None' && (
                                       <div className="t-body text-white/40 mt-1">{sb.deliverablesScreen?.requiresPrefixLabel || 'Requires:'} {formatInterdependence(d.interdependence)}</div>
                                     )}
@@ -3113,7 +3126,7 @@ const StrategicEngine = ({ navigate }) => {
               <div className="w-full print:break-inside-avoid print:mb-8">
                 <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">{sb.scopeSnapshotScreen?.executionContextHeading || 'Execution Context'}</h4>
                 <div className="t-body text-white/70 font-light space-y-3 bg-white/[0.02] p-6 rounded-[12px] border border-white/5 font-secondary w-full print:!bg-[#f4f3ff] print:!border-[#d4cefc] print:!text-[#010d54]">
-                  <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.brandStageLabel || 'Brand Stage'}</span> <span className="text-right">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : (sb.scopeSnapshotScreen?.notSelectedFallback || 'Not Selected')}</span></p>
+                  <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.brandStageLabel || 'Brand Stage'}</span> <span className="text-right">{answers.q1_stage ? answers.q1_stage.label : (sb.scopeSnapshotScreen?.notSelectedFallback || 'Not Selected')}</span></p>
                   <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.commencementDateLabel || 'Expected Commencement Date'}</span> <span className="text-right">{context.duration}</span></p>
                   <p className="flex justify-between"><span className="text-white/40 text-left print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.suggestedStartingPointLabel || 'Suggested Starting Point'}</span> <span className="starting-point text-right text-[#6865FA] print:!text-[#010d54]">{computeSuggestedStartingPoint(selectedDeliverables, priorities)}</span></p>
                 </div>
@@ -3237,7 +3250,7 @@ const StrategicEngine = ({ navigate }) => {
         </div>
       )}
 
-      {step === 0 && (
+      {(step === 0 || step === (N_QUIZ + 5)) && (
         <div className="fixed top-[104px] md:top-[120px] left-[3%] z-50 flex items-center gap-3 print:hidden">
           <button onClick={() => navigate('home')} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
             <ArrowLeft className="w-4 h-4" /> Home
@@ -4689,6 +4702,7 @@ const TeamPage = ({ navigate }) => {
   const { TEAM_MEMBERS, SITE_SETTINGS } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
   const [showCareers, setShowCareers] = useState(false);
+  const [readMoreFounder, setReadMoreFounder] = useState(null);
 
   const allMembers = TEAM_MEMBERS || [];
 
@@ -4779,6 +4793,25 @@ const TeamPage = ({ navigate }) => {
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+      {readMoreFounder && (
+        <div className="fixed inset-0 z-[200000] flex items-center justify-center p-4 md:p-8 bg-black/80 backdrop-blur-sm text-left">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 p-8 rounded-[24px] max-w-lg w-full shadow-2xl relative">
+            <button onClick={() => setReadMoreFounder(null)} className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className="t-display font-light mb-4 text-white">{readMoreFounder.name}</h3>
+            <div className="font-secondary t-body tracking-wide uppercase block mb-6" style={{ color: palette.primary }}>{readMoreFounder.role || "Founder"}</div>
+            <div className="mt-6 t-body text-white/60 font-secondary font-light leading-relaxed flex flex-col gap-4 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
+              {(readMoreFounder.fullBio || readMoreFounder.bio || "").split('\n').map((paragraph, idx) => (
+                paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
+              ))}
+            </div>
+            <div className="mt-8">
+              <PremiumButton onClick={() => setReadMoreFounder(null)} className="w-full">Close</PremiumButton>
+            </div>
+          </motion.div>
+        </div>
+      )}
       <div className="w-full text-left">
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
@@ -4849,9 +4882,18 @@ const TeamPage = ({ navigate }) => {
                         </StaggerItem>
                         {founder.bio && (
                           <StaggerItem>
-                            <p className="t-body text-white/60 max-w-lg leading-snug">
+                            <p className="t-body text-white/60 max-w-lg leading-snug line-clamp-3 mb-4">
                               {founder.bio}
                             </p>
+                            <button 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setReadMoreFounder(founder);
+                              }}
+                              className="t-body uppercase tracking-wider font-medium text-cyan-400 hover:text-cyan-300 transition-colors self-start"
+                            >
+                              Read More
+                            </button>
                           </StaggerItem>
                         )}
                       </StaggerGroup>
@@ -5290,6 +5332,7 @@ const WorkPage = ({ navigate }) => {
     : caseStudies.filter((caseStudy) => getCaseStudyWorkCategory(caseStudy) === activeWorkFilter);
   const featuredCaseStudy = filteredCaseStudies[0];
   const gridCaseStudies = filteredCaseStudies.slice(1);
+  const featuredIsCreatorsConnect = isCreatorsConnectCaseStudy(featuredCaseStudy);
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
@@ -5301,14 +5344,20 @@ const WorkPage = ({ navigate }) => {
         {/* Featured Case Study Hero */}
         {featuredCaseStudy && (
         <FadeUp delay={0.1} className="mb-24 w-full">
-          <div data-pbh-copy-ignore onClick={() => navigate('work/' + featuredCaseStudy.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto cursor-pointer w-full shadow-2xl transition-all duration-700 hover:border-white/30" style={{ backgroundColor: palette.panel }}>
-            <div className="w-full lg:w-[55%] shrink-0 relative overflow-hidden bg-[#0a0a0a]">
+          <div data-pbh-copy-ignore onClick={() => navigate('work/' + featuredCaseStudy.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[500px] cursor-pointer w-full shadow-2xl transition-all duration-700 hover:border-white/30" style={{ backgroundColor: palette.panel }}>
+            <div className={`w-full lg:w-[55%] shrink-0 relative overflow-hidden ${featuredIsCreatorsConnect ? 'bg-[#f7f4ff]' : 'bg-[#0a0a0a]'}`}>
               {(featuredCaseStudy.bannerVideo || featuredCaseStudy.fullStory?.heroVideo || featuredCaseStudy.bannerImage || featuredCaseStudy.fullStory?.heroImg || featuredCaseStudy.imageUrl) ? (
                 <CaseStudyMedia 
                   src={featuredCaseStudy.bannerVideo || featuredCaseStudy.fullStory?.heroVideo || featuredCaseStudy.bannerImage || featuredCaseStudy.fullStory?.heroImg || featuredCaseStudy.imageUrl} 
                   alt={featuredCaseStudy.client} 
-                  className="w-full h-full min-h-[350px] object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                  style={isSnowLeopardCaseStudy(featuredCaseStudy) ? { objectPosition: '14% center' } : undefined}
+                  className={`w-full h-full min-h-[350px] transition-transform duration-1000 ease-out ${featuredIsCreatorsConnect ? 'object-contain' : 'object-cover group-hover:scale-105'}`}
+                  style={
+                    isSnowLeopardCaseStudy(featuredCaseStudy)
+                      ? { objectPosition: '14% center' }
+                      : featuredIsCreatorsConnect
+                        ? { objectPosition: 'center center' }
+                        : undefined
+                  }
                 />
               ) : (
                 <>
@@ -5320,7 +5369,7 @@ const WorkPage = ({ navigate }) => {
             <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
               <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {featuredCaseStudy.sector}</span>
               <h3 className="t-display mb-6">{featuredCaseStudy.client}</h3>
-              <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">{featuredCaseStudy.challenge}</p>
+              <p className="t-body text-white/60 mb-10 max-w-lg leading-snug line-clamp-4">{featuredCaseStudy.challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
                 {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
