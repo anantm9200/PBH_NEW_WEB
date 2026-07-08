@@ -3518,7 +3518,6 @@ const Header = ({ navigate, current }) => {
               
               {/* Default state — hidden on hover */}
               <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent group-hover:opacity-0 transition-opacity duration-300 flex flex-col justify-end">
-                 <span className="t-body tracking-widest uppercase mb-1 block font-medium font-primary text-white/70">{cs.sector || cs.route}</span>
                  <h4 className="text-white font-medium t-body font-primary leading-tight">{cs.client}</h4>
               </div>
               
