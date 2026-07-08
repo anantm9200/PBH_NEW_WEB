@@ -4873,23 +4873,47 @@ const TeamPage = ({ navigate }) => {
           <>
             <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
 
-            {/* Row 1: 4 members */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 mb-6 w-full items-start">
-              {coreHouseMembers.slice(0, 4).map((member, i) => (
-                <div key={member.id || i} className={colOffsets4[i] ? 'md:mt-[60px]' : ''}>
-                  <JollyCard member={member} colIndex={i} globalIndex={i + 1} />
-                </div>
-              ))}
-            </div>
-            {/* Row 2: 3 members */}
-            <div className="w-full mb-32" style={{ paddingLeft: 'calc((100% / 4) / 2)', paddingRight: 'calc((100% / 4) / 2)' }}>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-12 items-start">
-                {coreHouseMembers.slice(4, 7).map((member, i) => (
-                  <div key={member.id || (i + 4)} className={colOffsets4[i] ? 'md:mt-[60px]' : ''}>
-                    <JollyCard member={member} colIndex={i} globalIndex={i + 5} />
-                  </div>
-                ))}
-              </div>
+            {/* ── DYNAMIC CORE HOUSE GRID — Honeycomb layout (4, 3, 4, 3...) ── */}
+            <div className="w-full mb-32">
+              {(() => {
+                const rows = [];
+                let i = 0;
+                let isRowOf4 = true;
+                
+                while (i < coreHouseMembers.length) {
+                  const rowSize = isRowOf4 ? 4 : 3;
+                  rows.push({
+                    items: coreHouseMembers.slice(i, i + rowSize),
+                    isRowOf4
+                  });
+                  i += rowSize;
+                  isRowOf4 = !isRowOf4;
+                }
+
+                let globalCounter = 0;
+
+                return rows.map((row, rowIndex) => {
+                  const isLastRow = rowIndex === rows.length - 1;
+                  return (
+                    <div 
+                      key={rowIndex} 
+                      className={`w-full ${!row.isRowOf4 ? 'mb-6' : (isLastRow ? 'mb-0' : 'mb-6')}`}
+                      style={!row.isRowOf4 ? { paddingLeft: 'calc((100% / 4) / 2)', paddingRight: 'calc((100% / 4) / 2)' } : {}}
+                    >
+                      <div className={`grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start ${row.isRowOf4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+                        {row.items.map((member, idx) => {
+                          globalCounter++;
+                          return (
+                            <div key={member.id || idx} className={colOffsets4[idx] ? 'md:mt-[60px]' : ''}>
+                              <JollyCard member={member} colIndex={idx} globalIndex={globalCounter} />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                });
+              })()}
             </div>
           </>
         )}
