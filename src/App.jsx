@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, createContext, useContext, lazy, Su
 import { createPortal } from 'react-dom';
 import { useSanity } from './lib/useSanity';
 import { useEditableUiCopy } from './lib/useEditableUiCopy';
-import { CASE_STUDIES_QUERY, GET_JOURNAL_ARTICLES, GET_PROBLEM_DATA, GET_QUIZ_QUESTIONS, GET_ROUTES_INFO, GET_DELIVERABLES, GET_SITE_SETTINGS, GET_TEAM_MEMBERS, GET_CORE_VALUES, GET_TIMELINE, GET_FRAMEWORK, GET_FAQS } from './lib/sanityQueries';
+import { CASE_STUDIES_QUERY, GET_JOURNAL_ARTICLES, GET_PROBLEM_DATA, GET_QUIZ_QUESTIONS, GET_ROUTES_INFO, GET_DELIVERABLES, GET_SITE_SETTINGS, GET_TEAM_MEMBERS, GET_CORE_VALUES, GET_TIMELINE, GET_FRAMEWORK, GET_FAQS, GET_SCOPE_BUILDER_CONTENT } from './lib/sanityQueries';
 import { normalizeCaseStudyUrlId, orderCaseStudies } from './lib/caseStudyOrdering';
 import { motion, AnimatePresence, useScroll, useTransform, useInView, useSpring, useMotionValue, useMotionTemplate, useAnimationFrame, useReducedMotion } from 'framer-motion';
 import {
@@ -1330,8 +1330,9 @@ const SECTORS = [
 
 // --- STRATEGIC ENGINE (SCOPE BUILDER) ---
 const StrategicEngine = ({ navigate }) => {
-  const { QUIZ_QUESTIONS, ROUTES_INFO, DELIVERABLES_MASTER, SITE_SETTINGS } = useContext(GlobalContext);
+  const { QUIZ_QUESTIONS, ROUTES_INFO, DELIVERABLES_MASTER, SITE_SETTINGS, SCOPE_BUILDER_CONTENT } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
+  const sb = SCOPE_BUILDER_CONTENT || {};
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [comments, setComments] = useState({});
@@ -1410,21 +1411,21 @@ const StrategicEngine = ({ navigate }) => {
     };
 
     if (!sanitizedLeadForm.name) {
-      nextErrors.name = 'Full name is required.';
+      nextErrors.name = sb.leadFormValidation?.nameRequiredError || 'Full name is required.';
     } else if (sanitizedLeadForm.name.length < 2) {
-      nextErrors.name = 'Please enter your full name.';
+      nextErrors.name = sb.leadFormValidation?.nameInvalidError || 'Please enter your full name.';
     }
 
     if (!sanitizedLeadForm.email) {
-      nextErrors.email = 'Work email is required.';
+      nextErrors.email = sb.leadFormValidation?.emailRequiredError || 'Work email is required.';
     } else if (!isValidLeadEmail(sanitizedLeadForm.email)) {
-      nextErrors.email = 'Please enter a valid work email address.';
+      nextErrors.email = sb.leadFormValidation?.emailInvalidError || 'Please enter a valid work email address.';
     }
 
     if (!sanitizedLeadForm.phone) {
-      nextErrors.phone = 'Phone number is required.';
+      nextErrors.phone = sb.leadFormValidation?.phoneRequiredError || 'Phone number is required.';
     } else if (!/^\d{10}$/.test(sanitizedLeadForm.phone)) {
-      nextErrors.phone = 'Phone number must contain exactly 10 digits and no letters or symbols.';
+      nextErrors.phone = sb.leadFormValidation?.phoneInvalidError || 'Phone number must contain exactly 10 digits and no letters or symbols.';
     }
 
     setLeadFormErrors(nextErrors);
@@ -2476,7 +2477,7 @@ const StrategicEngine = ({ navigate }) => {
               <div className="w-2.5 h-2.5 rounded-full z-10" style={{ backgroundColor: palette.accent, boxShadow: `0 0 15px ${palette.accent}` }} />
             </div>
             <h3 className="t-body font-medium uppercase tracking-widest text-white drop-shadow-md pt-1 font-primary">
-              Live Blueprint
+              {sb.liveBlueprintSidebar?.widgetTitle || 'Live Blueprint'}
             </h3>
           </div>
 
@@ -2500,7 +2501,7 @@ const StrategicEngine = ({ navigate }) => {
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.primary, boxShadow: `0 0 12px ${palette.primary}` }} />
               <div className="t-body font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md text-white">
                 <Terminal className="w-4 h-4" style={{ color: palette.primary }} />
-                System State
+                {sb.liveBlueprintSidebar?.systemStateHeading || 'System State'}
               </div>
               <div className="relative bg-white/[0.03] border border-white/10 rounded-[16px] overflow-hidden p-6 shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-colors duration-500 hover:bg-white/[0.05]">
                 {/* Scanning line */}
@@ -2520,19 +2521,19 @@ const StrategicEngine = ({ navigate }) => {
                       className="relative z-10"
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <div className="t-body text-white font-primary tracking-tight">Active Profile</div>
-                        <div className="t-body font-secondary text-white/40 tracking-widest uppercase">ID: {(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage[0].id : 'SYS-001'}</div>
+                        <div className="t-body text-white font-primary tracking-tight">{sb.liveBlueprintSidebar?.activeProfileLabel || 'Active Profile'}</div>
+                        <div className="t-body font-secondary text-white/40 tracking-widest uppercase">{sb.liveBlueprintSidebar?.idPrefixLabel || 'ID:'} {(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage[0].id : 'SYS-001'}</div>
                       </div>
-                      <div className="t-body font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : 'Evaluating profile metrics...'}</div>
+                      <div className="t-body font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : (sb.liveBlueprintSidebar?.evaluatingMetricsText || 'Evaluating profile metrics...')}</div>
                     </motion.div>
                   ) : (
-                    <motion.div 
+                    <motion.div
                       key="stage-pending"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                       className="flex items-center gap-3 relative z-10"
                     >
                       <Loader2 className="w-5 h-5 animate-spin" style={{ color: palette.primary }} />
-                      <div className="t-body font-semibold text-white/70 tracking-widest uppercase font-secondary">Awaiting Initialization...</div>
+                      <div className="t-body font-semibold text-white/70 tracking-widest uppercase font-secondary">{sb.liveBlueprintSidebar?.awaitingInitializationText || 'Awaiting Initialization...'}</div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -2544,7 +2545,7 @@ const StrategicEngine = ({ navigate }) => {
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 0.5 }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.orange, boxShadow: `0 0 12px ${palette.orange}` }} />
               <div className="t-body font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 text-white drop-shadow-md">
                 <AlertCircle className="w-4 h-4" style={{ color: palette.orange }} />
-                Strategic Gaps
+                {sb.liveBlueprintSidebar?.strategicGapsHeading || 'Strategic Gaps'}
               </div>
               <div className="relative bg-white/[0.03] border border-white/10 rounded-[16px] p-6 overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl transition-colors duration-500 hover:bg-white/[0.05]" style={{ boxShadow: `0 10px 30px rgba(0,0,0,0.2), inset 0 0 30px ${hexToRgba(palette.orange, 0.05)}` }}>
                 {clusters.length > 0 && (
@@ -2582,7 +2583,7 @@ const StrategicEngine = ({ navigate }) => {
                         className="t-body font-medium text-white/50 tracking-widest uppercase font-primary flex items-center gap-3"
                       >
                         <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: palette.orange }}/>
-                        Analyzing Vulnerabilities...
+                        {sb.liveBlueprintSidebar?.analyzingVulnerabilitiesText || 'Analyzing Vulnerabilities...'}
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -2595,7 +2596,7 @@ const StrategicEngine = ({ navigate }) => {
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 1 }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border border-white/80 shadow-[0_0_10px_rgba(255,255,255,0.5)] z-10" />
               <div className="t-body font-medium text-white uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md">
                 <Layers className="w-4 h-4" style={{ color: palette.blue }} />
-                Active Directives
+                {sb.liveBlueprintSidebar?.activeDirectivesHeading || 'Active Directives'}
               </div>
               <div className="bg-white/[0.03] border border-white/10 rounded-[16px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.2)] min-h-[140px] backdrop-blur-xl transition-colors duration-500 hover:bg-white/[0.05]">
                 {selectedDeliverables.length > 0 ? (
@@ -2625,7 +2626,7 @@ const StrategicEngine = ({ navigate }) => {
                             <div className="t-body font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
                             <div className="t-body font-bold uppercase tracking-[0.2em] mt-1.5 flex items-center gap-1.5" style={{ color: palette.blue }}>
                               <div className="w-1 h-1 rounded-full" style={{ backgroundColor: palette.blue }} />
-                              Directive Verified
+                              {sb.liveBlueprintSidebar?.directiveVerifiedLabel || 'Directive Verified'}
                             </div>
                           </div>
                         </motion.li>
@@ -2637,7 +2638,7 @@ const StrategicEngine = ({ navigate }) => {
                     <Target className="w-10 h-10 mb-5 text-white/30" />
                     <div className="t-body font-medium text-white/50 uppercase tracking-widest font-primary flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-white/40 animate-pulse"/>
-                      Standby for Directives
+                      {sb.liveBlueprintSidebar?.standbyForDirectivesText || 'Standby for Directives'}
                     </div>
                   </div>
                 )}
@@ -2651,9 +2652,9 @@ const StrategicEngine = ({ navigate }) => {
                 <div>
                   <div className="t-body font-medium uppercase tracking-widest mb-2 font-primary flex items-center gap-2 text-white">
                     <Activity className="w-4 h-4" style={{ color: palette.green }} />
-                    {sb.liveBlueprintSidebar?.systemHealthHeading || 'System Health'}
+                    System Health
                   </div>
-                  <div className="t-body font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">{sb.liveBlueprintSidebar?.strategicCompletenessLabel || 'STRATEGIC COMPLETENESS'}</div>
+                  <div className="t-body font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">STRATEGIC COMPLETENESS</div>
                 </div>
                 
                 <div className="relative w-28 h-28 flex items-center justify-center">
@@ -2722,7 +2723,7 @@ const StrategicEngine = ({ navigate }) => {
               onClick={() => setIsSectorDropdownOpen(!isSectorDropdownOpen)}
               className="w-full bg-black/40 backdrop-blur-md border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white font-secondary focus:outline-none hover:border-cyan-400 transition-all cursor-pointer flex justify-between items-center"
             >
-              <span className={leadForm.industry ? "text-white" : "text-white/50"}>{leadForm.industry || 'Select your sector'}</span>
+              <span className={leadForm.industry ? "text-white" : "text-white/50"}>{leadForm.industry || sb.openingScreen?.sectorPlaceholder || 'Select your sector'}</span>
               <ChevronDown className={`w-5 h-5 text-white/50 transition-transform ${isSectorDropdownOpen ? 'rotate-180' : ''}`} />
             </div>
             
@@ -2732,7 +2733,7 @@ const StrategicEngine = ({ navigate }) => {
                 <div className="absolute top-full left-0 mt-2 w-full md:top-1/2 md:-translate-y-1/2 md:left-[calc(100%+24px)] md:mt-0 md:w-[360px] bg-black/60 backdrop-blur-2xl border border-white/10 rounded-[20px] shadow-[0_0_80px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.05)] z-[100] overflow-hidden">
                   <div className="px-5 py-4 border-b border-white/10 bg-white/[0.02] flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-white/40" />
-                    <span className="t-label text-white/50 uppercase tracking-widest font-primary">Select your Sector</span>
+                    <span className="t-label text-white/50 uppercase tracking-widest font-primary">{sb.openingScreen?.sectorDropdownHeader || 'Select your Sector'}</span>
                   </div>
                   <div className="max-h-[260px] overflow-y-auto custom-scrollbar p-2 space-y-1">
                     {SECTORS.map((s, idx) => (
@@ -2897,9 +2898,9 @@ const StrategicEngine = ({ navigate }) => {
         {(() => {
           const dId = answers['q6_duration']?.id;
           const msgs = {
-            q6_o1: 'This looks like a strong 6-month scope. We have prioritised the most relevant foundations and systems. PBH will refine this further in the proposal.',
-            q6_o2: 'This looks suited to a long-term PBH engagement. We have kept the blueprint broad so the work can be phased thoughtfully.',
-            q6_o3: 'A 3-month engagement is best suited for a focused intervention. You can keep this scope lean or choose a 6-month engagement for a fuller PBH process.',
+            q6_o1: sb.deliverablesScreen?.durationMessage6Month || 'This looks like a strong 6-month scope. We have prioritised the most relevant foundations and systems. PBH will refine this further in the proposal.',
+            q6_o2: sb.deliverablesScreen?.durationMessage1Year || 'This looks suited to a long-term PBH engagement. We have kept the blueprint broad so the work can be phased thoughtfully.',
+            q6_o3: sb.deliverablesScreen?.durationMessage3Month || 'A 3-month engagement is best suited for a focused intervention. You can keep this scope lean or choose a 6-month engagement for a fuller PBH process.',
           };
           const msg = msgs[dId];
           return msg ? (
@@ -2936,7 +2937,7 @@ const StrategicEngine = ({ navigate }) => {
                             }}
                             className="t-body uppercase tracking-widest text-white/50 hover:text-white transition-colors border border-white/20 px-3 py-1.5 rounded shrink-0"
                           >
-                            Select All
+                            {finalSettings.assessmentPage?.selectAllBtn || 'Select All'}
                           </button>
                         </div>
                         <div className="px-6 pb-6">
@@ -2949,19 +2950,19 @@ const StrategicEngine = ({ navigate }) => {
                                 <div className="flex items-start gap-4 cursor-pointer" onClick={() => handleDeliverableToggle(d.id)}>
                                   <div className={`w-4 h-4 rounded-sm border mt-1 flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#2A97D9] border-[#2A97D9]' : 'border-white/30'}`}>{isSelected && <Check className="w-3 h-3 text-white" />}</div>
                                   <div className="flex-1 text-left">
-                                    <div className={`font-medium t-body mb-1 ${isSelected ? 'text-white' : 'text-white/70'}`}>{d.name} {isWarning && <span className="ml-2 t-body bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/30">Missing Prereqs</span>}</div>
+                                    <div className={`font-medium t-body mb-1 ${isSelected ? 'text-white' : 'text-white/70'}`}>{d.name} {isWarning && <span className="ml-2 t-body bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/30">{sb.deliverablesScreen?.missingPrereqsBadge || 'Missing Prereqs'}</span>}</div>
                                     {d.interdependence !== 'None' && (
-                                      <div className="t-body text-white/40 mt-1">Requires: {formatInterdependence(d.interdependence)}</div>
+                                      <div className="t-body text-white/40 mt-1">{sb.deliverablesScreen?.requiresPrefixLabel || 'Requires:'} {formatInterdependence(d.interdependence)}</div>
                                     )}
                                   </div>
                                 </div>
                                 {isSelected && (
                                   <div className="pl-8 flex items-center gap-3 mt-2 border-t border-white/5 pt-3">
-                                    <span className="t-body uppercase tracking-widest text-white/40">Priority:</span>
+                                    <span className="t-body uppercase tracking-widest text-white/40">{sb.deliverablesScreen?.priorityLabel || 'Priority:'}</span>
                                     <select value={priorities[d.id] || 'Standard'} onChange={e => setPriorities(p => ({ ...p, [d.id]: e.target.value }))} className="bg-white/5 border border-white/10 rounded px-2 py-1 t-body text-white outline-none">
-                                      <option value="Standard">Standard</option>
-                                      <option value="High">High</option>
-                                      <option value="Critical">Critical</option>
+                                      <option value="Standard">{sb.deliverablesScreen?.priorityStandardLabel || 'Standard'}</option>
+                                      <option value="High">{sb.deliverablesScreen?.priorityHighLabel || 'High'}</option>
+                                      <option value="Critical">{sb.deliverablesScreen?.priorityCriticalLabel || 'Critical'}</option>
                                     </select>
                                   </div>
                                 )}
@@ -2994,9 +2995,9 @@ const StrategicEngine = ({ navigate }) => {
           <div className="w-full">
             <label className="block t-body font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.commencementLabel || 'what is your expected commencement date?'}</label>
             <select value={context.duration} onChange={e => setContext({ ...context, duration: e.target.value })} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white focus:outline-none appearance-none font-secondary" style={{ '--tw-ring-color': palette.blue }}>
-              <option value="Short term (minimum 3 months)" style={{ backgroundColor: palette.bgDeep }}>Short term (minimum 3 months)</option>
-              <option value="Deep Dive- Branding (minimum 6 months)" style={{ backgroundColor: palette.bgDeep }}>Deep Dive- Branding (minimum 6 months)</option>
-              <option value="Long Term Engagement (1 year- Monthly Retainer)" style={{ backgroundColor: palette.bgDeep }}>Long Term Engagement (1 year- Monthly Retainer)</option>
+              <option value="Short term (minimum 3 months)" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption3Month || 'Short term (minimum 3 months)'}</option>
+              <option value="Deep Dive- Branding (minimum 6 months)" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption6Month || 'Deep Dive- Branding (minimum 6 months)'}</option>
+              <option value="Long Term Engagement (1 year- Monthly Retainer)" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption1Year || 'Long Term Engagement (1 year- Monthly Retainer)'}</option>
             </select>
           </div>
         </div>
@@ -3098,29 +3099,29 @@ const StrategicEngine = ({ navigate }) => {
           <div className="flex flex-col md:flex-row gap-16 relative z-10 w-full print:block">
             <div className="space-y-10 w-full md:w-1/2 print:w-full print:mb-8">
               <div className="bg-white/[0.02] border border-white/5 rounded-[16px] p-8 mb-8 relative overflow-hidden w-full print:break-inside-avoid print:overflow-visible">
-                <h4 className="t-body uppercase tracking-widest text-white/40 mb-8 font-primary print:break-after-avoid">Brand Alignment Profile</h4>
+                <h4 className="t-body uppercase tracking-widest text-white/40 mb-8 font-primary print:break-after-avoid">{sb.scopeSnapshotScreen?.brandAlignmentProfileHeading || 'Brand Alignment Profile'}</h4>
                 <BrandHealthRadar clusters={clusters} />
               </div>
 
               <div className="w-full print:break-inside-avoid print:mb-8">
-                <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Recommended Ecosystems</h4>
+                <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">{sb.scopeSnapshotScreen?.recommendedEcosystemsHeading || 'Recommended Ecosystems'}</h4>
                 <div className="flex flex-wrap gap-2 w-full">
                   {selectedRoutes.map(r => <span key={r} className="ecosystem-pill px-3 py-1.5 bg-white/5 text-white/70 t-body border border-white/10 rounded-full flex items-center gap-2 font-secondary print:!bg-[#d4cefc] print:!text-[#010d54] print:!border-[#6865fa]">{ROUTES_INFO[r]?.icon} {ROUTES_INFO[r]?.title}</span>)}
                 </div>
               </div>
 
               <div className="w-full print:break-inside-avoid print:mb-8">
-                <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Execution Context</h4>
+                <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">{sb.scopeSnapshotScreen?.executionContextHeading || 'Execution Context'}</h4>
                 <div className="t-body text-white/70 font-light space-y-3 bg-white/[0.02] p-6 rounded-[12px] border border-white/5 font-secondary w-full print:!bg-[#f4f3ff] print:!border-[#d4cefc] print:!text-[#010d54]">
-                  <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">Brand Stage</span> <span className="text-right">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : 'Not Selected'}</span></p>
-                  <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">Expected Commencement Date</span> <span className="text-right">{context.duration}</span></p>
-                  <p className="flex justify-between"><span className="text-white/40 text-left print:!text-[#6865fa]">Suggested Starting Point</span> <span className="starting-point text-right text-[#6865FA] print:!text-[#010d54]">{computeSuggestedStartingPoint(selectedDeliverables, priorities)}</span></p>
+                  <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.brandStageLabel || 'Brand Stage'}</span> <span className="text-right">{(Array.isArray(answers.stage) && answers.stage.length > 0) ? answers.stage.map(s => s.label).join(', ') : (sb.scopeSnapshotScreen?.notSelectedFallback || 'Not Selected')}</span></p>
+                  <p className="flex justify-between border-b border-white/5 pb-2 print:!border-[#d4cefc]"><span className="text-white/40 print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.commencementDateLabel || 'Expected Commencement Date'}</span> <span className="text-right">{context.duration}</span></p>
+                  <p className="flex justify-between"><span className="text-white/40 text-left print:!text-[#6865fa]">{sb.scopeSnapshotScreen?.suggestedStartingPointLabel || 'Suggested Starting Point'}</span> <span className="starting-point text-right text-[#6865FA] print:!text-[#010d54]">{computeSuggestedStartingPoint(selectedDeliverables, priorities)}</span></p>
                 </div>
               </div>
             </div>
 
             <div className="w-full md:w-1/2 relative print:w-full print:mt-8 print:block">
-              <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">Selected Deliverables Blueprint</h4>
+              <h4 className="t-body uppercase tracking-widest text-white/40 mb-4 border-b border-white/5 pb-2 font-primary print:!text-[#6865fa] print:!border-[#d4cefc] print:break-after-avoid">{sb.scopeSnapshotScreen?.selectedDeliverablesBlueprintHeading || 'Selected Deliverables Blueprint'}</h4>
               <div className="relative w-full">
                 <ul className="space-y-3 w-full max-h-[350px] md:max-h-[450px] overflow-y-auto custom-scrollbar pr-3 pb-8 print:max-h-none print:overflow-visible print:pr-0 print:pb-0">
                   {selectedDeliverables.map(id => DELIVERABLES_BY_ID.get(id)).filter(Boolean).map(d => (
@@ -3153,10 +3154,10 @@ const StrategicEngine = ({ navigate }) => {
           </div>
 
           <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6 relative z-10 w-full print:!border-[#d4cefc] print:break-inside-avoid print:mt-8">
-            <p className="t-body print-footer-note text-white/40 max-w-md print:!">This snapshot has been securely routed to our partners. We will review your requirements and reach out within 24 hours to schedule a discovery alignment.</p>
+            <p className="t-body print-footer-note text-white/40 max-w-md print:!">{sb.scopeSnapshotScreen?.confirmationText || 'This snapshot has been securely routed to our partners. We will review your requirements and reach out within 24 hours to schedule a discovery alignment.'}</p>
             <div className="flex gap-4 w-full sm:w-auto print:hidden">
-              <PremiumButton onClick={() => window.print()} variant="secondary" className="w-full sm:w-auto px-6 py-3"><Printer className="w-4 h-4 mr-2" /> Print</PremiumButton>
-              <PremiumButton onClick={() => navigate('home')} className="w-full sm:w-auto px-6 py-3">Return to Website</PremiumButton>
+              <PremiumButton onClick={() => window.print()} variant="secondary" className="w-full sm:w-auto px-6 py-3"><Printer className="w-4 h-4 mr-2" /> {sb.scopeSnapshotScreen?.printBtn || 'Print'}</PremiumButton>
+              <PremiumButton onClick={() => navigate('home')} className="w-full sm:w-auto px-6 py-3">{sb.scopeSnapshotScreen?.returnToWebsiteBtn || 'Return to Website'}</PremiumButton>
             </div>
           </div>
         </div>
@@ -3191,8 +3192,8 @@ const StrategicEngine = ({ navigate }) => {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 p-8 rounded-[24px] max-w-lg w-full shadow-2xl">
             {dependencyModal.type === 'add' ? (
               <>
-                <h3 className="t-display font-light mb-4 text-white">{sb.dependencyModals?.missingPrereqsHeading || 'Missing Prerequisites'}</h3>
-                <p className="t-body text-white/60 mb-6">{(sb.dependencyModals?.missingPrereqsBodyTemplate || 'This deliverable requires {count} other foundation(s) to be executed properly:').replace('{count}', dependencyModal.related.length)}</p>
+                <h3 className="t-display font-light mb-4 text-white">Missing Prerequisites</h3>
+                <p className="t-body text-white/60 mb-6">This deliverable requires {dependencyModal.related.length} other foundation(s) to be executed properly:</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
@@ -3203,19 +3204,19 @@ const StrategicEngine = ({ navigate }) => {
                   <button onClick={() => {
                     setSelectedDeliverables(prev => [...new Set([...prev, dependencyModal.deliverable, ...dependencyModal.related])]);
                     setDependencyModal(null);
-                  }} className="bg-[#6865FA] text-white py-3 rounded-[8px] font-medium t-body hover:brightness-110">Add all required prerequisites</button>
+                  }} className="bg-[#6865FA] text-white py-3 rounded-[8px] font-medium t-body hover:brightness-110">{sb.dependencyModals?.addPrerequisitesBtn || 'Add all required prerequisites'}</button>
                   <button onClick={() => {
                     setSelectedDeliverables(prev => [...prev, dependencyModal.deliverable]);
                     setWarnings(prev => [...prev, dependencyModal.deliverable]);
                     setDependencyModal(null);
-                  }} className="bg-white/5 border border-white/10 text-white py-3 rounded-[8px] font-medium t-body hover:bg-white/10">Keep this deliverable with a warning</button>
-                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 t-body hover:text-white">Cancel</button>
+                  }} className="bg-white/5 border border-white/10 text-white py-3 rounded-[8px] font-medium t-body hover:bg-white/10">{sb.dependencyModals?.keepWithWarningBtn || 'Keep this deliverable with a warning'}</button>
+                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 t-body hover:text-white">{sb.dependencyModals?.cancelBtn || 'Cancel'}</button>
                 </div>
               </>
             ) : (
               <>
-                <h3 className="t-display font-light mb-4 text-white">Warning: Breaking Dependencies</h3>
-                <p className="t-body text-white/60 mb-6">Removing this will also break the foundation for {dependencyModal.related.length} dependent deliverable(s):</p>
+                <h3 className="t-display font-light mb-4 text-white">{sb.dependencyModals?.breakingDependenciesHeading || 'Warning: Breaking Dependencies'}</h3>
+                <p className="t-body text-white/60 mb-6">{(sb.dependencyModals?.breakingDependenciesBodyTemplate || 'Removing this will also break the foundation for {count} dependent deliverable(s):').replace('{count}', dependencyModal.related.length)}</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
@@ -3227,8 +3228,8 @@ const StrategicEngine = ({ navigate }) => {
                     setSelectedDeliverables(prev => prev.filter(x => x !== dependencyModal.deliverable && !dependencyModal.related.includes(x)));
                     setWarnings(prev => prev.filter(x => x !== dependencyModal.deliverable && !dependencyModal.related.includes(x)));
                     setDependencyModal(null);
-                  }} className="bg-red-500/20 border border-red-500/30 text-red-400 py-3 rounded-[8px] font-medium t-body hover:bg-red-500/30">Remove this and all dependents</button>
-                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 t-body hover:text-white">Cancel (Keep in scope)</button>
+                  }} className="bg-red-500/20 border border-red-500/30 text-red-400 py-3 rounded-[8px] font-medium t-body hover:bg-red-500/30">{sb.dependencyModals?.removeAllDependentsBtn || 'Remove this and all dependents'}</button>
+                  <button onClick={() => setDependencyModal(null)} className="text-white/50 py-2 t-body hover:text-white">{sb.dependencyModals?.cancelKeepInScopeBtn || 'Cancel (Keep in scope)'}</button>
                 </div>
               </>
             )}
@@ -3256,7 +3257,13 @@ const StrategicEngine = ({ navigate }) => {
           <div className="flex-1 ml-6 md:ml-10 flex flex-col gap-2 relative max-w-4xl">
             <div className="flex justify-between items-end px-1">
               <span className="t-body uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
-                {step <= N_QUIZ ? 'Phase 1 // Brand Audit' : step <= N_QUIZ + 1 ? 'Phase 2 // Scope Architecture' : step <= N_QUIZ + 3 ? 'Phase 3 // Details & Context' : 'Final Verification'}
+                {step <= N_QUIZ
+                  ? (sb.phaseProgressLabels?.phase1Label || 'Phase 1 // Brand Audit')
+                  : step <= N_QUIZ + 1
+                  ? (sb.phaseProgressLabels?.phase2Label || 'Phase 2 // Scope Architecture')
+                  : step <= N_QUIZ + 3
+                  ? (sb.phaseProgressLabels?.phase3Label || 'Phase 3 // Details & Context')
+                  : (sb.phaseProgressLabels?.finalVerificationLabel || 'Final Verification')}
               </span>
               <span className="t-body font-bold text-white/50 font-secondary tracking-wider">
                 {Math.round((step / (N_QUIZ + 4)) * 100)}%
@@ -6222,6 +6229,13 @@ export default function App() {
   const { data: sanityFaqs } = useSanity(GET_FAQS);
   const finalFaqs = sanityFaqs?.length > 0 ? sanityFaqs : FAQS_MASTER;
 
+  // Brand Scope Builder copy — a dedicated Sanity section covering the
+  // assessment tool's interface text not already covered by
+  // SITE_SETTINGS.assessmentPage. No local master list needed since every
+  // reference below already carries its own hardcoded fallback text.
+  const { data: sanityScopeBuilder } = useSanity(GET_SCOPE_BUILDER_CONTENT);
+  const finalScopeBuilder = sanityScopeBuilder || {};
+
   const globalData = useMemo(() => ({
     JOURNAL_ARTICLES: finalJournal,
     PROBLEM_DATA: finalProblems,
@@ -6234,8 +6248,9 @@ export default function App() {
     CORE_VALUES: finalCoreValues,
     TIMELINE: finalTimeline,
     FRAMEWORK: finalFramework,
-    FAQS: finalFaqs
-  }), [finalJournal, finalProblems, finalSettings, finalRoutes, finalDeliverables, finalQuiz, finalCaseStudies, finalTeamMembers, finalCoreValues, finalTimeline, finalFramework, finalFaqs]);
+    FAQS: finalFaqs,
+    SCOPE_BUILDER_CONTENT: finalScopeBuilder
+  }), [finalJournal, finalProblems, finalSettings, finalRoutes, finalDeliverables, finalQuiz, finalCaseStudies, finalTeamMembers, finalCoreValues, finalTimeline, finalFramework, finalFaqs, finalScopeBuilder]);
 
   const navigate = (path, data = null) => {
     let urlPath = path;
