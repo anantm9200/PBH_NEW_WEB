@@ -149,38 +149,56 @@ export default defineType({
         defineField({ name: 'nameSectionTitle', title: 'Name Section Title', type: 'string' }),
         defineField({
           name: 'nameSectionMedia',
-          title: 'Name Section Media',
-          type: 'object',
-          description: 'Image, GIF, or video shown where the Purple/Blue mark appears in the "Why Purple and Blue?" section.',
-          fields: [
-            defineField({
-              name: 'mediaType',
-              title: 'Media Type',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Image / GIF', value: 'image' },
-                  { title: 'Video', value: 'video' },
-                ],
-                layout: 'radio',
-              },
-            }),
-            defineField({
-              name: 'image',
-              title: 'Image or GIF',
-              type: 'image',
-              options: { hotspot: true },
-              hidden: ({ parent }) => parent?.mediaType === 'video',
-            }),
-            defineField({
-              name: 'video',
-              title: 'Video File',
-              type: 'file',
-              options: { accept: 'video/*' },
-              hidden: ({ parent }) => parent?.mediaType !== 'video',
-            }),
-            defineField({ name: 'alt', title: 'Alt Text', type: 'string' }),
-          ],
+          title: 'Name Section Media Carousel',
+          type: 'array',
+          description: 'Add multiple images, GIFs, or videos to create a carousel shown where the Purple/Blue mark appears in the "Why Purple and Blue?" section.',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'mediaType',
+                  title: 'Media Type',
+                  type: 'string',
+                  options: {
+                    list: [
+                      { title: 'Image / GIF', value: 'image' },
+                      { title: 'Video', value: 'video' },
+                    ],
+                    layout: 'radio',
+                  },
+                }),
+                defineField({
+                  name: 'image',
+                  title: 'Image or GIF',
+                  type: 'image',
+                  options: { hotspot: true },
+                  hidden: ({ parent }) => parent?.mediaType === 'video',
+                }),
+                defineField({
+                  name: 'video',
+                  title: 'Video File',
+                  type: 'file',
+                  options: { accept: 'video/*' },
+                  hidden: ({ parent }) => parent?.mediaType !== 'video',
+                }),
+                defineField({ name: 'alt', title: 'Alt Text', type: 'string' }),
+              ],
+              preview: {
+                select: {
+                  title: 'alt',
+                  media: 'image',
+                  mediaType: 'mediaType'
+                },
+                prepare({ title, media, mediaType }) {
+                  return {
+                    title: title || (mediaType === 'video' ? 'Video Media' : 'Image Media'),
+                    media: media
+                  }
+                }
+              }
+            }
+          ]
         }),
         defineField({ name: 'purpleDesc', title: 'Purple Description', type: 'text' }),
         defineField({ name: 'blueDesc', title: 'Blue Description', type: 'text' }),

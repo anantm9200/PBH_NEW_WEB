@@ -191,7 +191,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
   aboutPage,
   "storyPage": storyPage {
     ...,
-    "nameSectionMedia": nameSectionMedia {
+    "nameSectionMedia": nameSectionMedia[] {
       mediaType,
       alt,
       "imageUrl": image.asset->url,

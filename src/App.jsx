@@ -4514,37 +4514,80 @@ const EcosystemCarousel = ({ items }) => {
 };
 
 const StoryNameMedia = ({ media }) => {
-  const mediaType = media?.mediaType;
-  const imageUrl = media?.imageUrl;
-  const videoUrl = media?.videoUrl;
-  const alt = media?.alt || 'Purple and Blue visual';
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  return (
-    <div className="relative w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
-      {mediaType === 'video' && videoUrl ? (
-        <video
-          src={videoUrl}
-          className="h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-label={alt}
-        />
-      ) : imageUrl ? (
-        <img
-          src={imageUrl}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover"
-        />
-      ) : (
+  const items = Array.isArray(media) ? media : (media ? [media] : []);
+
+  useEffect(() => {
+    if (items.length <= 1) return;
+    const interval = setInterval(() => {
+      setActiveIndex(prev => (prev + 1) % items.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [items.length]);
+
+  if (items.length === 0) {
+    return (
+      <div className="relative w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
         <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_62%)]">
           <div className="flex gap-4">
             <div className="h-32 w-16 rounded-full" style={{ backgroundColor: palette.primary }} />
             <div className="h-32 w-16 rounded-full" style={{ backgroundColor: palette.blue }} />
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  const currentMedia = items[activeIndex];
+  const mediaType = currentMedia?.mediaType;
+  const imageUrl = currentMedia?.imageUrl;
+  const videoUrl = currentMedia?.videoUrl;
+  const alt = currentMedia?.alt || 'Purple and Blue visual';
+
+  return (
+    <div className="relative w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeIndex}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.8 }}
+          className="absolute inset-0"
+        >
+          {mediaType === 'video' && videoUrl ? (
+            <video
+              src={videoUrl}
+              className="h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label={alt}
+            />
+          ) : imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          ) : null}
+        </motion.div>
+      </AnimatePresence>
+
+      {items.length > 1 && (
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
+          {items.map((_, idx) => (
+            <div 
+              key={idx}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                idx === activeIndex ? 'w-6 bg-white/90' : 'w-2 bg-white/40'
+              }`}
+            />
+          ))}
         </div>
       )}
     </div>
