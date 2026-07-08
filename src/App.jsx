@@ -4756,9 +4756,16 @@ const TeamPage = ({ navigate }) => {
             <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
             <div className="flex flex-col gap-16 w-full">
               {founders.map((founder, i) => {
+                const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === founder.id)
+                  || TEAM_MEMBERS_MASTER.find(m => m.name === founder.name)
+                  || TEAM_MEMBERS_MASTER[0]; // Fallback to first dummy founder
+
                 const founderImage = (typeof founder.image === 'string' && founder.image.trim() !== '')
                   ? founder.image
                   : "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800";
+                
+                const linkedinUrl = founder.linkedin || masterMatch?.linkedin;
+
                 return (
                   <div key={founder.id || i} className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12 w-full">
                     {/* Left Image with Hover Effects */}
@@ -4775,9 +4782,9 @@ const TeamPage = ({ navigate }) => {
                         style={{ objectPosition: 'center 20%' }}
                       />
                       {/* Official LinkedIn Logo Overlay */}
-                      {founder.linkedin && (
+                      {linkedinUrl && (
                         <a
-                          href={founder.linkedin}
+                          href={linkedinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-[#0077b5] flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-[700ms] ease-out hover:scale-110 hover:bg-[#005582] translate-y-4 group-hover:translate-y-0 shadow-lg"
@@ -4817,13 +4824,24 @@ const TeamPage = ({ navigate }) => {
           <>
             <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
 
-            {/* ── CORE HOUSE GRID ── */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-32 w-full items-start">
-              {coreHouseMembers.map((member, i) => (
-                <div key={member.id || i} className={colOffsets5[i % 5] ? 'md:mt-[60px]' : ''}>
-                  <JollyCard member={member} colIndex={i % 5} globalIndex={i + 1} />
+            {/* ── CORE HOUSE GRID — Brick / honeycomb layout ── */}
+            {/* Row 1: 5 members */}
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-6 w-full items-start">
+              {coreHouseMembers.slice(0, 5).map((member, i) => (
+                <div key={member.id || i} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
+                  <JollyCard member={member} colIndex={i} globalIndex={i + 1} />
                 </div>
               ))}
+            </div>
+            {/* Row 2: 4 members, offset by half a column to sit between upper cards */}
+            <div className="w-full mb-32" style={{ paddingLeft: 'calc((100% / 5) / 2)', paddingRight: 'calc((100% / 5) / 2)' }}>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 items-start">
+                {coreHouseMembers.slice(5, 9).map((member, i) => (
+                  <div key={member.id || (i + 5)} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
+                    <JollyCard member={member} colIndex={i} globalIndex={i + 6} />
+                  </div>
+                ))}
+              </div>
             </div>
           </>
         )}
