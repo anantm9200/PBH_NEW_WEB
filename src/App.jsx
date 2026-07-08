@@ -4817,7 +4817,12 @@ const TeamPage = ({ navigate }) => {
                 return (
                   <>
                     <div className="w-28 h-28 rounded-full border-4 border-[#0C185C] overflow-hidden -mt-14 mb-4 bg-[#0a0a0a] shadow-xl relative z-10 shrink-0">
-                      <img src={founderImage} alt={readMoreFounder.name} className="w-full h-full object-cover grayscale" />
+                      <img
+                        src={founderImage}
+                        alt={readMoreFounder.name}
+                        className="w-full h-full object-cover scale-[1.55]"
+                        style={{ objectPosition: '50% 18%' }}
+                      />
                     </div>
                     <h3 className="text-3xl font-primary font-medium tracking-tight mb-2 text-white">{readMoreFounder.name}</h3>
                     <div className="font-secondary text-sm tracking-wider uppercase block mb-6 text-white/50">{readMoreFounder.role || "Founder"}</div>
@@ -4859,16 +4864,18 @@ const TeamPage = ({ navigate }) => {
                 
                 const linkedinUrl = founder.linkedin || masterMatch?.linkedin;
                 const founderBio = founder.bio || masterMatch?.bio || "A visionary leader dedicated to innovation and strategic growth.";
+                const founderFirstName = String(founder.name || '').trim().split(/\s+/)[0];
+                const founderStoryLabel = founderFirstName ? `Explore ${founderFirstName}'s Story` : 'Explore the Story';
 
                 return (
                   <div 
                     key={founder.id || i} 
-                    className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-16 w-full rounded-[40px] border border-white/10 p-4 lg:p-6 overflow-hidden shadow-2xl group cursor-pointer relative"
+                    className="flex flex-col items-center gap-10 w-full rounded-[40px] border border-white/10 p-8 lg:p-12 overflow-hidden shadow-2xl group cursor-pointer relative"
                     style={{ backgroundColor: palette.panel }}
                   >
-                    {/* Left Image with Hover Effects */}
+                    {/* Centered Image with Hover Effects */}
                     <div
-                      className="w-full max-w-[400px] lg:w-[45%] shrink-0 overflow-hidden rounded-[24px] relative bg-[#0a0a0a] mx-auto lg:mx-0"
+                      className="w-full max-w-[400px] shrink-0 overflow-hidden rounded-[24px] relative bg-[#0a0a0a]"
                       style={{ aspectRatio: '3 / 4' }}
                     >
                       <img
@@ -4894,9 +4901,9 @@ const TeamPage = ({ navigate }) => {
                       )}
                     </div>
 
-                    {/* Right Content */}
-                    <div className="w-full lg:flex-1 flex flex-col justify-center p-4 lg:p-8 lg:pr-16 relative z-10">
-                      <StaggerGroup className="relative z-10 h-full flex flex-col justify-center">
+                    {/* Centered Content */}
+                    <div className="w-full flex flex-col items-center justify-center p-4 lg:p-8 relative z-10 text-center">
+                      <StaggerGroup className="relative z-10 w-full flex flex-col items-center justify-center">
                         <StaggerItem>
                           <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{founder.role || "Chief Executive Officer"}</span>
                         </StaggerItem>
@@ -4904,8 +4911,8 @@ const TeamPage = ({ navigate }) => {
                           <h3 className="t-display mb-6">{founder.name || "Founder Name"}</h3>
                         </StaggerItem>
                         {founderBio && (
-                          <StaggerItem>
-                            <p className="t-body text-white/60 max-w-lg leading-snug line-clamp-3 mb-4">
+                          <StaggerItem className="flex flex-col items-center w-full">
+                            <p className="t-body text-white/60 max-w-2xl leading-snug line-clamp-3 mb-8">
                               {founderBio}
                             </p>
                             <button 
@@ -4913,9 +4920,10 @@ const TeamPage = ({ navigate }) => {
                                 e.stopPropagation();
                                 setReadMoreFounder(founder);
                               }}
-                              className="t-body uppercase tracking-wider font-medium text-cyan-400 hover:text-cyan-300 transition-colors self-start"
+                              className="group/readmore inline-flex w-fit items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-4 py-2 font-secondary t-label font-semibold uppercase tracking-[0.24em] text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.12)] transition-all duration-300 hover:border-cyan-200/60 hover:bg-cyan-300/[0.14] hover:text-white"
                             >
-                              Read More
+                              <span>{founderStoryLabel}</span>
+                              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/readmore:translate-x-1" />
                             </button>
                           </StaggerItem>
                         )}
