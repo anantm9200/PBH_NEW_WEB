@@ -5197,7 +5197,7 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 w-full">
             {route.lineItems.map((li, i) => (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }} key={li.id} className="border border-white/5 rounded-[24px] p-8 h-full w-full bg-white/[0.02] hover:bg-white/[0.04] transition-colors shadow-lg">
-                <h4 className="t-display font-medium mb-8 text-white">{li.name}</h4>
+                <h4 className="font-primary text-xl md:text-2xl font-medium mb-8 text-white">{li.name}</h4>
                 <ul className="space-y-4 font-secondary">
                   {DELIVERABLES_MASTER.filter(d => d.lineItem === li.id).map(d => (
                     <li key={d.id} className="t-body font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
@@ -5462,7 +5462,7 @@ const ArticlePage = ({ navigate, articleId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('journal')} className="text-white/40 hover:text-white t-body transition-colors flex items-center gap-2 group mb-16 font-secondary"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Journal</button>
+        <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Journal</button>
 
         <FadeUp className="w-full max-w-4xl mx-auto">
           <div className="t-body tracking-widest uppercase mb-6 font-primary font-medium" style={{ color: artColor }}>{article.tag}</div>
