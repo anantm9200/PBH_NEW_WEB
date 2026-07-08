@@ -64,8 +64,15 @@ export default defineType({
     }),
     defineField({
       name: 'bio',
-      title: 'Bio',
+      title: 'Short Bio (Preview)',
       type: 'text',
+      description: 'A brief 2-3 line summary that appears on the card itself.',
+    }),
+    defineField({
+      name: 'fullBio',
+      title: 'Full Bio (Read More Popup)',
+      type: 'text',
+      description: 'The complete, detailed bio that appears when a user clicks "Read More". You can use line breaks here to separate paragraphs.',
     }),
   ],
 })

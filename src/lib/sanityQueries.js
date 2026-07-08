@@ -218,7 +218,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
   }
 }`;
 
-export const GET_TEAM_MEMBERS = `*[_type == "teamMember" ] | order(orderRank asc) { _id, id, name, role, category, bio, quote, linkedin, "image": image.asset->url }`;
+export const GET_TEAM_MEMBERS = `*[_type == "teamMember" ] | order(orderRank asc) { _id, id, name, role, category, bio, fullBio, quote, linkedin, "image": image.asset->url }`;
 export const GET_CORE_VALUES = `*[_type == "coreValue" ] | order(order asc) { id, title, description }`;
 
 export const GET_TIMELINE = `*[_type == "timelineEvent" ] | order(order asc) { id, year, title, description }`;
