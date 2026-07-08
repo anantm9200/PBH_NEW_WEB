@@ -4786,7 +4786,7 @@ const TeamPage = ({ navigate }) => {
 
   // Alternating column offsets for masonry stagger (Jolly's signature look)
   // Odd columns (1, 3) are pushed down to create the cascade
-  const colOffsets5 = [0, 60, 0, 60, 0]; // px
+  const colOffsets4 = [0, 60, 0, 60]; // px
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
@@ -4873,21 +4873,20 @@ const TeamPage = ({ navigate }) => {
           <>
             <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
 
-            {/* ── CORE HOUSE GRID — Brick / honeycomb layout ── */}
-            {/* Row 1: 5 members */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-x-4 md:gap-x-6 gap-y-12 mb-6 w-full items-start">
-              {coreHouseMembers.slice(0, 5).map((member, i) => (
-                <div key={member.id || i} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
+            {/* Row 1: 4 members */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 mb-6 w-full items-start">
+              {coreHouseMembers.slice(0, 4).map((member, i) => (
+                <div key={member.id || i} className={colOffsets4[i] ? 'md:mt-[60px]' : ''}>
                   <JollyCard member={member} colIndex={i} globalIndex={i + 1} />
                 </div>
               ))}
             </div>
-            {/* Row 2: 4 members, offset by half a column to sit between upper cards */}
-            <div className="w-full mb-32" style={{ paddingLeft: 'calc((100% / 5) / 2)', paddingRight: 'calc((100% / 5) / 2)' }}>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 items-start">
-                {coreHouseMembers.slice(5, 9).map((member, i) => (
-                  <div key={member.id || (i + 5)} className={colOffsets5[i] ? 'md:mt-[60px]' : ''}>
-                    <JollyCard member={member} colIndex={i} globalIndex={i + 6} />
+            {/* Row 2: 3 members */}
+            <div className="w-full mb-32" style={{ paddingLeft: 'calc((100% / 4) / 2)', paddingRight: 'calc((100% / 4) / 2)' }}>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-12 items-start">
+                {coreHouseMembers.slice(4, 7).map((member, i) => (
+                  <div key={member.id || (i + 4)} className={colOffsets4[i] ? 'md:mt-[60px]' : ''}>
+                    <JollyCard member={member} colIndex={i} globalIndex={i + 5} />
                   </div>
                 ))}
               </div>
