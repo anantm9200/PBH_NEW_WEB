@@ -4724,7 +4724,7 @@ const TeamPage = ({ navigate }) => {
     const finalImage = (typeof member.image === 'string' && member.image.trim() !== '') ? member.image : dummyImage;
 
     return (
-      <div className="group relative">
+      <div className="group relative w-11/12 mx-auto">
         {/* Photo — Remains stationary on hover */}
         <div className="relative z-10">
           <motion.div
@@ -4812,7 +4812,7 @@ const TeamPage = ({ navigate }) => {
                   >
                     {/* Left Image with Hover Effects */}
                     <div
-                      className="w-full max-w-[260px] lg:w-[35%] shrink-0 overflow-hidden rounded-[24px] relative bg-[#0a0a0a] mx-auto lg:mx-0"
+                      className="w-full max-w-[400px] lg:w-[45%] shrink-0 overflow-hidden rounded-[24px] relative bg-[#0a0a0a] mx-auto lg:mx-0"
                       style={{ aspectRatio: '3 / 4' }}
                     >
                       <img
