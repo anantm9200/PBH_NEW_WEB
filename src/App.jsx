@@ -4852,8 +4852,8 @@ const TeamPage = ({ navigate }) => {
         {/* Leadership Section — any number of founders, each rendered the same way */}
         {founders.length > 0 && (
           <FadeUp className="mb-32">
-            <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
-            <div className="flex flex-col gap-16 w-full">
+            <h3 className="t-display font-light mb-12 text-center">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
+            <div className="flex flex-col gap-16 w-full max-w-[1050px] mx-auto">
               {founders.map((founder, i) => {
                 const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === founder.id)
                   || TEAM_MEMBERS_MASTER.find(m => m.name === founder.name)
