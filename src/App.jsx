@@ -4823,8 +4823,8 @@ const TeamPage = ({ navigate }) => {
                   >
                     {/* Left Image with Hover Effects */}
                     <div
-                      className="w-full lg:w-[45%] shrink-0 overflow-hidden rounded-[32px] relative bg-[#0a0a0a]"
-                      style={{ aspectRatio: '3 / 4' }}
+                      className="w-full max-w-[260px] lg:w-[35%] shrink-0 overflow-hidden rounded-[24px] relative bg-[#0a0a0a] mx-auto lg:mx-0"
+                      style={{ aspectRatio: '1 / 1' }}
                     >
                       <img
                         src={founderImage}
