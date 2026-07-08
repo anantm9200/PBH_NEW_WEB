@@ -4844,7 +4844,7 @@ const TeamPage = ({ navigate }) => {
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Hero */}
-        <FadeUp>
+        <FadeUp className="flex flex-col items-center text-center w-full">
           <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.teamPage?.pageLabel || "The Team"}</h2>
           <h1 className="t-display font-light mb-24 tracking-tight">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
         </FadeUp>
@@ -4937,7 +4937,9 @@ const TeamPage = ({ navigate }) => {
         {/* Core House Label */}
         {coreHouseMembers.length > 0 && (
           <>
-            <FadeUp><h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3></FadeUp>
+            <FadeUp className="flex flex-col items-center text-center w-full">
+              <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3>
+            </FadeUp>
 
             {/* ── DYNAMIC CORE HOUSE GRID — Honeycomb layout (4, 3, 4, 3...) ── */}
             <div className="w-full mb-32">
