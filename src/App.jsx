@@ -3238,7 +3238,7 @@ const StrategicEngine = ({ navigate }) => {
       )}
 
       {step === 0 && (
-        <div className="fixed top-28 left-[3%] z-50 flex items-center gap-3 print:hidden">
+        <div className="fixed top-[104px] md:top-[120px] left-[3%] z-50 flex items-center gap-3 print:hidden">
           <button onClick={() => navigate('home')} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
             <ArrowLeft className="w-4 h-4" /> Home
           </button>
@@ -3246,7 +3246,7 @@ const StrategicEngine = ({ navigate }) => {
       )}
 
       {step > 0 && step < (N_QUIZ + 5) && (
-        <div className="fixed top-[72px] md:top-[88px] left-0 w-full z-30 print:hidden flex items-center bg-black/40 backdrop-blur-xl border-b border-white/10 px-4 md:px-8 py-4 shadow-lg shadow-black/20">
+        <div className="fixed top-[104px] md:top-[120px] left-0 w-full z-30 print:hidden flex items-center bg-black/40 backdrop-blur-xl border-b border-white/10 px-4 md:px-8 py-4 shadow-lg shadow-black/20">
           <button 
             onClick={() => setStep(step - 1)} 
             className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md shrink-0"
@@ -5118,6 +5118,44 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   );
 };
 
+const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-24 text-white/5' }) => {
+  const media = article?.heroMedia;
+  const isVideo = media?.mediaType === 'video' && media?.videoUrl;
+  const imageUrl = media?.imageUrl;
+  const alt = media?.alt || article?.title || 'Journal article media';
+
+  return (
+    <div className={`relative overflow-hidden bg-[#05050A] ${className}`}>
+      {isVideo ? (
+        <video
+          src={media.videoUrl}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label={alt}
+        />
+      ) : imageUrl ? (
+        <img
+          src={imageUrl}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+        />
+      ) : (
+        <>
+          <div className="absolute inset-0 opacity-30 mix-blend-screen" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <BookOpen className={iconClassName} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
 const ServiceModal = ({ navigate, routeId, onClose }) => {
   const route = ROUTES_INFO[routeId.toUpperCase()] || ROUTES_INFO['BB'];
   const rColor = palette[route.type] || palette.primary;
@@ -5356,10 +5394,7 @@ const JournalPage = ({ navigate }) => {
                 <span>{JOURNAL_ARTICLES[0].time}</span>
               </div>
             </div>
-            <div className="md:w-1/2 relative overflow-hidden h-[300px] md:h-full bg-[#05050A] w-full">
-              <div className="absolute inset-0 opacity-40 mix-blend-screen transition-transform duration-1000 ease-out group-hover:scale-105" style={{  }} />
-              <div className="absolute inset-0 flex items-center justify-center"><BookOpen className="w-32 h-32 text-white/10 transition-transform duration-700 group-hover:rotate-12" /></div>
-            </div>
+            <JournalArticleMedia article={JOURNAL_ARTICLES[0]} className="md:w-1/2 h-[300px] md:h-full w-full" iconClassName="w-32 h-32 text-white/10 transition-transform duration-700 group-hover:rotate-12" />
           </div>
         </FadeUp>
 
@@ -5419,6 +5454,10 @@ const ArticlePage = ({ navigate, articleId }) => {
   const { JOURNAL_ARTICLES, FAQS } = useContext(GlobalContext);
   const article = JOURNAL_ARTICLES.find(a => a.id === articleId) || JOURNAL_ARTICLES[0];
   const artColor = palette[article.type] || palette.primary;
+  const bodyParagraphs = String(article.body || '')
+    .split(/\n{2,}/)
+    .map(paragraph => paragraph.trim())
+    .filter(Boolean);
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
@@ -5437,28 +5476,17 @@ const ArticlePage = ({ navigate, articleId }) => {
           </div>
         </FadeUp>
 
-        <FadeUp delay={0.1} className="w-full h-[300px] md:h-[400px] rounded-[24px] mb-16 overflow-hidden relative border border-white/5 max-w-5xl mx-auto" style={{ backgroundColor: palette.panel }}>
-          <div className="absolute inset-0 opacity-30 mix-blend-screen" style={{  }} />
-          <div className="absolute inset-0 flex items-center justify-center"><BookOpen className="w-24 h-24 text-white/5" /></div>
+        <FadeUp delay={0.1} className="max-w-5xl mx-auto mb-16 w-full">
+          <JournalArticleMedia article={article} className="w-full h-[300px] md:h-[400px] rounded-[24px] border border-white/5" />
         </FadeUp>
 
         <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 max-w-3xl mx-auto w-full">
           <StaggerItem><p className="t-body text-white font-medium mb-10">{article.excerpt}</p></StaggerItem>
-          <StaggerItem>
-            <p>This is a placeholder for the rich text content of the article. In a fully implemented CMS, this section would parse Markdown or HTML blocks representing the body of the perspective.</p>
-          </StaggerItem>
-          <StaggerItem>
-            <h3 className="t-display text-white mt-12 mb-6">The Strategic Imperative</h3>
-            <p>Every brand faces a moment where aesthetics alone are no longer enough to carry the narrative. This is where the structural integrity of science—the underlying logic of your product—must marry the emotional resonance of art.</p>
-          </StaggerItem>
-          <StaggerItem>
-            <div className="p-8 border-l-4 border-white/20 bg-white/5 rounded-r-[16px] my-10 italic text-white">
-              "Design without direction is just decoration. The truest form of innovation is making complex things feel inevitable."
-            </div>
-          </StaggerItem>
-          <StaggerItem>
-            <p>As we continue to co-create with breakthrough innovators, the methodology remains the same: uncover the root cause, map the correct ecosystem, and execute with relentless precision.</p>
-          </StaggerItem>
+          {bodyParagraphs.map((paragraph, index) => (
+            <StaggerItem key={`${article.id || article.title}-body-${index}`}>
+              <p className="whitespace-pre-line">{paragraph}</p>
+            </StaggerItem>
+          ))}
         </StaggerGroup>
 
         <div className="border-t border-white/10 pt-16 mt-16 w-full">
