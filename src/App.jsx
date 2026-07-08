@@ -4816,11 +4816,15 @@ const TeamPage = ({ navigate }) => {
                 const linkedinUrl = founder.linkedin || masterMatch?.linkedin;
 
                 return (
-                  <div key={founder.id || i} className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12 w-full">
+                  <div 
+                    key={founder.id || i} 
+                    className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-16 w-full rounded-[40px] border border-white/10 p-4 lg:p-6 overflow-hidden shadow-2xl group cursor-pointer relative"
+                    style={{ backgroundColor: palette.panel }}
+                  >
                     {/* Left Image with Hover Effects */}
                     <div
-                      className="w-full max-w-[380px] lg:max-w-none shrink-0 overflow-hidden shadow-2xl group cursor-pointer relative bg-[#0a0a0a]"
-                      style={{ aspectRatio: '3 / 4', width: 'clamp(300px, calc((100vw - 6vw - 6rem) / 5), 380px)' }}
+                      className="w-full lg:w-[45%] shrink-0 overflow-hidden rounded-[32px] relative bg-[#0a0a0a]"
+                      style={{ aspectRatio: '3 / 4' }}
                     >
                       <img
                         src={founderImage}
@@ -4836,7 +4840,7 @@ const TeamPage = ({ navigate }) => {
                           href={linkedinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-[#0077b5] flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-[700ms] ease-out hover:scale-110 hover:bg-[#005582] translate-y-4 group-hover:translate-y-0 shadow-lg"
+                          className="absolute top-6 right-6 z-20 w-12 h-12 rounded-full bg-[#0077b5] flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-[700ms] ease-out hover:scale-110 hover:bg-[#005582] translate-y-4 group-hover:translate-y-0 shadow-lg"
                         >
                           <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                             <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -4845,21 +4849,8 @@ const TeamPage = ({ navigate }) => {
                       )}
                     </div>
 
-                    {/* Right Content with Staggered Fade Up */}
-                    <div className="w-full lg:flex-1 min-h-[420px] rounded-[32px] border border-white/10 p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-2xl relative overflow-hidden" style={{ backgroundColor: palette.panel }}>
-                      
-                      {/* Chic Monogram Watermark */}
-                      {founder.name && (
-                        <div className="absolute right-0 bottom-0 select-none pointer-events-none opacity-[0.03] z-0 transform translate-x-[15%] translate-y-[15%] transition-transform duration-1000 group-hover:scale-105">
-                          <span className="text-[400px] leading-[0.7] font-secondary font-black tracking-tighter" style={{ color: 'white' }}>
-                            {founder.name.charAt(0)}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Subtle editorial grid pattern for texture */}
-                      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
-
+                    {/* Right Content */}
+                    <div className="w-full lg:flex-1 flex flex-col justify-center p-4 lg:p-8 lg:pr-16 relative z-10">
                       <StaggerGroup className="relative z-10 h-full flex flex-col justify-center">
                         <StaggerItem>
                           <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{founder.role || "Chief Executive Officer"}</span>
