@@ -4847,6 +4847,19 @@ const TeamPage = ({ navigate }) => {
 
                     {/* Right Content with Staggered Fade Up */}
                     <div className="w-full lg:flex-1 min-h-[420px] rounded-[32px] border border-white/10 p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-2xl relative overflow-hidden" style={{ backgroundColor: palette.panel }}>
+                      
+                      {/* Chic Monogram Watermark */}
+                      {founder.name && (
+                        <div className="absolute right-0 bottom-0 select-none pointer-events-none opacity-[0.03] z-0 transform translate-x-[15%] translate-y-[15%] transition-transform duration-1000 group-hover:scale-105">
+                          <span className="text-[400px] leading-[0.7] font-secondary font-black tracking-tighter" style={{ color: 'white' }}>
+                            {founder.name.charAt(0)}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Subtle editorial grid pattern for texture */}
+                      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+
                       <StaggerGroup className="relative z-10 h-full flex flex-col justify-center">
                         <StaggerItem>
                           <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>{founder.role || "Chief Executive Officer"}</span>
