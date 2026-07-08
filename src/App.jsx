@@ -6042,36 +6042,29 @@ const mergeWithFallback = (masterArray, sanityArray, sectionName) => {
 // instead (falling back to Sanity's own `_id` for anyone without the optional
 // custom id set) so editors can freely add or remove team members from Sanity.
 const mergeTeamMembersWithFallback = (masterArray, sanityArray) => {
-  const byKey = new Map();
-  (masterArray || []).forEach(item => {
-    byKey.set(item.id, { ...item });
-  });
+  if (!sanityArray || sanityArray.length === 0) return masterArray;
 
-  (sanityArray || []).forEach(sItem => {
-    // Reconcile against an existing local placeholder by id, or (for legacy
-    // entries created before the id field was filled in) by exact name match.
+  const finalArray = [];
+
+  sanityArray.forEach(sItem => {
+    // Reconcile against an existing local placeholder by id, or exact name match.
     const localMatch = (masterArray || []).find(m => m.id && sItem.id && m.id === sItem.id)
       || (sItem.name ? (masterArray || []).find(m => m.name === sItem.name) : null);
 
     const key = localMatch?.id || sItem.id || sItem._id;
     if (!key) return;
 
-    // Strip null/undefined values so a duplicate Sanity document with
-    // missing fields can't overwrite real data from an earlier entry.
+    // Strip null/undefined values
     const defined = Object.fromEntries(
       Object.entries(sItem).filter(([, v]) => v != null)
     );
 
-    const base = byKey.get(key) || {};
+    const base = localMatch || {};
     const merged = { ...base, ...defined, id: key, category: sItem.category || base.category || 'coreTeam' };
-    byKey.set(key, merged);
+    finalArray.push(merged);
   });
 
-  return Array.from(byKey.values()).sort((a, b) => {
-    const orderA = typeof a.order === 'number' ? a.order : 999;
-    const orderB = typeof b.order === 'number' ? b.order : 999;
-    return orderA - orderB;
-  });
+  return finalArray;
 };
 
 const assertParity = (masterArray, finalArray, sectionName) => {
