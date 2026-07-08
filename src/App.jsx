@@ -4802,9 +4802,15 @@ const TeamPage = ({ navigate }) => {
             <h3 className="t-display font-light mb-4 text-white">{readMoreFounder.name}</h3>
             <div className="font-secondary t-body tracking-wide uppercase block mb-6" style={{ color: palette.primary }}>{readMoreFounder.role || "Founder"}</div>
             <div className="mt-6 t-body text-white/60 font-secondary font-light leading-relaxed flex flex-col gap-4 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
-              {(readMoreFounder.fullBio || readMoreFounder.bio || "").split('\n').map((paragraph, idx) => (
-                paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
-              ))}
+              {(() => {
+                const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === readMoreFounder.id)
+                  || TEAM_MEMBERS_MASTER.find(m => m.name === readMoreFounder.name)
+                  || TEAM_MEMBERS_MASTER[0];
+                const fallbackBio = masterMatch?.bio || "A visionary leader dedicated to innovation and strategic growth.";
+                return (readMoreFounder.fullBio || readMoreFounder.bio || fallbackBio).split('\n').map((paragraph, idx) => (
+                  paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
+                ));
+              })()}
             </div>
             <div className="mt-8">
               <PremiumButton onClick={() => setReadMoreFounder(null)} className="w-full">Close</PremiumButton>
@@ -4836,6 +4842,7 @@ const TeamPage = ({ navigate }) => {
                   : "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800";
                 
                 const linkedinUrl = founder.linkedin || masterMatch?.linkedin;
+                const founderBio = founder.bio || masterMatch?.bio || "A visionary leader dedicated to innovation and strategic growth.";
 
                 return (
                   <div 
@@ -4880,10 +4887,10 @@ const TeamPage = ({ navigate }) => {
                         <StaggerItem>
                           <h3 className="t-display mb-6">{founder.name || "Founder Name"}</h3>
                         </StaggerItem>
-                        {founder.bio && (
+                        {founderBio && (
                           <StaggerItem>
                             <p className="t-body text-white/60 max-w-lg leading-snug line-clamp-3 mb-4">
-                              {founder.bio}
+                              {founderBio}
                             </p>
                             <button 
                               onClick={(e) => {
