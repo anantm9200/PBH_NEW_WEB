@@ -4854,11 +4854,13 @@ const TeamPage = ({ navigate }) => {
                         <StaggerItem>
                           <h3 className="t-display mb-6">{founder.name || "Founder Name"}</h3>
                         </StaggerItem>
-                        <StaggerItem>
-                          <p className="t-body text-white/60 max-w-lg leading-snug">
-                            {founder.bio || SITE_SETTINGS?.teamPage?.leadershipDescription || "Our leadership team brings decades of combined experience across strategic design, creative direction, and digital innovation. Driven by the philosophy that true breakthroughs require both science and art, they guide PBH to consistently deliver world-class solutions for our partners."}
-                          </p>
-                        </StaggerItem>
+                        {founder.bio && (
+                          <StaggerItem>
+                            <p className="t-body text-white/60 max-w-lg leading-snug">
+                              {founder.bio}
+                            </p>
+                          </StaggerItem>
+                        )}
                       </StaggerGroup>
                     </div>
                   </div>
