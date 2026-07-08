@@ -4520,7 +4520,7 @@ const EcosystemCarousel = ({ items }) => {
       <FadeUp><h3 className="t-display font-light mb-12 text-center">Ecosystem Highlights</h3></FadeUp>
       
       <div className="relative w-full" style={{ paddingBottom: '20px' }}>
-        <MediaRibbon3D media={ribbonMedia} isArise={true} />
+        <MediaRibbon3D media={ribbonMedia} isStory={true} />
       </div>
     </div>
   );
@@ -4625,14 +4625,14 @@ const OurStoryPage = ({ navigate }) => {
         <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
 
         {/* Section 1: Hero */}
-        <FadeUp>
+        <FadeUp className="flex flex-col items-center text-center">
           <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2>
           <h1 className="t-display font-light mb-16 tracking-tight">{SITE_SETTINGS?.storyPage?.heroTitle || "Where Science Meets Art."}</h1>
         </FadeUp>
 
         {/* Section 2: The Spark */}
-        <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 w-full">
-          <StaggerItem><p className="t-body text-white mb-10 leading-tight max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</p></StaggerItem>
+        <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 w-full flex flex-col items-center text-center">
+          <StaggerItem><p className="mb-10 leading-relaxed max-w-4xl"><AnimatedItalic className="text-white/90 text-2xl md:text-3xl font-light">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</AnimatedItalic></p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara2 || "We observed that visionary teams often struggle to translate complex, cutting-edge technology into clear, scalable narratives. They engineer incredible products, but the strategic story gets lost in execution."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara3 || "Meanwhile, standard creative approaches focus heavily on surface-level aesthetics without grasping the underlying functional truths. This disconnect limits long-term growth and dilutes the breakthrough."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara4 || "We built a collaborative ecosystem where rigorous logic and strategic imagination drive every decision, ensuring tomorrow's breakthroughs communicate with clarity today."}</p></StaggerItem>
