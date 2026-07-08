@@ -24,9 +24,16 @@ export default defineConfig({
               S,
               context,
             }),
-            // Add all other document types, filtering out caseStudy so it doesn't appear twice
+            // Add the orderable list for team members
+            orderableDocumentListDeskItem({
+              type: 'teamMember',
+              title: 'Team Members',
+              S,
+              context,
+            }),
+            // Add all other document types, filtering out orderable types so they don't appear twice
             ...S.documentTypeListItems().filter(
-              (listItem) => !['caseStudy'].includes(listItem.getId() as string)
+              (listItem) => !['caseStudy', 'teamMember'].includes(listItem.getId() as string)
             ),
           ])
       },

@@ -1,10 +1,12 @@
 import { defineField, defineType } from 'sanity'
+import { orderRankField } from '@sanity/orderable-document-list'
 
 export default defineType({
   name: 'teamMember',
   title: 'Team Member',
   type: 'document',
   fields: [
+    orderRankField({ type: 'teamMember' }),
     defineField({
       name: 'id',
       title: 'Unique ID',
@@ -64,12 +66,6 @@ export default defineType({
       name: 'bio',
       title: 'Bio',
       type: 'text',
-    }),
-    defineField({
-      name: 'order',
-      title: 'Order',
-      type: 'number',
-      description: 'Order of appearance on the site (e.g., 1, 2, 3).',
     }),
   ],
 })
