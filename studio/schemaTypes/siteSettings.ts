@@ -185,6 +185,33 @@ export default defineType({
         defineField({ name: 'purpleDesc', title: 'Purple Description', type: 'text' }),
         defineField({ name: 'blueDesc', title: 'Blue Description', type: 'text' }),
         defineField({ name: 'houseDesc', title: 'House Description', type: 'text' }),
+        defineField({
+          name: 'ecosystemHighlights',
+          title: 'Ecosystem Highlights Carousel (Images/Videos)',
+          description: 'Add images or videos that will loop in the 3D ribbon carousel under the Our Story section.',
+          type: 'array',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({ name: 'title', title: 'Title', type: 'string' }),
+                defineField({ name: 'desc', title: 'Description', type: 'text' }),
+                defineField({
+                  name: 'image',
+                  title: 'Image / Cover',
+                  type: 'image',
+                  options: { hotspot: true }
+                })
+              ],
+              preview: {
+                select: {
+                  title: 'title',
+                  media: 'image'
+                }
+              }
+            }
+          ]
+        }),
         defineField({ name: 'lookingAheadTitle', title: 'Looking Ahead Title', type: 'string' }),
         defineField({ name: 'lookingAheadText', title: 'Looking Ahead Text', type: 'text' }),
         defineField({ name: 'ctaButton', title: 'CTA Button Text', type: 'string' }),

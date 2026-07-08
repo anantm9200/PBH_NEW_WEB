@@ -150,7 +150,29 @@ export const CASE_STUDIES_QUERY = `*[_type == "caseStudy" ] | order(orderRank, c
   "pageFaqs": pageFaqs[]->{ id, question, answer, category }
 }`;
 
-export const GET_JOURNAL_ARTICLES = `*[_type == "journalArticle" ] | order(date desc) { id, tag, title, time, type, excerpt, author, date, seoTitle, metaDescription, focusKeyword, "pageFaqs": pageFaqs[]->{id, question, answer, category} }`;
+export const GET_JOURNAL_ARTICLES = `*[_type == "journalArticle" ] | order(date desc) {
+  id,
+  tag,
+  title,
+  time,
+  type,
+  excerpt,
+  body,
+  author,
+  date,
+  seoTitle,
+  metaDescription,
+  focusKeyword,
+  "heroMedia": heroMedia {
+    mediaType,
+    alt,
+    "imageUrl": image.asset->url,
+    "videoUrl": video.asset->url,
+    "imageMimeType": image.asset->mimeType,
+    "videoMimeType": video.asset->mimeType
+  },
+  "pageFaqs": pageFaqs[]->{id, question, answer, category}
+}`;
 
 export const GET_PROBLEM_DATA = `*[_type == "problemData" ] | order(order asc) { title, type, iconName }`;
 
@@ -176,6 +198,10 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
       "videoUrl": video.asset->url,
       "imageMimeType": image.asset->mimeType,
       "videoMimeType": video.asset->mimeType
+    },
+    "ecosystemHighlights": ecosystemHighlights[] {
+      ...,
+      "image": image.asset->url
     }
   },
   teamPage, methodPage, serviceFaqs, footerTagline, footerCopyright,

@@ -254,7 +254,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   }, [items]);
 
   const rotation = useMotionValue(0);
-  const BASE_VEL = reduce ? 0 : 18;
+  const BASE_VEL = reduce ? 0 : 26;
   const velocity = useRef(BASE_VEL);
   const targetVel = useRef(BASE_VEL);
 

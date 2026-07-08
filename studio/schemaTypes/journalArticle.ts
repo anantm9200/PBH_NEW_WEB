@@ -21,6 +21,52 @@ export default defineType({
       type: 'string',
     }),
     defineField({
+      name: 'heroMedia',
+      title: 'Hero / Card Media',
+      type: 'object',
+      description: 'Image, GIF, or video used on the Journal card and the article page hero.',
+      fields: [
+        defineField({
+          name: 'mediaType',
+          title: 'Media Type',
+          type: 'string',
+          options: {
+            list: [
+              {title: 'Image / GIF', value: 'image'},
+              {title: 'Video', value: 'video'},
+            ],
+            layout: 'radio',
+          },
+        }),
+        defineField({
+          name: 'image',
+          title: 'Image or GIF',
+          type: 'image',
+          options: {hotspot: true},
+          hidden: ({parent}) => parent?.mediaType === 'video',
+        }),
+        defineField({
+          name: 'video',
+          title: 'Video File',
+          type: 'file',
+          options: {accept: 'video/*'},
+          hidden: ({parent}) => parent?.mediaType !== 'video',
+        }),
+        defineField({
+          name: 'alt',
+          title: 'Alt Text',
+          type: 'string',
+        }),
+      ],
+    }),
+    defineField({
+      name: 'body',
+      title: 'Article Body',
+      type: 'text',
+      rows: 12,
+      description: 'Main article text. Separate paragraphs with blank lines.',
+    }),
+    defineField({
       name: 'id',
       title: 'Id',
       type: 'string',
