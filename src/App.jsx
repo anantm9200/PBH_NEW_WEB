@@ -4794,26 +4794,42 @@ const TeamPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       {readMoreFounder && (
-        <div className="fixed inset-0 z-[200000] flex items-center justify-center p-4 md:p-8 bg-black/80 backdrop-blur-sm text-left">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 p-8 rounded-[24px] max-w-lg w-full shadow-2xl relative">
-            <button onClick={() => setReadMoreFounder(null)} className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
-              <X className="w-5 h-5" />
-            </button>
-            <h3 className="t-display font-light mb-4 text-white">{readMoreFounder.name}</h3>
-            <div className="font-secondary t-body tracking-wide uppercase block mb-6" style={{ color: palette.primary }}>{readMoreFounder.role || "Founder"}</div>
-            <div className="mt-6 t-body text-white/60 font-secondary font-light leading-relaxed flex flex-col gap-4 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
+        <div className="fixed inset-0 z-[200000] flex items-center justify-center p-4 md:p-8 bg-black/80 backdrop-blur-sm text-center">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 rounded-[24px] max-w-lg w-full shadow-2xl relative flex flex-col mt-12">
+            
+            {/* Banner Header */}
+            <div className="h-32 w-full rounded-t-[24px] relative" style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #172554 100%)' }}>
+              <button onClick={() => setReadMoreFounder(null)} className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors bg-black/20 hover:bg-black/40 rounded-full p-2">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="px-8 pb-8 flex flex-col items-center">
               {(() => {
                 const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === readMoreFounder.id)
                   || TEAM_MEMBERS_MASTER.find(m => m.name === readMoreFounder.name)
                   || TEAM_MEMBERS_MASTER[0];
                 const fallbackBio = masterMatch?.bio || "A visionary leader dedicated to innovation and strategic growth.";
-                return (readMoreFounder.fullBio || readMoreFounder.bio || fallbackBio).split('\n').map((paragraph, idx) => (
-                  paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
-                ));
+                const founderImage = (typeof readMoreFounder.image === 'string' && readMoreFounder.image.trim() !== '') 
+                  ? readMoreFounder.image 
+                  : (masterMatch?.image || "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800");
+
+                return (
+                  <>
+                    <div className="w-28 h-28 rounded-full border-4 border-[#0C185C] overflow-hidden -mt-14 mb-4 bg-[#0a0a0a] shadow-xl relative z-10 shrink-0">
+                      <img src={founderImage} alt={readMoreFounder.name} className="w-full h-full object-cover grayscale" />
+                    </div>
+                    <h3 className="text-3xl font-primary font-medium tracking-tight mb-2 text-white">{readMoreFounder.name}</h3>
+                    <div className="font-secondary text-sm tracking-wider uppercase block mb-6 text-white/50">{readMoreFounder.role || "Founder"}</div>
+                    
+                    <div className="w-full text-left t-body text-white/80 font-secondary font-light leading-relaxed flex flex-col gap-4 max-h-[45vh] overflow-y-auto custom-scrollbar pr-2 pt-6 border-t border-white/10 mt-2">
+                      {(readMoreFounder.fullBio || readMoreFounder.bio || fallbackBio).split('\n').map((paragraph, idx) => (
+                        paragraph.trim() ? <p key={idx}>{paragraph}</p> : null
+                      ))}
+                    </div>
+                  </>
+                );
               })()}
-            </div>
-            <div className="mt-8">
-              <PremiumButton onClick={() => setReadMoreFounder(null)} className="w-full">Close</PremiumButton>
             </div>
           </motion.div>
         </div>
