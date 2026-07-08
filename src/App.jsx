@@ -4820,8 +4820,8 @@ const TeamPage = ({ navigate }) => {
                       <img
                         src={founderImage}
                         alt={readMoreFounder.name}
-                        className="w-full h-full object-cover scale-[1.55]"
-                        style={{ objectPosition: '50% 18%' }}
+                        className="w-full h-full object-cover origin-top scale-[1.28]"
+                        style={{ objectPosition: '50% 8%' }}
                       />
                     </div>
                     <h3 className="text-3xl font-primary font-medium tracking-tight mb-2 text-white">{readMoreFounder.name}</h3>

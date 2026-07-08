@@ -30,7 +30,7 @@ const getMediaAspect = (m) => {
   return clamp(ar, 0.45, 3.0);
 };
 
-const Panel = memo(({ media, index, step, radius, height, rotation, isActive, onHoverChange, theme }) => {
+const Panel = memo(({ media, index, step, radius, height, rotation, isActive, onHoverChange, theme, isStory = false }) => {
   const aspect = getMediaAspect(media);
   const width = height * aspect;
   const baseAngle = index * step;
@@ -131,7 +131,7 @@ const Panel = memo(({ media, index, step, radius, height, rotation, isActive, on
             playsInline
             preload="metadata"
             draggable="false"
-            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
+            className={`absolute inset-0 h-full w-full ${isStory ? 'object-contain' : 'object-cover'} select-none pointer-events-none`}
           />
         ) : (
           <CaseStudyMedia
@@ -172,7 +172,7 @@ const Panel = memo(({ media, index, step, radius, height, rotation, isActive, on
   );
 });
 
-const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = false }) => {
+const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = false, isStory = false }) => {
   const items = useMemo(
     () => (Array.isArray(media) ? media.filter((m) => m && m.url) : []),
     [media]
@@ -200,7 +200,11 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       let minHeight = 200;
       let maxHeight = 340;
 
-      if (isEga || isSnug) {
+      if (isStory) {
+        heightMultiplier = 0.16;
+        minHeight = 170;
+        maxHeight = 280;
+      } else if (isEga || isSnug) {
         heightMultiplier = 0.32;
         minHeight = 340;
         maxHeight = 550;
@@ -218,7 +222,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       const approxPanelWidth = height * maxAspect;
       
       let gapValue = 70;
-      if (isEga) gapValue = 50;
+      if (isStory) gapValue = 64;
+      else if (isEga) gapValue = 50;
       else if (isSnug) gapValue = 50;
       else if (isArise) gapValue = 100;
       const minGap = gapValue;
@@ -230,7 +235,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
         : minRadius;
       
       let radius;
-      if (isArise || isEga || isSnug) {
+      if (isArise || isEga || isSnug || isStory) {
         // Do NOT clamp to minRadius (e.g. 450) if the required radius is smaller, 
         // as this creates massive gaps for small item counts (3 or 4 images).
         radius = clamp(requiredRadius, 200, maxRadius);
@@ -251,10 +256,11 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
         pointerMoveRaf.current = null;
       }
     };
-  }, [items]);
+  }, [items, isArise, isEga, isSnug, isStory]);
 
   const rotation = useMotionValue(0);
-  const BASE_VEL = reduce ? 0 : 26;
+  const BASE_VEL = reduce ? 0 : (isStory ? 5 : 26);
+  const pointerVelocityInfluence = isStory ? 3 : 15;
   const velocity = useRef(BASE_VEL);
   const targetVel = useRef(BASE_VEL);
 
@@ -338,11 +344,11 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
         if (rect) {
           const px = (ev.clientX - rect.left) / rect.width - 0.5;
           tiltY.set(px * 8);
-          if (!isDragging.current) targetVel.current = BASE_VEL + px * 15;
+          if (!isDragging.current) targetVel.current = BASE_VEL + px * pointerVelocityInfluence;
         }
       });
     }
-  }, [rotation, tiltX, tiltY, BASE_VEL]);
+  }, [rotation, tiltX, tiltY, BASE_VEL, pointerVelocityInfluence]);
 
   const handlePointerUp = (e) => {
     if (isDragging.current) {
@@ -378,7 +384,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       onPointerLeave={handlePointerLeave}
       onDragStart={(e) => e.preventDefault()}
       className="relative w-full touch-none cursor-grab active:cursor-grabbing media-ribbon-3d"
-      style={{ height: isArise ? 'clamp(650px, 95vh, 1400px)' : 'clamp(560px, 92vh, 1300px)' }}
+      style={{ height: isStory ? 'clamp(420px, 58vh, 680px)' : (isArise ? 'clamp(650px, 95vh, 1400px)' : 'clamp(560px, 92vh, 1300px)') }}
     >
       {/* Ambient depth */}
       <div className="pointer-events-none absolute inset-0">
@@ -406,6 +412,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 rotation={rotation}
                 isActive={i === activeIndex}
                 theme={theme}
+                isStory={isStory}
                 onHoverChange={handlePanelHoverChange}
               />
             ))}
@@ -428,8 +435,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className="relative pointer-events-auto shadow-[0_40px_100px_rgba(0,0,0,0.9)] rounded-[20px] overflow-hidden bg-transparent border border-white/10"
             style={{ 
-              height: '90%', 
-              maxHeight: '980px',
+              height: isStory ? '72%' : '90%', 
+              maxHeight: isStory ? '680px' : '980px',
               aspectRatio: getMediaAspect(items[expandedMediaIndex]),
               boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
@@ -444,7 +451,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 loop
                 playsInline
                 preload="metadata"
-                className="absolute inset-0 h-full w-full object-cover"
+                className={`absolute inset-0 h-full w-full ${isStory ? 'object-contain' : 'object-cover'}`}
               />
             ) : (
               <CaseStudyMedia
