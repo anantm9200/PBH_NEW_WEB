@@ -2651,9 +2651,9 @@ const StrategicEngine = ({ navigate }) => {
                 <div>
                   <div className="t-body font-medium uppercase tracking-widest mb-2 font-primary flex items-center gap-2 text-white">
                     <Activity className="w-4 h-4" style={{ color: palette.green }} />
-                    System Health
+                    {sb.liveBlueprintSidebar?.systemHealthHeading || 'System Health'}
                   </div>
-                  <div className="t-body font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">STRATEGIC COMPLETENESS</div>
+                  <div className="t-body font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">{sb.liveBlueprintSidebar?.strategicCompletenessLabel || 'STRATEGIC COMPLETENESS'}</div>
                 </div>
                 
                 <div className="relative w-28 h-28 flex items-center justify-center">
@@ -4017,11 +4017,11 @@ const HomePage = ({ navigate }) => {
             <div className="absolute inset-0" style={{  }} />
             <div className="flex gap-6 items-center z-10">
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` }}>
-                <span className="t-display tracking-tight text-white/90 font-medium">SCI</span>
+                <span className="t-display tracking-tight text-white/90 font-semibold">SCI</span>
               </div>
               <Plus className="w-6 h-6 md:w-8 md:h-8 opacity-40" style={{ color: palette.bgDeep }} />
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` }}>
-                <span className="t-display tracking-tight text-white/90 font-medium">ART</span>
+                <span className="t-display tracking-tight text-white/90 font-semibold">ART</span>
               </div>
             </div>
           </FadeUp>
@@ -4450,11 +4450,11 @@ const AboutPage = ({ navigate }) => {
             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
             <div className="flex gap-4 items-center z-10">
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-display tracking-tight text-white/80 font-medium">SCI</span>
+                <span className="t-display tracking-tight text-white/80 font-semibold">SCI</span>
               </div>
               <Plus className="w-8 h-8 text-white/20" />
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-display tracking-tight text-white/80 font-medium">ART</span>
+                <span className="t-display tracking-tight text-white/80 font-semibold">ART</span>
               </div>
             </div>
           </div>
