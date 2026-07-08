@@ -4698,18 +4698,7 @@ const TeamPage = ({ navigate }) => {
   // Enforce ONLY 1 Founder as per the user's explicit request
   const founders = allMembers.filter(m => m.category === 'founder').slice(0, 1);
   
-  // Enforce exactly 9 members in the core house to ensure 5 and 4 row structure
-  let coreHouseMembers = allMembers.filter(m => m.category !== 'founder');
-  if (coreHouseMembers.length < 9) {
-    const missingCount = 9 - coreHouseMembers.length;
-    const dummyCoreMembers = TEAM_MEMBERS_MASTER.filter(m => m.category !== 'founder');
-    coreHouseMembers = [
-      ...coreHouseMembers,
-      ...dummyCoreMembers.slice(dummyCoreMembers.length - missingCount)
-    ];
-  }
-  // Trim just in case there are more than 9 returned by CMS
-  coreHouseMembers = coreHouseMembers.slice(0, 9);
+  const coreHouseMembers = allMembers.filter(m => m.category !== 'founder');
 
   /* ── Jolly-style team card ──────────────────────────────────────────────
      Exact Jolly Creative Agency "Meet the Team" behavior (Refined):
@@ -4824,7 +4813,7 @@ const TeamPage = ({ navigate }) => {
                     {/* Left Image with Hover Effects */}
                     <div
                       className="w-full max-w-[260px] lg:w-[35%] shrink-0 overflow-hidden rounded-[24px] relative bg-[#0a0a0a] mx-auto lg:mx-0"
-                      style={{ aspectRatio: '1 / 1' }}
+                      style={{ aspectRatio: '3 / 4' }}
                     >
                       <img
                         src={founderImage}
