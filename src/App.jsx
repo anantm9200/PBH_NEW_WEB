@@ -4870,7 +4870,7 @@ const TeamPage = ({ navigate }) => {
                   <div 
                     key={founder.id || i} 
                     className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-16 w-full rounded-[40px] border border-white/10 p-4 lg:p-6 overflow-hidden shadow-2xl group cursor-pointer relative"
-                    style={{ backgroundColor: palette.panel }}
+                    style={{ backgroundColor: '#282a5f' }}
                   >
                     {/* Left Image with Hover Effects */}
                     <div
