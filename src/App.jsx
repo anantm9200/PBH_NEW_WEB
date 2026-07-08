@@ -4123,12 +4123,12 @@ const HomePage = ({ navigate }) => {
                     <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-6 py-5 text-left">
                       <h3 className="font-primary text-white t-body font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
-                        <p className="text-sm font-secondary text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
+                        <p className="t-body font-secondary text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
                       )}
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
                           {visibleTags.map(t => (
-                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-xs font-secondary tracking-wide uppercase backdrop-blur-sm">
+                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">
                               {t}
                             </span>
                           ))}
@@ -5322,7 +5322,7 @@ const WorkPage = ({ navigate }) => {
               <h3 className="t-display mb-6">{featuredCaseStudy.client}</h3>
               <p className="t-body text-white/60 mb-10 max-w-lg leading-snug">{featuredCaseStudy.challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
-                {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
+                {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
               <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
             </div>
@@ -5388,7 +5388,7 @@ const WorkPage = ({ navigate }) => {
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
                           {visibleTags.map(t => (
-                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">
+                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">
                               {t}
                             </span>
                           ))}

@@ -315,7 +315,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
               href={permalink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full max-w-[420px] flex items-center justify-center gap-2 py-3 bg-white rounded-b-[1rem] text-[14px] text-[#00376b] font-medium hover:underline"
+              className="w-full max-w-[420px] flex items-center justify-center gap-2 py-3 bg-white rounded-b-[1rem] text-[12px] md:text-[13px] text-[#00376b] font-medium hover:underline"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
               View on Instagram
