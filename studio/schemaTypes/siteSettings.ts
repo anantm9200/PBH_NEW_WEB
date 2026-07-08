@@ -147,6 +147,41 @@ export default defineType({
         defineField({ name: 'sparkPara3', title: 'Spark Paragraph 3', type: 'text' }),
         defineField({ name: 'sparkPara4', title: 'Spark Paragraph 4', type: 'text' }),
         defineField({ name: 'nameSectionTitle', title: 'Name Section Title', type: 'string' }),
+        defineField({
+          name: 'nameSectionMedia',
+          title: 'Name Section Media',
+          type: 'object',
+          description: 'Image, GIF, or video shown where the Purple/Blue mark appears in the "Why Purple and Blue?" section.',
+          fields: [
+            defineField({
+              name: 'mediaType',
+              title: 'Media Type',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Image / GIF', value: 'image' },
+                  { title: 'Video', value: 'video' },
+                ],
+                layout: 'radio',
+              },
+            }),
+            defineField({
+              name: 'image',
+              title: 'Image or GIF',
+              type: 'image',
+              options: { hotspot: true },
+              hidden: ({ parent }) => parent?.mediaType === 'video',
+            }),
+            defineField({
+              name: 'video',
+              title: 'Video File',
+              type: 'file',
+              options: { accept: 'video/*' },
+              hidden: ({ parent }) => parent?.mediaType !== 'video',
+            }),
+            defineField({ name: 'alt', title: 'Alt Text', type: 'string' }),
+          ],
+        }),
         defineField({ name: 'purpleDesc', title: 'Purple Description', type: 'text' }),
         defineField({ name: 'blueDesc', title: 'Blue Description', type: 'text' }),
         defineField({ name: 'houseDesc', title: 'House Description', type: 'text' }),
@@ -166,6 +201,8 @@ export default defineType({
         defineField({ name: 'pageLabel', title: 'Page Label', type: 'string' }),
         defineField({ name: 'heroTitle', title: 'Hero Title', type: 'string' }),
         defineField({ name: 'leadershipLabel', title: 'Leadership Section Title', type: 'string' }),
+        defineField({ name: 'leadershipAboutTitle', title: 'Leadership Text Box Title', type: 'string' }),
+        defineField({ name: 'leadershipDescription', title: 'Leadership Section Description', type: 'text' }),
         defineField({ name: 'coreHouseLabel', title: 'Core House Section Title', type: 'string' }),
         defineField({ name: 'cultureTitle', title: 'Culture Section Title', type: 'string' }),
         defineField({

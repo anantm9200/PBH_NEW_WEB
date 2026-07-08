@@ -1,47 +1,54 @@
 const fs = require('fs');
 const path = require('path');
 
-function processFile(filePath) {
+const dir = path.join(__dirname, 'src/components/case-studies');
+const files = fs.readdirSync(dir).filter(f => f.endsWith('.jsx'));
+
+files.forEach(file => {
+  const filePath = path.join(dir, file);
   let content = fs.readFileSync(filePath, 'utf8');
-  let originalContent = content;
+  let original = content;
 
-  // This regex finds ANY tag with className
-  content = content.replace(/<([a-zA-Z0-9\.]+)\s+([^>]*?)className="([^"]+)"/g, (match, tag, beforeClass, classes) => {
-    // Only target tags that have font-secondary AND some text size class
-    if (classes.includes('font-secondary') && classes.match(/text-\[[0-9]+|text-(xs|sm|base|lg|xl|2xl|3xl)/)) {
-      // Remove size classes
-      let newClasses = classes.replace(/\b(?:sm:|md:|lg:|xl:)?text-\[[0-9\.]+(px|rem|em|vw|vh)\]/g, '')
-                              .replace(/\b(?:sm:|md:|lg:|xl:)?text-(xs|sm|base|lg|xl|2xl|3xl)\b/g, '')
-                              .replace(/\bfont-secondary\b/g, '')
-                              .replace(/\b(?:sm:|md:|lg:|xl:)?leading-[a-z0-9\.\[\]]+/g, '') // removed trailing \b
-                              .replace(/\bfont-light\b/g, '')
-                              .replace(/\bfont-normal\b/g, '');
-      
-      // Add t-body
-      // Clean up multiple spaces
-      newClasses = newClasses.replace(/\s+/g, ' ').trim();
-      newClasses = 't-body ' + newClasses;
-      
-      return `<${tag} ${beforeClass}className="${newClasses}"`;
+  // 1. Fix headings (h1-h6): remove font-secondary, add font-primary if missing
+  content = content.replace(/<(h[1-6])([^>]*)className="([^"]*)"/g, (match, tag, before, cls) => {
+    let classes = cls.split(' ');
+    // Remove font-secondary
+    classes = classes.filter(c => c !== 'font-secondary');
+    
+    // Check if it relies on a global class that ALREADY has font-primary
+    const hasGlobalPrimary = classes.includes('t-display') || classes.includes('t-subtitle') || classes.includes('t-label');
+    
+    // Add font-primary if it doesn't have it and doesn't have a global class that provides it
+    if (!classes.includes('font-primary') && !hasGlobalPrimary) {
+      classes.push('font-primary');
     }
-    return match;
+    
+    return `<${tag}${before}className="${classes.join(' ').trim()}"`;
   });
 
-  if (content !== originalContent) {
+  // 2. Fix paragraphs (p): remove font-primary, add font-secondary if missing
+  content = content.replace(/<p([^>]*)className="([^"]*)"/g, (match, before, cls) => {
+    let classes = cls.split(' ');
+    
+    // If it's acting as a label (uppercase tracking), maybe it should use t-label instead of p + font-primary?
+    // The user strictly said "Karla for body text".
+    // Let's just remove font-primary
+    classes = classes.filter(c => c !== 'font-primary');
+    
+    // Check if it relies on t-body which has font-secondary
+    const hasGlobalSecondary = classes.includes('t-body');
+    
+    // If not, add font-secondary
+    if (!classes.includes('font-secondary') && !hasGlobalSecondary) {
+      classes.push('font-secondary');
+    }
+
+    return `<p${before}className="${classes.join(' ').trim()}"`;
+  });
+
+  if (original !== content) {
     fs.writeFileSync(filePath, content, 'utf8');
-    console.log(`Updated ${filePath}`);
+    console.log(`Updated ${file}`);
   }
-}
-
-function walk(dir) {
-  fs.readdirSync(dir).forEach(file => {
-    let fullPath = path.join(dir, file);
-    if (fs.statSync(fullPath).isDirectory()) {
-      walk(fullPath);
-    } else if (fullPath.endsWith('.jsx')) {
-      processFile(fullPath);
-    }
-  });
-}
-
-walk(path.join(__dirname, 'src/components/case-studies'));
+});
+console.log('Done');

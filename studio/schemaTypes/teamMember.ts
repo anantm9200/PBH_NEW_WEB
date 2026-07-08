@@ -55,9 +55,10 @@ export default defineType({
     }),
     defineField({
       name: 'linkedin',
-      title: 'LinkedIn URL',
+      title: '🔗 LinkedIn Profile URL',
       type: 'url',
-      description: 'Link to the member\'s LinkedIn profile.',
+      description: 'Paste the full LinkedIn profile URL here (e.g. https://www.linkedin.com/in/username). This will display the official LinkedIn logo on hover over the team member\'s photo on the website.',
+      validation: (Rule) => Rule.uri({ scheme: ['http', 'https'] }),
     }),
     defineField({
       name: 'bio',

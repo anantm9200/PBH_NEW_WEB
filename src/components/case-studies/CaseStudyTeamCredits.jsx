@@ -98,7 +98,7 @@ const CaseStudyTeamCredits = ({ project }) => {
                   </p>
                 )}
                 {m.name && (
-                  <p className="text-white t-body font-medium font-primary leading-tight mt-auto group-hover:text-white transition-colors duration-300 drop-shadow-md">
+                  <p className="text-white t-body font-medium leading-tight mt-auto group-hover:text-white transition-colors duration-300 drop-shadow-md">
                     {m.name}
                   </p>
                 )}
