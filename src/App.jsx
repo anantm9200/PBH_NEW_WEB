@@ -3312,7 +3312,7 @@ const StrategicEngine = ({ navigate }) => {
           </div>
         </div>
       )}
-      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step > 0 && step < (N_QUIZ + 5) ? 'pt-[160px]' : ''}`}>
+      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step < (N_QUIZ + 5) ? 'pt-[160px]' : ''}`}>
         <div className="flex-1 flex items-center justify-start pt-12 pb-32 md:pb-12 min-h-[80vh] w-full print:min-h-0 print:pt-0 print:pb-0">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }} className="w-full h-full flex flex-col justify-center">
