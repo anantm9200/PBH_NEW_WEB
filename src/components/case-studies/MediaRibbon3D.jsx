@@ -74,7 +74,7 @@ const Panel = memo(({ media, index, step, radius, height, rotation, isActive, on
   useEffect(() => { hoverGlow.set(isHovered ? 1 : 0); }, [isHovered, hoverGlow]);
   const effectiveGlow = useTransform([glow, hoverGlow], ([g, h]) => Math.min(1, g + h * 0.6));
   
-  const primaryRGB = hexToRgb(theme?.primary || '#6865fa');
+  const primaryRGB = hexToRgb(theme?.ambientGlow || theme?.primary || '#6865fa');
   const secondaryRGB = hexToRgb(theme?.secondary || '#d4cefc');
   const staticBoxShadow = '0 34px 80px -26px rgba(0,0,0,0.8)';
 
@@ -384,7 +384,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       <div className="pointer-events-none absolute inset-0">
         <div
           className="absolute left-1/2 top-1/2 h-[60vw] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
-          style={{ background: `radial-gradient(circle, ${theme?.primary || '#6865fa'}2e, transparent 62%)` }}
+          style={{ background: `radial-gradient(circle, ${theme?.ambientGlow || theme?.primary || '#6865fa'}2e, transparent 62%)` }}
         />
       </div>
 
@@ -431,7 +431,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
               height: '90%', 
               maxHeight: '980px',
               aspectRatio: getMediaAspect(items[expandedMediaIndex]),
-              boxShadow: `0 0 100px ${theme?.primary || '#6865fa'}4D`
+              boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
             onMouseEnter={() => clearTimeout(hoverTimeout.current)}
             onMouseLeave={() => setExpandedMediaIndex(null)}

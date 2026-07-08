@@ -76,7 +76,7 @@ const KantiPrefaceBackdrop = ({ backgroundColor, reduced, theme }) => (
     <div
       className="absolute inset-0"
       style={{
-        background: `linear-gradient(112deg, ${backgroundColor} 0%, ${theme?.panel || '#171b61'} 46%, ${theme?.primary || '#5f5da2'} 100%)`,
+        background: `linear-gradient(112deg, ${backgroundColor} 0%, ${theme?.panel || '#171b61'} 46%, ${theme?.ambientGlow || theme?.primary || '#5f5da2'} 100%)`,
       }}
     />
     <div

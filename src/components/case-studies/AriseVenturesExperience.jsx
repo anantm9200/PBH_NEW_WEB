@@ -73,6 +73,7 @@ const palettes = {
     secondary: '#ffffff',
     blue: '#007fff', 
     text: '#F4F4F5',
+    ambientGlow: '#7DD3FC',
   },
   leverage: {
     bgDeep: '#041024',
@@ -133,7 +134,7 @@ const ChicAmbientBackground = () => {
           animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.05, 1] }}
           transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-[-20%] left-[-10%] w-[80vw] h-[80vw] rounded-full blur-[120px]"
-          style={{ background: `radial-gradient(circle, ${theme.primary}40 0%, transparent 60%)`, willChange: 'transform' }}
+          style={{ background: `radial-gradient(circle, ${theme.ambientGlow || theme.primary}40 0%, transparent 60%)`, willChange: 'transform' }}
         />
         <motion.div
           animate={{ opacity: [0.2, 0.4, 0.2], scale: [1, 1.1, 1] }}
@@ -215,7 +216,7 @@ const SolutionGraphic = () => {
         animate={{ rotate: 360, scale: [1, 1.15, 1] }} 
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
         className="absolute w-[75vw] h-[75vw] md:w-[45vw] md:h-[45vw] rounded-[40%] border-[2px] opacity-70 mix-blend-screen pointer-events-none"
-        style={{ borderColor: `${theme.primary}66`, boxShadow: `0 0 120px ${theme.primary}4D` }}
+        style={{ borderColor: `${theme.ambientGlow || theme.primary}66`, boxShadow: `0 0 120px ${theme.ambientGlow || theme.primary}4D` }}
       />
       <motion.div 
         animate={{ rotate: -360, scale: [1, 1.25, 1] }} 
@@ -277,7 +278,7 @@ const AboutGraphic = () => {
         animate={{ rotate: 360, scale: [1, 1.1, 1] }} 
         transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
         className="absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border opacity-60 mix-blend-screen pointer-events-none"
-        style={{ borderColor: `${theme.primary}4D`, boxShadow: `inset 0 0 100px ${theme.primary}33` }}
+        style={{ borderColor: `${theme.ambientGlow || theme.primary}4D`, boxShadow: `inset 0 0 100px ${theme.ambientGlow || theme.primary}33` }}
       />
       <motion.div 
         animate={{ rotate: -360, scale: [1, 1.2, 1] }} 
@@ -303,7 +304,7 @@ const ProblemGraphic = () => {
         animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.5, 0.2] }} 
         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] mix-blend-screen blur-[140px] pointer-events-none"
-        style={{ backgroundColor: theme.primary }}
+        style={{ backgroundColor: theme.ambientGlow || theme.primary }}
       />
     </>
   );
