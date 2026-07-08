@@ -3654,7 +3654,7 @@ const Header = ({ navigate, current }) => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body font-secondary shadow-lg">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}</PremiumButton>
+          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body font-secondary shadow-lg">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Blueprint'}</PremiumButton>
         </div>
 
         <div className="lg:hidden flex items-center gap-3">
@@ -3725,7 +3725,7 @@ const Header = ({ navigate, current }) => {
                 className="w-full py-4 rounded-[12px] t-body font-semibold text-white font-secondary uppercase tracking-widest"
                 style={{ backgroundColor: palette.primary }}
               >
-                {finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}
+                {finalSettings.navigation?.navCtaDesktop || 'Build My Brand Blueprint'}
               </button>
             </motion.div>
           </motion.div>
@@ -3956,7 +3956,7 @@ const HomePage = ({ navigate }) => {
           </RevealText>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5 }} className="mt-8 t-body text-white/60 max-w-3xl">{SITE_SETTINGS?.homeHeroSubtitle || "PurpleBlue House partners with visionary teams to build clear, scalable brand systems that turn complex innovations into market breakthroughs."}</motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="mt-12 flex flex-col sm:flex-row gap-6">
-            <PremiumButton onClick={() => navigate('assessment')} className="w-full sm:w-auto sm:min-w-[240px]" style={{ boxShadow: `0 0 40px rgba(255, 205, 0, 0.28)` }}>{SITE_SETTINGS.assessmentButton || 'Build My Brand Scope'} <Sparkles className="w-4 h-4 ml-2" style={{ color: '#ffcd00' }} /></PremiumButton>
+            <PremiumButton onClick={() => navigate('assessment')} className="w-full sm:w-auto sm:min-w-[240px]" style={{ boxShadow: `0 0 40px rgba(255, 205, 0, 0.28)` }}>{SITE_SETTINGS.assessmentButton || 'Build My Brand Blueprint'} <Sparkles className="w-4 h-4 ml-2" style={{ color: '#ffcd00' }} /></PremiumButton>
             <PremiumButton variant="secondary" onClick={() => navigate('work')} className="w-full sm:w-auto sm:min-w-[240px]">{SITE_SETTINGS.homeExploreButton || 'Explore Our Work'}</PremiumButton>
           </motion.div>
         </div>
@@ -4023,11 +4023,11 @@ const HomePage = ({ navigate }) => {
             <div className="absolute inset-0" style={{  }} />
             <div className="flex gap-6 items-center z-10">
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` }}>
-                <span className="t-display font-secondary tracking-tight text-white/90 font-semibold">SCI</span>
+                <span className="t-body font-medium tracking-tight text-white/90">SCI</span>
               </div>
               <Plus className="w-6 h-6 md:w-8 md:h-8 opacity-40" style={{ color: palette.bgDeep }} />
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` }}>
-                <span className="t-display font-secondary tracking-tight text-white/90 font-semibold">ART</span>
+                <span className="t-body font-medium tracking-tight text-white/90">ART</span>
               </div>
             </div>
           </FadeUp>
@@ -4120,15 +4120,15 @@ const HomePage = ({ navigate }) => {
 
                   {/* Hover panel — slides up from bottom */}
                   <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
-                    <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left">
+                    <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-6 py-5 text-left">
                       <h3 className="font-primary text-white t-body font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
-                        <p className="t-body text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
+                        <p className="text-sm font-secondary text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
                       )}
                       {visibleTags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mb-4">
                           {visibleTags.map(t => (
-                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-body font-secondary tracking-wide uppercase backdrop-blur-sm">
+                            <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 text-xs font-secondary tracking-wide uppercase backdrop-blur-sm">
                               {t}
                             </span>
                           ))}
@@ -4456,11 +4456,11 @@ const AboutPage = ({ navigate }) => {
             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
             <div className="flex gap-4 items-center z-10">
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-display font-secondary tracking-tight text-white/80 font-semibold">SCI</span>
+                <span className="t-body font-medium tracking-tight text-white/80">SCI</span>
               </div>
               <Plus className="w-8 h-8 text-white/20" />
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-display font-secondary tracking-tight text-white/80 font-semibold">ART</span>
+                <span className="t-body font-medium tracking-tight text-white/80">ART</span>
               </div>
             </div>
           </div>
@@ -4980,7 +4980,7 @@ const MethodPage = ({ navigate }) => {
         {/* Section 6: Final CTA */}
         <FadeUp className="pt-16 border-t border-white/10 text-center w-full">
           <h2 className="t-display font-light mb-8">{SITE_SETTINGS?.methodPage?.finalCTA || "Experience the method yourself."}</h2>
-          <PremiumButton onClick={() => navigate('assessment')}>Build My Brand Scope</PremiumButton>
+          <PremiumButton onClick={() => navigate('assessment')}>Build My Brand Blueprint</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -5052,7 +5052,7 @@ const ServicesPage = ({ navigate }) => {
             <StaggerItem>
               <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
                 <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[1]?.question || "How do we know which route is right for us?"}</h4>
-                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Scope" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
+                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Blueprint" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </StaggerItem>
@@ -5354,7 +5354,7 @@ const WorkPage = ({ navigate }) => {
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20" style={{ backgroundColor: palette.blue }} />
           <h3 className="t-display font-light mb-6 text-white">Ready to start your project?</h3>
           <p className="t-body text-white/50 mb-10 max-w-xl mx-auto">Skip the generic agency pitch. Map your brand needs instantly using our Scope Builder.</p>
-          <PremiumButton onClick={() => navigate('assessment')} className="px-10 py-4">Build My Brand Scope</PremiumButton>
+          <PremiumButton onClick={() => navigate('assessment')} className="px-10 py-4">Build My Brand Blueprint</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -5712,7 +5712,7 @@ const ContactPage = ({ navigate }) => {
             <div className="w-16 h-16 rounded-[16px] flex items-center justify-center mb-6" style={{ backgroundColor: hexToRgba(palette.primary, 0.2), color: palette.primary }}><Fingerprint className="w-8 h-8" /></div>
             <h3 className="t-display font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
             <p className="t-body text-white/70 mb-8 max-w-sm">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
-            <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Scope'}</PremiumButton>
+            <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Blueprint'}</PremiumButton>
           </div>
         </FadeUp>
 
