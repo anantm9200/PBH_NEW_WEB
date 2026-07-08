@@ -3191,8 +3191,8 @@ const StrategicEngine = ({ navigate }) => {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 p-8 rounded-[24px] max-w-lg w-full shadow-2xl">
             {dependencyModal.type === 'add' ? (
               <>
-                <h3 className="t-display font-light mb-4 text-white">Missing Prerequisites</h3>
-                <p className="t-body text-white/60 mb-6">This deliverable requires {dependencyModal.related.length} other foundation(s) to be executed properly:</p>
+                <h3 className="t-display font-light mb-4 text-white">{sb.dependencyModals?.missingPrereqsHeading || 'Missing Prerequisites'}</h3>
+                <p className="t-body text-white/60 mb-6">{(sb.dependencyModals?.missingPrereqsBodyTemplate || 'This deliverable requires {count} other foundation(s) to be executed properly:').replace('{count}', dependencyModal.related.length)}</p>
                 <ul className="mb-8 space-y-2 max-h-40 overflow-y-auto custom-scrollbar font-secondary border border-white/5 bg-white/[0.02] p-4 rounded-lg">
                   {dependencyModal.related.map(id => {
                     const name = delivIdToName[normalizeDeliverableId(id)] || 'Required foundation';
@@ -4017,11 +4017,11 @@ const HomePage = ({ navigate }) => {
             <div className="absolute inset-0" style={{  }} />
             <div className="flex gap-6 items-center z-10">
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` }}>
-                <span className="t-display tracking-tight text-white/90">SCI</span>
+                <span className="t-display tracking-tight text-white/90 font-medium">SCI</span>
               </div>
               <Plus className="w-6 h-6 md:w-8 md:h-8 opacity-40" style={{ color: palette.bgDeep }} />
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` }}>
-                <span className="t-display tracking-tight text-white/90">ART</span>
+                <span className="t-display tracking-tight text-white/90 font-medium">ART</span>
               </div>
             </div>
           </FadeUp>
@@ -4450,11 +4450,11 @@ const AboutPage = ({ navigate }) => {
             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
             <div className="flex gap-4 items-center z-10">
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-display tracking-tight text-white/80">SCI</span>
+                <span className="t-display tracking-tight text-white/80 font-medium">SCI</span>
               </div>
               <Plus className="w-8 h-8 text-white/20" />
               <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-display tracking-tight text-white/80">ART</span>
+                <span className="t-display tracking-tight text-white/80 font-medium">ART</span>
               </div>
             </div>
           </div>
