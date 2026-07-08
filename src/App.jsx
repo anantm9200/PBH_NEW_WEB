@@ -4921,7 +4921,7 @@ const TeamPage = ({ navigate }) => {
                               }}
                               className="group/readmore mt-2 inline-flex w-fit items-center gap-3 rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-5 py-2.5 font-secondary text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.12)] transition-all duration-300 hover:border-cyan-200/60 hover:bg-cyan-300/[0.14] hover:text-white self-start"
                             >
-                              <span>{founderStoryLabel || 'Read More'}</span>
+                              <span>READ MORE</span>
                               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/readmore:translate-x-1" />
                             </button>
                           </StaggerItem>
