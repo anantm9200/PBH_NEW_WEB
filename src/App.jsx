@@ -6028,8 +6028,14 @@ const mergeTeamMembersWithFallback = (masterArray, sanityArray) => {
     const key = localMatch?.id || sItem.id || sItem._id;
     if (!key) return;
 
+    // Strip null/undefined values so a duplicate Sanity document with
+    // missing fields can't overwrite real data from an earlier entry.
+    const defined = Object.fromEntries(
+      Object.entries(sItem).filter(([, v]) => v != null)
+    );
+
     const base = byKey.get(key) || {};
-    const merged = { ...base, ...sItem, id: key, category: sItem.category || base.category || 'coreTeam' };
+    const merged = { ...base, ...defined, id: key, category: sItem.category || base.category || 'coreTeam' };
     byKey.set(key, merged);
   });
 
