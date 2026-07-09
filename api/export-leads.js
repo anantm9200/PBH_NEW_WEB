@@ -7,6 +7,17 @@ const ROUTES_INFO = {
   'STC': 'Storytelling Corner'
 };
 
+// Kept in sync with QUIZ_QUESTIONS in src/App.jsx — option labels in order,
+// used only to show which numbered option a lead selected in the export.
+const QUIZ_QUESTIONS_REF = {
+  q1_stage: ['We are launching a new brand', 'We are refreshing an existing brand', 'We are scaling into new markets or audiences', 'We have multiple offerings and need more clarity', 'We have a brand, but it does not feel aligned anymore'],
+  q2_unclear: ['Our messaging changes across platforms', 'Our internal teams interpret the brand differently', 'Our logo, colours, or visuals do not feel strong enough', 'Our brand story is not clear', 'Our decks, templates, and collaterals are inconsistent', 'Our audience does not fully understand what we do'],
+  q3_build: ['A full brand identity', 'A stronger story for our product, innovation, or institution', 'A scalable design system', 'Website structure and content', 'Social media and content direction', 'Launch or go-to-market communication', 'Event, experience, or on-ground branding', 'Merchandise, kits, or brand collectibles'],
+  q4_showup: ['Website', 'Social media', 'Investor or stakeholder decks', 'Internal teams', 'Events or conferences', 'Physical spaces', 'Product packaging', 'Creator or community activations', 'Policy, research, or knowledge platforms'],
+  q5_support: ['Help us diagnose what is missing', 'Help us build the brand foundation', 'Help us explain a complex idea simply', 'Help us create a complete visual system', 'Help us prepare for launch or scale', 'Help us create content and communication systems', 'Help us create brand experiences or events'],
+  q6_duration: ['6-month engagement', '1-year engagement', '3-month focused engagement'],
+};
+
 // Kept in sync with DELIVERABLES_MASTER in src/App.jsx — names only, used to
 // resolve stored deliverable IDs into readable labels for the export.
 const DELIVERABLES_MASTER = [
@@ -54,6 +65,17 @@ const getRouteName = (id) => ROUTES_INFO[id] || id;
 const getDeliverableName = (id) => {
   const match = DELIVERABLES_MASTER.find(d => d.id === id);
   return match ? match.name : id;
+};
+
+// Formats selected quiz answers as "Option N: label" so it's clear which
+// numbered choice(s) the lead picked, not just the raw label text.
+const formatAnswerWithOptionNumbers = (questionId, selectedAnswers) => {
+  const options = QUIZ_QUESTIONS_REF[questionId];
+  const labels = Array.isArray(selectedAnswers) ? selectedAnswers : [selectedAnswers];
+  return labels.map((label) => {
+    const idx = options ? options.indexOf(label) : -1;
+    return idx === -1 ? label : `Option ${idx + 1}: ${label}`;
+  }).join("; ");
 };
 
 // --- Shared styling helper ---
@@ -127,30 +149,40 @@ export default async function handler(req, res) {
 
     if (leads.length > 0) {
       const scopeFormatted = leads.map((lead) => {
+        // "Brand Stage" was stored under a column that a legacy code path
+        // no longer populates. The same information is reliably present in
+        // the Q1 quiz answer, so fall back to that instead of showing N/A.
+        const answersList = (lead.answers_raw && typeof lead.answers_raw === "object")
+          ? Object.values(lead.answers_raw)
+          : [];
+        const q1Answer = answersList.find(a => a.question_id === 'q1_stage');
+        const brandStage = lead.brand_stage || (q1Answer?.selected_answers
+          ? (Array.isArray(q1Answer.selected_answers) ? q1Answer.selected_answers.join(", ") : q1Answer.selected_answers)
+          : "N/A");
+
+        const deliverableCount = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables.length : 0;
+
         const row = {
           "Date Submitted": new Date(lead.created_at).toLocaleString(),
           Name: lead.name,
           Email: lead.email,
           Company: lead.company,
-          "Brand Stage": lead.brand_stage || "N/A",
-          "Timeline": lead.timeline || "N/A",
-          "Depth": lead.depth || "N/A",
+          "Brand Stage": brandStage,
           "Starting Point": lead.starting_point || "N/A",
           "Identified Gaps": Array.isArray(lead.identified_gaps) ? lead.identified_gaps.map(g => `• ${g}`).join("\n") : "",
           "Recommended Routes": Array.isArray(lead.recommended_routes) ? lead.recommended_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
           "Selected Routes": Array.isArray(lead.selected_routes) ? lead.selected_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
-          "Selected Deliverables": Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables.map(d => `• ${getDeliverableName(d)}`).join("\n") : "",
+          "Selected Deliverables": deliverableCount > 0 ? `${deliverableCount} deliverables — see "Deliverables Detail" tab` : "None",
         };
 
-        // Extract quiz answers into readable columns
-        if (lead.answers_raw && typeof lead.answers_raw === "object") {
-          Object.values(lead.answers_raw).forEach((ans) => {
-            if (ans.question_text && ans.selected_answers) {
-              const answerText = Array.isArray(ans.selected_answers) ? ans.selected_answers.join(", ") : ans.selected_answers;
-              row[`Q: ${ans.question_text}`] = answerText + (ans.user_comments ? ` (Note: ${ans.user_comments})` : "");
-            }
-          });
-        }
+        // Extract quiz answers into readable columns, showing which numbered
+        // option(s) were selected alongside the label.
+        answersList.forEach((ans) => {
+          if (ans.question_text && ans.selected_answers) {
+            const answerText = formatAnswerWithOptionNumbers(ans.question_id, ans.selected_answers);
+            row[`Q: ${ans.question_text}`] = answerText + (ans.user_comments ? ` (Note: ${ans.user_comments})` : "");
+          }
+        });
 
         return row;
       });
@@ -162,7 +194,7 @@ export default async function handler(req, res) {
       scopeSheet.columns = Array.from(scopeHeaders).map(header => ({
         header,
         key: header,
-        width: header === "Selected Deliverables" ? 50 : 35
+        width: header === "Selected Deliverables" ? 40 : 35
       }));
 
       scopeFormatted.forEach(row => scopeSheet.addRow(row));
@@ -172,6 +204,44 @@ export default async function handler(req, res) {
     }
 
     styleWorksheet(scopeSheet);
+
+    // ==========================================
+    // SHEET 1b: Deliverables Detail — one row per lead + deliverable, grouped
+    // and collapsible per lead (click the −/+ in the row gutter) instead of
+    // one giant scrolling list crammed into a single cell.
+    // ==========================================
+    const detailSheet = workbook.addWorksheet("Deliverables Detail", {
+      properties: { tabColor: { argb: 'FFFFCD00' }, outlineProperties: { summaryBelow: false } }
+    });
+    detailSheet.columns = [
+      { header: "Lead Name", key: "leadName", width: 30 },
+      { header: "Email", key: "email", width: 35 },
+      { header: "Deliverable ID", key: "id", width: 45 },
+      { header: "Deliverable Name", key: "name", width: 45 },
+    ];
+
+    if (leads.length > 0) {
+      leads.forEach((lead) => {
+        const ids = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables : [];
+        const summaryRow = detailSheet.addRow({
+          leadName: lead.name,
+          email: lead.email,
+          id: `▶ ${ids.length} deliverables — click the −/+ to the left of this row to expand`,
+          name: "",
+        });
+        summaryRow.font = { bold: true };
+        summaryRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF5F3FF' } };
+
+        ids.forEach((id) => {
+          const detailRow = detailSheet.addRow({ leadName: "", email: "", id, name: getDeliverableName(id) });
+          detailRow.outlineLevel = 1;
+        });
+      });
+    } else {
+      detailSheet.addRow({ leadName: "No Brand Scope leads captured yet." });
+    }
+
+    styleWorksheet(detailSheet);
 
     // ==========================================
     // SHEET 2: Direct Inquiries (from 'inquiries' table)
