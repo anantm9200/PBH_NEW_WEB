@@ -4518,7 +4518,7 @@ const AboutPage = ({ navigate }) => {
   )
 };
 
-const EcosystemCarousel = ({ items }) => {
+const EcosystemCarousel = ({ items, title }) => {
   if (!items || items.length === 0) return null;
 
   // MediaRibbon3D works best with 6+ items to form a full circle. 
@@ -4538,7 +4538,7 @@ const EcosystemCarousel = ({ items }) => {
 
   return (
     <div className="w-full mb-32 overflow-hidden relative">
-      <FadeUp><h3 className="t-display font-light mb-12 text-center">Ecosystem Highlights</h3></FadeUp>
+      <FadeUp><h3 className="t-display font-light mb-12 text-center">{title || "Ecosystem Highlights"}</h3></FadeUp>
       
       <div className="relative w-full" style={{ paddingBottom: '20px' }}>
         <MediaRibbon3D media={ribbonMedia} isStory={true} />
@@ -4547,7 +4547,7 @@ const EcosystemCarousel = ({ items }) => {
   );
 };
 
-const StoryNameMedia = ({ media }) => {
+const StoryNameMedia = ({ media, orientation }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const items = Array.isArray(media) ? media : (media ? [media] : []);
@@ -4578,6 +4578,7 @@ const StoryNameMedia = ({ media }) => {
   const imageUrl = currentMedia?.imageUrl;
   const videoUrl = currentMedia?.videoUrl;
   const alt = currentMedia?.alt || 'Purple and Blue visual';
+  const objectFitClass = orientation === 'object-contain' ? 'object-contain' : 'object-cover';
 
   return (
     <div className="relative w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
@@ -4593,7 +4594,7 @@ const StoryNameMedia = ({ media }) => {
           {mediaType === 'video' && videoUrl ? (
             <video
               src={videoUrl}
-              className="h-full w-full object-cover"
+              className={`h-full w-full ${objectFitClass}`}
               autoPlay
               muted
               loop
@@ -4606,7 +4607,7 @@ const StoryNameMedia = ({ media }) => {
               alt={alt}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className={`h-full w-full ${objectFitClass}`}
             />
           ) : null}
         </motion.div>
@@ -4662,7 +4663,7 @@ const OurStoryPage = ({ navigate }) => {
         {/* Section 3: The Meaning Behind the Name */}
         <FadeUp className="border border-white/5 rounded-[24px] p-8 md:p-16 mb-32 flex flex-col md:flex-row gap-12 items-center w-full" style={{ backgroundColor: palette.panel }}>
           <div className="flex md:w-1/3 justify-center">
-            <StoryNameMedia media={SITE_SETTINGS?.storyPage?.nameSectionMedia} />
+            <StoryNameMedia media={SITE_SETTINGS?.storyPage?.nameSectionMedia} orientation={SITE_SETTINGS?.storyPage?.nameSectionOrientation} />
           </div>
           <div className="md:w-2/3">
             <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
@@ -4679,7 +4680,7 @@ const OurStoryPage = ({ navigate }) => {
         </FadeUp>
 
         {/* Section 3.5: Ecosystem Highlights Carousel */}
-        <EcosystemCarousel items={ecosystemHighlights} />
+        <EcosystemCarousel items={ecosystemHighlights} title={SITE_SETTINGS?.storyPage?.ecosystemHighlightsTitle} />
 
         {/* Section 4: The Timeline */}
         <div className="mb-32 w-full">
@@ -5577,7 +5578,7 @@ const JournalPage = ({ navigate }) => {
           {filteredArticles.length > 0 ? filteredArticles.map((article, i) => (
             <StaggerItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: '#d4cefc' }}>
-                <div className="t-label mb-6" style={{ color: palette[article.type] || palette.primary }}>{article.tag}</div>
+                <div className="t-label mb-6" style={{ color: '#000000' }}>{article.tag}</div>
                 <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-snug">{article.title}</h4>
                 <p className="t-body text-[#010d54]/65 line-clamp-3 mb-8">{article.excerpt}</p>
                 <div className="mt-auto flex justify-between items-center t-body text-[#010d54]/55 font-secondary pt-6 border-t border-[#010d54]/10">

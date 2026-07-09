@@ -7,39 +7,47 @@ const ROUTES_INFO = {
   'STC': 'Storytelling Corner'
 };
 
+// Kept in sync with DELIVERABLES_MASTER in src/App.jsx — names only, used to
+// resolve stored deliverable IDs into readable labels for the export.
 const DELIVERABLES_MASTER = [
   { id: 'D001', name: 'Brand Discovery Workshop' }, { id: 'D002', name: 'Brand Audit' }, { id: 'D003', name: 'Stakeholder Interviews Summary' },
   { id: 'D004', name: 'Competitor Landscape Mapping' }, { id: 'D005', name: 'Audience Understanding Snapshot' }, { id: 'D006', name: 'Brand Gap Analysis' },
-  { id: 'D007', name: 'Positioning Territories' }, { id: 'D008', name: 'Workshop Summary Deck' }, { id: 'D009', name: 'Logo (Primary)' },
-  { id: 'D010', name: 'Logo Variations' }, { id: 'D011', name: 'Logo Usage Guidelines' }, { id: 'D012', name: 'Typography System' },
+  { id: 'D007', name: 'Positioning Territories' }, { id: 'D008', name: 'Workshop Summary Deck' }, { id: 'D009', name: 'Logo (Primary), Variants and Usage' },
+  { id: 'D010', name: 'Brand Values, Tone & Voice' }, { id: 'D011', name: 'Brand Personality Mapping' }, { id: 'D012', name: 'Typography System' },
   { id: 'D013', name: 'Color Palette' }, { id: 'D014', name: 'Visual Language' }, { id: 'D015', name: 'Iconography Style' },
-  { id: 'D016', name: 'Imagery Direction' }, { id: 'D017', name: 'Brand Guidelines' }, { id: 'D018', name: 'Quick Brand Reference Sheet' },
+  { id: 'D016', name: 'Imagery & Photography' }, { id: 'D017', name: 'Brand Guidelines' }, { id: 'D018', name: 'Mission & Vision' },
   { id: 'D019', name: 'Layout Grid System' }, { id: 'D020', name: 'Typography Hierarchy' }, { id: 'D021', name: 'Color Application Rules' },
   { id: 'D022', name: 'Visual Consistency Rules' }, { id: 'D023', name: 'Social Templates' }, { id: 'D024', name: 'Presentation Templates' },
   { id: 'D025', name: 'Document Templates' }, { id: 'D026', name: 'UI Components' }, { id: 'D027', name: 'Design System Manual' },
   { id: 'D028', name: 'Visiting Cards' }, { id: 'D029', name: 'Letterheads' }, { id: 'D030', name: 'Email Signatures' },
   { id: 'D031', name: 'Merchandise' }, { id: 'D032', name: 'Brochures / Flyers' }, { id: 'D033', name: 'Lanyards / Badges' },
   { id: 'D034', name: 'Event Collaterals' }, { id: 'D035', name: 'Packaging Design' }, { id: 'D036', name: 'Packaging System' },
-  { id: 'D037', name: 'Innovation Framework' }, { id: 'D038', name: 'Concept Simplification Models' }, { id: 'D039', name: 'Science-to-Human Translation' },
-  { id: 'D040', name: 'Narrative Framework' }, { id: 'D041', name: 'Metaphor Systems' }, { id: 'D042', name: 'Knowledge Architecture' },
-  { id: 'D043', name: 'Framework Deck' }, { id: 'D044', name: 'Brand IP Concepts' }, { id: 'D045', name: 'Experience Concepts' },
-  { id: 'D046', name: 'Signature Properties' }, { id: 'D047', name: 'Campaignable Formats' }, { id: 'D048', name: 'Ecosystem Hooks' },
-  { id: 'D049', name: 'Story Arcs' }, { id: 'D050', name: 'IP Strategy Document' }, { id: 'D051', name: 'Product Narrative' },
-  { id: 'D052', name: 'Feature-Benefit Mapping' }, { id: 'D053', name: 'Use-case Storytelling' }, { id: 'D054', name: 'Product Positioning' },
-  { id: 'D055', name: 'Product Naming' }, { id: 'D056', name: 'Packaging Story' }, { id: 'D057', name: 'Product Story Deck' },
-  { id: 'D058', name: 'GTM Narrative' }, { id: 'D059', name: 'Messaging Framework' }, { id: 'D060', name: 'Audience Segmentation' },
-  { id: 'D061', name: 'Campaign Hooks' }, { id: 'D062', name: 'Launch Concepts' }, { id: 'D063', name: 'Content Direction' },
-  { id: 'D064', name: 'Rollout Plan' }, { id: 'D065', name: 'GTM Playbook' }, { id: 'D066', name: 'Campaign Concepts' },
+  { id: 'D095', name: 'Main Entrance Signage' }, { id: 'D096', name: 'Reception or Welcome Wall' }, { id: 'D097', name: 'Office / Studio Wall Graphics' },
+  { id: 'D098', name: 'Direction Signs Inside the Space' }, { id: 'D099', name: 'Room or Zone Names' }, { id: 'D100', name: 'Brand Message Walls' },
+  { id: 'D101', name: 'Glass Stickers or Partition Graphics' }, { id: 'D102', name: 'Posters or Framed Visuals' }, { id: 'D103', name: 'Pantry / Common Area Branding' },
+  { id: 'D104', name: 'Workshop or Event Corner Branding' }, { id: 'D105', name: 'Print-Ready Files for Vendors' }, { id: 'D106', name: 'Installation Guidance' },
+  { id: 'D037', name: 'Innovation Framework' }, { id: 'D038', name: 'Policy/Whitepaper Templates' }, { id: 'D039', name: 'Publication Templates' },
+  { id: 'D040', name: 'Brand Nomenclature' }, { id: 'D041', name: 'Innovative Leave-Behinds' }, { id: 'D042', name: 'SciArt Brand Architecture' },
+  { id: 'D043', name: 'Innovation Storytelling Deck' }, { id: 'D044', name: 'Brand IP Concepts' }, { id: 'D045', name: 'Experience Concepts' },
+  { id: 'D046', name: 'Interactive Installations' }, { id: 'D047', name: 'Experience Booths' }, { id: 'D048', name: 'Kiosk Design' },
+  { id: 'D049', name: 'Curated Community Building' }, { id: 'D050', name: 'Micro-Events Strategy' }, { id: 'D051', name: 'Product Narrative' },
+  { id: 'D054', name: 'Product Positioning' }, { id: 'D055', name: 'Product Nomenclature' }, { id: 'D056', name: 'Packaging Story' },
+  { id: 'D057', name: 'Product Story Deck' }, { id: 'D058', name: 'Go-To Market Strategy' }, { id: 'D062', name: 'Product Launch Strategy' },
+  { id: 'D064', name: 'Launch & PR Kit' }, { id: 'D065', name: 'GTM Playbook' }, { id: 'D066', name: 'Campaign Concepts & Strategy' },
   { id: 'D067', name: 'Visual Direction Boards' }, { id: 'D068', name: 'Content Themes' }, { id: 'D069', name: 'Art Direction' },
-  { id: 'D070', name: 'Shoot Direction' }, { id: 'D071', name: 'Creative Deck' }, { id: 'D072', name: 'Content Strategy' },
-  { id: 'D073', name: 'Content Buckets' }, { id: 'D074', name: 'Monthly Plan' }, { id: 'D075', name: 'Influencer Strategy' },
-  { id: 'D076', name: 'Campaign Ideas' }, { id: 'D077', name: 'Post/Reel Directions' }, { id: 'D078', name: 'Engagement Hooks' },
-  { id: 'D079', name: 'Social Playbook' }, { id: 'D080', name: 'Information Architecture' }, { id: 'D081', name: 'Page Flow' },
-  { id: 'D082', name: 'User Journey Mapping' }, { id: 'D083', name: 'Copy Direction' }, { id: 'D084', name: 'Interaction Ideas' },
-  { id: 'D085', name: 'CTA Strategy' }, { id: 'D086', name: 'Developer Brief' }, { id: 'D087', name: 'Event Theme' },
-  { id: 'D088', name: 'Event Identity' }, { id: 'D089', name: 'Stage Design' }, { id: 'D090', name: 'Collateral System' },
-  { id: 'D091', name: 'Delegate Kits' }, { id: 'D092', name: 'Signage System' }, { id: 'D093', name: 'Hybrid Integration' },
-  { id: 'D094', name: 'Event Toolkit' }
+  { id: 'D070', name: 'Shoot Direction' }, { id: 'D072', name: 'Content Strategy' }, { id: 'D073', name: 'Content Buckets' },
+  { id: 'D074', name: 'Monthly Plan' }, { id: 'D075', name: 'Influencer Strategy' }, { id: 'D077', name: 'Post/Reel Directions' },
+  { id: 'D078', name: 'Engagement Hooks' }, { id: 'D079', name: 'Social Playbook' }, { id: 'D080', name: 'Information Architecture' },
+  { id: 'D081', name: 'Website Audit and Page Flow' }, { id: 'D082', name: 'User Journey Mapping' }, { id: 'D083', name: 'Website Copywriting' },
+  { id: 'D084', name: 'Website UI/UX' }, { id: 'D087', name: 'Event Theme' }, { id: 'D088', name: 'Event Identity' },
+  { id: 'D089', name: 'Stage Design' }, { id: 'D090', name: 'Collateral System' }, { id: 'D091', name: 'Delegate Kits' },
+  { id: 'D092', name: 'Signage System' }, { id: 'D094', name: 'Event Toolkit' },
+  // Retired deliverables — kept here only so any older lead records that still
+  // reference these IDs resolve to a readable name instead of a raw code.
+  { id: 'D052', name: 'Feature-Benefit Mapping' }, { id: 'D053', name: 'Use-case Storytelling' }, { id: 'D059', name: 'Messaging Framework' },
+  { id: 'D060', name: 'Audience Segmentation' }, { id: 'D061', name: 'Campaign Hooks' }, { id: 'D063', name: 'Content Direction' },
+  { id: 'D071', name: 'Creative Deck' }, { id: 'D076', name: 'Campaign Ideas' }, { id: 'D085', name: 'CTA Strategy' },
+  { id: 'D086', name: 'Developer Brief' }, { id: 'D093', name: 'Hybrid Integration' }
 ];
 
 const getRouteName = (id) => ROUTES_INFO[id] || id;
@@ -137,8 +145,9 @@ export default async function handler(req, res) {
         // Extract quiz answers into readable columns
         if (lead.answers_raw && typeof lead.answers_raw === "object") {
           Object.values(lead.answers_raw).forEach((ans) => {
-            if (ans.questionText && ans.label) {
-              row[`Q: ${ans.questionText}`] = ans.label;
+            if (ans.question_text && ans.selected_answers) {
+              const answerText = Array.isArray(ans.selected_answers) ? ans.selected_answers.join(", ") : ans.selected_answers;
+              row[`Q: ${ans.question_text}`] = answerText + (ans.user_comments ? ` (Note: ${ans.user_comments})` : "");
             }
           });
         }
