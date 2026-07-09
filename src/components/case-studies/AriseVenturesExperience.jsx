@@ -108,11 +108,11 @@ const palettes = {
     text: '#F4F4F5',
   },
   best: {
-    bgDeep: '#1c0406',
-    panel: '#3a0910', 
-    primary: '#c5a059', 
-    secondary: '#f0f4f8',
-    blue: '#03204c', 
+    bgDeep: '#c45a0b',
+    panel: '#f27d23', 
+    primary: '#ffffff', 
+    secondary: '#ffeedb',
+    blue: '#7a3604', 
     text: '#F4F4F5',
   }
 };
