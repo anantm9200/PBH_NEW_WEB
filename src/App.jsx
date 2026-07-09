@@ -3919,23 +3919,18 @@ const SciArtAnimatedBalls = ({ isHome = false }) => {
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         className="relative"
       >
-        {/* Orbit Ring & Particle */}
         <motion.div 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 w-[140%] h-[140%] -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full border border-white/5 border-dashed"
+          animate={{ boxShadow: ['0 0 20px rgba(42,151,217,0.3)', '0 0 60px rgba(42,151,217,0.7)', '0 0 20px rgba(42,151,217,0.3)'] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} 
+          style={{ backgroundColor: isHome ? palette.bgDeep : 'rgba(0,0,0,0.2)', border: `1px solid rgba(255,255,255,0.1)` }}
         >
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#ffcd00', boxShadow: '0 0 15px #ffcd00' }} />
-        </motion.div>
-        
-        {/* Main Ball */}
-        <div className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} style={isHome ? { backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` } : { backgroundColor: 'transparent', border: '1px solid rgba(255,255,255,0.1)' }}>
           <span className="t-body font-medium tracking-tight text-white/90">SCI</span>
-        </div>
+        </motion.div>
       </motion.div>
 
       <motion.div 
-        animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 180] }}
+        animate={{ scale: [1, 1.2, 1] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         className="flex items-center justify-center opacity-40"
       >
@@ -3948,19 +3943,14 @@ const SciArtAnimatedBalls = ({ isHome = false }) => {
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         className="relative"
       >
-        {/* Orbit Ring & Particle */}
         <motion.div 
-          animate={{ rotate: -360 }}
-          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 w-[140%] h-[140%] -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full border border-white/5 border-dashed"
+          animate={{ boxShadow: ['0 0 20px rgba(104,101,250,0.3)', '0 0 60px rgba(104,101,250,0.7)', '0 0 20px rgba(104,101,250,0.3)'] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} 
+          style={{ backgroundColor: isHome ? palette.bgDeep : 'rgba(0,0,0,0.2)', border: `1px solid rgba(255,255,255,0.1)` }}
         >
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#00ffcc', boxShadow: '0 0 15px #00ffcc' }} />
-        </motion.div>
-        
-        {/* Main Ball */}
-        <div className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} style={isHome ? { backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` } : { backgroundColor: 'transparent', border: '1px solid rgba(255,255,255,0.1)' }}>
           <span className="t-body font-medium tracking-tight text-white/90">ART</span>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );
