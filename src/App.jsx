@@ -3667,7 +3667,10 @@ const Header = ({ navigate, current }) => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body font-secondary shadow-lg">{finalSettings.navigation?.navCtaDesktop || 'Build My Brand Blueprint'}</PremiumButton>
+          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body font-secondary shadow-lg">
+            {finalSettings.navigation?.navCtaDesktop || 'Build My Brand Blueprint'}
+            <Sparkles className="w-4 h-4 ml-1" style={{ color: '#ffcd00' }} />
+          </PremiumButton>
         </div>
 
         <div className="lg:hidden flex items-center gap-3">
