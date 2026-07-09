@@ -116,12 +116,12 @@ const palettes = {
     text: '#F4F4F5',
   },
   leading: {
-    bgDeep: '#cbb9ef',
-    panel: '#dcd1f4', 
-    primary: '#9a7ad6', 
+    bgDeep: '#010d54',
+    panel: '#0c185c', 
+    primary: '#cbb9ef', 
     secondary: '#f3f0fb',
     blue: '#6b4c9a', 
-    text: '#111827',
+    text: '#F4F4F5',
   }
 };
 
@@ -550,6 +550,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
               style={{ 
                 backgroundImage: `linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, ${activeTheme.secondary} 45%, ${activeTheme.primary} 50%, ${activeTheme.secondary} 55%, #FFFFFF 70%, #FFFFFF 100%)`,
                 backgroundSize: '300% auto',
+                paddingRight: clientStr.includes('leading business family') ? '0.12em' : undefined,
               }}
             >
               {project?.client || project?.title || 'Case Study'}
