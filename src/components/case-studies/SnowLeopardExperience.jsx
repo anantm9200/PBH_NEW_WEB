@@ -780,7 +780,24 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
       </div>
 
       {/* The Paragraphs */}
-      <div className="t-body flex flex-col gap-8 text-[#cbd5e1]">
+      <div 
+        className={`t-body flex flex-col gap-8 text-[#cbd5e1] ${activeData.id === 'solution' ? 'max-h-[50vh] overflow-y-auto pr-4 pointer-events-auto' : ''}`}
+        style={activeData.id === 'solution' ? { scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.2) transparent' } : {}}
+      >
+        {activeData.id === 'solution' && (
+          <style>{`
+            .t-body.overflow-y-auto::-webkit-scrollbar {
+              width: 4px;
+            }
+            .t-body.overflow-y-auto::-webkit-scrollbar-track {
+              background: transparent;
+            }
+            .t-body.overflow-y-auto::-webkit-scrollbar-thumb {
+              background-color: rgba(255, 255, 255, 0.2);
+              border-radius: 4px;
+            }
+          `}</style>
+        )}
         {paragraphs.map((paragraph, i) => {
           const center = numItems > 1 ? (i + 0.5) / numItems : 0.5;
           return (
