@@ -247,7 +247,11 @@ const StickyScrollytellingGrid = ({ content }) => {
       <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
 
         {/* SMOOTH DARKENING OVERLAY */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
+        {isCreatorsConnect ? (
+          <div className="absolute inset-0 z-0 bg-[#cbb9ef] transition-colors duration-1000" />
+        ) : (
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
+        )}
 
         {/* SUBTLE GRID OVERLAY */}
         <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
@@ -456,6 +460,7 @@ const FlowConnection = ({ d }) => {
 
 // --- BENTO DASHBOARD LAYOUT ---
 const SnowLeopardExperience = ({ navigate, project }) => {
+  const isCreatorsConnect = (project?.client || '').toLowerCase().includes('creators connect');
   const images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
 
   const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
