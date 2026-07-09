@@ -545,7 +545,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                   transition: { duration: 10, ease: "easeOut" },
                 }}
               />
-              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'from-[#110820] via-[#110820]/40' : 'from-[#001e2e] via-[#001e2e]/40'} to-transparent`} />
+              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : 'from-[#001e2e] via-[#001e2e]/40'} to-transparent`} />
             </div>
           )}
           <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
