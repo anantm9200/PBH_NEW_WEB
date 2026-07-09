@@ -78,7 +78,7 @@ const palettes = {
   leverage: {
     bgDeep: '#041024',
     panel: '#0a2347',
-    primary: '#ff6b00', 
+    primary: '#b62841', 
     secondary: '#ffffff',
     blue: '#0056d2', 
     text: '#F4F4F5',
