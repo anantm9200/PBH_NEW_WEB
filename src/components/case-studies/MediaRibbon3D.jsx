@@ -30,10 +30,9 @@ const getMediaAspect = (m) => {
   return clamp(ar, 0.45, 3.0);
 };
 
-const Panel = memo(({ media, index, step, radius, height, rotation, isActive, onHoverChange, theme, isStory = false }) => {
+const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActive, onHoverChange, theme, isStory = false }) => {
   const aspect = getMediaAspect(media);
   const width = height * aspect;
-  const baseAngle = index * step;
 
   const [isHovered, setIsHovered] = useState(false);
 
@@ -181,7 +180,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
 
   const reduce = useReducedMotion();
   const sceneRef = useRef(null);
-  const [dims, setDims] = useState({ height: 320, radius: 720 });
+  const [dims, setDims] = useState({ height: 320, radius: 720, angles: [] });
   const [hoverPaused, setHoverPaused] = useState(false);
   const [expandedMediaIndex, setExpandedMediaIndex] = useState(null);
   const hoverTimeout = useRef(null);
@@ -218,8 +217,12 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       
       const minRadius = isArise ? clamp(w * 0.5, 450, 800) : clamp(w * 0.5, 450, 750);
       const maxRadius = clamp(w * 2.5, 1800, 4200);
-      const maxAspect = Math.max(...items.map(m => getMediaAspect(m)), 1.4);
-      const approxPanelWidth = height * maxAspect;
+      
+      let contentWidth = 0;
+      const aspectRatios = items.map(m => getMediaAspect(m));
+      aspectRatios.forEach(ar => {
+        contentWidth += height * ar;
+      });
       
       let gapValue = 70;
       if (isStory) gapValue = 64;
@@ -228,21 +231,32 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       else if (isArise) gapValue = 100;
       const minGap = gapValue;
 
-      // Chord-based formula: (W+gap) / (2·sin(π/N)) guarantees the actual 3D
-      // edge-to-edge separation equals minGap regardless of item count
-      const requiredRadius = items.length > 1
-        ? (approxPanelWidth + minGap) / (2 * Math.sin(Math.PI / items.length))
-        : minRadius;
+      const requiredCircumference = contentWidth + items.length * minGap;
+      const requiredRadius = items.length > 1 ? requiredCircumference / (2 * Math.PI) : minRadius;
       
       let radius;
       if (isArise || isEga || isSnug || isStory) {
-        // Do NOT clamp to minRadius (e.g. 450) if the required radius is smaller, 
-        // as this creates massive gaps for small item counts (3 or 4 images).
         radius = clamp(requiredRadius, 200, maxRadius);
       } else {
         radius = clamp(requiredRadius, minRadius, maxRadius);
       }
-      setDims({ height, radius });
+
+      const actualCircumference = 2 * Math.PI * radius;
+      const totalGap = actualCircumference - contentWidth;
+      const gapPerItem = totalGap / items.length;
+
+      const angles = [];
+      let currentAngle = 0;
+      for (let i = 0; i < items.length; i++) {
+        angles.push(currentAngle);
+        const w_i = height * aspectRatios[i];
+        const w_next = height * aspectRatios[(i + 1) % items.length];
+        const arcLength = (w_i / 2) + gapPerItem + (w_next / 2);
+        const angleDelta = (arcLength / actualCircumference) * 360;
+        currentAngle += angleDelta;
+      }
+
+      setDims({ height, radius, angles });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -406,7 +420,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 key={m.key || i}
                 media={m}
                 index={i}
-                step={step}
+                baseAngle={dims.angles[i] || (i * step)}
                 radius={dims.radius}
                 height={dims.height}
                 rotation={rotation}
@@ -435,8 +449,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className="relative pointer-events-auto shadow-[0_40px_100px_rgba(0,0,0,0.9)] rounded-[20px] overflow-hidden bg-transparent border border-white/10"
             style={{ 
-              height: isStory ? '72%' : '90%', 
-              maxHeight: isStory ? '680px' : '980px',
+              height: '90%', 
+              maxHeight: '980px',
               aspectRatio: getMediaAspect(items[expandedMediaIndex]),
               boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
