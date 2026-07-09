@@ -111,7 +111,8 @@ const getCaseStudyWorkCategory = (caseStudy) => {
     'veauli',
     'world forum',
     'best iu',
-    'firefox'
+    'firefox',
+    'leading business family'
   ])) {
     return 'brand-boulevard';
   }
