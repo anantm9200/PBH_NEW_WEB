@@ -3920,7 +3920,7 @@ const SciArtAnimatedBalls = ({ isHome = false }) => {
         className="relative"
       >
         <motion.div 
-          animate={{ boxShadow: ['0 0 20px rgba(42,151,217,0.3)', '0 0 60px rgba(42,151,217,0.7)', '0 0 20px rgba(42,151,217,0.3)'] }}
+          animate={{ boxShadow: ['0 0 40px rgba(42,151,217,0.6)', '0 0 100px rgba(42,151,217,1)', '0 0 40px rgba(42,151,217,0.6)'] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} 
           style={{ backgroundColor: isHome ? palette.bgDeep : 'rgba(0,0,0,0.2)', border: `1px solid rgba(255,255,255,0.1)` }}
@@ -3944,7 +3944,7 @@ const SciArtAnimatedBalls = ({ isHome = false }) => {
         className="relative"
       >
         <motion.div 
-          animate={{ boxShadow: ['0 0 20px rgba(104,101,250,0.3)', '0 0 60px rgba(104,101,250,0.7)', '0 0 20px rgba(104,101,250,0.3)'] }}
+          animate={{ boxShadow: ['0 0 40px rgba(104,101,250,0.6)', '0 0 100px rgba(104,101,250,1)', '0 0 40px rgba(104,101,250,0.6)'] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} 
           style={{ backgroundColor: isHome ? palette.bgDeep : 'rgba(0,0,0,0.2)', border: `1px solid rgba(255,255,255,0.1)` }}
