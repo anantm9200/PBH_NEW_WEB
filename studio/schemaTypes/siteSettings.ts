@@ -201,11 +201,14 @@ export default defineType({
                 select: {
                   title: 'alt',
                   media: 'image',
-                  mediaType: 'mediaType'
+                  mediaType: 'mediaType',
+                  width: 'dimensions.width',
+                  height: 'dimensions.height'
                 },
-                prepare({ title, media, mediaType }) {
+                prepare({ title, media, mediaType, width, height }) {
+                  const dimText = (width && height) ? ` - [${width}x${height}]` : '';
                   return {
-                    title: title || (mediaType === 'video' ? 'Video Media' : 'Image Media'),
+                    title: (title || (mediaType === 'video' ? 'Video Media' : 'Image Media')) + dimText,
                     media: media
                   }
                 }
