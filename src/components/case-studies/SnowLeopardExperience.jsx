@@ -249,6 +249,8 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
         {/* SMOOTH DARKENING OVERLAY */}
         {isCreatorsConnect ? (
           <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#2a1b41]/50 to-[#2a1b41] transition-colors duration-1000" />
+        ) : isObserverResearch ? (
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#4f1642]/50 to-[#4f1642] transition-colors duration-1000" />
         ) : (
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
         )}
@@ -328,7 +330,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
               >
-                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
+                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : isObserverResearch ? 'border-transparent bg-[#4f1642]/40' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
                   <SpatialOrbitalText activeData={activeData} isHovered={isOrbHovered} />
                 </div>
               </motion.div>
@@ -360,8 +362,12 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
         className="w-full h-[100vh] relative bg-transparent overflow-hidden flex items-center justify-center cursor-pointer group"
       >
         {/* SciArt HUD Architectural Grid & Radar Scanlines */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#22d3ee05_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(transparent_0%,rgba(34,211,238,0.02)_50%,transparent_100%)] bg-[length:100%_4px] pointer-events-none" />
+        {!isCreatorsConnect && !isObserverResearch && (
+          <>
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#22d3ee05_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+            <div className="absolute inset-0 bg-[linear-gradient(transparent_0%,rgba(34,211,238,0.02)_50%,transparent_100%)] bg-[length:100%_4px] pointer-events-none" />
+          </>
+        )}
 
         {/* World Map Background (SciArt Glowing Edition) */}
         <div 
@@ -492,7 +498,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#381430]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#4f1642]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -548,7 +554,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                   transition: { duration: 10, ease: "easeOut" },
                 }}
               />
-              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
+              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : isObserverResearch ? 'from-[#4f1642] via-[#4f1642]/40 to-transparent' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
             </div>
           )}
           <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
