@@ -75,7 +75,7 @@ const formatAnswerWithOptionNumbers = (questionId, selectedAnswers) => {
   return labels.map((label) => {
     const idx = options ? options.indexOf(label) : -1;
     return idx === -1 ? label : `Option ${idx + 1}: ${label}`;
-  }).join("; ");
+  }).join("\n");
 };
 
 // --- Shared styling helper ---
@@ -147,6 +147,8 @@ export default async function handler(req, res) {
       properties: { tabColor: { argb: 'FF6865FA' } }
     });
 
+    scopeSheet.properties.outlineProperties = { summaryBelow: false };
+
     if (leads.length > 0) {
       const scopeFormatted = leads.map((lead) => {
         // "Brand Stage" was stored under a column that a legacy code path
@@ -160,7 +162,7 @@ export default async function handler(req, res) {
           ? (Array.isArray(q1Answer.selected_answers) ? q1Answer.selected_answers.join(", ") : q1Answer.selected_answers)
           : "N/A");
 
-        const deliverableCount = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables.length : 0;
+        const deliverableIds = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables : [];
 
         const row = {
           "Date Submitted": new Date(lead.created_at).toLocaleString(),
@@ -172,7 +174,9 @@ export default async function handler(req, res) {
           "Identified Gaps": Array.isArray(lead.identified_gaps) ? lead.identified_gaps.map(g => `• ${g}`).join("\n") : "",
           "Recommended Routes": Array.isArray(lead.recommended_routes) ? lead.recommended_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
           "Selected Routes": Array.isArray(lead.selected_routes) ? lead.selected_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
-          "Selected Deliverables": deliverableCount > 0 ? `${deliverableCount} deliverables — see "Deliverables Detail" tab` : "None",
+          "Selected Deliverables": deliverableIds.length > 0
+            ? `▶ ${deliverableIds.length} deliverables — click the −/+ to the left of this row to expand`
+            : "None",
         };
 
         // Extract quiz answers into readable columns, showing which numbered
@@ -184,64 +188,43 @@ export default async function handler(req, res) {
           }
         });
 
-        return row;
+        return { row, deliverableIds, priorities: lead.priorities || {} };
       });
 
-      // Build columns from all unique keys
+      // Build columns from all unique keys across every lead's row, plus the
+      // 3 deliverable-detail columns (only populated on the collapsible
+      // sub-rows placed directly beneath each lead).
       const scopeHeaders = new Set();
-      scopeFormatted.forEach(row => Object.keys(row).forEach(key => scopeHeaders.add(key)));
+      scopeFormatted.forEach(({ row }) => Object.keys(row).forEach(key => scopeHeaders.add(key)));
+      scopeHeaders.add("Deliverable ID");
+      scopeHeaders.add("Deliverable Name");
+      scopeHeaders.add("Priority");
 
       scopeSheet.columns = Array.from(scopeHeaders).map(header => ({
         header,
         key: header,
-        width: header === "Selected Deliverables" ? 40 : 35
+        width: header === "Selected Deliverables" ? 55 : (header === "Deliverable Name" ? 40 : 35)
       }));
 
-      scopeFormatted.forEach(row => scopeSheet.addRow(row));
+      // Add each lead's summary row, then its deliverables as collapsible
+      // sub-rows directly beneath it — same sheet, no separate tab.
+      scopeFormatted.forEach(({ row, deliverableIds, priorities }) => {
+        scopeSheet.addRow(row);
+        deliverableIds.forEach((id) => {
+          const detailRow = scopeSheet.addRow({
+            "Deliverable ID": id,
+            "Deliverable Name": getDeliverableName(id),
+            "Priority": priorities[id] || "Standard",
+          });
+          detailRow.outlineLevel = 1;
+        });
+      });
     } else {
       scopeSheet.columns = [{ header: "Info", key: "info", width: 50 }];
       scopeSheet.addRow({ info: "No Brand Scope leads captured yet." });
     }
 
     styleWorksheet(scopeSheet);
-
-    // ==========================================
-    // SHEET 1b: Deliverables Detail — one row per lead + deliverable, grouped
-    // and collapsible per lead (click the −/+ in the row gutter) instead of
-    // one giant scrolling list crammed into a single cell.
-    // ==========================================
-    const detailSheet = workbook.addWorksheet("Deliverables Detail", {
-      properties: { tabColor: { argb: 'FFFFCD00' }, outlineProperties: { summaryBelow: false } }
-    });
-    detailSheet.columns = [
-      { header: "Lead Name", key: "leadName", width: 30 },
-      { header: "Email", key: "email", width: 35 },
-      { header: "Deliverable ID", key: "id", width: 45 },
-      { header: "Deliverable Name", key: "name", width: 45 },
-    ];
-
-    if (leads.length > 0) {
-      leads.forEach((lead) => {
-        const ids = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables : [];
-        const summaryRow = detailSheet.addRow({
-          leadName: lead.name,
-          email: lead.email,
-          id: `▶ ${ids.length} deliverables — click the −/+ to the left of this row to expand`,
-          name: "",
-        });
-        summaryRow.font = { bold: true };
-        summaryRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF5F3FF' } };
-
-        ids.forEach((id) => {
-          const detailRow = detailSheet.addRow({ leadName: "", email: "", id, name: getDeliverableName(id) });
-          detailRow.outlineLevel = 1;
-        });
-      });
-    } else {
-      detailSheet.addRow({ leadName: "No Brand Scope leads captured yet." });
-    }
-
-    styleWorksheet(detailSheet);
 
     // ==========================================
     // SHEET 2: Direct Inquiries (from 'inquiries' table)
