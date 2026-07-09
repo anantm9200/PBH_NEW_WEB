@@ -147,10 +147,22 @@ export default async function handler(req, res) {
       properties: { tabColor: { argb: 'FF6865FA' } }
     });
 
-    scopeSheet.properties.outlineProperties = { summaryBelow: false };
+    // Hidden helper sheet: one column per lead, listing every one of their
+    // deliverables as "D001 - Name (Priority)". The visible "Selected
+    // Deliverables" cell gets a native Excel dropdown (Data Validation list)
+    // pointing at that lead's column — click the cell, then the dropdown
+    // arrow, to scroll a list showing both the code and the name together.
+    const lookupSheet = workbook.addWorksheet("_DeliverablesLookup");
+    lookupSheet.state = 'veryHidden';
+
+    const colLetter = (index) => {
+      let n = index, s = '';
+      while (n >= 0) { s = String.fromCharCode((n % 26) + 65) + s; n = Math.floor(n / 26) - 1; }
+      return s;
+    };
 
     if (leads.length > 0) {
-      const scopeFormatted = leads.map((lead) => {
+      const scopeFormatted = leads.map((lead, leadIndex) => {
         // "Brand Stage" was stored under a column that a legacy code path
         // no longer populates. The same information is reliably present in
         // the Q1 quiz answer, so fall back to that instead of showing N/A.
@@ -163,6 +175,14 @@ export default async function handler(req, res) {
           : "N/A");
 
         const deliverableIds = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables : [];
+        const priorities = lead.priorities || {};
+
+        // Write this lead's full deliverable list into their own column on
+        // the hidden lookup sheet.
+        const col = colLetter(leadIndex);
+        deliverableIds.forEach((id, i) => {
+          lookupSheet.getCell(`${col}${i + 1}`).value = `${id} - ${getDeliverableName(id)} (${priorities[id] || "Standard"})`;
+        });
 
         const row = {
           "Date Submitted": new Date(lead.created_at).toLocaleString(),
@@ -175,7 +195,7 @@ export default async function handler(req, res) {
           "Recommended Routes": Array.isArray(lead.recommended_routes) ? lead.recommended_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
           "Selected Routes": Array.isArray(lead.selected_routes) ? lead.selected_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
           "Selected Deliverables": deliverableIds.length > 0
-            ? `▶ ${deliverableIds.length} deliverables — click the −/+ to the left of this row to expand`
+            ? `▼ ${deliverableIds.length} deliverables — click, then click the arrow, to browse`
             : "None",
         };
 
@@ -188,36 +208,30 @@ export default async function handler(req, res) {
           }
         });
 
-        return { row, deliverableIds, priorities: lead.priorities || {} };
+        return { row, deliverableCount: deliverableIds.length, lookupRange: `_DeliverablesLookup!$${col}$1:$${col}$${Math.max(deliverableIds.length, 1)}` };
       });
 
-      // Build columns from all unique keys across every lead's row, plus the
-      // 3 deliverable-detail columns (only populated on the collapsible
-      // sub-rows placed directly beneath each lead).
+      // Build columns from all unique keys
       const scopeHeaders = new Set();
       scopeFormatted.forEach(({ row }) => Object.keys(row).forEach(key => scopeHeaders.add(key)));
-      scopeHeaders.add("Deliverable ID");
-      scopeHeaders.add("Deliverable Name");
-      scopeHeaders.add("Priority");
 
-      scopeSheet.columns = Array.from(scopeHeaders).map(header => ({
+      const scopeColumns = Array.from(scopeHeaders).map(header => ({
         header,
         key: header,
-        width: header === "Selected Deliverables" ? 55 : (header === "Deliverable Name" ? 40 : 35)
+        width: header === "Selected Deliverables" ? 55 : 35
       }));
+      scopeSheet.columns = scopeColumns;
+      const deliverablesColIndex = scopeColumns.findIndex(c => c.key === "Selected Deliverables") + 1;
 
-      // Add each lead's summary row, then its deliverables as collapsible
-      // sub-rows directly beneath it — same sheet, no separate tab.
-      scopeFormatted.forEach(({ row, deliverableIds, priorities }) => {
-        scopeSheet.addRow(row);
-        deliverableIds.forEach((id) => {
-          const detailRow = scopeSheet.addRow({
-            "Deliverable ID": id,
-            "Deliverable Name": getDeliverableName(id),
-            "Priority": priorities[id] || "Standard",
-          });
-          detailRow.outlineLevel = 1;
-        });
+      scopeFormatted.forEach(({ row, deliverableCount, lookupRange }) => {
+        const excelRow = scopeSheet.addRow(row);
+        if (deliverableCount > 0) {
+          excelRow.getCell(deliverablesColIndex).dataValidation = {
+            type: 'list',
+            allowBlank: true,
+            formulae: [lookupRange],
+          };
+        }
       });
     } else {
       scopeSheet.columns = [{ header: "Info", key: "info", width: 50 }];
