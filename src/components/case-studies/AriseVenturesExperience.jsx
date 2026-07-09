@@ -35,11 +35,11 @@ const palettes = {
     text: '#FDFBF7',
   },
   param: {
-    bgDeep: '#050b14',
-    panel: '#0a192f',
-    primary: '#64ffda',
-    secondary: '#ccd6f6',
-    blue: '#112240',
+    bgDeep: '#130d09',
+    panel: '#2a1d14',
+    primary: '#c0906e',
+    secondary: '#e5d1c5',
+    blue: '#5c4533',
     text: '#F4F4F5',
   },
   bellavita: {
