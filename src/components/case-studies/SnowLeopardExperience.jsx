@@ -341,7 +341,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
   );
 };
 
-const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage }) => {
+const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage, isCreatorsConnect }) => {
   const hasIntro = title || subtext;
 
   return (
@@ -371,8 +371,10 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
             backgroundSize: '90%',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
-            // Turn black map white, then tint it cyan/blue with a massive glow drop-shadow
-            filter: 'invert(1) sepia(1) hue-rotate(180deg) saturate(5) opacity(0.15) drop-shadow(0 0 30px rgba(34,211,238,0.6))'
+            // Turn black map white, then tint it cyan/blue with a massive glow drop-shadow (or lilac for Creators Connect)
+            filter: isCreatorsConnect 
+              ? 'invert(1) sepia(1) hue-rotate(230deg) saturate(3) opacity(0.4) drop-shadow(0 0 30px rgba(168,145,235,0.6))'
+              : 'invert(1) sepia(1) hue-rotate(180deg) saturate(5) opacity(0.15) drop-shadow(0 0 30px rgba(34,211,238,0.6))'
           }}
         />
 
@@ -617,6 +619,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
             title={reachTitle}
             subtext={reachSubtext}
             worldMapImage={project?.worldMapImage}
+            isCreatorsConnect={isCreatorsConnect}
           />
         )}
 
