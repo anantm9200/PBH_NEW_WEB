@@ -343,7 +343,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
   );
 };
 
-const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage, isCreatorsConnect }) => {
+const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage, isCreatorsConnect, isObserverResearch }) => {
   const hasIntro = title || subtext;
 
   return (
@@ -627,6 +627,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
             subtext={reachSubtext}
             worldMapImage={project?.worldMapImage}
             isCreatorsConnect={isCreatorsConnect}
+            isObserverResearch={isObserverResearch}
           />
         )}
 
