@@ -59,11 +59,11 @@ const palettes = {
     text: '#FDFBF7',
   },
   earthy: {
-    bgDeep: '#141710',
-    panel: '#202619',
-    primary: '#8a9a5b',
-    secondary: '#d4ceb0',
-    blue: '#d47b4a',
+    bgDeep: '#1f0c0f',
+    panel: '#2f1418',
+    primary: '#fcbcb8',
+    secondary: '#ffe6e4',
+    blue: '#c98a85',
     text: '#FDFBF7',
   },
   hero: {
