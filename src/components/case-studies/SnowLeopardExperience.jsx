@@ -248,7 +248,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
 
         {/* SMOOTH DARKENING OVERLAY */}
         {isCreatorsConnect ? (
-          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#2a1b41] to-[#140b21] transition-colors duration-1000" />
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#2a1b41]/50 to-[#2a1b41] transition-colors duration-1000" />
         ) : (
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
         )}
@@ -291,7 +291,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
                   opacity: { duration: 1.5, ease: [0.16, 1, 0.3, 1] },
                   filter: { duration: 1.5, ease: [0.16, 1, 0.3, 1] }
                 }}
-                className="absolute text-[16vw] md:text-[11vw] lg:text-[9.5vw] xl:text-[9vw] font-primary font-bold leading-none tracking-tight text-[#1e2e54] whitespace-nowrap origin-left mix-blend-screen"
+                className={`absolute text-[16vw] md:text-[11vw] lg:text-[9.5vw] xl:text-[9vw] font-primary font-bold leading-none tracking-tight ${isCreatorsConnect ? 'text-[#c4b5fd]' : 'text-[#1e2e54]'} whitespace-nowrap origin-left mix-blend-screen`}
               >
                 {activeData.word}
               </motion.div>
