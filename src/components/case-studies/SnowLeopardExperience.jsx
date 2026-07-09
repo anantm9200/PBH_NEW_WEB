@@ -410,7 +410,7 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
                 duration: 0.8,
                 ease: [0.16, 1, 0.3, 1]
               }}
-              className={`absolute overflow-hidden ${isActive ? 'p-4 bg-black/60 backdrop-blur-3xl rounded-2xl border border-white/20 shadow-2xl' : 'pointer-events-none'}`}
+              className={`absolute flex items-center justify-center ${isActive ? 'drop-shadow-2xl' : 'pointer-events-none'}`}
               style={{
                  width: 'auto',
                  height: 'auto',
@@ -421,7 +421,7 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
               <CaseStudyMedia
                  item={img}
                  alt={img.alt || `Memory Node ${i + 1}`}
-                 className={`w-full h-full object-contain max-h-[75vh] ${isActive ? 'rounded-xl drop-shadow-2xl' : 'rounded-md opacity-80 mix-blend-screen'}`}
+                 className={`w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain ${isActive ? 'rounded-2xl shadow-2xl' : 'rounded-md opacity-0'}`}
                  draggable={false}
                  sizes="80vw"
               />
