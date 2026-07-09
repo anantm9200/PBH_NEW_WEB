@@ -124,7 +124,8 @@ const getCaseStudyWorkCategory = (caseStudy) => {
     'india global',
     'observation research',
     'observer research',
-    'orf'
+    'orf',
+    'creators connect'
   ])) {
     return 'sci-art-saga';
   }
