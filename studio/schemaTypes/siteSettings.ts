@@ -182,6 +182,19 @@ export default defineType({
                   options: { accept: 'video/*' },
                   hidden: ({ parent }) => parent?.mediaType !== 'video',
                 }),
+                defineField({
+                  name: 'dimensions',
+                  title: 'Dimensions / Aspect Ratio',
+                  type: 'object',
+                  description: 'Required if the media is a Video, or if you want to force a specific aspect ratio.',
+                  fields: [
+                    { name: 'width', title: 'Width', type: 'number' },
+                    { name: 'height', title: 'Height', type: 'number' }
+                  ],
+                  options: {
+                    columns: 2
+                  }
+                }),
                 defineField({ name: 'alt', title: 'Alt Text', type: 'string' }),
               ],
               preview: {

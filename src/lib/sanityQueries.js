@@ -194,6 +194,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
     "nameSectionMedia": nameSectionMedia[] {
       mediaType,
       alt,
+      dimensions,
       "imageUrl": image.asset->url,
       "videoUrl": video.asset->url,
       "imageMimeType": image.asset->mimeType,
