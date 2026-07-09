@@ -148,7 +148,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
 // ── CHIC STICKY SCROLLYTELLING COMPONENT ──
 
 // ── PINNED SCROLL JACKED LAYOUT ──
-const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
+const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResearch }) => {
   const containerRef = useRef(null);
 
   // Track scroll progress purely within this specific section container
@@ -177,14 +177,14 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       color: 'cyan',
       subtitle: 'ABOUT THE BRAND',
       paragraphs: [content.about],
-      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : 'border-cyan-500/20',
-      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : 'shadow-[0_0_50px_rgba(34,211,238,0.15)]',
-      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-cyan-300',
-      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : 'shadow-[0_0_15px_rgba(103,232,249,0.8)]',
-      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : 'via-cyan-400/20',
-      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : 'from-cyan-900/40 via-purple-900/10 to-transparent',
-      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : 'text-cyan-400',
-      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-cyan-400'
+      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : isObserverResearch ? 'border-[#f472b6]/20' : 'border-cyan-500/20',
+      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : isObserverResearch ? 'shadow-[0_0_50px_rgba(244,114,182,0.15)]' : 'shadow-[0_0_50px_rgba(34,211,238,0.15)]',
+      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : isObserverResearch ? 'bg-[#f472b6]' : 'bg-cyan-300',
+      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : isObserverResearch ? 'shadow-[0_0_15px_rgba(244,114,182,0.8)]' : 'shadow-[0_0_15px_rgba(103,232,249,0.8)]',
+      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : isObserverResearch ? 'via-[#f472b6]/20' : 'via-cyan-400/20',
+      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : isObserverResearch ? 'from-[#9d174d]/40 via-[#831843]/10 to-transparent' : 'from-cyan-900/40 via-purple-900/10 to-transparent',
+      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : isObserverResearch ? 'text-[#fbcfe8]' : 'text-cyan-400',
+      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : isObserverResearch ? 'bg-[#f472b6]' : 'bg-cyan-400'
     });
   }
   if (content.problem) {
@@ -194,14 +194,14 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       color: 'purple',
       subtitle: 'THE PROBLEM',
       paragraphs: [content.problem],
-      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : 'border-purple-500/20',
-      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : 'shadow-[0_0_50px_rgba(168,85,247,0.15)]',
-      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-purple-400',
-      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : 'shadow-[0_0_15px_rgba(192,132,252,0.8)]',
-      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : 'via-purple-400/20',
-      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : 'from-purple-900/40 via-blue-900/10 to-transparent',
-      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : 'text-purple-400',
-      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-purple-400'
+      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : isObserverResearch ? 'border-[#f472b6]/20' : 'border-purple-500/20',
+      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : isObserverResearch ? 'shadow-[0_0_50px_rgba(244,114,182,0.15)]' : 'shadow-[0_0_50px_rgba(168,85,247,0.15)]',
+      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : isObserverResearch ? 'bg-[#f472b6]' : 'bg-purple-400',
+      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : isObserverResearch ? 'shadow-[0_0_15px_rgba(244,114,182,0.8)]' : 'shadow-[0_0_15px_rgba(192,132,252,0.8)]',
+      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : isObserverResearch ? 'via-[#f472b6]/20' : 'via-purple-400/20',
+      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : isObserverResearch ? 'from-[#9d174d]/40 via-[#831843]/10 to-transparent' : 'from-purple-900/40 via-blue-900/10 to-transparent',
+      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : isObserverResearch ? 'text-[#fbcfe8]' : 'text-purple-400',
+      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : isObserverResearch ? 'bg-[#f472b6]' : 'bg-purple-400'
     });
   }
   if (strategicIntro || remainingExecution.length > 0) {
@@ -214,14 +214,14 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       color: 'blue',
       subtitle: 'SOLUTION',
       paragraphs: p,
-      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : 'border-blue-500/20',
-      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : 'shadow-[0_0_50px_rgba(59,130,246,0.15)]',
-      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-blue-400',
-      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : 'shadow-[0_0_15px_rgba(96,165,250,0.8)]',
-      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : 'via-blue-400/20',
-      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : 'from-blue-900/40 via-cyan-900/10 to-transparent',
-      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : 'text-blue-400',
-      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-blue-400'
+      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : isObserverResearch ? 'border-[#f472b6]/20' : 'border-blue-500/20',
+      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : isObserverResearch ? 'shadow-[0_0_50px_rgba(244,114,182,0.15)]' : 'shadow-[0_0_50px_rgba(59,130,246,0.15)]',
+      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : isObserverResearch ? 'bg-[#f472b6]' : 'bg-blue-400',
+      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : isObserverResearch ? 'shadow-[0_0_15px_rgba(244,114,182,0.8)]' : 'shadow-[0_0_15px_rgba(96,165,250,0.8)]',
+      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : isObserverResearch ? 'via-[#f472b6]/20' : 'via-blue-400/20',
+      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : isObserverResearch ? 'from-[#9d174d]/40 via-[#831843]/10 to-transparent' : 'from-blue-900/40 via-cyan-900/10 to-transparent',
+      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : isObserverResearch ? 'text-[#fbcfe8]' : 'text-blue-400',
+      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : isObserverResearch ? 'bg-[#f472b6]' : 'bg-blue-400'
     });
   }
 
@@ -463,6 +463,7 @@ const FlowConnection = ({ d }) => {
 // --- BENTO DASHBOARD LAYOUT ---
 const SnowLeopardExperience = ({ navigate, project }) => {
   const isCreatorsConnect = (project?.client || '').toLowerCase().includes('creators connect');
+  const isObserverResearch = (project?.client || '').toLowerCase().includes('observer research') || (project?.client || '').toLowerCase().includes('orf');
   const images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
 
   const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
@@ -491,7 +492,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#381430]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -505,17 +506,17 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           <motion.div
             animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0], x: ['-10%', '10%', '-10%'] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className={`absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full ${isCreatorsConnect ? 'bg-[#8a70d6]/35' : 'bg-teal-500/40'} blur-[120px]`}
+            className={`absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full ${isCreatorsConnect ? 'bg-[#8a70d6]/35' : isObserverResearch ? 'bg-[#831843]/35' : 'bg-teal-500/40'} blur-[120px]`}
           />
           <motion.div
             animate={{ scale: [1, 1.5, 1], rotate: [0, -90, 0], y: ['-10%', '20%', '-10%'] }}
             transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className={`absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full ${isCreatorsConnect ? 'bg-[#a891eb]/30' : 'bg-cyan-500/35'} blur-[100px]`}
+            className={`absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full ${isCreatorsConnect ? 'bg-[#a891eb]/30' : isObserverResearch ? 'bg-[#9d174d]/30' : 'bg-cyan-500/35'} blur-[100px]`}
           />
           <motion.div
             animate={{ scale: [1, 1.3, 1], x: ['20%', '-20%', '20%'] }}
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className={`absolute top-[30%] left-[20%] w-[50vw] h-[50vw] rounded-full ${isCreatorsConnect ? 'bg-[#bca7f7]/25' : 'bg-violet-500/20'} blur-[100px]`}
+            className={`absolute top-[30%] left-[20%] w-[50vw] h-[50vw] rounded-full ${isCreatorsConnect ? 'bg-[#bca7f7]/25' : isObserverResearch ? 'bg-[#be185d]/25' : 'bg-violet-500/20'} blur-[100px]`}
           />
         </div>
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
@@ -553,7 +554,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
             <CaseStudySectorPill
               sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : isObserverResearch ? 'bg-[#6b215c]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
             />
           </div>
         </div>
@@ -572,7 +573,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       </div>
 
       {/* ── EXTREME SCI-ART SCROLLYTELLING SECTIONS (FULL WIDTH) ── */}
-      <StickyScrollytellingGrid content={content} isCreatorsConnect={isCreatorsConnect} images={images} />
+      <StickyScrollytellingGrid content={content} isCreatorsConnect={isCreatorsConnect} isObserverResearch={isObserverResearch} images={images} />
 
       {/* Re-open container for stats and planetary swarm */}
       <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6">
