@@ -247,11 +247,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
 
         {/* SMOOTH DARKENING OVERLAY */}
-        {isCreatorsConnect ? (
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#3e236e] to-[#110820] transition-colors duration-1000" />
-        ) : (
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
-        )}
+        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
 
         {/* SUBTLE GRID OVERLAY */}
         <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
@@ -489,7 +485,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#110820]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className="min-h-screen w-full relative overflow-clip bg-[#001e2e] text-[#F4F4F5] font-secondary selection:bg-teal-500/30">
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -545,13 +541,13 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                   transition: { duration: 10, ease: "easeOut" },
                 }}
               />
-              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : 'from-[#001e2e] via-[#001e2e]/40'} to-transparent`} />
+              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
             </div>
           )}
           <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
             <CaseStudySectorPill
               sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#3e236e]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+              className="border border-white/15 bg-[#001e2e]/45 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
             />
           </div>
         </div>
