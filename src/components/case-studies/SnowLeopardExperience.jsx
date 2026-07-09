@@ -148,7 +148,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
 // ── CHIC STICKY SCROLLYTELLING COMPONENT ──
 
 // ── PINNED SCROLL JACKED LAYOUT ──
-const StickyScrollytellingGrid = ({ content }) => {
+const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
   const containerRef = useRef(null);
 
   // Track scroll progress purely within this specific section container
@@ -570,7 +570,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       </div>
 
       {/* ── EXTREME SCI-ART SCROLLYTELLING SECTIONS (FULL WIDTH) ── */}
-      <StickyScrollytellingGrid content={content} images={images} />
+      <StickyScrollytellingGrid content={content} isCreatorsConnect={isCreatorsConnect} images={images} />
 
       {/* Re-open container for stats and planetary swarm */}
       <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6">
