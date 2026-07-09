@@ -114,6 +114,14 @@ const palettes = {
     secondary: '#ffeedb',
     blue: '#7a3604', 
     text: '#F4F4F5',
+  },
+  leading: {
+    bgDeep: '#cbb9ef',
+    panel: '#dcd1f4', 
+    primary: '#9a7ad6', 
+    secondary: '#f3f0fb',
+    blue: '#6b4c9a', 
+    text: '#111827',
   }
 };
 
@@ -491,6 +499,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
   else if (clientStr.includes('veauli')) activeTheme = palettes.veauli;
   else if (clientStr.includes('world')) activeTheme = palettes.world;
   else if (clientStr.includes('best')) activeTheme = palettes.best;
+  else if (clientStr.includes('leading business family')) activeTheme = palettes.leading;
 
   return (
     <ThemeContext.Provider value={activeTheme}>
