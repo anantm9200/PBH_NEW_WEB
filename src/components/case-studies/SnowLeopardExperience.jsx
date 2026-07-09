@@ -248,7 +248,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
 
         {/* SMOOTH DARKENING OVERLAY */}
         {isCreatorsConnect ? (
-          <div className="absolute inset-0 z-0 bg-[#cbb9ef] transition-colors duration-1000" />
+          <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#2a164d] to-[#120626] transition-colors duration-1000" />
         ) : (
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
         )}
