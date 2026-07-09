@@ -248,7 +248,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
 
         {/* SMOOTH DARKENING OVERLAY */}
         {isCreatorsConnect ? (
-          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#110820] to-[#080312] transition-colors duration-1000" />
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#2a1b41] to-[#140b21] transition-colors duration-1000" />
         ) : (
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
         )}
@@ -489,7 +489,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#110820]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -503,17 +503,17 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           <motion.div
             animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0], x: ['-10%', '10%', '-10%'] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className={`absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full ${isCreatorsConnect ? 'bg-purple-600/30' : 'bg-teal-500/40'} blur-[120px]`}
+            className={`absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full ${isCreatorsConnect ? 'bg-[#8a70d6]/35' : 'bg-teal-500/40'} blur-[120px]`}
           />
           <motion.div
             animate={{ scale: [1, 1.5, 1], rotate: [0, -90, 0], y: ['-10%', '20%', '-10%'] }}
             transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className={`absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full ${isCreatorsConnect ? 'bg-fuchsia-600/25' : 'bg-cyan-500/35'} blur-[100px]`}
+            className={`absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full ${isCreatorsConnect ? 'bg-[#a891eb]/30' : 'bg-cyan-500/35'} blur-[100px]`}
           />
           <motion.div
             animate={{ scale: [1, 1.3, 1], x: ['20%', '-20%', '20%'] }}
             transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className={`absolute top-[30%] left-[20%] w-[50vw] h-[50vw] rounded-full ${isCreatorsConnect ? 'bg-violet-500/20' : 'bg-sky-300/25'} blur-[100px]`}
+            className={`absolute top-[30%] left-[20%] w-[50vw] h-[50vw] rounded-full ${isCreatorsConnect ? 'bg-[#bca7f7]/25' : 'bg-violet-500/20'} blur-[100px]`}
           />
         </div>
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
@@ -551,7 +551,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
             <CaseStudySectorPill
               sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#3e236e]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
             />
           </div>
         </div>
