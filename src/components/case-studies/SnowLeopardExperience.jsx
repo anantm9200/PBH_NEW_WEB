@@ -378,7 +378,9 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
             // Turn black map white, then tint it cyan/blue with a massive glow drop-shadow (or lilac for Creators Connect)
-            filter: isCreatorsConnect 
+            filter: isObserverResearch
+              ? 'invert(1) opacity(0.4)'
+              : isCreatorsConnect 
               ? 'invert(1) sepia(1) hue-rotate(230deg) saturate(3) opacity(0.4) drop-shadow(0 0 30px rgba(168,145,235,0.6))'
               : 'invert(1) sepia(1) hue-rotate(180deg) saturate(5) opacity(0.15) drop-shadow(0 0 30px rgba(34,211,238,0.6))'
           }}
