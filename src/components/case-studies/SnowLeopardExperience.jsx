@@ -177,14 +177,14 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       color: 'cyan',
       subtitle: 'ABOUT THE BRAND',
       paragraphs: [content.about],
-      borderColor: 'border-cyan-500/20',
-      shadow: 'shadow-[0_0_50px_rgba(34,211,238,0.15)]',
-      dotColor: 'bg-cyan-300',
-      dotShadow: 'shadow-[0_0_15px_rgba(103,232,249,0.8)]',
-      scanColor: 'via-cyan-400/20',
-      hoverGrad: 'from-cyan-900/40 via-purple-900/10 to-transparent',
-      textColor: 'text-cyan-400',
-      lineColor: 'bg-cyan-400'
+      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : 'border-cyan-500/20',
+      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : 'shadow-[0_0_50px_rgba(34,211,238,0.15)]',
+      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-cyan-300',
+      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : 'shadow-[0_0_15px_rgba(103,232,249,0.8)]',
+      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : 'via-cyan-400/20',
+      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : 'from-cyan-900/40 via-purple-900/10 to-transparent',
+      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : 'text-cyan-400',
+      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-cyan-400'
     });
   }
   if (content.problem) {
@@ -194,14 +194,14 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       color: 'purple',
       subtitle: 'THE PROBLEM',
       paragraphs: [content.problem],
-      borderColor: 'border-purple-500/20',
-      shadow: 'shadow-[0_0_50px_rgba(168,85,247,0.15)]',
-      dotColor: 'bg-purple-400',
-      dotShadow: 'shadow-[0_0_15px_rgba(192,132,252,0.8)]',
-      scanColor: 'via-purple-400/20',
-      hoverGrad: 'from-purple-900/40 via-blue-900/10 to-transparent',
-      textColor: 'text-purple-400',
-      lineColor: 'bg-purple-400'
+      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : 'border-purple-500/20',
+      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : 'shadow-[0_0_50px_rgba(168,85,247,0.15)]',
+      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-purple-400',
+      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : 'shadow-[0_0_15px_rgba(192,132,252,0.8)]',
+      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : 'via-purple-400/20',
+      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : 'from-purple-900/40 via-blue-900/10 to-transparent',
+      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : 'text-purple-400',
+      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-purple-400'
     });
   }
   if (strategicIntro || remainingExecution.length > 0) {
@@ -214,14 +214,14 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
       color: 'blue',
       subtitle: 'SOLUTION',
       paragraphs: p,
-      borderColor: 'border-blue-500/20',
-      shadow: 'shadow-[0_0_50px_rgba(59,130,246,0.15)]',
-      dotColor: 'bg-blue-400',
-      dotShadow: 'shadow-[0_0_15px_rgba(96,165,250,0.8)]',
-      scanColor: 'via-blue-400/20',
-      hoverGrad: 'from-blue-900/40 via-cyan-900/10 to-transparent',
-      textColor: 'text-blue-400',
-      lineColor: 'bg-blue-400'
+      borderColor: isCreatorsConnect ? 'border-[#c4b5fd]/20' : 'border-blue-500/20',
+      shadow: isCreatorsConnect ? 'shadow-[0_0_50px_rgba(196,181,253,0.15)]' : 'shadow-[0_0_50px_rgba(59,130,246,0.15)]',
+      dotColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-blue-400',
+      dotShadow: isCreatorsConnect ? 'shadow-[0_0_15px_rgba(196,181,253,0.8)]' : 'shadow-[0_0_15px_rgba(96,165,250,0.8)]',
+      scanColor: isCreatorsConnect ? 'via-[#c4b5fd]/20' : 'via-blue-400/20',
+      hoverGrad: isCreatorsConnect ? 'from-[#a891eb]/40 via-[#8a70d6]/10 to-transparent' : 'from-blue-900/40 via-cyan-900/10 to-transparent',
+      textColor: isCreatorsConnect ? 'text-[#e5e0ff]' : 'text-blue-400',
+      lineColor: isCreatorsConnect ? 'bg-[#c4b5fd]' : 'bg-blue-400'
     });
   }
 
@@ -328,7 +328,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect }) => {
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
               >
-                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] bg-[#050a15]/40 backdrop-blur-md shadow-2xl border border-white/5 ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
+                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
                   <SpatialOrbitalText activeData={activeData} isHovered={isOrbHovered} />
                 </div>
               </motion.div>
