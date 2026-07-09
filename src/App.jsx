@@ -95,8 +95,53 @@ const includesAnyWorkTerm = (value, terms) => (
 );
 
 const getCaseStudyWorkCategory = (caseStudy) => {
-  const route = normalizeWorkCategoryText(caseStudy?.route);
+  const client = normalizeWorkCategoryText(caseStudy?.client);
 
+  if (includesAnyWorkTerm(client, [
+    'ega wellness',
+    'arise',
+    'bellavita',
+    'chien de luxe',
+    'earthy souls',
+    'hero lectro',
+    'leverage edu',
+    'param',
+    'piston',
+    'sayre',
+    'veauli',
+    'world forum',
+    'best iu',
+    'firefox'
+  ])) {
+    return 'brand-boulevard';
+  }
+
+  if (includesAnyWorkTerm(client, [
+    'snow leopard',
+    'albatross',
+    'american chemical',
+    'hale',
+    'india global',
+    'observation research',
+    'observer research',
+    'orf'
+  ])) {
+    return 'sci-art-saga';
+  }
+
+  if (includesAnyWorkTerm(client, [
+    'back to roots',
+    'kafe 57',
+    'fermentech',
+    'kanti',
+    'navankur',
+    'sunburst'
+  ])) {
+    return 'storytelling-corner';
+  }
+
+  // Fallback for any unmapped case studies based on their defined route
+  const route = normalizeWorkCategoryText(caseStudy?.route);
   if (includesAnyWorkTerm(route, ['brand boulevard', 'visual identity', 'brand strategy'])) {
     return 'brand-boulevard';
   }
@@ -105,68 +150,6 @@ const getCaseStudyWorkCategory = (caseStudy) => {
   }
   if (includesAnyWorkTerm(route, ['storytelling corner', 'storytelling', 'narrative', 'campaign'])) {
     return 'storytelling-corner';
-  }
-
-  const client = normalizeWorkCategoryText(caseStudy?.client);
-  const tags = normalizeCaseStudyTags(caseStudy?.tags).join(' ');
-  const context = normalizeWorkCategoryText([
-    caseStudy?.client,
-    caseStudy?.sector,
-    caseStudy?.type,
-    caseStudy?.template,
-    tags,
-  ].filter(Boolean).join(' '));
-
-  if (includesAnyWorkTerm(client, [
-    'snow leopard',
-    'sayre',
-    'fermentech',
-    'hale',
-    'veauli',
-    'american chemical',
-    'india global forum',
-  ])) {
-    return 'sci-art-saga';
-  }
-
-  if (includesAnyWorkTerm(client, [
-    'observer research',
-    'orf',
-    'creators connect',
-    'back to roots',
-    'leverage edu',
-    'best iu',
-    'world forum',
-    'leading business family',
-  ])) {
-    return 'storytelling-corner';
-  }
-
-  if (includesAnyWorkTerm(client, [
-    'arise',
-    'firefox',
-    'hero lectro',
-    'bellavita',
-    'chien de luxe',
-    'kafe 57',
-    'kanti sweets',
-    'earthy souls',
-    'navankur',
-    'sunburst',
-    'piston',
-    'param',
-  ])) {
-    return 'brand-boulevard';
-  }
-
-  if (includesAnyWorkTerm(context, ['event', 'campaign', 'storytelling', 'motion', 'community', 'thought leadership', 'communication', 'narrative'])) {
-    return 'storytelling-corner';
-  }
-  if (includesAnyWorkTerm(context, ['science', 'sciart', 'sci art', 'biotech', 'therapeutics', 'chemical', 'healthcare', 'conservation', 'research', 'regulatory', 'innovation', 'deep tech'])) {
-    return 'sci-art-saga';
-  }
-  if (includesAnyWorkTerm(context, ['branding', 'brand', 'identity', 'packaging', 'product graphics', 'illustration', 'visual', 'collateral', 'nomenclature'])) {
-    return 'brand-boulevard';
   }
 
   return null;
