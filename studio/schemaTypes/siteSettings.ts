@@ -151,7 +151,7 @@ export default defineType({
           name: 'nameSectionMedia',
           title: 'Name Section Media Carousel',
           type: 'array',
-          description: 'Add multiple images, GIFs, or videos to create a carousel shown where the Purple/Blue mark appears in the "Why Purple and Blue?" section.',
+          description: 'IMPORTANT: The dimension of the box on the website is 460x345 pixels (4:3 aspect ratio). Please add the video/gif/image according to these dimensions to prevent cropping or distortion.',
           of: [
             {
               type: 'object',
@@ -182,33 +182,17 @@ export default defineType({
                   options: { accept: 'video/*' },
                   hidden: ({ parent }) => parent?.mediaType !== 'video',
                 }),
-                defineField({
-                  name: 'dimensions',
-                  title: 'Dimensions / Aspect Ratio',
-                  type: 'object',
-                  description: 'Required if the media is a Video, or if you want to force a specific aspect ratio.',
-                  fields: [
-                    { name: 'width', title: 'Width', type: 'number' },
-                    { name: 'height', title: 'Height', type: 'number' }
-                  ],
-                  options: {
-                    columns: 2
-                  }
-                }),
                 defineField({ name: 'alt', title: 'Alt Text', type: 'string' }),
               ],
               preview: {
                 select: {
                   title: 'alt',
                   media: 'image',
-                  mediaType: 'mediaType',
-                  width: 'dimensions.width',
-                  height: 'dimensions.height'
+                  mediaType: 'mediaType'
                 },
-                prepare({ title, media, mediaType, width, height }) {
-                  const dimText = (width && height) ? ` - [${width}x${height}]` : '';
+                prepare({ title, media, mediaType }) {
                   return {
-                    title: (title || (mediaType === 'video' ? 'Video Media' : 'Image Media')) + dimText,
+                    title: title || (mediaType === 'video' ? 'Video Media' : 'Image Media'),
                     media: media
                   }
                 }

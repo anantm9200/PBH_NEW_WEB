@@ -4579,18 +4579,9 @@ const StoryNameMedia = ({ media }) => {
   const imageUrl = currentMedia?.imageUrl;
   const videoUrl = currentMedia?.videoUrl;
   const alt = currentMedia?.alt || 'Purple and Blue visual';
-  const dimensions = currentMedia?.dimensions;
-  
-  let aspectStyle = { aspectRatio: '4/3' };
-  if (dimensions?.width && dimensions?.height) {
-    aspectStyle = { aspectRatio: `${dimensions.width} / ${dimensions.height}` };
-  }
 
   return (
-    <div 
-      className="relative w-full max-w-[460px] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)] transition-all duration-700 ease-in-out"
-      style={aspectStyle}
-    >
+    <div className="relative w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
       <AnimatePresence mode="wait">
         <motion.div
           key={activeIndex}
