@@ -735,12 +735,12 @@ const CASE_STUDIES = [
     colors: ['#C4793A', '#1A0F0A', '#F5E6C8', '#2C1A10']
   },
   {
-    id: 'param-innovation', client: 'Param Innovation', sector: 'Deep Tech', challenge: 'Making quantum computing intelligence accessible and credible to enterprise decision-makers.', route: 'Sci-Art Saga', tags: ['Deep Tech', 'B2B', 'SciArt'], type: 'blue',
+    id: 'param-innovation', client: 'Param Innovation', sector: 'Deep Tech', challenge: 'Making quantum computing intelligence accessible and credible to enterprise decision-makers.', route: 'Sci-Art Saga', tags: ['Deep Tech', 'B2B', 'SciArt'], type: 'accent',
     overview: 'Param Innovation operates at the frontier of quantum computing. The challenge was translating extreme technical depth into a brand that commands authority without sacrificing human clarity.',
     solution: 'A laboratory-precision visual language — clinical, confident, and kinetic — built for decks, web, and investor communication.',
     roles: ['Brand Strategy', 'Visual Identity', 'Investor Deck', 'Web Direction'],
     results: ['Investor-ready brand presence', 'Identity adopted across all B2B touchpoints', 'Science-forward narrative framework'],
-    colors: ['#00E5FF', '#030C1A', '#1A3A4A', '#F4F4F5']
+    colors: ['#C0906E', '#130D09', '#2A1D14', '#F4F4F5']
   },
   {
     id: 'snow-leopard-trust', client: 'Snow Leopard Trust', sector: 'Conservation', challenge: 'Creating a global conservation narrative that mobilises action across governments, institutions, and the public.', route: 'Sci-Art Saga', tags: ['Conservation', 'Storytelling', 'Global'], type: 'purple',
