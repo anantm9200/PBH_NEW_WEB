@@ -3907,6 +3907,65 @@ const SelectedCollaboratorsSection = () => {
   );
 };
 
+const SciArtAnimatedBalls = ({ isHome = false }) => {
+  const sizeClass = isHome ? "w-24 h-24 md:w-32 md:h-32" : "w-32 h-32";
+  const plusSize = isHome ? "w-6 h-6 md:w-8 md:h-8" : "w-8 h-8";
+  
+  return (
+    <div className="flex gap-4 md:gap-8 items-center z-10 relative mt-4 md:mt-0">
+      {/* SCI BALL */}
+      <motion.div 
+        animate={{ y: [-5, 5, -5] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="relative"
+      >
+        {/* Orbit Ring & Particle */}
+        <motion.div 
+          animate={{ rotate: 360 }}
+          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/2 left-1/2 w-[140%] h-[140%] -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full border border-white/5 border-dashed"
+        >
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#ffcd00', boxShadow: '0 0 15px #ffcd00' }} />
+        </motion.div>
+        
+        {/* Main Ball */}
+        <div className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} style={isHome ? { backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` } : { backgroundColor: 'transparent', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <span className="t-body font-medium tracking-tight text-white/90">SCI</span>
+        </div>
+      </motion.div>
+
+      <motion.div 
+        animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 180] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="flex items-center justify-center opacity-40"
+      >
+        <Plus className={plusSize} style={{ color: isHome ? palette.bgDeep : 'white' }} />
+      </motion.div>
+
+      {/* ART BALL */}
+      <motion.div 
+        animate={{ y: [5, -5, 5] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="relative"
+      >
+        {/* Orbit Ring & Particle */}
+        <motion.div 
+          animate={{ rotate: -360 }}
+          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/2 left-1/2 w-[140%] h-[140%] -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full border border-white/5 border-dashed"
+        >
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#00ffcc', boxShadow: '0 0 15px #00ffcc' }} />
+        </motion.div>
+        
+        {/* Main Ball */}
+        <div className={`${sizeClass} rounded-full flex items-center justify-center backdrop-blur-md relative z-10`} style={isHome ? { backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` } : { backgroundColor: 'transparent', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <span className="t-body font-medium tracking-tight text-white/90">ART</span>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
 const HomePage = ({ navigate }) => {
   const { SITE_SETTINGS, ROUTES_INFO, PROBLEM_DATA, CASE_STUDIES, JOURNAL_ARTICLES } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
@@ -4037,15 +4096,7 @@ const HomePage = ({ navigate }) => {
           <FadeUp delay={0.2} className="relative h-[300px] md:h-[400px] flex items-center justify-center rounded-[32px] border border-black/5 overflow-hidden shadow-2xl w-full" style={{ backgroundColor: palette.secondary }}>
             <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" style={{ mixBlendMode: 'multiply' }} />
             <div className="absolute inset-0" style={{  }} />
-            <div className="flex gap-6 items-center z-10">
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(42,151,217,0.4)` }}>
-                <span className="t-body font-medium tracking-tight text-white/90">SCI</span>
-              </div>
-              <Plus className="w-6 h-6 md:w-8 md:h-8 opacity-40" style={{ color: palette.bgDeep }} />
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center shadow-2xl" style={{ backgroundColor: palette.bgDeep, border: `1px solid rgba(255,255,255,0.1)`, boxShadow: `0 0 40px rgba(104,101,250,0.4)` }}>
-                <span className="t-body font-medium tracking-tight text-white/90">ART</span>
-              </div>
-            </div>
+            <SciArtAnimatedBalls isHome={true} />
           </FadeUp>
         </div>
       </section>
@@ -4470,15 +4521,7 @@ const AboutPage = ({ navigate }) => {
           </div>
           <div className="relative min-h-[400px] flex items-center justify-center bg-[#010825] overflow-hidden w-full">
             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
-            <div className="flex gap-4 items-center z-10">
-              <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-body font-medium tracking-tight text-white/80">SCI</span>
-              </div>
-              <Plus className="w-8 h-8 text-white/20" />
-              <div className="w-32 h-32 rounded-full flex items-center justify-center border border-white/10 backdrop-blur-md" >
-                <span className="t-body font-medium tracking-tight text-white/80">ART</span>
-              </div>
-            </div>
+            <SciArtAnimatedBalls isHome={false} />
           </div>
         </FadeUp>
 
