@@ -275,7 +275,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
     return () => io.disconnect();
   }, []);
 
-  const tiltX = useSpring(-6, { stiffness: 60, damping: 18 });
+  const tiltX = useSpring(isStory ? 0 : -6, { stiffness: 60, damping: 18 });
   const tiltY = useSpring(0, { stiffness: 60, damping: 18 });
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -365,7 +365,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       pointerMoveRaf.current = null;
     }
     pendingPointerEvent.current = null;
-    tiltX.set(0);
+    tiltX.set(isStory ? 0 : -6);
     tiltY.set(0);
     targetVel.current = BASE_VEL;
   };
