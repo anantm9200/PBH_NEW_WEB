@@ -131,13 +131,13 @@ const Panel = memo(({ media, index, step, radius, height, rotation, isActive, on
             playsInline
             preload="metadata"
             draggable="false"
-            className={`absolute inset-0 h-full w-full select-none pointer-events-none ${isStory ? 'object-contain' : 'object-cover'}`}
+            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
           />
         ) : (
           <CaseStudyMedia
             item={media}
             alt={media?.alt}
-            className={`absolute inset-0 h-full w-full select-none pointer-events-none ${isStory ? 'object-contain' : 'object-cover'}`}
+            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
             sizes="(min-width: 768px) 56vw, 92vw"
             draggable="false"
           />
@@ -451,13 +451,13 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 loop
                 playsInline
                 preload="metadata"
-                className={`absolute inset-0 h-full w-full ${isStory ? 'object-contain' : 'object-cover'}`}
+                className="absolute inset-0 h-full w-full object-cover"
               />
             ) : (
               <CaseStudyMedia
                 item={items[expandedMediaIndex]}
                 alt={items[expandedMediaIndex]?.alt}
-                className={`absolute inset-0 h-full w-full ${isStory ? 'object-contain' : 'object-cover'}`}
+                className="absolute inset-0 h-full w-full object-cover"
                 sizes="100vw"
               />
             )}

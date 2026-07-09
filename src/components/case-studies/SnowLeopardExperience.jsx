@@ -473,6 +473,8 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   const images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
 
   const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
+  const heroImageDimensions = project.bannerImageDimensions || project.fullStory?.heroImgDimensions;
+  const bannerStyle = (heroImageDimensions && !isCreatorsConnect) ? { aspectRatio: heroImageDimensions.aspectRatio } : {};
 
   const [currentAssetIndex, setCurrentAssetIndex] = useState(0);
 
@@ -539,13 +541,16 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       <div className={`relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6 ${isCreatorsConnect ? 'pt-40 lg:pt-48 pb-24' : 'py-24'}`}>
 
         {/* ROW 1: HERO (Main Character) */}
-        <div className={`w-full ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : 'min-h-[60vh] md:min-h-[70vh]'} relative rounded-[32px] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)] flex flex-col justify-between`}>
+        <div 
+          style={bannerStyle}
+          className={`w-full ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative rounded-[32px] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)] flex flex-col justify-between`}
+        >
           {heroImage && (
             <div className="absolute inset-0 z-0">
               <CaseStudyMedia
                 src={heroImage}
                 alt={`${project.client || 'Case study'} hero`}
-                className="w-full h-full object-contain md:object-cover"
+                className={`w-full h-full ${bannerStyle.aspectRatio ? 'object-cover' : 'object-contain md:object-cover'}`}
                 priority
                 sizes="100vw"
                 motionProps={{

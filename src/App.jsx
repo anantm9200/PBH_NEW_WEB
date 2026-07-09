@@ -4533,7 +4533,8 @@ const EcosystemCarousel = ({ items }) => {
   const ribbonMedia = tiledItems.map(item => ({
     url: item.image,
     alt: item.title || "Ecosystem Highlight",
-    isVideo: false
+    isVideo: false,
+    metadata: item.metadata
   }));
 
   return (
