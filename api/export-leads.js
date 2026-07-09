@@ -208,7 +208,14 @@ export default async function handler(req, res) {
           }
         });
 
-        return { row, deliverableCount: deliverableIds.length, lookupRange: `_DeliverablesLookup!$${col}$1:$${col}$${Math.max(deliverableIds.length, 1)}` };
+        // Excel's Data Validation "list" type doesn't reliably accept a raw
+        // cross-sheet range in the formula — it needs a Named Range instead.
+        const rangeName = `DeliverablesLead${leadIndex}`;
+        if (deliverableIds.length > 0) {
+          workbook.definedNames.add(`_DeliverablesLookup!$${col}$1:$${col}$${deliverableIds.length}`, rangeName);
+        }
+
+        return { row, deliverableCount: deliverableIds.length, rangeName };
       });
 
       // Build columns from all unique keys
@@ -223,13 +230,13 @@ export default async function handler(req, res) {
       scopeSheet.columns = scopeColumns;
       const deliverablesColIndex = scopeColumns.findIndex(c => c.key === "Selected Deliverables") + 1;
 
-      scopeFormatted.forEach(({ row, deliverableCount, lookupRange }) => {
+      scopeFormatted.forEach(({ row, deliverableCount, rangeName }) => {
         const excelRow = scopeSheet.addRow(row);
         if (deliverableCount > 0) {
           excelRow.getCell(deliverablesColIndex).dataValidation = {
             type: 'list',
             allowBlank: true,
-            formulae: [lookupRange],
+            formulae: [rangeName],
           };
         }
       });
