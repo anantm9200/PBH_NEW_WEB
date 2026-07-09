@@ -4475,10 +4475,10 @@ const AboutPage = ({ navigate }) => {
             const Icon = i === 0 ? <Users /> : i === 1 ? <Dna /> : i === 2 ? <Zap /> : <Globe />;
             return (
               <StaggerItem key={i}>
-                <div className="bg-white/[0.02] border border-white/5 rounded-[16px] p-8 hover:bg-white/[0.04] transition-colors h-full w-full">
-                  <div className="mb-6 w-12 h-12 rounded-[12px] flex items-center justify-center bg-white/5" style={{ color: palette.primary }}>{Icon}</div>
-                  <h4 className="t-body font-medium mb-4 text-white">{v.title}</h4>
-                  <p className="t-body text-white/50">{v.description}</p>
+                <div className="bg-[#d4cefc] border border-white/20 rounded-[16px] p-8 hover:bg-[#ded9ff] transition-colors h-full w-full">
+                  <div className="mb-6 w-12 h-12 rounded-[12px] flex items-center justify-center bg-[#6865fa]/10" style={{ color: palette.primary }}>{Icon}</div>
+                  <h4 className="t-body font-medium mb-4 text-[#010d54]">{v.title}</h4>
+                  <p className="t-body text-[#010d54]/65">{v.description}</p>
                 </div>
               </StaggerItem>
             )
@@ -5576,14 +5576,14 @@ const JournalPage = ({ navigate }) => {
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
           {filteredArticles.length > 0 ? filteredArticles.map((article, i) => (
             <StaggerItem key={i}>
-              <div onClick={() => navigate('article/' + article.id)} className="border border-white/10 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: palette.panel }}>
+              <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: '#d4cefc' }}>
                 <div className="t-label mb-6" style={{ color: palette[article.type] || palette.primary }}>{article.tag}</div>
-                <h4 className="t-body font-primary font-medium text-white mb-6 group-hover:text-white/80 transition-colors leading-snug">{article.title}</h4>
-                <p className="t-body text-white/50 line-clamp-3 mb-8">{article.excerpt}</p>
-                <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary pt-6 border-t border-white/5">
+                <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-snug">{article.title}</h4>
+                <p className="t-body text-[#010d54]/65 line-clamp-3 mb-8">{article.excerpt}</p>
+                <div className="mt-auto flex justify-between items-center t-body text-[#010d54]/55 font-secondary pt-6 border-t border-[#010d54]/10">
                   <span>{article.time}</span>
-                  <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 group-hover:bg-white/5 transition-all">
-                    <ArrowRight className="w-3 h-3 group-hover:text-white" />
+                  <div className="w-8 h-8 rounded-full border border-[#010d54]/15 flex items-center justify-center group-hover:border-[#6865fa]/50 group-hover:bg-[#6865fa]/10 transition-all">
+                    <ArrowRight className="w-3 h-3 group-hover:text-[#6865fa]" />
                   </div>
                 </div>
               </div>
