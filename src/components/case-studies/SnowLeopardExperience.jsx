@@ -667,7 +667,11 @@ const SnowLeopardExperience = ({ navigate, project }) => {
             thumbnailUrl: allVideos[0]?.thumbnailUrl
           };
           
-          return (
+          return isCreatorsConnect ? (
+            <div className="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
+              <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} />
+            </div>
+          ) : (
             <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} />
           );
         })()}
