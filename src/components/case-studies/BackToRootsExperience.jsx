@@ -163,7 +163,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
 
 // ── SCENE 2 · NARRATIVE (words chunked together) ────────────────────────────
 const Narrative = ({ project }) => {
-  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
+
   const useNavankurFormat = isNavankurProject(project);
   const hasCmsOverview = Boolean(cleanText(project.overview));
   const overview = cleanText(project.overview) || (useNavankurFormat ? NAVANKUR_BRAND_FALLBACK : '');
@@ -192,9 +192,7 @@ const Narrative = ({ project }) => {
 
   // For Fermentech, use a cohesive dark olive shade that doesn't exactly merge with the top banner.
   // Otherwise, use the standard gradient.
-  const bgStyle = isFermentech 
-    ? { backgroundColor: '#383E36' } 
-    : { background: `linear-gradient(180deg, ${C.soilDeep}, ${C.soil})` };
+  const bgStyle = { background: `linear-gradient(180deg, ${C.soilDeep}, ${C.soil})` };
 
   return (
     <section className="relative py-28 md:py-40 px-[7%]" style={bgStyle}>
@@ -261,7 +259,7 @@ const Narrative = ({ project }) => {
 
 // ── SCENE 3 · STORYTELLING CAROUSEL ──────────────────────────────────────────
 const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
-  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
+
   const [isPaused, setIsPaused] = useState(false);
   const firstSetRef = useRef(null);
   const x = useMotionValue(0);
@@ -383,7 +381,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ backgroundColor: isFermentech ? '#383E36' : C.soilDeep }}>
+    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ backgroundColor: C.soilDeep }}>
       <div className="absolute inset-0 pointer-events-none mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '120px', opacity: 0.1 }} />
       
       <div className="text-center mb-16 px-[6%] relative z-10">
