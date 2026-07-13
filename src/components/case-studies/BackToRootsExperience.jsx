@@ -410,9 +410,8 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   if (isKafe) targetColor = '#124354';
   if (isNavankur) targetColor = '#5c4b37';
 
-  const carouselBg = targetColor 
-    ? `linear-gradient(180deg, ${targetColor} 0%, ${targetColor} 75%, ${C.soilDeep} 100%)`
-    : C.soilDeep;
+  // Keep it fully solid targetColor so there is no breakage of the shade
+  const carouselBg = targetColor || C.soilDeep;
 
   return (
     <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: carouselBg }}>
@@ -465,8 +464,19 @@ const BackToRootsExperience = ({ navigate, project }) => {
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
 
+  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
+  const isKanti = (project?.client || '').toLowerCase().includes('kanti');
+  const isKafe = (project?.client || '').toLowerCase().includes('kafe');
+  const useNavankurFormat = isNavankurProject(project);
+
+  let targetColor = null;
+  if (isFermentech) targetColor = '#464c42';
+  if (isKanti) targetColor = '#3b2c4d';
+  if (isKafe) targetColor = '#124354';
+  if (useNavankurFormat) targetColor = '#5c4b37';
+
   return (
-    <div className="w-full font-secondary relative" style={{ backgroundColor: C.soil, color: C.cream }}>
+    <div className="w-full font-secondary relative" style={{ backgroundColor: targetColor || C.soilDeep, color: C.cream }}>
       <ScrollProgress />
       
       {/* Global Top Navigation */}
@@ -513,7 +523,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
 
         return (
           <CaseStudyVideoHero 
-            videoHero={{ enabled: true, backgroundColor: C.soilDeep || '#010836', backgroundText: project.client || 'Case Study' }}
+            videoHero={{ enabled: true, backgroundColor: targetColor || C.soilDeep || '#010836', backgroundText: project.client || 'Case Study' }}
             fallbackName={project.client} 
             allVideos={allVideos} 
           />
