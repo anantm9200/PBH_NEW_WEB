@@ -6409,8 +6409,10 @@ export default function App() {
   const finalCoreValues = mergeWithFallback(CORE_VALUES_MASTER, sanityCoreValues, "Core Values");
   assertParity(CORE_VALUES_MASTER, finalCoreValues, "Core Values");
 
-  const { data: sanityTimeline } = useSanity(GET_TIMELINE);
-  const finalTimeline = sanityTimeline?.length > 0 ? sanityTimeline : TIMELINE_MASTER;
+  // Get Timeline directly from the new Site Settings fields
+  const finalTimeline = SITE_SETTINGS?.storyPage?.timeline?.length > 0 
+    ? SITE_SETTINGS.storyPage.timeline 
+    : TIMELINE_MASTER;
 
   const { data: sanityFramework } = useSanity(GET_FRAMEWORK);
   const finalFramework = mergeWithFallback(FRAMEWORK_MASTER, sanityFramework, "Framework");

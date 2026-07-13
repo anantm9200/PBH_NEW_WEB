@@ -234,6 +234,28 @@ export default defineType({
             }
           ]
         }),
+        defineField({
+          name: 'timeline',
+          title: 'Our Journey Timeline',
+          description: 'The milestones displayed in the Our Journey section.',
+          type: 'array',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                defineField({ name: 'year', title: 'Year / Label', type: 'string' }),
+                defineField({ name: 'title', title: 'Title', type: 'string' }),
+                defineField({ name: 'description', title: 'Description', type: 'text' })
+              ],
+              preview: {
+                select: {
+                  title: 'title',
+                  subtitle: 'year'
+                }
+              }
+            }
+          ]
+        }),
         defineField({ name: 'lookingAheadTitle', title: 'Looking Ahead Title', type: 'string' }),
         defineField({ name: 'lookingAheadText', title: 'Looking Ahead Text', type: 'text' }),
         defineField({ name: 'ctaButton', title: 'CTA Button Text', type: 'string' }),
