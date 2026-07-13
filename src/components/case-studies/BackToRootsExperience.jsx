@@ -94,8 +94,17 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
   const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
   const title = (project.client || 'Back To Roots').toUpperCase();
 
+  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
+  const isKanti = (project?.client || '').toLowerCase().includes('kanti');
+  const useNavankurFormat = isNavankurProject(project);
+
+  let coverBg = C.soil;
+  if (isFermentech) coverBg = '#464c42';
+  if (isKanti) coverBg = '#3b2c4d';
+  if (useNavankurFormat) coverBg = '#5c4b37';
+
   return (
-    <section ref={ref} className="relative h-screen overflow-hidden" style={{ backgroundColor: C.soil }}>
+    <section ref={ref} className="relative h-screen overflow-hidden" style={{ backgroundColor: coverBg }}>
       
       {/* The Banner Image (revealed underneath) */}
       <motion.div className="absolute inset-0" style={{ y: imgY, scale: imgScale }}>
@@ -109,7 +118,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
           />
         )}
         {/* We keep a subtle gradient so it blends into the rest of the site */}
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${C.soil}cc 0%, ${C.soil}22 40%, ${C.soilDeep}f2 100%)` }} />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${coverBg}cc 0%, ${coverBg}22 40%, ${C.soilDeep}f2 100%)` }} />
       </motion.div>
       <div className="pointer-events-none absolute left-1/2 top-44 z-10 -translate-x-1/2 px-4 md:top-40">
         <CaseStudySectorPill
@@ -122,7 +131,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
       {/* The Opening Brown Interface Curtain */}
       <motion.div 
         className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none"
-        style={{ backgroundColor: C.soil }}
+        style={{ backgroundColor: coverBg }}
         initial={{ y: '0%' }}
         animate={{ y: '-100%' }}
         transition={{ duration: 1.4, delay: 2.2, ease: [0.76, 0, 0.24, 1] }}
