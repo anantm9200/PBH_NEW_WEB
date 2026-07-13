@@ -193,10 +193,11 @@ const Narrative = ({ project }) => {
 
   // For Fermentech, use a cohesive dark olive shade that doesn't exactly merge with the top banner.
   // Otherwise, use the standard gradient.
-  // For Fermentech and Kanti, use cohesive shades that blend seamlessly with the dark UI.
+  // For Fermentech, Kanti, and Navankur, use cohesive shades that blend seamlessly with the dark UI.
   let targetColor = C.soil;
   if (isFermentech) targetColor = '#464c42';
   if (isKanti) targetColor = '#3b2c4d';
+  if (useNavankurFormat) targetColor = '#4a4245';
 
   const bgStyle = { background: `linear-gradient(180deg, ${C.soilDeep}, ${targetColor})` };
 
@@ -387,9 +388,12 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
     );
   };
 
+  const isNavankur = isNavankurProject(project);
+
   let targetColor = null;
   if (isFermentech) targetColor = '#464c42';
   if (isKanti) targetColor = '#3b2c4d';
+  if (isNavankur) targetColor = '#4a4245';
 
   const carouselBg = targetColor 
     ? `linear-gradient(180deg, ${targetColor} 0%, ${C.soilDeep} 100%)`
