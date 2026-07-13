@@ -164,6 +164,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
 // ── SCENE 2 · NARRATIVE (words chunked together) ────────────────────────────
 const Narrative = ({ project }) => {
   const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
+  const isKanti = (project?.client || '').toLowerCase().includes('kanti');
   const useNavankurFormat = isNavankurProject(project);
   const hasCmsOverview = Boolean(cleanText(project.overview));
   const overview = cleanText(project.overview) || (useNavankurFormat ? NAVANKUR_BRAND_FALLBACK : '');
@@ -192,9 +193,12 @@ const Narrative = ({ project }) => {
 
   // For Fermentech, use a cohesive dark olive shade that doesn't exactly merge with the top banner.
   // Otherwise, use the standard gradient.
-  const bgStyle = isFermentech 
-    ? { background: `linear-gradient(180deg, ${C.soilDeep}, #464c42)` }
-    : { background: `linear-gradient(180deg, ${C.soilDeep}, ${C.soil})` };
+  // For Fermentech and Kanti, use cohesive shades that blend seamlessly with the dark UI.
+  let targetColor = C.soil;
+  if (isFermentech) targetColor = '#464c42';
+  if (isKanti) targetColor = '#3b2c4d';
+
+  const bgStyle = { background: `linear-gradient(180deg, ${C.soilDeep}, ${targetColor})` };
 
   return (
     <section className="relative py-28 md:py-40 px-[7%]" style={bgStyle}>
@@ -262,6 +266,7 @@ const Narrative = ({ project }) => {
 // ── SCENE 3 · STORYTELLING CAROUSEL ──────────────────────────────────────────
 const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
+  const isKanti = (project?.client || '').toLowerCase().includes('kanti');
   const [isPaused, setIsPaused] = useState(false);
   const firstSetRef = useRef(null);
   const x = useMotionValue(0);
@@ -382,8 +387,16 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
     );
   };
 
+  let targetColor = null;
+  if (isFermentech) targetColor = '#464c42';
+  if (isKanti) targetColor = '#3b2c4d';
+
+  const carouselBg = targetColor 
+    ? `linear-gradient(180deg, ${targetColor} 0%, ${C.soilDeep} 100%)`
+    : C.soilDeep;
+
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: isFermentech ? `linear-gradient(180deg, #464c42 0%, ${C.soilDeep} 100%)` : C.soilDeep }}>
+    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: carouselBg }}>
       <div className="absolute inset-0 pointer-events-none mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '120px', opacity: 0.1 }} />
       
       <div className="text-center mb-16 px-[6%] relative z-10">
