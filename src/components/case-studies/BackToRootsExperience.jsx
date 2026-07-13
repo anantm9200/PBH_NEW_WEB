@@ -96,11 +96,13 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
 
   const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const isKanti = (project?.client || '').toLowerCase().includes('kanti');
+  const isKafe = (project?.client || '').toLowerCase().includes('kafe');
   const useNavankurFormat = isNavankurProject(project);
 
   let coverBg = C.soil;
   if (isFermentech) coverBg = '#464c42';
   if (isKanti) coverBg = '#3b2c4d';
+  if (isKafe) coverBg = '#124354';
   if (useNavankurFormat) coverBg = '#5c4b37';
 
   return (
@@ -174,6 +176,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
 const Narrative = ({ project }) => {
   const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const isKanti = (project?.client || '').toLowerCase().includes('kanti');
+  const isKafe = (project?.client || '').toLowerCase().includes('kafe');
   const useNavankurFormat = isNavankurProject(project);
   const hasCmsOverview = Boolean(cleanText(project.overview));
   const overview = cleanText(project.overview) || (useNavankurFormat ? NAVANKUR_BRAND_FALLBACK : '');
@@ -202,10 +205,11 @@ const Narrative = ({ project }) => {
 
   // For Fermentech, use a cohesive dark olive shade that doesn't exactly merge with the top banner.
   // Otherwise, use the standard gradient.
-  // For Fermentech, Kanti, and Navankur, use cohesive shades that blend seamlessly with the dark UI.
+  // For Fermentech, Kanti, Kafe 57, and Navankur, use cohesive shades that blend seamlessly with the dark UI.
   let targetColor = C.soil;
   if (isFermentech) targetColor = '#464c42';
   if (isKanti) targetColor = '#3b2c4d';
+  if (isKafe) targetColor = '#124354';
   if (useNavankurFormat) targetColor = '#5c4b37';
 
   const bgStyle = { background: `linear-gradient(180deg, ${C.soilDeep}, ${targetColor})` };
@@ -277,6 +281,7 @@ const Narrative = ({ project }) => {
 const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const isKanti = (project?.client || '').toLowerCase().includes('kanti');
+  const isKafe = (project?.client || '').toLowerCase().includes('kafe');
   const [isPaused, setIsPaused] = useState(false);
   const firstSetRef = useRef(null);
   const x = useMotionValue(0);
@@ -402,6 +407,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   let targetColor = null;
   if (isFermentech) targetColor = '#464c42';
   if (isKanti) targetColor = '#3b2c4d';
+  if (isKafe) targetColor = '#124354';
   if (isNavankur) targetColor = '#5c4b37';
 
   const carouselBg = targetColor 
