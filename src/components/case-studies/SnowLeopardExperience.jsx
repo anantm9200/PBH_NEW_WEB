@@ -252,7 +252,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
         ) : isObserverResearch ? (
           <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#4A143C]/50 to-[#4A143C] transition-colors duration-1000" />
         ) : isAmericanChemical ? (
-          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#8CA8D8]/50 to-[#8CA8D8] transition-colors duration-1000" />
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#2A4B7C]/70 to-[#2A4B7C] transition-colors duration-1000" />
         ) : (
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
         )}
@@ -332,7 +332,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
               >
-                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : isObserverResearch ? 'border-transparent bg-[#4A143C]/40' : isAmericanChemical ? 'border-transparent bg-[#8CA8D8]/40' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
+                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : isObserverResearch ? 'border-transparent bg-[#4A143C]/40' : isAmericanChemical ? 'border-transparent bg-[#2A4B7C]/40' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
                   <SpatialOrbitalText activeData={activeData} isHovered={isOrbHovered} />
                 </div>
               </motion.div>
@@ -507,7 +507,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#4A143C]' : isAmericanChemical ? 'bg-[#8CA8D8]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#4A143C]' : isAmericanChemical ? 'bg-[#4B7AB8]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -566,13 +566,13 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                   transition: { duration: 10, ease: "easeOut" },
                 }}
               />
-              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : isObserverResearch ? 'from-[#4A143C] via-[#4A143C]/40 to-transparent' : isAmericanChemical ? 'from-[#8CA8D8] via-[#8CA8D8]/40 to-transparent' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
+              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : isObserverResearch ? 'from-[#4A143C] via-[#4A143C]/40 to-transparent' : isAmericanChemical ? 'from-[#4B7AB8] via-[#4B7AB8]/40 to-transparent' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
             </div>
           )}
           <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
             <CaseStudySectorPill
               sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : isObserverResearch ? 'bg-[#6b215c]/45' : isAmericanChemical ? 'bg-[#7B99CA]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : isObserverResearch ? 'bg-[#6b215c]/45' : isAmericanChemical ? 'bg-[#3A5D8A]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
             />
           </div>
         </div>
