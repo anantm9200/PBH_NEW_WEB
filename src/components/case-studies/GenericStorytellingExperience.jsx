@@ -109,7 +109,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS, c }) => {
         {/* We keep a subtle gradient so it blends into the rest of the site */}
         <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${c.soil}cc 0%, ${c.soil}22 40%, ${c.soilDeep}f2 100%)` }} />
       </motion.div>
-      <div className="pointer-events-none absolute left-1/2 top-36 z-10 -translate-x-1/2 px-4 md:top-40">
+      <div className="pointer-events-none absolute left-1/2 top-44 z-10 -translate-x-1/2 px-4 md:top-40">
         <CaseStudySectorPill
           sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
           className="border bg-[#6f6a62]/55 text-[#fff6e5] shadow-[0_16px_42px_rgba(0,0,0,0.24)] backdrop-blur-md"
@@ -166,6 +166,7 @@ const Page = React.forwardRef((props, ref) => {
 });
 
 const Narrative = ({ project, c }) => {
+  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const about = project.overview && { k: project.overviewHeading || 'The Brand', v: project.overview };
   const problem = project.challenge && { k: project.challengeHeading || 'The Question', v: project.challenge };
   const solution = project.solution && { k: project.solutionHeading || 'The Answer', v: project.solution };
@@ -175,7 +176,7 @@ const Narrative = ({ project, c }) => {
   if (pages.length === 0) return null;
 
   return (
-    <section className="relative w-full h-[90vh] min-h-[600px] overflow-hidden bg-[#0d0714]">
+    <section className={`relative w-full h-[90vh] min-h-[600px] overflow-hidden ${isFermentech ? 'bg-[#383E36]' : 'bg-[#0d0714]'}`}>
       {/* Background aesthetic to ensure anything beyond the book is seamless */}
       <div className="absolute inset-0 pointer-events-none opacity-20 bg-repeat" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
@@ -195,7 +196,7 @@ const Narrative = ({ project, c }) => {
           flippingTime={1200}
         >
           {/* COVER PAGE */}
-          <Page className="flex flex-col justify-center items-center overflow-hidden border-l relative h-full w-full" style={{ backgroundColor: '#1a1126', borderColor: '#ffffff10' }}>
+          <Page className="flex flex-col justify-center items-center overflow-hidden border-l relative h-full w-full" style={{ backgroundColor: isFermentech ? '#2C3229' : '#1a1126', borderColor: '#ffffff10' }}>
             <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(120% 120% at 50% 0%, #b091f025 0%, transparent 100%)` }} />
             <div className="absolute inset-0 pointer-events-none opacity-10 bg-repeat" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
             
@@ -210,9 +211,9 @@ const Narrative = ({ project, c }) => {
             </span>
           </Page>
 
-          {/* INNER PAGES */}
+          {/* INNER CONTENT PAGES */}
           {pages.map((p, i) => (
-            <Page key={i} className="flex flex-col justify-center items-center overflow-hidden border-x relative h-full w-full" style={{ backgroundColor: '#1a1126', borderColor: '#ffffff10' }}>
+            <Page key={i} className="flex flex-col justify-center items-center relative overflow-hidden border-l h-full w-full" style={{ backgroundColor: isFermentech ? '#22281F' : '#0f0a17', borderColor: '#ffffff10' }}>
               <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(120% 120% at 50% 0%, #b091f015 0%, transparent 100%)` }} />
               
               {/* Text Content centered perfectly inside the massive full-screen boundaries */}
@@ -234,7 +235,7 @@ const Narrative = ({ project, c }) => {
           ))}
           
           {/* BACK COVER / BLANK */}
-          <Page className="flex items-center justify-center relative overflow-hidden h-full w-full" style={{ backgroundColor: '#0d0714' }}>
+          <Page className="flex items-center justify-center relative overflow-hidden h-full w-full" style={{ backgroundColor: isFermentech ? '#383E36' : '#0d0714' }}>
              <div className="w-full h-full absolute inset-0 opacity-5 bg-repeat" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
              <span className="font-primary t-display opacity-10 tracking-widest text-[#d8cbf2]">PBH</span>
           </Page>
