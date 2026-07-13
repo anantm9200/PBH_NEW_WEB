@@ -261,6 +261,7 @@ const Narrative = ({ project }) => {
 
 // ── SCENE 3 · STORYTELLING CAROUSEL ──────────────────────────────────────────
 const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
+  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const [isPaused, setIsPaused] = useState(false);
   const firstSetRef = useRef(null);
   const x = useMotionValue(0);
@@ -382,7 +383,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ backgroundColor: C.soilDeep }}>
+    <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ backgroundColor: isFermentech ? '#383E36' : C.soilDeep }}>
       <div className="absolute inset-0 pointer-events-none mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '120px', opacity: 0.1 }} />
       
       <div className="text-center mb-16 px-[6%] relative z-10">
