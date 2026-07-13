@@ -411,7 +411,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   if (isNavankur) targetColor = '#5c4b37';
 
   const carouselBg = targetColor 
-    ? `linear-gradient(180deg, ${targetColor} 0%, ${C.soilDeep} 100%)`
+    ? `linear-gradient(180deg, ${targetColor} 0%, ${targetColor} 75%, ${C.soilDeep} 100%)`
     : C.soilDeep;
 
   return (
