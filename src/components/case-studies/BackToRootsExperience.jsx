@@ -197,7 +197,7 @@ const Narrative = ({ project }) => {
   let targetColor = C.soil;
   if (isFermentech) targetColor = '#464c42';
   if (isKanti) targetColor = '#3b2c4d';
-  if (useNavankurFormat) targetColor = '#4a4245';
+  if (useNavankurFormat) targetColor = '#5c4b37';
 
   const bgStyle = { background: `linear-gradient(180deg, ${C.soilDeep}, ${targetColor})` };
 
@@ -393,7 +393,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   let targetColor = null;
   if (isFermentech) targetColor = '#464c42';
   if (isKanti) targetColor = '#3b2c4d';
-  if (isNavankur) targetColor = '#4a4245';
+  if (isNavankur) targetColor = '#5c4b37';
 
   const carouselBg = targetColor 
     ? `linear-gradient(180deg, ${targetColor} 0%, ${C.soilDeep} 100%)`
