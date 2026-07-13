@@ -4518,7 +4518,7 @@ const AboutPage = ({ navigate }) => {
   )
 };
 
-const EcosystemCarousel = ({ items }) => {
+const EcosystemCarousel = ({ items, title }) => {
   if (!items || items.length === 0) return null;
 
   // MediaRibbon3D works best with 6+ items to form a full circle. 
@@ -4539,7 +4539,7 @@ const EcosystemCarousel = ({ items }) => {
 
   return (
     <div className="w-full mb-32 overflow-hidden relative">
-      <FadeUp><h3 className="t-display font-light mb-12 text-center">Ecosystem Highlights</h3></FadeUp>
+      <FadeUp><h3 className="t-display font-light mb-12 text-center">{title || "Ecosystem Highlights"}</h3></FadeUp>
       
       <div className="relative w-full" style={{ paddingBottom: '20px' }}>
         <MediaRibbon3D media={ribbonMedia} isStory={true} />
@@ -4654,7 +4654,7 @@ const OurStoryPage = ({ navigate }) => {
 
         {/* Section 2: The Spark */}
         <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 w-full flex flex-col items-center text-center">
-          <StaggerItem><p className="mb-10 leading-relaxed max-w-4xl"><AnimatedItalic className="text-white/90 font-light">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</AnimatedItalic></p></StaggerItem>
+          <StaggerItem><p className="leading-relaxed max-w-4xl"><AnimatedItalic className="text-white/90 font-light">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</AnimatedItalic></p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara2 || "We observed that visionary teams often struggle to translate complex, cutting-edge technology into clear, scalable narratives. They engineer incredible products, but the strategic story gets lost in execution."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara3 || "Meanwhile, standard creative approaches focus heavily on surface-level aesthetics without grasping the underlying functional truths. This disconnect limits long-term growth and dilutes the breakthrough."}</p></StaggerItem>
           <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara4 || "We built a collaborative ecosystem where rigorous logic and strategic imagination drive every decision, ensuring tomorrow's breakthroughs communicate with clarity today."}</p></StaggerItem>
@@ -4668,19 +4668,19 @@ const OurStoryPage = ({ navigate }) => {
           <div className="md:w-2/3">
             <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
             <p className="t-body text-white/70 mb-4">
-              <strong className="text-white">Purple</strong> {SITE_SETTINGS?.storyPage?.purpleDesc || "represents Art. It is the color of imagination, creativity, emotion, and the boundless creator spirit."}
+              <strong className="text-white">{SITE_SETTINGS?.storyPage?.purpleLabel || "Purple"}</strong> {SITE_SETTINGS?.storyPage?.purpleDesc || "represents Art. It is the color of imagination, creativity, emotion, and the boundless creator spirit."}
             </p>
             <p className="t-body text-white/70 mb-4">
-              <strong className="text-white">Blue</strong> {SITE_SETTINGS?.storyPage?.blueDesc || "represents Science. It is the color of depth, logic, technology, truth, and structural foundation."}
+              <strong className="text-white">{SITE_SETTINGS?.storyPage?.blueLabel || "Blue"}</strong> {SITE_SETTINGS?.storyPage?.blueDesc || "represents Science. It is the color of depth, logic, technology, truth, and structural foundation."}
             </p>
             <p className="t-body text-white/70">
-              The <strong className="text-white">House</strong> {SITE_SETTINGS?.storyPage?.houseDesc || "is where they live together. A collaborative ecosystem built for the future."}
+              {SITE_SETTINGS?.storyPage?.houseLabel || "The House"} {SITE_SETTINGS?.storyPage?.houseDesc || "is where they live together. A collaborative ecosystem built for the future."}
             </p>
           </div>
         </FadeUp>
 
         {/* Section 3.5: Ecosystem Highlights Carousel */}
-        <EcosystemCarousel items={ecosystemHighlights} />
+        <EcosystemCarousel items={ecosystemHighlights} title={SITE_SETTINGS?.storyPage?.ecosystemHighlightsTitle} />
 
         {/* Section 4: The Timeline */}
         <div className="mb-32 w-full">
@@ -4941,7 +4941,7 @@ const TeamPage = ({ navigate }) => {
                                 e.stopPropagation();
                                 setReadMoreFounder(founder);
                               }}
-                              className="group/readmore mt-2 inline-flex w-fit items-center gap-3 rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-5 py-2.5 font-secondary text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.12)] transition-all duration-300 hover:border-cyan-200/60 hover:bg-cyan-300/[0.14] hover:text-white self-start"
+                              className="group/readmore mt-2 inline-flex w-fit items-center gap-3 rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-5 py-2.5 font-secondary text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.24em] text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.12)] transition-all duration-300 hover:border-cyan-200/60 hover:bg-cyan-300/[0.14] hover:text-white self-start"
                             >
                               <span>READ MORE</span>
                               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/readmore:translate-x-1" />
@@ -6410,8 +6410,7 @@ export default function App() {
   assertParity(CORE_VALUES_MASTER, finalCoreValues, "Core Values");
 
   const { data: sanityTimeline } = useSanity(GET_TIMELINE);
-  const finalTimeline = mergeWithFallback(TIMELINE_MASTER, sanityTimeline, "Timeline");
-  assertParity(TIMELINE_MASTER, finalTimeline, "Timeline");
+  const finalTimeline = sanityTimeline?.length > 0 ? sanityTimeline : TIMELINE_MASTER;
 
   const { data: sanityFramework } = useSanity(GET_FRAMEWORK);
   const finalFramework = mergeWithFallback(FRAMEWORK_MASTER, sanityFramework, "Framework");

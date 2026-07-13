@@ -200,9 +200,13 @@ export default defineType({
             }
           ]
         }),
+        defineField({ name: 'purpleLabel', title: 'Purple Label (Bold Text)', type: 'string' }),
         defineField({ name: 'purpleDesc', title: 'Purple Description', type: 'text' }),
+        defineField({ name: 'blueLabel', title: 'Blue Label (Bold Text)', type: 'string' }),
         defineField({ name: 'blueDesc', title: 'Blue Description', type: 'text' }),
+        defineField({ name: 'houseLabel', title: 'House Label (Bold Text)', type: 'string' }),
         defineField({ name: 'houseDesc', title: 'House Description', type: 'text' }),
+        defineField({ name: 'ecosystemHighlightsTitle', title: 'Ecosystem Highlights Title', type: 'string' }),
         defineField({
           name: 'ecosystemHighlights',
           title: 'Ecosystem Highlights Carousel (Images/Videos)',
