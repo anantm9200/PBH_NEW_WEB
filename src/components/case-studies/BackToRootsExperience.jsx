@@ -163,6 +163,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
 
 // ── SCENE 2 · NARRATIVE (words chunked together) ────────────────────────────
 const Narrative = ({ project }) => {
+  const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const useNavankurFormat = isNavankurProject(project);
   const hasCmsOverview = Boolean(cleanText(project.overview));
   const overview = cleanText(project.overview) || (useNavankurFormat ? NAVANKUR_BRAND_FALLBACK : '');
@@ -189,8 +190,14 @@ const Narrative = ({ project }) => {
 
   const topBeats = [about, problem].filter(Boolean);
 
+  // For Fermentech, use a cohesive dark olive shade that doesn't exactly merge with the top banner.
+  // Otherwise, use the standard gradient.
+  const bgStyle = isFermentech 
+    ? { backgroundColor: '#383E36' } 
+    : { background: `linear-gradient(180deg, ${C.soilDeep}, ${C.soil})` };
+
   return (
-    <section className="relative py-28 md:py-40 px-[7%]" style={{ background: `linear-gradient(180deg, ${C.soilDeep}, ${C.soil})` }}>
+    <section className="relative py-28 md:py-40 px-[7%]" style={bgStyle}>
       <div className="max-w-6xl mx-auto relative z-10 flex flex-col items-center">
         
         {/* Parallel About & Problem */}
