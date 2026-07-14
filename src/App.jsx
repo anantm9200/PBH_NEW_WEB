@@ -25,9 +25,9 @@ const GenericStorytellingExperience = lazy(() => import('./components/case-studi
 import CaseStudyTeamCredits from './components/case-studies/CaseStudyTeamCredits';
 import CaseStudyMedia from './components/case-studies/CaseStudyMedia';
 import MediaRibbon3D from './components/case-studies/MediaRibbon3D';
-import brandBoulevardArtworkSvg from '../Brand Boulevard.svg?raw';
+import brandBoulevardArtworkSvg from '../Brand_Boulevard.svg?raw';
 import sciArtArtworkSvg from '../SciArt.svg?raw';
-import storytellingArtworkSvg from '../Storytelling Corner.svg?raw';
+import storytellingArtworkSvg from '../Storytelling_Corner.svg?raw';
 
 import PremiumLogoMarquee from './components/PremiumLogoMarquee';
 
