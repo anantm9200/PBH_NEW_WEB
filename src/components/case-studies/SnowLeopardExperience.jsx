@@ -547,8 +547,16 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       {/* --- TIGHT BENTO DASHBOARD --- */}
       <div className={`relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6 ${isCreatorsConnect ? 'pt-40 lg:pt-48 pb-24' : 'py-24'}`}>
 
+        {/* Sector badge — normal flow above the banner on mobile so it can never overlap the image or the Back button; floats over the image on desktop exactly as before */}
+        <div className="pointer-events-none flex justify-center md:block md:absolute md:left-1/2 md:top-6 md:z-20 md:-translate-x-1/2 md:px-3">
+          <CaseStudySectorPill
+            sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
+            className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : isObserverResearch ? 'bg-[#6b215c]/45' : isAmericanChemical ? 'bg-[#3A5D8A]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+          />
+        </div>
+
         {/* ROW 1: HERO (Main Character) */}
-        <div 
+        <div
           style={bannerStyle}
           className={`w-full ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative rounded-[32px] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)] flex flex-col justify-between`}
         >
@@ -569,12 +577,6 @@ const SnowLeopardExperience = ({ navigate, project }) => {
               <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : isObserverResearch ? 'from-[#4A143C] via-[#4A143C]/40 to-transparent' : isAmericanChemical ? 'from-[#4B7AB8] via-[#4B7AB8]/40 to-transparent' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
             </div>
           )}
-          <div className="pointer-events-none absolute left-1/2 top-16 z-20 -translate-x-1/2 px-3 md:top-6">
-            <CaseStudySectorPill
-              sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : isObserverResearch ? 'bg-[#6b215c]/45' : isAmericanChemical ? 'bg-[#3A5D8A]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
-            />
-          </div>
         </div>
 
         <div className="flex flex-col items-center px-4 py-8 text-center md:py-10">
