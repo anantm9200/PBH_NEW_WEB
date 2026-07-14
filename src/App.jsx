@@ -1332,7 +1332,7 @@ const StrategicEngine = ({ navigate }) => {
   const [generatedPdfDoc, setGeneratedPdfDoc] = useState(null);
   const [priorities, setPriorities] = useState({});
   const [warnings, setWarnings] = useState([]);
-  const [context, setContext] = useState({ depth: '', timeline: '', duration: 'Deep Dive- Branding (minimum 6 months)' });
+  const [context, setContext] = useState({ commencement: 'Immediately' });
   const [leadForm, setLeadForm] = useState({ name: '', email: '', phone: '', company: '' });
   const [isSectorDropdownOpen, setIsSectorDropdownOpen] = useState(false);
   const [isMobilePreviewOpen, setIsMobilePreviewOpen] = useState(false);
@@ -1694,7 +1694,11 @@ const StrategicEngine = ({ navigate }) => {
               </div>
               <div style="background: #f8fafc; padding: 12px; border-radius: 6px;">
                 <p style="margin: 0; font-size: 12px; color: #64748b; text-transform: uppercase;">Project Duration</p>
-                <p style="margin: 4px 0 0 0; color: #0f172a; font-weight: 600;">${leadData.timeline || 'N/A'}</p>
+                <p style="margin: 4px 0 0 0; color: #0f172a; font-weight: 600;">${answers['q6_duration']?.label || 'N/A'}</p>
+              </div>
+              <div style="background: #f8fafc; padding: 12px; border-radius: 6px; grid-column: span 2;">
+                <p style="margin: 0; font-size: 12px; color: #64748b; text-transform: uppercase;">Commencement Date</p>
+                <p style="margin: 4px 0 0 0; color: #0f172a; font-weight: 600;">${context.commencement || 'N/A'}</p>
               </div>
               <div style="background: #f8fafc; padding: 12px; border-radius: 6px; grid-column: span 2;">
                 <p style="margin: 0; font-size: 12px; color: #64748b; text-transform: uppercase;">Starting Point</p>
@@ -2140,8 +2144,8 @@ const StrategicEngine = ({ navigate }) => {
       sheet.mergeCells(`B${contextHeader.number}:D${contextHeader.number}`);
 
 
-      addField("Engagement Depth", leadData.depth || 'N/A');
-      addField("Project Duration", leadData.timeline || 'N/A');
+      addField("Engagement Depth", answers['q6_duration']?.label || 'N/A');
+      addField("Commencement Date", context.commencement || 'N/A');
       addField("Suggested Starting Point", startingPoint);
 
       sheet.addRow([]);
@@ -2992,15 +2996,16 @@ const StrategicEngine = ({ navigate }) => {
         <div className="space-y-6 w-full mb-12 max-w-3xl">
           <div className="w-full">
             <label className="block t-body font-medium text-white/50 uppercase tracking-widest mb-3 font-primary">{finalSettings.assessmentPage?.commencementLabel || 'what is your expected commencement date?'}</label>
-            <select value={context.duration} onChange={e => setContext({ ...context, duration: e.target.value })} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white focus:outline-none appearance-none font-secondary" style={{ '--tw-ring-color': palette.blue }}>
-              <option value="Short term (minimum 3 months)" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption3Month || 'Short term (minimum 3 months)'}</option>
-              <option value="Deep Dive- Branding (minimum 6 months)" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption6Month || 'Deep Dive- Branding (minimum 6 months)'}</option>
-              <option value="Long Term Engagement (1 year- Monthly Retainer)" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption1Year || 'Long Term Engagement (1 year- Monthly Retainer)'}</option>
+            <select value={context.commencement} onChange={e => setContext({ ...context, commencement: e.target.value })} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 t-body font-light text-white focus:outline-none appearance-none font-secondary" style={{ '--tw-ring-color': palette.blue }}>
+              <option value="Immediately" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption1 || 'Immediately'}</option>
+              <option value="In 1-2 Months" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption2 || 'In 1-2 Months'}</option>
+              <option value="In 3-6 Months" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption3 || 'In 3-6 Months'}</option>
+              <option value="Still Exploring" style={{ backgroundColor: palette.bgDeep }}>{sb.contextScreen?.commencementOption4 || 'Still Exploring'}</option>
             </select>
           </div>
         </div>
         <div className="flex gap-6 items-center">
-          <PremiumButton disabled={!context.duration} onClick={() => setStep(N_QUIZ + 4)}>{finalSettings.assessmentPage?.finalizeBlueprintBtn || 'Finalize Blueprint'}</PremiumButton>
+          <PremiumButton disabled={!context.commencement} onClick={() => setStep(N_QUIZ + 4)}>{finalSettings.assessmentPage?.finalizeBlueprintBtn || 'Finalize Blueprint'}</PremiumButton>
           <button onClick={() => setStep(N_QUIZ + 2)} className="text-white/40 hover:text-white t-body transition-colors font-secondary">Back</button>
         </div>
       </FadeUp>
@@ -6410,8 +6415,8 @@ export default function App() {
   assertParity(CORE_VALUES_MASTER, finalCoreValues, "Core Values");
 
   // Get Timeline directly from the new Site Settings fields
-  const finalTimeline = SITE_SETTINGS?.storyPage?.timeline?.length > 0 
-    ? SITE_SETTINGS.storyPage.timeline 
+  const finalTimeline = finalSettings?.storyPage?.timeline?.length > 0 
+    ? finalSettings.storyPage.timeline 
     : TIMELINE_MASTER;
 
   const { data: sanityFramework } = useSanity(GET_FRAMEWORK);

@@ -168,7 +168,8 @@
     color: #010d54;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: 12px;
+    @media (min-width: 768px) { font-size: 13px; }
     letter-spacing: 0.06em;
     text-transform: uppercase;
     box-shadow: 4px 4px 0px 0px #010d54;
@@ -245,7 +246,8 @@
     color: #010d54;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
-    font-size: 0.75rem;
+    font-size: 12px;
+    @media (min-width: 768px) { font-size: 13px; }
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
