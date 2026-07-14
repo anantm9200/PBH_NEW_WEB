@@ -257,7 +257,7 @@
    GLOBAL RUNTIME STYLES — moved out of inline <style> tags in App.jsx
    so they're parsed once instead of re-injected on every render.
    ═══════════════════════════════════════════════════════════════ */
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
 
 .font-primary { font-family: 'Space Grotesk', sans-serif !important; }
 .font-secondary { font-family: 'Karla', sans-serif !important; }
