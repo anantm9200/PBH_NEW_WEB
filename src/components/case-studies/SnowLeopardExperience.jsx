@@ -546,7 +546,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       </div>
 
       {/* --- TIGHT BENTO DASHBOARD --- */}
-      <div className={`relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6 ${isCreatorsConnect ? 'pt-40 lg:pt-48 pb-24' : 'py-24'}`}>
+      <div className={`relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6 ${isCreatorsConnect ? 'pt-52 min-[440px]:pt-40 lg:pt-48 pb-24' : 'pt-52 min-[440px]:pt-24 pb-24'}`}>
 
         {/* Sector badge — normal flow above the banner on mobile so it can never overlap the image or the Back button; floats over the image on desktop exactly as before */}
         <div className="pointer-events-none flex justify-center md:block md:absolute md:left-1/2 md:top-6 md:z-20 md:-translate-x-1/2 md:px-3">
