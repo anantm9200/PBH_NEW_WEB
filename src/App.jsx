@@ -25,8 +25,17 @@ const GenericStorytellingExperience = lazy(() => import('./components/case-studi
 import CaseStudyTeamCredits from './components/case-studies/CaseStudyTeamCredits';
 import CaseStudyMedia from './components/case-studies/CaseStudyMedia';
 import MediaRibbon3D from './components/case-studies/MediaRibbon3D';
+import brandBoulevardArtworkSvg from '../Brand Boulevard.svg?raw';
+import sciArtArtworkSvg from '../SciArt.svg?raw';
+import storytellingArtworkSvg from '../Storytelling Corner.svg?raw';
 
 import PremiumLogoMarquee from './components/PremiumLogoMarquee';
+
+const serviceArtworkByRoute = {
+  BB: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(brandBoulevardArtworkSvg)}`,
+  SAS: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sciArtArtworkSvg)}`,
+  STC: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(storytellingArtworkSvg)}`
+};
 
 export const GlobalContext = createContext(null);
 
@@ -3657,7 +3666,7 @@ const Header = ({ navigate, current }) => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body font-secondary shadow-lg">
+          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body shadow-lg">
             {finalSettings.navigation?.navCtaDesktop || 'Build My Brand Blueprint'}
             <Sparkles className="w-4 h-4 ml-1" style={{ color: '#ffcd00' }} />
           </PremiumButton>
@@ -5233,6 +5242,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   const { ROUTES_INFO, DELIVERABLES_MASTER } = useContext(GlobalContext);
   const route = ROUTES_INFO[routeId?.toUpperCase()] || ROUTES_INFO['BB'];
   const rColor = palette[route.type] || palette.primary;
+  const serviceArtwork = serviceArtworkByRoute[route.id];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5241,7 +5251,26 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('services')} className="text-white/40 hover:text-white t-body transition-colors flex items-center gap-2 group mb-12 font-secondary"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
+        {serviceArtwork && (
+          <div className="pointer-events-none absolute right-[3%] top-[54%] hidden w-[36vw] max-w-[640px] -translate-y-1/2 select-none min-[1500px]:block">
+            <div className="absolute left-1/2 top-1/2 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2">
+              <motion.div
+                aria-hidden="true"
+                className="h-full w-full rounded-full blur-[68px]"
+                style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.62) 20%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.10) 64%, transparent 82%)', mixBlendMode: 'screen' }}
+                animate={{ x: [0, 8, -5, 0], y: [0, -5, 4, 0], scale: [1, 1.04, 0.98, 1], opacity: [0.68, 0.84, 0.58, 0.68] }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            </div>
+            <img
+              src={serviceArtwork}
+              alt=""
+              aria-hidden="true"
+              className="relative z-10 w-full opacity-90"
+            />
+          </div>
+        )}
+        <button onClick={() => navigate('services')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
         <FadeUp>
           <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
           <h1 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h1>
