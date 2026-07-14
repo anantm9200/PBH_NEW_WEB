@@ -4120,7 +4120,7 @@ const HomePage = ({ navigate }) => {
       <section className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${palette.bgDeep})` }}>
         {/* Ambient Mesh Glow (Light Purple) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary }} />
+          <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary, willChange: 'transform' }} />
         </div>
         <div className="relative z-10 w-full">
           <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.homePage?.howItWorksTitle || "How It"} <AnimatedItalic>{SITE_SETTINGS?.homePage?.howItWorksTitleItalic || "Works."}</AnimatedItalic></h2></RevealText>

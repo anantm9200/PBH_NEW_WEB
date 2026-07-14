@@ -111,15 +111,17 @@ const SolutionVisualizer = () => {
   return (
     <div className="relative w-full h-full min-h-[400px] flex items-center justify-center pointer-events-none">
       {/* Organic Pulsing Blobs (Mesmerizing Fluid Motion) */}
-      <motion.div 
+      <motion.div
         animate={{ scale: [1, 1.3, 1], rotate: [0, 90, 180, 360], borderRadius: ["40% 60% 70% 30%", "60% 40% 30% 70%", "40% 60% 70% 30%"] }}
         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-72 h-72 bg-gradient-to-tr from-[#00b8d9] via-[#7adcf0] to-transparent blur-[50px] opacity-30 mix-blend-screen"
+        style={{ willChange: 'transform' }}
       />
-      <motion.div 
+      <motion.div
         animate={{ scale: [1.2, 1, 1.2], rotate: [360, 180, 0], borderRadius: ["60% 40% 30% 70%", "40% 60% 70% 30%", "60% 40% 30% 70%"] }}
         transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-80 h-80 bg-gradient-to-bl from-[#00b8d9] via-[#040e1e] to-[#7adcf0] blur-[60px] opacity-40 mix-blend-screen"
+        style={{ willChange: 'transform' }}
       />
 
       {/* Expanding Ripple Base */}
@@ -226,15 +228,17 @@ const AboutGraphic = () => (
 
 const ProblemGraphic = () => (
   <>
-    <motion.div 
-      animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.4, 0.1] }} 
+    <motion.div
+      animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.4, 0.1] }}
       transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       className="absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] bg-[#7adcf0] mix-blend-screen blur-[120px] pointer-events-none"
+      style={{ willChange: 'transform' }}
     />
-    <motion.div 
-      animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.5, 0.2] }} 
+    <motion.div
+      animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.5, 0.2] }}
       transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
       className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] bg-[#00b8d9] mix-blend-screen blur-[140px] pointer-events-none"
+      style={{ willChange: 'transform' }}
     />
   </>
 );
