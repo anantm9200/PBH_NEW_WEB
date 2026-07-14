@@ -395,9 +395,10 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       onPointerLeave={handlePointerLeave}
       onDragStart={(e) => e.preventDefault()}
-      className="relative w-full touch-none cursor-grab active:cursor-grabbing media-ribbon-3d"
+      className="relative w-full touch-pan-y cursor-grab active:cursor-grabbing media-ribbon-3d"
       style={{ height: isStory ? 'clamp(420px, 58vh, 680px)' : (isArise ? 'clamp(650px, 95vh, 1400px)' : 'clamp(560px, 92vh, 1300px)') }}
     >
       {/* Ambient depth */}
