@@ -214,35 +214,35 @@ const EditorialSection = ({ title, label, body, images = [], layoutVariant = 'te
 
 /* ── Dramatic Scrollytelling Sections ─────────────────────────────────────── */
 const AboutGraphic = () => (
-  <div className="hidden md:block">
+  <>
     <motion.div 
       animate={{ rotate: 360, scale: [1, 1.1, 1] }} 
       transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-      className="absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border border-[#e8800a]/30 opacity-60 shadow-[inset_0_0_100px_rgba(232,128,10,0.2)] mix-blend-screen pointer-events-none"
+      className="hidden md:block absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border border-[#e8800a]/30 opacity-60 shadow-[inset_0_0_100px_rgba(232,128,10,0.2)] mix-blend-screen pointer-events-none"
     />
     <motion.div 
       animate={{ rotate: -360, scale: [1, 1.2, 1] }} 
       transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-      className="absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border border-[#f5c240]/20 opacity-50 shadow-[0_0_80px_rgba(245,194,64,0.1)] mix-blend-screen pointer-events-none"
+      className="hidden md:block absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border border-[#f5c240]/20 opacity-50 shadow-[0_0_80px_rgba(245,194,64,0.1)] mix-blend-screen pointer-events-none"
     />
-  </div>
+  </>
 );
 
 const ProblemGraphic = () => (
-  <div className="hidden md:block">
+  <>
     <motion.div
       animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.4, 0.1] }}
       transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] bg-[#f5c240] mix-blend-screen blur-[120px] pointer-events-none"
+      className="hidden md:block absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] bg-[#f5c240] mix-blend-screen blur-[120px] pointer-events-none"
       style={{ willChange: 'transform' }}
     />
     <motion.div
       animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.5, 0.2] }}
       transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] bg-[#e8800a] mix-blend-screen blur-[140px] pointer-events-none"
+      className="hidden md:block absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] bg-[#e8800a] mix-blend-screen blur-[140px] pointer-events-none"
       style={{ willChange: 'transform' }}
     />
-  </div>
+  </>
 );
 
 const DramaticSection = ({ title, content, motionGraphic }) => {
