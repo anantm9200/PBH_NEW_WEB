@@ -2805,11 +2805,11 @@ const StrategicEngine = ({ navigate }) => {
       <div key={`q${i}`} className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
         <FadeUp>
           <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
-          <h2 className="t-display font-light mb-4 font-primary leading-tight">{q.title}</h2>
-          {isMultiSelect && <p className="t-body text-cyan-400 mb-8">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
-          {!isMultiSelect && <p className="t-body text-white/40 mb-8">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
+          <h2 className="t-display font-light mb-4 xl:mb-3 font-primary leading-tight">{q.title}</h2>
+          {isMultiSelect && <p className="t-body text-cyan-400 mb-8 xl:mb-5">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
+          {!isMultiSelect && <p className="t-body text-white/40 mb-8 xl:mb-5">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
-          <StaggerGroup className="space-y-3 w-full max-w-3xl">
+          <StaggerGroup className="space-y-3 w-full max-w-3xl xl:max-w-none">
             {q.options.map((opt, j) => {
               const isSelected = isMultiSelect 
                 ? (Array.isArray(currentAnswer) && currentAnswer.some(a => a.id === opt.id))
@@ -2834,19 +2834,19 @@ const StrategicEngine = ({ navigate }) => {
             })}
           </StaggerGroup>
 
-          <StaggerGroup className="mt-6 w-full max-w-3xl">
+          <StaggerGroup className="mt-6 xl:mt-4 w-full max-w-3xl xl:max-w-none">
             <StaggerItem>
               <textarea
                 placeholder="Add any additional context or comments (optional)..."
                 value={comments[q.id] || ''}
                 onChange={(e) => setComments(prev => ({ ...prev, [q.id]: e.target.value }))}
-                className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] p-4 text-white/80 font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all t-body resize-none"
+                className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] p-4 text-white/80 font-secondary focus:outline-none focus:border-cyan-400 focus:bg-white/5 transition-all t-body resize-none xl:h-[68px]"
                 rows={2}
               />
             </StaggerItem>
           </StaggerGroup>
 
-          <div className="mt-10 flex flex-wrap gap-4 items-center">
+          <div className="mt-10 xl:mt-6 flex flex-wrap gap-4 items-center">
             <PremiumButton 
               onClick={hasAnswer ? handleContinue : undefined} 
               className={`px-10 py-4 ${!hasAnswer ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -3340,7 +3340,7 @@ const StrategicEngine = ({ navigate }) => {
           </AnimatePresence>
         </div>
         {step > 0 && step < (N_QUIZ + 5) && (
-          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[700px] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
+          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[31%] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
             <LiveScopePreview />
           </div>
         )}
