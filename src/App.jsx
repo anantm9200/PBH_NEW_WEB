@@ -3679,7 +3679,7 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <div className="lg:hidden flex items-center gap-3">
-          <button onClick={() => navigate('assessment')} className="t-body font-medium text-white px-4 py-2 rounded-[6px] uppercase tracking-widest shadow-md font-secondary" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
+          <button onClick={() => navigate('assessment')} className="t-body font-medium text-white px-2.5 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-secondary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
           <button
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle navigation menu"
