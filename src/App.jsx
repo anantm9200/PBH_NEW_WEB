@@ -3196,6 +3196,17 @@ const StrategicEngine = ({ navigate }) => {
 
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-28 pb-0 relative w-full print:overflow-visible print:pt-0 print:pb-0 print:!bg-white print:!text-[#010d54] print:!bg-none bg-[#010d54]">
+      {step === 0 && (
+        /* Brand mark: fills the empty right-hand space on the opening screen, equidistant top/bottom of the full viewport */
+        <motion.div className="hidden lg:block absolute right-[4%] top-1/2 -translate-y-1/2 z-[1] pointer-events-none">
+          <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}>
+            <motion.div animate={{ y: [0, -18, 0], rotate: [-1.5, 1.5, -1.5] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="relative">
+              <div className="absolute inset-0 blur-[110px] opacity-40 rounded-full" style={{ background: `radial-gradient(circle, ${palette.primary}, transparent 70%)` }} />
+              <img src="/combination-white.png" alt="" className="relative w-[320px] xl:w-[380px] 2xl:w-[440px] h-auto drop-shadow-2xl" />
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      )}
       {readMorePopup && (
         <div className="fixed inset-0 z-[200000] flex items-center justify-center p-4 md:p-8 bg-black/80 backdrop-blur-sm text-left">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#0C185C] border border-white/10 p-8 rounded-[24px] max-w-lg w-full shadow-2xl relative">
@@ -4073,16 +4084,6 @@ const HomePage = ({ navigate }) => {
         {/* Brand geometric accents */}
         <div className="geo-circle hidden md:block" style={{ top: '16%', right: '6%' }} />
         <div className="geo-diamond hidden md:block" style={{ bottom: '26%', right: '20%' }} />
-
-        {/* Brand mark: fills the empty right-hand space with mouse-parallax + ambient float */}
-        <motion.div style={{ x: orbX, y: orbY }} className="hidden lg:block absolute right-[8%] bottom-[10%] z-[5] pointer-events-none">
-          <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}>
-            <motion.div animate={{ y: [0, -18, 0], rotate: [-1.5, 1.5, -1.5] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="relative">
-              <div className="absolute inset-0 blur-[90px] opacity-40 rounded-full" style={{ background: `radial-gradient(circle, ${palette.primary}, transparent 70%)` }} />
-              <img src="/combination-white.png" alt="" className="relative w-[190px] xl:w-[230px] 2xl:w-[280px] h-auto drop-shadow-2xl" />
-            </motion.div>
-          </motion.div>
-        </motion.div>
 
         <div className="flex-1 flex flex-col justify-center w-full relative z-10 text-left">
           <motion.div
