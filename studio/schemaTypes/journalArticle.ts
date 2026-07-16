@@ -133,7 +133,7 @@ export default defineType({
       name: 'bodyImages',
       title: 'In-Article Images',
       type: 'array',
-      description: 'Additional images referenced within the article body (with alt text and optional caption).',
+      description: 'Additional images referenced within the article body. Recommended dimensions: 1600x900px (16:9) or 1200x1200px (1:1) depending on the content. Ensure alt text is provided for SEO.',
       of: [{
         type: 'object',
         fields: [
