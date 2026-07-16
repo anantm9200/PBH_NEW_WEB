@@ -4108,11 +4108,12 @@ const HomePage = ({ navigate }) => {
               <StaggerItem key={route.id}>
                 <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
                   <div className="border rounded-[24px] p-10 h-full flex flex-col items-center justify-center hover:border-black/10 transition-all duration-500 w-full text-center" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
-                    <div className="mb-10 self-center w-40 h-40 md:w-52 md:h-52 flex-shrink-0">
+                    <div className="mb-10 self-center relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0 flex items-center justify-center">
+                      <div className="absolute w-[80%] h-[80%] rounded-full bg-[#1B225D] blur-[40px] opacity-60 pointer-events-none"></div>
                       {serviceArtworkByRoute[route.id] ? (
-                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="w-full h-full object-contain" />
+                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full object-contain" />
                       ) : (
-                        <div className="w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg mx-auto" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
+                        <div className="relative z-10 w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg mx-auto" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
                       )}
                     </div>
                     <div className="flex flex-col items-center flex-grow w-full">
@@ -5267,7 +5268,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
         <div className="mb-16 grid gap-12 min-[1500px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] min-[1500px]:items-center">
           {serviceArtwork && (
             <div className="pointer-events-none relative hidden min-h-[620px] select-none min-[1500px]:block">
-              <div className="absolute left-1/2 top-1/2 h-[150%] w-[150%] max-w-[1040px] -translate-x-1/2 -translate-y-1/2">
+              <div className="absolute left-1/2 top-1/2 h-[132%] w-[132%] max-w-[920px] -translate-x-1/2 -translate-y-1/2">
                 <motion.div
                   aria-hidden="true"
                   className="h-full w-full rounded-full blur-[88px]"
