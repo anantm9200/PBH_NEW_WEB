@@ -3258,24 +3258,24 @@ const StrategicEngine = ({ navigate }) => {
 
       {(step === 0 || step === (N_QUIZ + 5)) && (
         <div className="fixed top-[104px] md:top-[120px] left-[3%] z-50 flex items-center gap-3 print:hidden">
-          <button onClick={() => navigate('home')} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
+          <button onClick={() => navigate('home')} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 xl:py-1.5 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
             <ArrowLeft className="w-4 h-4" /> Home
           </button>
         </div>
       )}
 
       {step > 0 && step < (N_QUIZ + 5) && (
-        <div className="fixed top-[104px] md:top-[120px] left-0 w-full z-30 print:hidden flex items-center bg-black/40 backdrop-blur-xl border-b border-white/10 px-4 md:px-8 py-4 shadow-lg shadow-black/20">
-          <button 
-            onClick={() => setStep(step - 1)} 
-            className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md shrink-0"
+        <div className="fixed top-[104px] md:top-[120px] left-0 w-full z-30 print:hidden flex items-center bg-black/40 backdrop-blur-xl border-b border-white/10 px-4 md:px-8 py-4 xl:py-2.5 shadow-lg shadow-black/20">
+          <button
+            onClick={() => setStep(step - 1)}
+            className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 xl:py-1.5 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md shrink-0"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
-          
-          <div className="flex-1 ml-6 md:ml-10 flex flex-col gap-2 relative max-w-4xl">
+
+          <div className="flex-1 ml-6 md:ml-10 flex flex-col gap-2 xl:gap-1.5 relative max-w-4xl">
             <div className="flex justify-between items-end px-1">
-              <span className="t-body uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
+              <span className="t-body xl:text-[12px] uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
                 {step <= N_QUIZ
                   ? (sb.phaseProgressLabels?.phase1Label || 'Phase 1 // Brand Audit')
                   : step <= N_QUIZ + 1
@@ -3284,7 +3284,7 @@ const StrategicEngine = ({ navigate }) => {
                   ? (sb.phaseProgressLabels?.phase3Label || 'Phase 3 // Details & Context')
                   : (sb.phaseProgressLabels?.finalVerificationLabel || 'Final Verification')}
               </span>
-              <span className="t-body font-bold text-white/50 font-secondary tracking-wider">
+              <span className="t-body xl:text-[12px] font-bold text-white/50 font-secondary tracking-wider">
                 {Math.round((step / (N_QUIZ + 4)) * 100)}%
               </span>
             </div>
@@ -3649,8 +3649,8 @@ const Header = ({ navigate, current }) => {
       }}
       onMouseLeave={handleMouseLeave}
       className={`fixed top-0 left-0 right-0 z-[10000] isolate w-full transition-all duration-300 border-b ${scrolled || activeMenu
-        ? 'py-3 shadow-[0_24px_90px_rgba(0,0,0,0.85)] border-white/10'
-        : 'py-6 border-transparent bg-transparent'
+        ? 'py-3 xl:py-2 shadow-[0_24px_90px_rgba(0,0,0,0.85)] border-white/10'
+        : 'py-6 xl:py-4 border-transparent bg-transparent'
         }`}
       style={{
         backgroundColor: scrolled || activeMenu ? `${palette.bgDeep}FA` : 'transparent',
@@ -3660,11 +3660,11 @@ const Header = ({ navigate, current }) => {
     >
       <div className="w-full px-[3%] flex justify-between items-center relative z-[10001]">
         <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
-          <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6' : 'h-8'}`} />
+          <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
           PurpleBlue House
         </div>
 
-        <nav className="hidden lg:flex items-center gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-5 py-3 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
+        <nav className="hidden lg:flex items-center gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-5 py-3 xl:py-2 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
           <NavLink onClick={() => { navigate('work'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('work')} active={current.startsWith('work') || activeMenu === 'work'}>{finalSettings.navigation?.navWork || 'Work'}</NavLink>
           <NavLink onClick={() => { navigate('services'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('services')} active={current.startsWith('services') || activeMenu === 'services'}>{finalSettings.navigation?.navServices || 'Services'}</NavLink>
           <NavLink onClick={() => { navigate('about'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('about')} active={['about', 'method', 'story', 'team'].includes(current) || activeMenu === 'about'}>{finalSettings.navigation?.navAbout || 'About Us'}</NavLink>
@@ -5638,9 +5638,9 @@ const JournalPage = ({ navigate }) => {
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
           {filteredArticles.length > 0 ? filteredArticles.map((article, i) => (
             <StaggerItem key={i}>
-              <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full" style={{ backgroundColor: '#d4cefc' }}>
+              <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
                 <div className="t-label mb-6" style={{ color: '#000000' }}>{article.tag}</div>
-                <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-snug">{article.title}</h4>
+                <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-snug line-clamp-2">{article.title}</h4>
                 <p className="t-body text-[#010d54]/65 line-clamp-3 mb-8">{article.excerpt}</p>
                 <div className="mt-auto flex justify-between items-center t-body text-[#010d54]/55 font-secondary pt-6 border-t border-[#010d54]/10">
                   <span>{article.time}</span>
