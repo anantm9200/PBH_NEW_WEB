@@ -3425,6 +3425,7 @@ const Header = ({ navigate, current }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState(null);
   const timeoutRef = useRef(null);
 
   useEffect(() => {
@@ -3709,31 +3710,83 @@ const Header = ({ navigate, current }) => {
             }}
           >
             <nav className="flex flex-col gap-1 font-secondary">
-              {[
-                { label: finalSettings.navigation?.navWork || 'Work', page: 'work' },
-                { label: finalSettings.navigation?.navServices || 'Services', page: 'services' },
-                { label: finalSettings.navigation?.navAbout || 'About Us', page: 'about' },
-                { label: 'The PBH Method', page: 'method' },
-                { label: 'Our Story', page: 'story' },
-                { label: 'The Team', page: 'team' },
-                { label: finalSettings.navigation?.navJournal || 'Journal', page: 'journal' },
-                { label: finalSettings.navigation?.navContact || 'Contact Us', page: 'contact' },
-              ].map((item, i) => (
-                <motion.button
-                  key={item.page}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.25, delay: i * 0.045, ease: [0.16, 1, 0.3, 1] }}
-                  onClick={() => { navigate(item.page); setMobileMenuOpen(false); }}
-                  className={`text-left t-display font-light py-4 border-b border-white/5 transition-colors ${
-                    current === item.page || current.startsWith(item.page)
-                      ? 'text-white'
-                      : 'text-white/50 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </motion.button>
-              ))}
+              {/* Work Accordion */}
+              <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 0 * 0.045, ease: [0.16, 1, 0.3, 1] }} className="border-b border-white/5">
+                <button onClick={() => setExpandedMobile(expandedMobile === 'work' ? null : 'work')} className="w-full text-left t-display font-light py-4 flex justify-between items-center transition-colors text-white">
+                  {finalSettings.navigation?.navWork || 'Work'}
+                  <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${expandedMobile === 'work' ? 'rotate-180 text-white' : 'text-white/50'}`} />
+                </button>
+                <AnimatePresence>
+                  {expandedMobile === 'work' && (
+                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                      <div className="flex flex-col gap-4 pb-6 pl-4 border-l border-white/10 ml-2 mt-2">
+                        {CASE_STUDIES.slice(0, 5).map(study => (
+                          <button key={study.id} onClick={() => { navigate('work/' + study.id); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === 'work/' + study.id ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+                            {study.title}
+                          </button>
+                        ))}
+                        <button onClick={() => { navigate('work'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors flex items-center gap-2 mt-2 ${current === 'work' ? 'text-white' : 'text-white/70 hover:text-white'}`}>
+                          View All Work <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
+              {/* Services Accordion */}
+              <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 1 * 0.045, ease: [0.16, 1, 0.3, 1] }} className="border-b border-white/5">
+                <button onClick={() => setExpandedMobile(expandedMobile === 'services' ? null : 'services')} className="w-full text-left t-display font-light py-4 flex justify-between items-center transition-colors text-white">
+                  {finalSettings.navigation?.navServices || 'Services'}
+                  <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${expandedMobile === 'services' ? 'rotate-180 text-white' : 'text-white/50'}`} />
+                </button>
+                <AnimatePresence>
+                  {expandedMobile === 'services' && (
+                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                      <div className="flex flex-col gap-4 pb-6 pl-4 border-l border-white/10 ml-2 mt-2">
+                        {Object.values(ROUTES_INFO).map(route => (
+                          <button key={route.id} onClick={() => { navigate(`service-detail/${route.id.toLowerCase()}`); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === `service-detail/${route.id.toLowerCase()}` ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+                            {route.title}
+                          </button>
+                        ))}
+                        <button onClick={() => { navigate('services'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors flex items-center gap-2 mt-2 ${current === 'services' ? 'text-white' : 'text-white/70 hover:text-white'}`}>
+                          View All Services <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
+              {/* About Us Accordion */}
+              <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 2 * 0.045, ease: [0.16, 1, 0.3, 1] }} className="border-b border-white/5">
+                <button onClick={() => setExpandedMobile(expandedMobile === 'about' ? null : 'about')} className="w-full text-left t-display font-light py-4 flex justify-between items-center transition-colors text-white">
+                  {finalSettings.navigation?.navAbout || 'About Us'}
+                  <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${expandedMobile === 'about' ? 'rotate-180 text-white' : 'text-white/50'}`} />
+                </button>
+                <AnimatePresence>
+                  {expandedMobile === 'about' && (
+                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                      <div className="flex flex-col gap-4 pb-6 pl-4 border-l border-white/10 ml-2 mt-2">
+                        <button onClick={() => { navigate('about'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === 'about' ? 'text-white' : 'text-white/50 hover:text-white'}`}>About PBH</button>
+                        <button onClick={() => { navigate('method'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === 'method' ? 'text-white' : 'text-white/50 hover:text-white'}`}>The PBH Method</button>
+                        <button onClick={() => { navigate('story'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === 'story' ? 'text-white' : 'text-white/50 hover:text-white'}`}>Our Story</button>
+                        <button onClick={() => { navigate('team'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === 'team' ? 'text-white' : 'text-white/50 hover:text-white'}`}>The Team</button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
+              {/* Journal */}
+              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 3 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('journal'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors ${current === 'journal' || current.startsWith('journal') ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+                {finalSettings.navigation?.navJournal || 'Journal'}
+              </motion.button>
+
+              {/* Contact Us */}
+              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 4 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('contact'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors ${current === 'contact' ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+                {finalSettings.navigation?.navContact || 'Contact Us'}
+              </motion.button>
             </nav>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
