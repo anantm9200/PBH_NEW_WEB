@@ -2718,10 +2718,10 @@ const StrategicEngine = ({ navigate }) => {
 
   const stepsArray = [
     // 0: Opening Question (Replacing Welcome Splash)
-    <div key="s0" className="flex flex-col justify-center h-full text-left w-full mx-auto md:mx-0">
+    <div key="s0" className="flex flex-col justify-center xl:justify-start h-full text-left w-full mx-auto md:mx-0">
       <FadeUp>
-        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
-        <h2 className="t-display font-light mb-4 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
+        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
+        <h2 className="t-display font-light mb-4 xl:mb-2 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
         <p className="t-body text-white/50 mb-10 max-w-2xl">{finalSettings.assessmentPage?.welcomeText || "Before we map your strategic gaps, please tell us who we are building this scope for."}</p>
         
         <div className="space-y-6 max-w-xl">
@@ -2802,10 +2802,10 @@ const StrategicEngine = ({ navigate }) => {
       const hasAnswer = isMultiSelect ? (Array.isArray(currentAnswer) && currentAnswer.length > 0) : !!currentAnswer;
 
       return (
-      <div key={`q${i}`} className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
+      <div key={`q${i}`} className="flex flex-col justify-center xl:justify-start h-full w-full text-left mx-auto md:mx-0">
         <FadeUp>
-          <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
-          <h2 className="t-display font-light mb-4 xl:mb-3 font-primary leading-tight">{q.title}</h2>
+          <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
+          <h2 className="t-display font-light mb-4 xl:mb-2 font-primary leading-tight">{q.title}</h2>
           {isMultiSelect && <p className="t-body text-cyan-400 mb-8 xl:mb-5">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
           {!isMultiSelect && <p className="t-body text-white/40 mb-8 xl:mb-5">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
@@ -3331,8 +3331,8 @@ const StrategicEngine = ({ navigate }) => {
           </div>
         </div>
       )}
-      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step < (N_QUIZ + 5) ? 'pt-[160px]' : ''}`}>
-        <div className="flex-1 flex items-center justify-start pt-12 pb-32 md:pb-12 min-h-[80vh] w-full print:min-h-0 print:pt-0 print:pb-0">
+      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step < (N_QUIZ + 5) ? 'pt-[160px] xl:pt-[120px]' : ''}`}>
+        <div className="flex-1 flex items-center justify-start pt-12 xl:pt-0 pb-32 md:pb-12 min-h-[80vh] w-full print:min-h-0 print:pt-0 print:pb-0">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }} className="w-full h-full flex flex-col justify-center">
               {stepsArray[step]}
