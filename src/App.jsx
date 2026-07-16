@@ -5016,8 +5016,7 @@ const TeamPage = ({ navigate }) => {
                   return (
                     <div 
                       key={rowIndex} 
-                      className={`w-full ${!row.isRowOf4 ? 'mb-6' : (isLastRow ? 'mb-0' : 'mb-6')}`}
-                      style={!row.isRowOf4 ? { paddingLeft: 'calc((100% / 4) / 2)', paddingRight: 'calc((100% / 4) / 2)' } : {}}
+                      className={`w-full ${!row.isRowOf4 ? 'mb-6 md:px-[12.5%]' : (isLastRow ? 'mb-0' : 'mb-6')}`}
                     >
                       <div className={`grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start ${row.isRowOf4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
                         {row.items.map((member, idx) => {
