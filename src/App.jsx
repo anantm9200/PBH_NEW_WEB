@@ -36,6 +36,7 @@ const serviceArtworkByRoute = {
   SAS: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sciArtArtworkSvg)}`,
   STC: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(storytellingArtworkSvg)}`
 };
+const serviceArtworkPanelBg = '#AEC3FA';
 
 export const GlobalContext = createContext(null);
 
@@ -4107,11 +4108,19 @@ const HomePage = ({ navigate }) => {
             return (
               <StaggerItem key={route.id}>
                 <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
-                  <div className="border rounded-[24px] p-10 h-full flex flex-col hover:border-black/10 transition-all duration-500 w-full" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
-                    <div className="w-14 h-14 rounded-[12px] flex items-center justify-center mb-8 shadow-lg" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
-                    <h4 className="font-primary t-body font-semibold leading-snug mb-4" style={{ color: palette.bgDeep }}>{route.title}</h4>
-                    <p className="t-body mb-10 flex-grow" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
-                    <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start px-0 group hover:bg-transparent t-label" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                  <div className="border rounded-[24px] p-10 h-full flex flex-col hover:border-black/10 transition-all duration-500 w-full text-right" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
+                    <div className="mb-10 self-start w-32 h-32 md:w-40 md:h-40 flex-shrink-0">
+                      {serviceArtworkByRoute[route.id] ? (
+                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="w-full h-full object-contain" />
+                      ) : (
+                        <div className="w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
+                      )}
+                    </div>
+                    <div className="flex flex-col items-end flex-grow w-full">
+                      <h4 className="font-primary t-body font-semibold leading-snug mb-4 text-right" style={{ color: palette.bgDeep }}>{route.title}</h4>
+                      <p className="t-body mb-10 flex-grow text-right" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
+                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-end px-0 group hover:bg-transparent t-label flex items-center justify-end" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                    </div>
                   </div>
                 </SpotlightCard>
               </StaggerItem>
@@ -5247,6 +5256,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   const route = ROUTES_INFO[routeId?.toUpperCase()] || ROUTES_INFO['BB'];
   const rColor = palette[route.type] || palette.primary;
   const serviceArtwork = serviceArtworkByRoute[route.id];
+  const useFeaturedServiceLayout = Boolean(serviceArtwork);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5255,37 +5265,73 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        {serviceArtwork && (
-          <div className="pointer-events-none absolute right-[3%] top-[54%] hidden w-[36vw] max-w-[640px] -translate-y-1/2 select-none min-[1500px]:block">
-            <div className="absolute left-1/2 top-1/2 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2">
-              <motion.div
-                aria-hidden="true"
-                className="h-full w-full rounded-full blur-[68px]"
-                style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.62) 20%, rgba(255,255,255,0.28) 42%, rgba(255,255,255,0.10) 64%, transparent 82%)', mixBlendMode: 'screen' }}
-                animate={{ x: [0, 8, -5, 0], y: [0, -5, 4, 0], scale: [1, 1.04, 0.98, 1], opacity: [0.68, 0.84, 0.58, 0.68] }}
-                transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-              />
+        <button onClick={() => navigate('services')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
+        {useFeaturedServiceLayout ? (
+          <FadeUp delay={0.1} className="mb-16 w-full">
+            <div className="relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[500px] w-full shadow-2xl" style={{ backgroundColor: palette.panel }}>
+              <div className="pointer-events-none relative min-h-[350px] w-full shrink-0 overflow-hidden select-none lg:w-[55%]" style={{ backgroundColor: serviceArtworkPanelBg }}>
+                <div className="absolute left-1/2 top-1/2 h-[132%] w-[132%] max-w-[900px] -translate-x-1/2 -translate-y-1/2">
+                  <motion.div
+                    aria-hidden="true"
+                    className="h-full w-full rounded-full blur-[78px]"
+                    style={{ background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.88) 26%, rgba(210,224,255,0.62) 50%, rgba(190,210,255,0.32) 72%, transparent 90%)', mixBlendMode: 'screen' }}
+                    animate={{ x: [0, 8, -5, 0], y: [0, -5, 4, 0], scale: [1, 1.06, 0.99, 1], opacity: [0.88, 1, 0.78, 0.88] }}
+                    transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+                </div>
+                <img
+                  src={serviceArtwork}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-1/2 z-10 h-[84%] w-[84%] -translate-x-1/2 -translate-y-1/2 object-contain opacity-95"
+                />
+              </div>
+              <div className="w-full border-t border-white/5 p-8 lg:w-[45%] lg:border-l lg:border-t-0 lg:p-12 flex flex-col justify-center">
+                <h1 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h1>
+                <p className="t-body text-white/50 mb-10 max-w-3xl">{route.desc}</p>
+                <div className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 relative overflow-hidden shadow-inner">
+                  <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
+                  <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
+                  <p className="t-body text-white/90 relative z-10">{route.bestFor}</p>
+                </div>
+              </div>
             </div>
-            <img
-              src={serviceArtwork}
-              alt=""
-              aria-hidden="true"
-              className="relative z-10 w-full opacity-90"
-            />
+          </FadeUp>
+        ) : (
+          <div className="mb-16 grid gap-12 min-[1500px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] min-[1500px]:items-center">
+            {serviceArtwork && (
+              <div className="pointer-events-none relative hidden min-h-[520px] select-none min-[1500px]:block">
+                <div className="absolute left-1/2 top-1/2 h-[118%] w-[118%] max-w-[760px] -translate-x-1/2 -translate-y-1/2">
+                  <motion.div
+                    aria-hidden="true"
+                    className="h-full w-full rounded-full blur-[68px]"
+                    style={{ background: 'radial-gradient(circle, rgba(190,210,255,0.98) 0%, rgba(190,210,255,0.76) 20%, rgba(190,210,255,0.40) 42%, rgba(190,210,255,0.18) 64%, transparent 82%)', mixBlendMode: 'screen' }}
+                    animate={{ x: [0, 8, -5, 0], y: [0, -5, 4, 0], scale: [1, 1.04, 0.98, 1], opacity: [0.78, 0.96, 0.68, 0.78] }}
+                    transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+                </div>
+                <img
+                  src={serviceArtwork}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-1/2 z-10 w-[36vw] max-w-[640px] -translate-x-1/2 -translate-y-1/2 opacity-90"
+                />
+              </div>
+            )}
+            <div className="min-[1500px]:justify-self-end min-[1500px]:w-full min-[1500px]:max-w-[820px]">
+              <FadeUp>
+                <h1 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h1>
+                <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
+              </FadeUp>
+
+              <FadeUp className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 max-w-4xl relative overflow-hidden shadow-inner">
+                <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
+                <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
+                <p className="t-body text-white/90 relative z-10">{route.bestFor}</p>
+              </FadeUp>
+            </div>
           </div>
         )}
-        <button onClick={() => navigate('services')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
-        <FadeUp>
-          <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
-          <h1 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h1>
-          <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
-        </FadeUp>
-
-        <FadeUp className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 mb-16 max-w-4xl relative overflow-hidden shadow-inner">
-          <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
-          <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
-          <p className="t-body text-white/90 relative z-10">{route.bestFor}</p>
-        </FadeUp>
 
         <FadeUp><h3 className="t-display font-light mb-10 border-b border-white/10 pb-6 text-white">What's Included</h3></FadeUp>
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 w-full">
