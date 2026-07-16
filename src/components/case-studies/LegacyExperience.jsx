@@ -31,7 +31,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
         </div>
         {heroImage ? (
           <div className="w-full max-w-7xl mx-auto aspect-video md:aspect-[21/9] rounded-2xl overflow-hidden mb-12 shadow-2xl relative">
-            <div className="absolute inset-0 bg-black/20 mix-blend-overlay z-10 pointer-events-none"></div>
+            <div className="hidden md:block absolute inset-0 bg-black/20 mix-blend-overlay z-10 pointer-events-none"></div>
             <CaseStudyMedia
               src={heroImage}
               alt={`${project.client} Hero`}

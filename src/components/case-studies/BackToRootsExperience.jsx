@@ -415,7 +415,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
 
   return (
     <section ref={sectionRef} className="relative py-24 md:py-32 overflow-hidden" style={{ background: carouselBg }}>
-      <div className="absolute inset-0 pointer-events-none mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '120px', opacity: 0.1 }} />
+      <div className="hidden md:block absolute inset-0 pointer-events-none mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '120px', opacity: 0.1 }} />
       
       <div className="text-center mb-16 px-[6%] relative z-10">
         <h3 className="font-primary t-display" style={{ color: C.terra }}>{project?.carouselTitle || 'The Unfolding Story'}</h3>

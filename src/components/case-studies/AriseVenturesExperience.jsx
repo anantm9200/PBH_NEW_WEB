@@ -134,7 +134,7 @@ const ChicAmbientBackground = () => {
     // PERF: isolation:isolate scopes mix-blend-screen compositing within this element only
     // contain:layout style limits repaint scope so scroll doesn't invalidate the whole page
     <div
-      className="fixed inset-0 overflow-hidden pointer-events-none z-0"
+      className="hidden md:block fixed inset-0 overflow-hidden pointer-events-none z-0"
       style={{ isolation: 'isolate', contain: 'layout style' }}
     >
       <div className="absolute inset-0 mix-blend-screen">
@@ -219,7 +219,7 @@ const HoverFloatCard = ({ children, className }) => {
 const SolutionGraphic = () => {
   const theme = React.useContext(ThemeContext);
   return (
-    <>
+    <div className="hidden md:block">
       <motion.div 
         animate={{ rotate: 360, scale: [1, 1.15, 1] }} 
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
@@ -232,7 +232,7 @@ const SolutionGraphic = () => {
         className="absolute w-[65vw] h-[65vw] md:w-[35vw] md:h-[35vw] rounded-[50%] border opacity-60 mix-blend-screen pointer-events-none"
         style={{ borderColor: `${theme.blue}4D`, boxShadow: `inset 0 0 80px ${theme.blue}33` }}
       />
-    </>
+    </div>
   );
 };
 
@@ -281,7 +281,7 @@ const ParallaxImage = ({ src, alt, delay = 0, yOffset = 50, className = "" }) =>
 const AboutGraphic = () => {
   const theme = React.useContext(ThemeContext);
   return (
-    <>
+    <div className="hidden md:block">
       <motion.div 
         animate={{ rotate: 360, scale: [1, 1.1, 1] }} 
         transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
@@ -294,14 +294,14 @@ const AboutGraphic = () => {
         className="absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border opacity-50 mix-blend-screen pointer-events-none"
         style={{ borderColor: `${theme.secondary}33`, boxShadow: `0 0 80px ${theme.secondary}1A` }}
       />
-    </>
+    </div>
   );
 };
 
 const ProblemGraphic = () => {
   const theme = React.useContext(ThemeContext);
   return (
-    <>
+    <div className="hidden md:block">
       <motion.div
         animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.4, 0.1] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
@@ -314,7 +314,7 @@ const ProblemGraphic = () => {
         className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] mix-blend-screen blur-[140px] pointer-events-none"
         style={{ backgroundColor: theme.ambientGlow || theme.primary, willChange: 'transform' }}
       />
-    </>
+    </div>
   );
 };
 

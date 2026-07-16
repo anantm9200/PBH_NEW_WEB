@@ -262,7 +262,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
 
         {/* VOLUMETRIC LIGHT & PARTICLES — PERF: only animate while in/near view */}
         {isSectionInView && (
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <div className="hidden md:block absolute inset-0 z-0 overflow-hidden pointer-events-none">
             {/* Star particles */}
             <motion.div
               animate={{ y: [0, -100] }}
@@ -366,10 +366,10 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
       >
         {/* SciArt HUD Architectural Grid & Radar Scanlines */}
         {!isCreatorsConnect && !isObserverResearch && !isAmericanChemical && (
-          <>
+          <div className="hidden md:block">
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#22d3ee05_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
             <div className="absolute inset-0 bg-[linear-gradient(transparent_0%,rgba(34,211,238,0.02)_50%,transparent_100%)] bg-[length:100%_4px] pointer-events-none" />
-          </>
+          </div>
         )}
 
         {/* World Map Background (SciArt Glowing Edition) */}
@@ -517,7 +517,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           compositor layer so the continuous scale/rotate animation doesn't force the browser to
           re-blur a ~1500px circle from scratch every frame (measured 3x+ FPS recovery). */}
       <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-80"
+        className="fixed inset-0 z-0 pointer-events-none opacity-80 hidden md:block"
         style={{ isolation: 'isolate', contain: 'layout style' }}
       >
         <div className="absolute inset-0 mix-blend-screen">
@@ -765,7 +765,7 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
       {/* Ring centered directly on this text block */}
       {/* PERF: contain isolates this infinitely-rotating layer's layout/paint work from the rest of the page (no visual effect — nothing here overflows the box) */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-screen opacity-50"
+        className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-screen opacity-50"
         style={{ width: '850px', height: '850px', contain: 'layout style' }}
       >
         <motion.div
@@ -818,7 +818,7 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
         
         {/* Local Background Reaction Glow */}
         <motion.div
-          className={`absolute left-[-150px] w-[300px] h-[300px] rounded-full blur-[80px] pointer-events-none mix-blend-screen opacity-15 ${activeData.dotColor}`}
+          className={`hidden md:block absolute left-[-150px] w-[300px] h-[300px] rounded-full blur-[80px] pointer-events-none mix-blend-screen opacity-15 ${activeData.dotColor}`}
           style={{ top: useTransform(orbProgress, [0, 1], ['0%', '100%']), y: '-50%' }}
         />
       </div>
@@ -866,11 +866,10 @@ const ParagraphItem = React.memo(({ paragraph, center, orbProgress }) => {
   const opacity = useTransform(orbProgress, range, [0.5, 1, 0.5]);
   const color = useTransform(orbProgress, range, ['#cbd5e1', '#ffffff', '#cbd5e1']);
   const y = useTransform(orbProgress, range, [10, 0, 10]);
-  const textShadow = useTransform(orbProgress, range, ['none', '0 0 24px rgba(255,255,255,0.25)', 'none']);
 
   return (
     <motion.p
-      style={{ opacity, color, y, textShadow }}
+      style={{ opacity, color, y }}
       className="inline-block transition-colors duration-700 m-0 whitespace-pre-line"
     >
       {paragraph}

@@ -401,8 +401,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       className="relative w-full touch-pan-y cursor-grab active:cursor-grabbing media-ribbon-3d"
       style={{ height: isStory ? 'clamp(420px, 58vh, 680px)' : (isArise ? 'clamp(650px, 95vh, 1400px)' : 'clamp(560px, 92vh, 1300px)') }}
     >
-      {/* Ambient depth */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Ambient depth — hidden on mobile for performance */}
+      <div className="hidden md:block pointer-events-none absolute inset-0">
         <div
           className="absolute left-1/2 top-1/2 h-[60vw] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
           style={{ background: `radial-gradient(circle, ${theme?.ambientGlow || theme?.primary || '#6865fa'}2e, transparent 62%)` }}

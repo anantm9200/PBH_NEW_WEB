@@ -915,7 +915,7 @@ const FILM_GRAIN_DATA_URI =
 
 const GlobalFilmGrain = () => (
   <div
-    className="pointer-events-none fixed inset-0 z-[9999] opacity-[0.035] mix-blend-screen"
+    className="pointer-events-none fixed inset-0 z-[9999] opacity-[0.035] mix-blend-screen hidden md:block"
     style={{
       backgroundImage: FILM_GRAIN_DATA_URI,
       backgroundRepeat: 'repeat',
@@ -937,7 +937,11 @@ const GlobalFilmGrain = () => (
 const BrandAura = () => {
   const reduceAura = useReducedMotion();
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-  const noAnimate = reduceAura || isMobile;
+  
+  // PERF: skip the entire mix-blend-screen compositing layer on mobile
+  if (isMobile) return null;
+  
+  const noAnimate = reduceAura;
   
   return (
     <div
@@ -947,15 +951,15 @@ const BrandAura = () => {
     >
       <div className="absolute inset-0 mix-blend-screen">
         <div
-          className={`absolute -top-[18%] -left-[12%] w-[60vw] h-[60vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'} ${noAnimate ? '' : 'aura-blob-1'}`}
+          className={`absolute -top-[18%] -left-[12%] w-[60vw] h-[60vw] rounded-full blur-[170px] ${noAnimate ? '' : 'aura-blob-1'}`}
           style={{ background: 'radial-gradient(circle, rgba(104,101,250,0.34) 0%, transparent 70%)', willChange: noAnimate ? 'auto' : 'transform' }}
         />
         <div
-          className={`absolute top-[16%] -right-[16%] w-[55vw] h-[55vw] rounded-full ${isMobile ? 'blur-[90px]' : 'blur-[180px]'} ${noAnimate ? '' : 'aura-blob-2'}`}
+          className={`absolute top-[16%] -right-[16%] w-[55vw] h-[55vw] rounded-full blur-[180px] ${noAnimate ? '' : 'aura-blob-2'}`}
           style={{ background: 'radial-gradient(circle, rgba(212,206,252,0.30) 0%, transparent 70%)', willChange: noAnimate ? 'auto' : 'transform' }}
         />
         <div
-          className={`absolute -bottom-[20%] left-[24%] w-[42vw] h-[42vw] rounded-full ${isMobile ? 'blur-[80px]' : 'blur-[170px]'} ${noAnimate ? '' : 'aura-blob-3'}`}
+          className={`absolute -bottom-[20%] left-[24%] w-[42vw] h-[42vw] rounded-full blur-[170px] ${noAnimate ? '' : 'aura-blob-3'}`}
           style={{ background: 'radial-gradient(circle, rgba(255,205,0,0.16) 0%, transparent 70%)', willChange: noAnimate ? 'auto' : 'transform' }}
         />
       </div>
@@ -2929,6 +2933,7 @@ const StrategicEngine = ({ navigate }) => {
             <p className="t-body text-white/60 mb-10 border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
           ) : null;
         })()}
+        <div className="max-h-[65vh] overflow-y-auto custom-scrollbar rounded-[20px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <StaggerGroup className="space-y-10 w-full pb-10">
           {selectedRoutes.map(rId => {
             const route = ROUTES_INFO[rId];
@@ -3001,6 +3006,7 @@ const StrategicEngine = ({ navigate }) => {
             )
           })}
         </StaggerGroup>
+        </div>
         <div className="pt-8 border-t border-white/10 mt-auto flex gap-6 items-center">
           <PremiumButton disabled={selectedDeliverables.length === 0} onClick={() => setStep(N_QUIZ + 3)}>{finalSettings.assessmentPage?.nextProjectContextBtn || 'Next: Project Context'}</PremiumButton>
           <button onClick={() => setStep(N_QUIZ + 1)} className="text-white/40 hover:text-white t-body transition-colors font-secondary">Back</button>
@@ -4091,7 +4097,7 @@ const HomePage = ({ navigate }) => {
 
       <section className="py-24 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${SURFACE.purpleDeep})` }}>
         {/* Ambient Mesh Glow (Primary Purple) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
           <motion.div animate={{ x: ['-5%', '5%', '-5%'], y: ['-5%', '5%', '-5%'] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vh] rounded-full blur-[140px] opacity-40 mix-blend-screen" style={{ backgroundColor: palette.primary }} />
         </div>
         <div className="relative z-10 w-full">
@@ -4155,7 +4161,7 @@ const HomePage = ({ navigate }) => {
 
       <section className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, ${SURFACE.purpleDeep}, #100e46)` }}>
         {/* Ambient Mesh Glow (Light Purple) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
           <motion.div animate={{ x: ['5%', '-5%', '5%'], y: ['5%', '-5%', '5%'] }} transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vh] rounded-full blur-[140px] opacity-30 mix-blend-screen" style={{ backgroundColor: palette.secondary }} />
         </div>
         <div className="relative z-10 w-full">
@@ -4190,7 +4196,7 @@ const HomePage = ({ navigate }) => {
 
       <section className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${palette.bgDeep})` }}>
         {/* Ambient Mesh Glow (Light Purple) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
           <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary, willChange: 'transform' }} />
         </div>
         <div className="relative z-10 w-full">
