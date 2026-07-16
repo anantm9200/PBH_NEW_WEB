@@ -674,7 +674,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
           <div className="pb-20 px-6 md:px-12 max-w-[1400px] mx-auto relative">
             <ElegantFade className="mb-12 pb-6 flex items-center justify-between">
               <h2 className="font-primary t-body font-medium text-white tracking-tight">
-                {project?.deliverablesHeading || SITE_SETTINGS?.csEcosystemHighlights || "Ecosystem Highlights"}
+                {project?.deliverablesHeading || SITE_SETTINGS?.csEcosystemHighlights || "Highlights"}
               </h2>
             </ElegantFade>
 

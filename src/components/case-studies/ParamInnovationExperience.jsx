@@ -492,7 +492,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
           <div className="pb-20 px-6 md:px-12 max-w-[1400px] mx-auto relative">
             <ElegantFade className="mb-12 pb-6 flex items-center justify-between">
               <h2 className="font-primary t-display text-white tracking-tight">
-                {project?.deliverablesHeading || "Ecosystem Highlights"}
+                {project?.deliverablesHeading || "Highlights"}
               </h2>
             </ElegantFade>
 

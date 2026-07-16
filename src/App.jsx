@@ -4074,6 +4074,16 @@ const HomePage = ({ navigate }) => {
         <div className="geo-circle hidden md:block" style={{ top: '16%', right: '6%' }} />
         <div className="geo-diamond hidden md:block" style={{ bottom: '26%', right: '20%' }} />
 
+        {/* Brand mark: fills the empty right-hand space with mouse-parallax + ambient float */}
+        <motion.div style={{ x: orbX, y: orbY }} className="hidden lg:block absolute right-[8%] bottom-[10%] z-[5] pointer-events-none">
+          <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}>
+            <motion.div animate={{ y: [0, -18, 0], rotate: [-1.5, 1.5, -1.5] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="relative">
+              <div className="absolute inset-0 blur-[90px] opacity-40 rounded-full" style={{ background: `radial-gradient(circle, ${palette.primary}, transparent 70%)` }} />
+              <img src="/combination-white.png" alt="" className="relative w-[190px] xl:w-[230px] 2xl:w-[280px] h-auto drop-shadow-2xl" />
+            </motion.div>
+          </motion.div>
+        </motion.div>
+
         <div className="flex-1 flex flex-col justify-center w-full relative z-10 text-left">
           <motion.div
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.05 }}
@@ -4630,7 +4640,7 @@ const EcosystemCarousel = ({ items, title }) => {
 
   return (
     <div className="w-full mb-32 overflow-hidden relative">
-      <FadeUp><h3 className="t-display font-light mb-12 text-center">{title || "Ecosystem Highlights"}</h3></FadeUp>
+      <FadeUp><h3 className="t-display font-light mb-12 text-center">{title || "Highlights"}</h3></FadeUp>
       
       <div className="relative w-full" style={{ paddingBottom: '20px' }}>
         <MediaRibbon3D media={ribbonMedia} isStory={true} />
