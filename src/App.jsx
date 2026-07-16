@@ -2809,17 +2809,17 @@ const StrategicEngine = ({ navigate }) => {
           {isMultiSelect && <p className="t-body text-cyan-400 mb-8 xl:mb-5">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
           {!isMultiSelect && <p className="t-body text-white/40 mb-8 xl:mb-5">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
-          <StaggerGroup className="space-y-3 w-full max-w-3xl xl:max-w-none">
+          <StaggerGroup className="space-y-3 xl:space-y-0 w-full max-w-3xl xl:max-w-none xl:grid xl:grid-cols-2 xl:gap-x-5 xl:gap-y-4">
             {q.options.map((opt, j) => {
-              const isSelected = isMultiSelect 
+              const isSelected = isMultiSelect
                 ? (Array.isArray(currentAnswer) && currentAnswer.some(a => a.id === opt.id))
                 : (currentAnswer?.id === opt.id);
-              
+
               return (
-                <StaggerItem key={opt.id}>
+                <StaggerItem key={opt.id} className="xl:h-full">
                   <button
                     onClick={() => handleQuizSelect(q.id, opt, isMultiSelect)}
-                    className="w-full text-left p-5 rounded-[12px] border transition-all duration-300 flex items-center gap-4 font-secondary hover:translate-x-1"
+                    className="w-full xl:h-full text-left p-5 rounded-[12px] border transition-all duration-300 flex items-center gap-4 font-secondary hover:translate-x-1"
                     style={{ borderColor: isSelected ? palette.primary : 'rgba(255,255,255,0.1)', backgroundColor: isSelected ? hexToRgba(palette.primary, 0.1) : 'rgba(255,255,255,0.02)', color: isSelected ? 'white' : 'rgba(255,255,255,0.6)' }}
                   >
                     <span className="font-secondary italic opacity-40 t-body w-6 shrink-0">0{j + 1}</span>
@@ -3340,7 +3340,7 @@ const StrategicEngine = ({ navigate }) => {
           </AnimatePresence>
         </div>
         {step > 0 && step < (N_QUIZ + 5) && (
-          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[31%] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
+          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[26%] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
             <LiveScopePreview />
           </div>
         )}
