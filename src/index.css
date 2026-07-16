@@ -39,6 +39,19 @@
   .t-display {
     @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
   }
+  /* Workflow variant: same family/weight/tracking as .t-display, ~6% smaller
+     clamp, desktop only (xl:, 1280px+). For repeated-step application screens
+     (e.g. the Brand Scope Builder question titles) where oversized marketing
+     display type adds friction across repeated views rather than one-time
+     impact. Mobile/tablet render identically to .t-display below 1280px. */
+  .t-display-workflow {
+    @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
+  }
+  @media (min-width: 1280px) {
+    .t-display-workflow {
+      font-size: clamp(2.35rem, 4.7vw, 4.23rem);
+    }
+  }
   .t-body {
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
   }
