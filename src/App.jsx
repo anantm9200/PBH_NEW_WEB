@@ -2720,7 +2720,7 @@ const StrategicEngine = ({ navigate }) => {
     // 0: Opening Question (Replacing Welcome Splash)
     <div key="s0" className="flex flex-col justify-center xl:justify-start h-full text-left w-full mx-auto md:mx-0">
       <FadeUp>
-        <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
+        <div className="text-[13px] font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
         <h2 className="t-display font-light mb-4 xl:mb-2 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
         <p className="t-body text-white/50 mb-10 max-w-2xl">{finalSettings.assessmentPage?.welcomeText || "Before we map your strategic gaps, please tell us who we are building this scope for."}</p>
         
@@ -2804,7 +2804,7 @@ const StrategicEngine = ({ navigate }) => {
       return (
       <div key={`q${i}`} className="flex flex-col justify-center xl:justify-start h-full w-full text-left mx-auto md:mx-0">
         <FadeUp>
-          <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
+          <div className="text-[13px] font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
           <h2 className="t-display-workflow font-light mb-4 xl:mb-2 font-primary leading-tight">{q.title}</h2>
           {isMultiSelect && <p className="t-body text-cyan-400 mb-8 xl:mb-5">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
           {!isMultiSelect && <p className="t-body text-white/40 mb-8 xl:mb-5">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
@@ -3279,7 +3279,7 @@ const StrategicEngine = ({ navigate }) => {
 
           <div className="flex-1 ml-6 md:ml-10 flex flex-col gap-2 xl:gap-1.5 relative max-w-4xl">
             <div className="flex justify-between items-end px-1">
-              <span className="t-body xl:text-[12px] uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
+              <span className="text-[13px] uppercase tracking-[0.2em] font-bold font-secondary text-white/90 drop-shadow-md">
                 {step <= N_QUIZ
                   ? (sb.phaseProgressLabels?.phase1Label || 'Phase 1 // Brand Audit')
                   : step <= N_QUIZ + 1
@@ -3288,7 +3288,7 @@ const StrategicEngine = ({ navigate }) => {
                   ? (sb.phaseProgressLabels?.phase3Label || 'Phase 3 // Details & Context')
                   : (sb.phaseProgressLabels?.finalVerificationLabel || 'Final Verification')}
               </span>
-              <span className="t-body xl:text-[12px] font-bold text-white/50 font-secondary tracking-wider">
+              <span className="text-[13px] font-bold text-white/50 font-secondary tracking-wider">
                 {Math.round((step / (N_QUIZ + 4)) * 100)}%
               </span>
             </div>
