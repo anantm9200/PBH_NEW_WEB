@@ -3331,7 +3331,7 @@ const StrategicEngine = ({ navigate }) => {
           </div>
         </div>
       )}
-      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step < (N_QUIZ + 5) ? 'pt-[160px] xl:pt-[120px]' : ''}`}>
+      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step < (N_QUIZ + 5) ? 'pt-[160px] xl:pt-[100px]' : ''}`}>
         <div className="flex-1 flex items-center justify-start pt-12 xl:pt-0 pb-32 md:pb-12 min-h-[80vh] w-full print:min-h-0 print:pt-0 print:pb-0">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }} className="w-full h-full flex flex-col justify-center">
@@ -3340,7 +3340,7 @@ const StrategicEngine = ({ navigate }) => {
           </AnimatePresence>
         </div>
         {step > 0 && step < (N_QUIZ + 5) && (
-          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[26%] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
+          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[30%] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
             <LiveScopePreview />
           </div>
         )}
