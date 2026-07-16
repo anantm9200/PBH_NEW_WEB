@@ -4109,7 +4109,6 @@ const HomePage = ({ navigate }) => {
                 <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
                   <div className="border rounded-[24px] p-10 h-full flex flex-col items-center justify-center hover:border-black/10 transition-all duration-500 w-full text-center" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
                     <div className="mb-10 self-center relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0 flex items-center justify-center">
-                      <div className="absolute w-[80%] h-[80%] rounded-full bg-[#1B225D] blur-[40px] opacity-60 pointer-events-none"></div>
                       {serviceArtworkByRoute[route.id] ? (
                         <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full object-contain" />
                       ) : (
