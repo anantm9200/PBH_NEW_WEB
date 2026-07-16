@@ -2805,7 +2805,7 @@ const StrategicEngine = ({ navigate }) => {
       <div key={`q${i}`} className="flex flex-col justify-center xl:justify-start h-full w-full text-left mx-auto md:mx-0">
         <FadeUp>
           <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
-          <h2 className="t-display font-light mb-4 xl:mb-2 font-primary leading-tight">{q.title}</h2>
+          <h2 className="t-display-workflow font-light mb-4 xl:mb-2 font-primary leading-tight">{q.title}</h2>
           {isMultiSelect && <p className="t-body text-cyan-400 mb-8 xl:mb-5">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
           {!isMultiSelect && <p className="t-body text-white/40 mb-8 xl:mb-5">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
@@ -5320,11 +5320,11 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
         <button onClick={() => navigate('services')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
         <div className="mb-16 grid gap-12 min-[1500px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] min-[1500px]:items-center">
           {serviceArtwork && (
-            <div className="pointer-events-none relative hidden min-h-[620px] select-none min-[1500px]:block">
+            <div className="pointer-events-none relative block min-h-[300px] md:min-h-[450px] min-[1500px]:min-h-[620px] select-none">
               <div className="absolute left-1/2 top-1/2 h-[132%] w-[132%] max-w-[920px] -translate-x-1/2 -translate-y-1/2">
                 <motion.div
                   aria-hidden="true"
-                  className="h-full w-full rounded-full blur-[88px]"
+                  className="h-full w-full rounded-full blur-[60px] md:blur-[88px]"
                   style={{ background: 'radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.9) 24%, rgba(210,224,255,0.66) 48%, rgba(190,210,255,0.34) 70%, transparent 90%)', mixBlendMode: 'screen' }}
                   animate={{ x: [0, 8, -5, 0], y: [0, -5, 4, 0], scale: [1, 1.06, 0.99, 1], opacity: [0.88, 1, 0.78, 0.88] }}
                   transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
@@ -5334,7 +5334,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
                 src={serviceArtwork}
                 alt=""
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 z-10 w-[38vw] max-w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-95"
+                className="absolute left-1/2 top-1/2 z-10 w-[90vw] max-w-[320px] md:max-w-[450px] min-[1500px]:w-[38vw] min-[1500px]:max-w-[700px] -translate-x-1/2 -translate-y-1/2 opacity-95"
               />
             </div>
           )}
