@@ -163,6 +163,8 @@ export const GET_JOURNAL_ARTICLES = `*[_type == "journalArticle" ] | order(date 
   seoTitle,
   metaDescription,
   focusKeyword,
+  secondaryKeywords,
+  "slug": slug.current,
   "heroMedia": heroMedia {
     mediaType,
     alt,
@@ -171,6 +173,12 @@ export const GET_JOURNAL_ARTICLES = `*[_type == "journalArticle" ] | order(date 
     "imageMimeType": image.asset->mimeType,
     "videoMimeType": video.asset->mimeType
   },
+  "bodyImages": bodyImages[] {
+    alt,
+    caption,
+    "imageUrl": image.asset->url
+  },
+  "ctaBlock": ctaBlock { text, buttonLabel },
   "pageFaqs": pageFaqs[]->{id, question, answer, category}
 }`;
 

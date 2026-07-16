@@ -113,6 +113,52 @@ export default defineType({
       description: 'The single phrase this page must rank for.'
     }),
     defineField({
+      name: 'secondaryKeywords',
+      title: 'Secondary Keywords',
+      type: 'array',
+      description: 'Supporting keywords for AIO/GEO. Add one per entry.',
+      of: [{ type: 'string' }]
+    }),
+    defineField({
+      name: 'slug',
+      title: 'URL Slug',
+      type: 'slug',
+      description: 'The URL-friendly identifier for this article (e.g. sciart-for-brands). Used to generate the article URL.',
+      options: {
+        source: 'title',
+        maxLength: 96,
+      }
+    }),
+    defineField({
+      name: 'bodyImages',
+      title: 'In-Article Images',
+      type: 'array',
+      description: 'Additional images referenced within the article body (with alt text and optional caption).',
+      of: [{
+        type: 'object',
+        fields: [
+          defineField({ name: 'image', title: 'Image', type: 'image', options: { hotspot: true } }),
+          defineField({ name: 'alt', title: 'Alt Text', type: 'string' }),
+          defineField({ name: 'caption', title: 'Caption (optional)', type: 'string' }),
+        ],
+        preview: {
+          select: { title: 'alt', media: 'image' },
+          prepare({ title, media }) { return { title: title || 'Untitled Image', media }; }
+        }
+      }]
+    }),
+    defineField({
+      name: 'ctaBlock',
+      title: 'CTA Block (end of article)',
+      type: 'object',
+      description: 'Call-to-action shown at the bottom of the article page.',
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({ name: 'text', title: 'CTA Body Text', type: 'text', description: 'e.g. "Communicating an idea rooted in science? Talk to PurpleBlue House."' }),
+        defineField({ name: 'buttonLabel', title: 'Button Label', type: 'string', description: 'e.g. "Build My Brand Blueprint"' }),
+      ]
+    }),
+    defineField({
       name: 'pageFaqs',
       title: 'Page-Specific FAQs',
       type: 'array',

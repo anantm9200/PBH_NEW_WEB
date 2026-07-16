@@ -5713,6 +5713,36 @@ const ArticlePage = ({ navigate, articleId }) => {
           ))}
         </StaggerGroup>
 
+        {/* FAQs — rendered from pageFaqs Sanity references */}
+        {article.pageFaqs?.length > 0 && (
+          <div className="max-w-3xl mx-auto w-full mb-24">
+            <h2 className="t-display font-light mb-10 text-white">Frequently Asked Questions</h2>
+            <div className="space-y-4">
+              {article.pageFaqs.map((faq, i) => (
+                <details key={faq.id || i} className="group border border-white/10 rounded-[16px] p-6" style={{ backgroundColor: palette.panel }}>
+                  <summary className="cursor-pointer t-body font-medium text-white list-none flex justify-between items-center gap-4">
+                    {faq.question}
+                    <ChevronDown className="w-4 h-4 text-white/40 group-open:rotate-180 transition-transform flex-shrink-0" />
+                  </summary>
+                  <p className="t-body text-white/60 mt-4 whitespace-pre-line">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* CTA Block — from Sanity ctaBlock field */}
+        {(article.ctaBlock?.text || article.ctaBlock?.buttonLabel) && (
+          <div className="max-w-3xl mx-auto w-full mb-24 border border-white/10 rounded-[24px] p-10 text-center" style={{ backgroundColor: palette.panel }}>
+            {article.ctaBlock.text && <p className="t-body text-white/70 mb-8">{article.ctaBlock.text}</p>}
+            {article.ctaBlock.buttonLabel && (
+              <PremiumButton onClick={() => navigate('assessment')} className="mx-auto">
+                {article.ctaBlock.buttonLabel}
+              </PremiumButton>
+            )}
+          </div>
+        )}
+
         <div className="border-t border-white/10 pt-16 mt-16 w-full">
           <h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.journalPage?.articlePage?.moreFromLabel || "More from the Journal"}</h3>
           <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
