@@ -4212,7 +4212,7 @@ const HomePage = ({ navigate }) => {
         <div className="absolute top-16 right-[8%] w-[100px] h-[100px] rounded-full border-[3px] opacity-[0.06] pointer-events-none" style={{ borderColor: palette.primary }} />
         <div className="absolute bottom-24 left-[5%] w-[60px] h-[60px] rounded-[14px] border-[3px] opacity-[0.05] pointer-events-none rotate-45" style={{ borderColor: palette.accent }} />
 
-        <div className="flex flex-col sm:flex-row justify-between items-end mb-24 gap-6 w-full text-left">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-24 gap-6 w-full text-left">
           <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.selectedWorkTitle || "Selected"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.selectedWorkTitleItalic || "Work."}</AnimatedItalic></h2></RevealText>
           <PremiumButton variant="ghost" onClick={() => navigate('work')} className="px-0 py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
@@ -4275,7 +4275,7 @@ const HomePage = ({ navigate }) => {
         {/* Decorative geometric accent — intentional, reduced */}
         <div className="absolute top-12 left-[6%] w-[70px] h-[70px] rounded-full border-[3px] opacity-[0.05] pointer-events-none" style={{ borderColor: palette.accent }} />
 
-        <div className="flex flex-col sm:flex-row justify-between items-end mb-16 gap-6 w-full text-left">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 gap-6 w-full text-left">
           <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.journalTitle || "From the"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.journalTitleItalic || "House."}</AnimatedItalic></h2></RevealText>
           <span onClick={() => navigate('journal')} className="t-label text-white/40 hover:text-white cursor-pointer transition-colors flex items-center gap-2 group">{SITE_SETTINGS?.homePage?.journalCta || "View Journal"} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
         </div>
