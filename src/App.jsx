@@ -2494,7 +2494,7 @@ const StrategicEngine = ({ navigate }) => {
               />
               <div className="w-2.5 h-2.5 rounded-full z-10" style={{ backgroundColor: palette.accent, boxShadow: `0 0 15px ${palette.accent}` }} />
             </div>
-            <h3 className="t-body font-medium uppercase tracking-widest text-white drop-shadow-md pt-1 font-primary">
+            <h3 className="text-[13px] font-medium uppercase tracking-widest text-white drop-shadow-md pt-1 font-primary">
               {sb.liveBlueprintSidebar?.widgetTitle || 'Live Blueprint'}
             </h3>
           </div>
@@ -2517,7 +2517,7 @@ const StrategicEngine = ({ navigate }) => {
             {/* 1. CURRENT STATE */}
             <div className="group relative">
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.primary, boxShadow: `0 0 12px ${palette.primary}` }} />
-              <div className="t-body font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md text-white">
+              <div className="text-[13px] font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md text-white">
                 <Terminal className="w-4 h-4" style={{ color: palette.primary }} />
                 {sb.liveBlueprintSidebar?.systemStateHeading || 'System State'}
               </div>
@@ -2539,10 +2539,10 @@ const StrategicEngine = ({ navigate }) => {
                       className="relative z-10"
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <div className="t-body text-white font-primary tracking-tight">{sb.liveBlueprintSidebar?.activeProfileLabel || 'Active Profile'}</div>
-                        <div className="t-body font-secondary text-white/40 tracking-widest uppercase">{sb.liveBlueprintSidebar?.idPrefixLabel || 'ID:'} {answers.q1_stage ? answers.q1_stage.id : 'SYS-001'}</div>
+                        <div className="text-[15px] text-white font-primary tracking-tight">{sb.liveBlueprintSidebar?.activeProfileLabel || 'Active Profile'}</div>
+                        <div className="text-[13px] font-secondary text-white/40 tracking-widest uppercase">{sb.liveBlueprintSidebar?.idPrefixLabel || 'ID:'} {answers.q1_stage ? answers.q1_stage.id : 'SYS-001'}</div>
                       </div>
-                      <div className="t-body font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{answers.q1_stage ? answers.q1_stage.label : (sb.liveBlueprintSidebar?.evaluatingMetricsText || 'Evaluating profile metrics...')}</div>
+                      <div className="text-[13px] font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{answers.q1_stage ? answers.q1_stage.label : (sb.liveBlueprintSidebar?.evaluatingMetricsText || 'Evaluating profile metrics...')}</div>
                     </motion.div>
                   ) : (
                     <motion.div
@@ -2551,7 +2551,7 @@ const StrategicEngine = ({ navigate }) => {
                       className="flex items-center gap-3 relative z-10"
                     >
                       <Loader2 className="w-5 h-5 animate-spin" style={{ color: palette.primary }} />
-                      <div className="t-body font-semibold text-white/70 tracking-widest uppercase font-secondary">{sb.liveBlueprintSidebar?.awaitingInitializationText || 'Awaiting Initialization...'}</div>
+                      <div className="text-[13px] font-semibold text-white/70 tracking-widest uppercase font-secondary">{sb.liveBlueprintSidebar?.awaitingInitializationText || 'Awaiting Initialization...'}</div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -2561,7 +2561,7 @@ const StrategicEngine = ({ navigate }) => {
             {/* 2. STRATEGIC GAPS */}
             <div className="group relative">
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 0.5 }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.orange, boxShadow: `0 0 12px ${palette.orange}` }} />
-              <div className="t-body font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 text-white drop-shadow-md">
+              <div className="text-[13px] font-medium uppercase tracking-widest mb-3 font-primary flex items-center gap-2 text-white drop-shadow-md">
                 <AlertCircle className="w-4 h-4" style={{ color: palette.orange }} />
                 {sb.liveBlueprintSidebar?.strategicGapsHeading || 'Strategic Gaps'}
               </div>
@@ -2583,7 +2583,7 @@ const StrategicEngine = ({ navigate }) => {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ delay: i * 0.1, type: "spring", stiffness: 200 }}
-                        className="px-4 py-2 t-body font-medium uppercase tracking-widest rounded-[8px] font-primary flex items-center gap-2 group/chip cursor-default" 
+                        className="px-4 py-2 text-[13px] font-medium uppercase tracking-widest rounded-[8px] font-primary flex items-center gap-2 group/chip cursor-default" 
                         style={{ 
                           backgroundColor: hexToRgba(palette.orange, 0.2), 
                           color: '#FFF', 
@@ -2598,7 +2598,7 @@ const StrategicEngine = ({ navigate }) => {
                     )) : (
                       <motion.span 
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                        className="t-body font-medium text-white/50 tracking-widest uppercase font-primary flex items-center gap-3"
+                        className="text-[13px] font-medium text-white/50 tracking-widest uppercase font-primary flex items-center gap-3"
                       >
                         <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: palette.orange }}/>
                         {sb.liveBlueprintSidebar?.analyzingVulnerabilitiesText || 'Analyzing Vulnerabilities...'}
@@ -2612,7 +2612,7 @@ const StrategicEngine = ({ navigate }) => {
             {/* 3. DELIVERABLES SCOPE */}
             <div className="group relative">
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 1 }} className="absolute -left-10 top-1 w-[6px] h-[6px] rounded-full bg-white border border-white/80 shadow-[0_0_10px_rgba(255,255,255,0.5)] z-10" />
-              <div className="t-body font-medium text-white uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md">
+              <div className="text-[13px] font-medium text-white uppercase tracking-widest mb-3 font-primary flex items-center gap-2 drop-shadow-md">
                 <Layers className="w-4 h-4" style={{ color: palette.blue }} />
                 {sb.liveBlueprintSidebar?.activeDirectivesHeading || 'Active Directives'}
               </div>
@@ -2641,8 +2641,8 @@ const StrategicEngine = ({ navigate }) => {
                             </svg>
                           </div>
                           <div>
-                            <div className="t-body font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
-                            <div className="t-body font-bold uppercase tracking-[0.2em] mt-1.5 flex items-center gap-1.5" style={{ color: palette.blue }}>
+                            <div className="text-[15px] font-bold text-white tracking-wide font-secondary drop-shadow-sm">{d.name}</div>
+                            <div className="text-[13px] font-bold uppercase tracking-[0.2em] mt-1.5 flex items-center gap-1.5" style={{ color: palette.blue }}>
                               <div className="w-1 h-1 rounded-full" style={{ backgroundColor: palette.blue }} />
                               {sb.liveBlueprintSidebar?.directiveVerifiedLabel || 'Directive Verified'}
                             </div>
@@ -2654,7 +2654,7 @@ const StrategicEngine = ({ navigate }) => {
                 ) : (
                   <div className="h-full flex flex-col items-center justify-center text-center py-10 opacity-70">
                     <Target className="w-10 h-10 mb-5 text-white/30" />
-                    <div className="t-body font-medium text-white/50 uppercase tracking-widest font-primary flex items-center gap-2">
+                    <div className="text-[13px] font-medium text-white/50 uppercase tracking-widest font-primary flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-white/40 animate-pulse"/>
                       {sb.liveBlueprintSidebar?.standbyForDirectivesText || 'Standby for Directives'}
                     </div>
@@ -2668,11 +2668,11 @@ const StrategicEngine = ({ navigate }) => {
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity, delay: 1.5 }} className="absolute -left-10 top-10 w-[6px] h-[6px] rounded-full bg-white border z-10" style={{ borderColor: palette.green, boxShadow: `0 0 12px ${palette.green}` }} />
               <div className="bg-gradient-to-br border border-white/20 rounded-[16px] p-8 shadow-[0_20px_40px_rgba(0,0,0,0.3)] flex items-center justify-between backdrop-blur-xl border-t-white/30" >
                 <div>
-                  <div className="t-body font-medium uppercase tracking-widest mb-2 font-primary flex items-center gap-2 text-white">
+                  <div className="text-[13px] font-medium uppercase tracking-widest mb-2 font-primary flex items-center gap-2 text-white">
                     <Activity className="w-4 h-4" style={{ color: palette.green }} />
                     System Health
                   </div>
-                  <div className="t-body font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">STRATEGIC COMPLETENESS</div>
+                  <div className="text-[13px] font-bold text-white/90 tracking-widest font-secondary drop-shadow-md">STRATEGIC COMPLETENESS</div>
                 </div>
                 
                 <div className="relative w-28 h-28 flex items-center justify-center">
@@ -2820,7 +2820,11 @@ const StrategicEngine = ({ navigate }) => {
                   <button
                     onClick={() => handleQuizSelect(q.id, opt, isMultiSelect)}
                     className="w-full xl:h-full text-left p-5 rounded-[12px] border transition-all duration-300 flex items-center gap-4 font-secondary hover:translate-x-1"
-                    style={{ borderColor: isSelected ? palette.primary : 'rgba(255,255,255,0.1)', backgroundColor: isSelected ? hexToRgba(palette.primary, 0.1) : 'rgba(255,255,255,0.02)', color: isSelected ? 'white' : 'rgba(255,255,255,0.6)' }}
+                    style={{
+                      borderColor: isSelected ? palette.primary : hexToRgba(palette.secondary, 0.16),
+                      backgroundColor: isSelected ? hexToRgba(palette.secondary, 0.16) : hexToRgba(palette.secondary, 0.045),
+                      color: isSelected ? 'white' : 'rgba(255,255,255,0.6)'
+                    }}
                   >
                     <span className="font-secondary italic opacity-40 t-body w-6 shrink-0">0{j + 1}</span>
                     <span className="flex-1">

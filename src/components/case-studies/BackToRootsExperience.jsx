@@ -122,7 +122,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
         {/* We keep a subtle gradient so it blends into the rest of the site */}
         <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${coverBg}cc 0%, ${coverBg}22 40%, ${C.soilDeep}f2 100%)` }} />
       </motion.div>
-      <div className="pointer-events-none absolute left-1/2 top-44 z-10 -translate-x-1/2 px-4 hidden md:block md:top-40">
+      <div className="pointer-events-none absolute left-1/2 top-5 z-10 -translate-x-1/2 px-4 md:top-6">
         <CaseStudySectorPill
           sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
           className="border bg-[#6f6a62]/55 text-[#fff6e5] shadow-[0_16px_42px_rgba(0,0,0,0.24)] backdrop-blur-md"
@@ -485,14 +485,6 @@ const BackToRootsExperience = ({ navigate, project }) => {
         <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> <span className="hidden md:inline">Back</span>
         </button>
-        {/* Sector badge — mobile-only here, in the safe nav layer above the hero image (never overlaps it); desktop keeps the original badge floating over the image inside Cover, unchanged */}
-        <div className="pointer-events-none md:hidden">
-          <CaseStudySectorPill
-            sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-            className="border bg-[#6f6a62]/55 text-[#fff6e5] shadow-[0_16px_42px_rgba(0,0,0,0.24)] backdrop-blur-md"
-            style={{ borderColor: `${C.cream}24` }}
-          />
-        </div>
       </motion.div>
       <Cover project={project} navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} />
       <Narrative project={project} />

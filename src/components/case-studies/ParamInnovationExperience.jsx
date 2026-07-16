@@ -341,6 +341,13 @@ const ParamInnovationExperience = ({ navigate, project }) => {
       {/* ── 1. CINEMATIC HERO (Boxed) ── */}
       <section className="relative w-full flex flex-col items-center justify-start z-10 pb-20 md:pb-24 pt-44 md:pt-48 px-4 md:px-8">
         
+        <div className="pointer-events-none flex justify-center mb-6 md:mb-8 w-full relative z-20">
+          <CaseStudySectorPill
+            sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
+            className="border border-white/[0.16] bg-white/5 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
+          />
+        </div>
+        
         {/* Floating Box Hero Banner */}
         <div
           className="relative w-full max-w-[95vw] md:max-w-7xl mx-auto rounded-[30px] md:rounded-[50px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5"
@@ -355,12 +362,6 @@ const ParamInnovationExperience = ({ navigate, project }) => {
            ) : (
              <div className="w-full h-full bg-[#002038]" />
            )}
-          <div className="pointer-events-none absolute left-1/2 top-24 z-20 -translate-x-1/2 px-3 md:top-28">
-            <CaseStudySectorPill
-              sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className="border border-white/[0.16] bg-[#001525]/45 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
-            />
-          </div>
         </div>
 
         {/* Text Below the Banner Box */}

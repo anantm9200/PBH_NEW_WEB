@@ -23,6 +23,12 @@ const LegacyExperience = ({ project, navigate, palette }) => {
       {/* Fallback old UI */}
       {/* Hero Section - Cinematic Boxed Layout */}
       <section className="relative w-full flex flex-col items-center justify-start z-10 pb-32 md:pb-40 pt-44 md:pt-48 px-4 md:px-8">
+        <div className="pointer-events-none flex justify-center mb-6 md:mb-8 w-full relative z-20">
+          <CaseStudySectorPill
+            sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
+            className="border border-white/15 bg-white/5 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
+          />
+        </div>
         {heroImage ? (
           <div className="w-full max-w-7xl mx-auto aspect-video md:aspect-[21/9] rounded-2xl overflow-hidden mb-12 shadow-2xl relative">
             <div className="absolute inset-0 bg-black/20 mix-blend-overlay z-10 pointer-events-none"></div>
@@ -33,21 +39,9 @@ const LegacyExperience = ({ project, navigate, palette }) => {
               priority
               sizes="(min-width: 1280px) 1280px, 100vw"
             />
-            <div className="pointer-events-none absolute left-1/2 top-24 z-20 -translate-x-1/2 px-3 md:top-28">
-              <CaseStudySectorPill
-                sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-                className="border border-white/15 bg-black/35 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
-              />
-            </div>
           </div>
         ) : (
-          <div className="relative w-full h-24 md:h-32 mb-8">
-            <div className="pointer-events-none absolute left-1/2 top-24 z-20 -translate-x-1/2 px-3 md:top-28">
-              <CaseStudySectorPill
-                sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-                className="border border-white/15 bg-black/35 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
-              />
-            </div>
+          <div className="relative w-full h-8 md:h-12 mb-8">
           </div>
         )}
 

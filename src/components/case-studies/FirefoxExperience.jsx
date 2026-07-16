@@ -365,6 +365,12 @@ const FirefoxExperience = ({ navigate, project }) => {
 
       {/* ── 1. HERO ── */}
       <section className="relative w-full flex flex-col items-center justify-start z-10 pb-16 md:pb-20 pt-44 md:pt-48 px-4 md:px-8">
+        <div className="pointer-events-none flex justify-center mb-6 md:mb-8 w-full relative z-20">
+          <CaseStudySectorPill
+            sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
+            className="border border-white/[0.16] bg-white/5 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
+          />
+        </div>
         <div
           className="relative w-full max-w-[95vw] md:max-w-7xl mx-auto rounded-[30px] md:rounded-[50px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5"
           style={{ aspectRatio: heroAspectRatio }}
@@ -374,13 +380,7 @@ const FirefoxExperience = ({ navigate, project }) => {
           ) : (
             <div className="w-full h-full bg-[#1e0e00]" />
           )}
-          <div className="pointer-events-none absolute left-1/2 top-5 z-20 -translate-x-1/2 px-3 md:top-6">
-            <CaseStudySectorPill
-              sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-              className="border border-white/[0.16] bg-[#0d0600]/45 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
-            />
           </div>
-        </div>
 
         <div className="relative z-20 flex flex-col items-center text-center px-4 mt-12 md:mt-16">
           <ElegantFade delay={0.4} className="mb-6 flex flex-wrap justify-center gap-4">
