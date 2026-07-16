@@ -2809,7 +2809,7 @@ const StrategicEngine = ({ navigate }) => {
           {isMultiSelect && <p className="t-body text-cyan-400 mb-8">{finalSettings.assessmentPage?.multiSelectHint || 'Select all that apply.'}</p>}
           {!isMultiSelect && <p className="t-body text-white/40 mb-8">{q.hint || finalSettings.assessmentPage?.singleSelectHint || 'Select the most accurate statement.'}</p>}
           
-          <StaggerGroup className="space-y-3 w-full max-w-3xl">
+          <StaggerGroup className="space-y-3 w-full max-w-3xl xl:max-w-5xl xl:space-y-0 xl:grid xl:grid-cols-2 xl:items-start xl:gap-x-6 xl:gap-y-3">
             {q.options.map((opt, j) => {
               const isSelected = isMultiSelect 
                 ? (Array.isArray(currentAnswer) && currentAnswer.some(a => a.id === opt.id))
@@ -2834,7 +2834,7 @@ const StrategicEngine = ({ navigate }) => {
             })}
           </StaggerGroup>
 
-          <StaggerGroup className="mt-6 w-full max-w-3xl">
+          <StaggerGroup className="mt-6 w-full max-w-3xl xl:max-w-5xl">
             <StaggerItem>
               <textarea
                 placeholder="Add any additional context or comments (optional)..."
@@ -3340,7 +3340,7 @@ const StrategicEngine = ({ navigate }) => {
           </AnimatePresence>
         </div>
         {step > 0 && step < (N_QUIZ + 5) && (
-          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[700px] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
+          <div className="hidden md:block w-[400px] lg:w-[550px] xl:w-[630px] shrink-0 sticky top-[180px] self-start h-[calc(100vh-200px)] pb-8 z-10 print:block print:w-full print:max-w-full print:static print:h-auto">
             <LiveScopePreview />
           </div>
         )}
