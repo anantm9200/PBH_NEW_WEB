@@ -63,9 +63,9 @@ export default defineType({
     defineField({
       name: 'body',
       title: 'Article Body',
-      type: 'text',
-      rows: 12,
-      description: 'Main article text. Separate paragraphs with blank lines.',
+      type: 'array',
+      of: [{type: 'block'}, {type: 'image'}],
+      description: 'Main article text.',
     }),
     defineField({
       name: 'id',

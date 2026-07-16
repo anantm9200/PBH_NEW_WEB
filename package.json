@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@portabletext/react": "^6.2.0",
     "@sanity/client": "^7.22.0",
     "@supabase/supabase-js": "^2.107.0",
     "@vitejs/plugin-react": "^4.3.4",
