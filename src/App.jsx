@@ -77,11 +77,11 @@ const isCreatorsConnectCaseStudy = (caseStudy) => (
 
 const getCaseStudyThumbnailMediaProps = (caseStudy) => {
   const clientName = (caseStudy?.client || '').toLowerCase();
-  const isSamskara = clientName.includes('observer research') || clientName.includes('samskara') || clientName.includes('samskāra') || clientName.includes('orf');
+  const isSamskara = clientName.includes('observer research') || clientName.includes('samskara') || clientName.includes('samskāra') || clientName.includes('orf') || caseStudy?.id === 'orf';
   const isSLT = isSnowLeopardCaseStudy(caseStudy);
   
   return {
-    className: `w-full h-full object-cover transition-transform duration-1000 ease-out ${isSamskara ? 'scale-[1.7] group-hover:scale-[1.8]' : 'group-hover:scale-105'}`,
+    className: `w-full h-full transition-transform duration-1000 ease-out ${isSamskara ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'}`,
     style: isSLT ? { objectPosition: '14% center' } : undefined,
   };
 };
@@ -6186,7 +6186,12 @@ const LatestCredentialsPage = ({ navigate }) => {
                 </div>
                 <div className="md:w-2/3 h-[250px] md:h-[350px] relative overflow-hidden bg-[#05050A]">
                   {(study.bannerVideo || study.fullStory?.heroVideo || study.bannerImage || study.fullStory?.heroImg || study.imageUrl) ? (
-                    <CaseStudyMedia src={study.bannerVideo || study.fullStory?.heroVideo || study.bannerImage || study.fullStory?.heroImg || study.imageUrl} alt={study.client} className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 ease-out" />
+                    <CaseStudyMedia 
+                      src={study.bannerVideo || study.fullStory?.heroVideo || study.bannerImage || study.fullStory?.heroImg || study.imageUrl} 
+                      alt={study.client} 
+                      className={`opacity-60 ${getCaseStudyThumbnailMediaProps(study).className}`}
+                      style={getCaseStudyThumbnailMediaProps(study).style}
+                    />
                   ) : (
                     <>
                       <div className="absolute inset-0 opacity-20 mix-blend-screen transition-transform duration-1000 ease-out group-hover:scale-105" style={{  }} />
