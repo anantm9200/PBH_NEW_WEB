@@ -114,7 +114,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
           <CaseStudyMedia
             src={heroImage}
             alt={`${project.client || 'Case study'} hero`}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain md:object-cover"
             priority
             sizes="100vw"
           />
