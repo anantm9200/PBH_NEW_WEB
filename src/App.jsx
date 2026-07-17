@@ -3622,6 +3622,7 @@ const Header = ({ navigate, current }) => {
   const { SITE_SETTINGS, ROUTES_INFO, CASE_STUDIES } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
   const [scrolled, setScrolled] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState(null);
@@ -3631,6 +3632,9 @@ const Header = ({ navigate, current }) => {
     const handleScroll = () => {
       const isScrolled = window.scrollY > 50;
       setScrolled(prev => (prev === isScrolled ? prev : isScrolled));
+      
+      const isPastHero = window.scrollY > (window.innerHeight * 0.85);
+      setScrolledPastHero(prev => (prev === isPastHero ? prev : isPastHero));
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -3894,7 +3898,7 @@ const Header = ({ navigate, current }) => {
           </PremiumButton>
         </div>
 
-        <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolled ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
+        <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolledPastHero ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
           <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: '#6865fa' }}>
             Begin Brand<br className="sm:hidden" />Discovery
           </button>
