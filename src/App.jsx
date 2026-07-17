@@ -1933,7 +1933,11 @@ const StrategicEngine = ({ navigate }) => {
     doc.setFontSize(9);
     doc.setTextColor(165, 180, 252); // Light indigo
     doc.setFont('helvetica', 'normal');
-    doc.text('WHERE SCIENCE MEETS ART', nameX, 62);
+    doc.text('Brand Communication Studio', nameX, 62);
+    
+    // URL
+    doc.setTextColor(165, 180, 252);
+    doc.text('pbh.invadecode.ai', nameX, 74);
 
     // Report title
     doc.setFontSize(18);
