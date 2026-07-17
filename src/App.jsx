@@ -4223,6 +4223,10 @@ const HomePage = ({ navigate }) => {
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(heroProgress, [0, 1], ["0%", "40%"]);
   const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
+  // PERF: InteractiveFlowingLines redraws SVG path geometry every frame (not a
+  // cheap compositor-only transform), so it's only mounted while the hero is
+  // in view rather than running continuously for the rest of the session.
+  const isHeroInView = useInView(heroRef, { margin: '0px' });
 
   const [isHovered, setIsHovered] = useState(false);
   const mouseX = useMotionValue(0); const mouseY = useMotionValue(0);
@@ -4271,7 +4275,7 @@ const HomePage = ({ navigate }) => {
               <defs><linearGradient id="paint0_linear" x1="200" y1="200" x2="800" y2="800" gradientUnits="userSpaceOnUse"><stop stopColor="white" stopOpacity="0.5" /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient><linearGradient id="paint1_linear" x1="500" y1="50" x2="500" y2="950" gradientUnits="userSpaceOnUse"><stop stopColor={palette.primary} stopOpacity="0.4" /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient></defs>
             </svg>
           </motion.div>
-          <InteractiveFlowingLines />
+          {isHeroInView && <InteractiveFlowingLines />}
         </motion.div>
 
         {/* Brand geometric accents */}
