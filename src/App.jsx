@@ -3895,7 +3895,7 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <div className="lg:hidden flex items-center">
-          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-primary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
+          <button onClick={() => navigate('assessment')} className="text-[11px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
         </div>
       </div>
     </header>
