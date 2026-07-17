@@ -114,13 +114,13 @@ const SolutionVisualizer = () => {
       <motion.div
         animate={{ scale: [1, 1.3, 1], rotate: [0, 90, 180, 360], borderRadius: ["40% 60% 70% 30%", "60% 40% 30% 70%", "40% 60% 70% 30%"] }}
         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute w-72 h-72 bg-gradient-to-tr from-[#00b8d9] via-[#7adcf0] to-transparent blur-[50px] opacity-30 mix-blend-screen"
+        className="absolute w-72 h-72 bg-gradient-to-tr from-[#00b8d9] via-[#7adcf0] to-transparent blur-[50px] opacity-15 md:opacity-30 mix-blend-normal md:mix-blend-screen"
         style={{ willChange: 'transform' }}
       />
       <motion.div
         animate={{ scale: [1.2, 1, 1.2], rotate: [360, 180, 0], borderRadius: ["60% 40% 30% 70%", "40% 60% 70% 30%", "60% 40% 30% 70%"] }}
         transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute w-80 h-80 bg-gradient-to-bl from-[#00b8d9] via-[#040e1e] to-[#7adcf0] blur-[60px] opacity-40 mix-blend-screen"
+        className="absolute w-80 h-80 bg-gradient-to-bl from-[#00b8d9] via-[#040e1e] to-[#7adcf0] blur-[60px] opacity-20 md:opacity-40 mix-blend-normal md:mix-blend-screen"
         style={{ willChange: 'transform' }}
       />
 
@@ -166,7 +166,7 @@ const SolutionVisualizer = () => {
       <motion.div 
         animate={{ scale: [1, 1.2, 1], filter: ['blur(20px)', 'blur(35px)', 'blur(20px)'] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute w-28 h-28 bg-gradient-to-tr from-[#00b8d9] to-[#7adcf0] rounded-full mix-blend-screen opacity-50"
+        className="absolute w-28 h-28 bg-gradient-to-tr from-[#00b8d9] to-[#7adcf0] rounded-full mix-blend-normal md:mix-blend-screen opacity-30 md:opacity-50"
       />
     </div>
   );
@@ -216,12 +216,12 @@ const AboutGraphic = () => (
     <motion.div 
       animate={{ rotate: 360, scale: [1, 1.1, 1] }} 
       transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-      className="absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border border-[#00b8d9]/30 opacity-60 shadow-[inset_0_0_100px_rgba(0,184,217,0.2)] mix-blend-screen pointer-events-none"
+      className="absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border border-[#00b8d9]/30 opacity-15 md:opacity-60 shadow-[inset_0_0_100px_rgba(0,184,217,0.2)] mix-blend-normal md:mix-blend-screen pointer-events-none"
     />
     <motion.div 
       animate={{ rotate: -360, scale: [1, 1.2, 1] }} 
       transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-      className="absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border border-[#7adcf0]/20 opacity-50 shadow-[0_0_80px_rgba(122,220,240,0.1)] mix-blend-screen pointer-events-none"
+      className="absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border border-[#7adcf0]/20 opacity-10 md:opacity-50 shadow-[0_0_80px_rgba(122,220,240,0.1)] mix-blend-normal md:mix-blend-screen pointer-events-none"
     />
   </>
 );
@@ -231,13 +231,13 @@ const ProblemGraphic = () => (
     <motion.div
       animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.4, 0.1] }}
       transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] bg-[#7adcf0] mix-blend-screen blur-[120px] pointer-events-none"
+      className="absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] bg-[#7adcf0] mix-blend-normal md:mix-blend-screen blur-[40px] md:blur-[120px] opacity-20 md:opacity-100 pointer-events-none"
       style={{ willChange: 'transform' }}
     />
     <motion.div
       animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.5, 0.2] }}
       transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] bg-[#00b8d9] mix-blend-screen blur-[140px] pointer-events-none"
+      className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] bg-[#00b8d9] mix-blend-normal md:mix-blend-screen blur-[50px] md:blur-[140px] opacity-20 md:opacity-100 pointer-events-none"
       style={{ willChange: 'transform' }}
     />
   </>
