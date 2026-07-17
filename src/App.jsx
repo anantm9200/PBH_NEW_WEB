@@ -2883,7 +2883,7 @@ const StrategicEngine = ({ navigate }) => {
 
   const stepsArray = [
     // 0: Opening Question (Replacing Welcome Splash)
-    <div key="s0" className="flex flex-col justify-center xl:justify-start h-full text-left w-full mx-auto md:mx-0">
+    <div key="s0" className="flex flex-col max-md:justify-start md:justify-center xl:justify-start h-full text-left w-full mx-auto md:mx-0">
       <FadeUp>
         <div className="text-[13px] font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} (0/{N_QUIZ})</div>
         <h2 className="t-display font-light mb-4 xl:mb-2 font-primary leading-tight">{finalSettings.assessmentPage?.welcomeTitle || "Let's start with the basics."}</h2>
@@ -2967,7 +2967,7 @@ const StrategicEngine = ({ navigate }) => {
       const hasAnswer = isMultiSelect ? (Array.isArray(currentAnswer) && currentAnswer.length > 0) : !!currentAnswer;
 
       return (
-      <div key={`q${i}`} className="flex flex-col justify-center xl:justify-start h-full w-full text-left mx-auto md:mx-0">
+      <div key={`q${i}`} className="flex flex-col max-md:justify-start md:justify-center xl:justify-start h-full w-full text-left mx-auto md:mx-0">
         <FadeUp>
           <div className="text-[13px] font-medium text-white/50 uppercase tracking-widest mb-6 xl:mb-4 font-primary">{finalSettings.assessmentPage?.phase1Label || 'Phase 1 / Discovery'} ({i + 1}/{N_QUIZ})</div>
           <h2 className="t-display-workflow font-light mb-4 xl:mb-2 font-primary leading-tight">{q.title}</h2>
@@ -3040,7 +3040,7 @@ const StrategicEngine = ({ navigate }) => {
     }),
 
     // N+1: Brand Audit Result
-    <div key="diag" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
+    <div key="diag" className="flex flex-col max-md:justify-start md:justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
         <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 flex items-center gap-2 font-primary" style={{ color: palette.primary }}><Sparkles className="w-4 h-4" /> {finalSettings.assessmentPage?.diagPhaseLabel || 'Discovery Insights'}</div>
         <h2 className="t-display font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.diagTitle || 'Your brand opportunity areas.'}</h2>
@@ -3193,7 +3193,7 @@ const StrategicEngine = ({ navigate }) => {
     </div>,
 
     // N+4: Context
-    <div key="ctxSel" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
+    <div key="ctxSel" className="flex flex-col max-md:justify-start md:justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
         <div className="t-body font-medium text-white/50 uppercase tracking-widest mb-6 font-primary">{finalSettings.assessmentPage?.execPhaseLabel || 'Phase 4 / Execution'}</div>
         <h2 className="t-display font-light mb-10 font-primary leading-tight">{finalSettings.assessmentPage?.projectContextTitle || 'Project Context.'}</h2>
@@ -3216,7 +3216,7 @@ const StrategicEngine = ({ navigate }) => {
     </div>,
 
     // N+5: Lead Capture
-    <div key="leadCap" className="flex flex-col justify-center h-full w-full text-left mx-auto md:mx-0">
+    <div key="leadCap" className="flex flex-col max-md:justify-start md:justify-center h-full w-full text-left mx-auto md:mx-0">
       <FadeUp>
         <div className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.blue }}>{finalSettings.assessmentPage?.finalStepLabel || 'Final Step'}</div>
         <h2 className="t-display font-light mb-6 font-primary leading-tight">{finalSettings.assessmentPage?.leadTitle || 'Where should we send your Scope Snapshot?'}</h2>
@@ -3288,7 +3288,7 @@ const StrategicEngine = ({ navigate }) => {
     </div>,
 
     // N+6: The Scope Snapshot Report
-    <div key="snap" className="flex flex-col justify-center h-full w-full py-12 print:py-0 print:block print:h-auto print-snapshot">
+    <div key="snap" className="flex flex-col max-md:justify-start md:justify-center h-full w-full py-12 print:py-0 print:block print:h-auto print-snapshot">
       <FadeUp className="relative p-[1px] rounded-[24px] bg-gradient-to-b from-white/20 to-white/5 w-full print:p-0 print:!bg-white print:rounded-none">
         <div className="rounded-[23px] p-8 md:p-14 relative overflow-hidden text-left shadow-[0_50px_100px_rgba(0,0,0,0.8)] print:p-0 print:shadow-none print:rounded-none print:overflow-visible print-blueprint-container print:!bg-white print:!text-[#010d54]" style={{ backgroundColor: '#010d54' }}>
           <div className="flex flex-col md:flex-row justify-between items-start border-b border-white/10 pb-8 mb-10 relative z-10 gap-6 w-full print:break-inside-avoid">
