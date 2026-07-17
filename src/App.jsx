@@ -3894,13 +3894,11 @@ const Header = ({ navigate, current }) => {
           </PremiumButton>
         </div>
 
-        {current !== 'home' && (
-          <div className="lg:hidden flex items-center">
-            <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: '#6865fa' }}>
-              Begin Brand<br className="sm:hidden" />Discovery
-            </button>
-          </div>
-        )}
+        <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolled ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
+          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: '#6865fa' }}>
+            Begin Brand<br className="sm:hidden" />Discovery
+          </button>
+        </div>
       </div>
     </header>
 
