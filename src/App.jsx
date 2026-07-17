@@ -3895,7 +3895,7 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <div className="lg:hidden flex items-center">
-          <button onClick={() => navigate('assessment')} className="t-body font-medium text-white px-2.5 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-secondary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
+          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-secondary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
         </div>
       </div>
     </header>
@@ -3918,7 +3918,7 @@ const Header = ({ navigate, current }) => {
           >
             <nav className="flex flex-col gap-1 font-secondary">
               {/* Work */}
-              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 0 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('work'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors ${current === 'work' || current.startsWith('work/') ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 0 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('work'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors text-white`}>
                 {finalSettings.navigation?.navWork || 'Work'}
               </motion.button>
 
@@ -3967,12 +3967,12 @@ const Header = ({ navigate, current }) => {
               </motion.div>
 
               {/* Journal */}
-              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 3 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('journal'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors ${current === 'journal' || current.startsWith('journal') ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 3 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('journal'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors text-white`}>
                 {finalSettings.navigation?.navJournal || 'Journal'}
               </motion.button>
 
               {/* Contact Us */}
-              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 4 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('contact'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors ${current === 'contact' ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 4 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('contact'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors text-white`}>
                 {finalSettings.navigation?.navContact || 'Contact Us'}
               </motion.button>
             </nav>
