@@ -3080,9 +3080,15 @@ const StrategicEngine = ({ navigate }) => {
           };
           const msg = msgs[dId];
           return msg ? (
-            <p className="t-body text-white/60 mb-10 border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
+            <p className="t-body text-white/60 mb-8 border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
           ) : null;
         })()}
+        {answers['q6_duration']?.id === 'q6_o3' && selectedDeliverables.length > 8 && (
+          <div className="mb-8 bg-yellow-900/20 border border-yellow-500/30 text-yellow-400 p-4 rounded-[10px] flex items-center gap-3 t-body">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            Warning: You have selected {selectedDeliverables.length} deliverables. A 3-month engagement is best suited for 5-8 foundational items. We recommend keeping this scope lean.
+          </div>
+        )}
         <div className="relative">
           <div className="max-h-[65vh] overflow-y-auto custom-scrollbar rounded-[20px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <StaggerGroup className="space-y-10 w-full pb-10">
