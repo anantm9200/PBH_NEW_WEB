@@ -3876,7 +3876,7 @@ const Header = ({ navigate, current }) => {
           
           <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
             <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
-            <span className="leading-tight">PurpleBlue<br className="sm:hidden" /> House</span>
+            <span className="leading-tight whitespace-nowrap">PurpleBlue House</span>
           </div>
         </div>
 
@@ -3894,9 +3894,13 @@ const Header = ({ navigate, current }) => {
           </PremiumButton>
         </div>
 
-        <div className="lg:hidden flex items-center">
-          <button onClick={() => navigate('assessment')} className="text-[11px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
-        </div>
+        {current !== 'home' && (
+          <div className="lg:hidden flex items-center">
+            <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: '#6865fa' }}>
+              Begin Brand<br className="sm:hidden" />Discovery
+            </button>
+          </div>
+        )}
       </div>
     </header>
 
