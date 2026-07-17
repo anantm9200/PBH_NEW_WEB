@@ -3198,7 +3198,7 @@ const StrategicEngine = ({ navigate }) => {
     <div className="min-h-screen text-[#F4F4F5] pt-28 pb-0 relative w-full print:overflow-visible print:pt-0 print:pb-0 print:!bg-white print:!text-[#010d54] print:!bg-none bg-[#010d54]">
       {step === 0 && (
         /* Brand mark: fills the empty right-hand space on the opening screen, equidistant top/bottom of the full viewport */
-        <motion.div className="hidden lg:block absolute right-[4%] top-1/2 -translate-y-1/2 z-[1] pointer-events-none">
+        <motion.div className="hidden lg:block absolute right-[7%] top-1/2 -translate-y-1/2 z-[1] pointer-events-none">
           <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}>
             <motion.div animate={{ y: [0, -18, 0], rotate: [-1.5, 1.5, -1.5] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="relative">
               <div className="absolute inset-0 blur-[110px] opacity-40 rounded-full" style={{ background: `radial-gradient(circle, ${palette.primary}, transparent 70%)` }} />
