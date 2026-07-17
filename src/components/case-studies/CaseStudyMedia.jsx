@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
 const RESPONSIVE_WIDTHS = [480, 768, 1024, 1440, 1920];
 
@@ -135,9 +136,15 @@ const CaseStudyMedia = ({
   motionProps,
   ...props
 }) => {
+  const videoRef = useRef(null);
+  // PERF: only play case-study videos while they're near/in view — mirrors
+  // the fix already applied in PreVideoMedia/CaseStudyVideoHero for the same
+  // "autoplay kept running while scrolled far out of view" issue.
+  useAutoPlayInView(videoRef);
+
   const media = item || src;
   let url = getMediaUrl(media);
-  
+
   // Handle coalesced objects from Sanity where we have a video and image field
   let isVideo = isVideoMedia(media);
   if (typeof media === 'object' && media?.videoUrl) {
@@ -170,9 +177,9 @@ const CaseStudyMedia = ({
   if (isVideo) {
     const Video = motionProps ? motion.video : 'video';
     const videoProps = {
+      ref: videoRef,
       src: url,
       className,
-      autoPlay: true,
       loop: true,
       muted: true,
       playsInline: true,
