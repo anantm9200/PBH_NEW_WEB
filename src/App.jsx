@@ -1796,8 +1796,22 @@ const StrategicEngine = ({ navigate }) => {
     const usableW = pageW - margin * 2;
     let y = 60;
 
+    // Load logo for PDF header
+    let logoDataUrl = null;
+    try {
+      const logoResp = await fetch('/pbh-logo.png');
+      const logoBlob = await logoResp.blob();
+      logoDataUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(logoBlob);
+      });
+    } catch (e) {
+      console.warn('Could not load PBH logo for PDF:', e);
+    }
+
     const checkPage = (heightNeeded) => {
-      if (y + heightNeeded > pageH - 50) {
+      if (y + heightNeeded > pageH - 60) {
         doc.addPage();
         y = 60;
       }
@@ -1807,7 +1821,7 @@ const StrategicEngine = ({ navigate }) => {
       doc.setFontSize(size);
       doc.setTextColor(...color);
       doc.setFont('helvetica', bold ? 'bold' : 'normal');
-      const lines = doc.splitTextToSize(text, usableW - indent);
+      const lines = doc.splitTextToSize(String(text || ''), usableW - indent);
       checkPage(lines.length * size * 1.5);
       doc.text(lines, margin + indent, y);
       y += lines.length * size * 1.5;
@@ -1815,39 +1829,91 @@ const StrategicEngine = ({ navigate }) => {
 
     const addSectionHeader = (title) => {
       checkPage(60);
-      y += 10;
-      doc.setDrawColor(230, 230, 240);
-      doc.line(margin, y, pageW - margin, y);
-      y += 20;
-      doc.setFontSize(12);
-      doc.setTextColor(90, 90, 160);
+      y += 16;
+      // Gradient-like accent bar
+      doc.setFillColor(99, 102, 241); // Indigo
+      doc.rect(margin, y, 40, 3, 'F');
+      doc.setFillColor(168, 85, 247); // Purple
+      doc.rect(margin + 40, y, 30, 3, 'F');
+      y += 18;
+      doc.setFontSize(11);
+      doc.setTextColor(99, 102, 241);
       doc.setFont('helvetica', 'bold');
       doc.text(title.toUpperCase(), margin, y);
-      y += 20;
+      y += 22;
     };
 
-    // Beautiful Modern Header
-    doc.setFillColor(18, 18, 40); // Dark Purple/Blue PBH color
-    doc.rect(0, 0, pageW, 110, 'F');
+    // ── Premium PDF Header ──────────────────────────────────────
+    // Dark gradient header band
+    doc.setFillColor(5, 5, 26); // Deep PBH navy
+    doc.rect(0, 0, pageW, 140, 'F');
+    // Subtle accent strip at bottom of header
+    doc.setFillColor(99, 102, 241);
+    doc.rect(0, 138, pageW, 2, 'F');
 
-    doc.setFontSize(28);
+    // Logo
+    if (logoDataUrl) {
+      try {
+        doc.addImage(logoDataUrl, 'PNG', margin, 20, 60, 60);
+      } catch (e) {
+        console.warn('Failed to embed logo in PDF:', e);
+      }
+    }
+
+    // Brand Name
+    const nameX = logoDataUrl ? margin + 75 : margin;
+    doc.setFontSize(22);
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
-    doc.text('Brand Scope Report', margin, 55);
+    doc.text('PurpleBlue House', nameX, 47);
 
-    doc.setFontSize(11);
-    doc.setTextColor(150, 150, 200);
+    // Tagline
+    doc.setFontSize(9);
+    doc.setTextColor(165, 180, 252); // Light indigo
     doc.setFont('helvetica', 'normal');
-    doc.text('CONFIDENTIAL & PROPRIETARY', margin, 75);
-    doc.text(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), pageW - margin, 75, { align: 'right' });
+    doc.text('WHERE SCIENCE MEETS ART', nameX, 62);
 
-    y = 140;
+    // Report title
+    doc.setFontSize(18);
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Brand Scope Report', margin, 105);
 
-    // Client Details
-    addText(`Client: ${sanitizedLeadForm.name}`, 14, [40, 40, 40], true);
-    addText(`Company: ${sanitizedLeadForm.company}`, 12, [80, 80, 80]);
-    addText(`Email: ${sanitizedLeadForm.email}`, 12, [80, 80, 80]);
-    addText(`Phone: ${sanitizedLeadForm.phone}`, 12, [80, 80, 80]);
+    // Meta line
+    doc.setFontSize(9);
+    doc.setTextColor(150, 160, 210);
+    doc.setFont('helvetica', 'normal');
+    doc.text('CONFIDENTIAL', margin, 122);
+    doc.text(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), pageW - margin, 122, { align: 'right' });
+
+    y = 165;
+
+    // ── Client Details Card ─────────────────────────────────────
+    const clientCardH = 85;
+    doc.setFillColor(248, 248, 255);
+    doc.setDrawColor(230, 230, 245);
+    doc.roundedRect(margin, y, usableW, clientCardH, 8, 8, 'FD');
+
+    const col1X = margin + 20;
+    const col2X = margin + usableW / 2 + 10;
+
+    // Row 1
+    doc.setFontSize(8); doc.setTextColor(140, 140, 160); doc.setFont('helvetica', 'normal');
+    doc.text('CLIENT', col1X, y + 20);
+    doc.text('COMPANY', col2X, y + 20);
+    doc.setFontSize(12); doc.setTextColor(30, 30, 50); doc.setFont('helvetica', 'bold');
+    doc.text(String(sanitizedLeadForm.name || ''), col1X, y + 35);
+    doc.text(String(sanitizedLeadForm.company || ''), col2X, y + 35);
+
+    // Row 2
+    doc.setFontSize(8); doc.setTextColor(140, 140, 160); doc.setFont('helvetica', 'normal');
+    doc.text('EMAIL', col1X, y + 55);
+    doc.text('PHONE', col2X, y + 55);
+    doc.setFontSize(10); doc.setTextColor(60, 60, 80); doc.setFont('helvetica', 'normal');
+    doc.text(String(sanitizedLeadForm.email || ''), col1X, y + 68);
+    doc.text(String(sanitizedLeadForm.phone || ''), col2X, y + 68);
+
+    y += clientCardH + 20;
 
     // Detailed Brand Audit Responses
     addSectionHeader('Brand Audit Responses');
@@ -1909,18 +1975,29 @@ const StrategicEngine = ({ navigate }) => {
 
     // Strategy Blueprint
     addSectionHeader('Strategy Blueprint');
+    const engagementLabel = answers['q6_duration']?.label || 'N/A';
+    const commencementDate = context?.commencement || 'N/A';
     const blueprintItems = [
-
-      { label: 'Engagement Depth', val: leadData.depth },
-      { label: 'Timeline', val: leadData.timeline },
-      { label: 'Suggested Starting Point', val: startingPoint }
+      { label: 'Engagement Duration', val: engagementLabel },
+      { label: 'Commencement', val: commencementDate },
+      { label: 'Suggested Starting Point', val: startingPoint || 'N/A' }
     ];
+
+    // Render as a compact key-value card
+    const bpCardH = 22 * blueprintItems.length + 20;
+    checkPage(bpCardH + 10);
+    doc.setFillColor(248, 248, 255);
+    doc.setDrawColor(230, 230, 245);
+    doc.roundedRect(margin, y, usableW, bpCardH, 6, 6, 'FD');
+    let bpY = y + 18;
     blueprintItems.forEach(item => {
-      addText(`${item.label}:`, 10, [100, 100, 100], true);
-      y -= 14;
-      addText(`${item.val}`, 11, [40, 40, 50], false, 150);
-      y += 4;
+      doc.setFontSize(9); doc.setTextColor(120, 120, 150); doc.setFont('helvetica', 'bold');
+      doc.text(String(item.label).toUpperCase(), margin + 15, bpY);
+      doc.setFontSize(11); doc.setTextColor(30, 30, 50); doc.setFont('helvetica', 'normal');
+      doc.text(String(item.val), margin + 180, bpY);
+      bpY += 22;
     });
+    y += bpCardH + 15;
 
     // Selected Deliverables
     addSectionHeader('Selected Deliverables');
@@ -2066,14 +2143,23 @@ const StrategicEngine = ({ navigate }) => {
       }
     }
 
-    // Add footers to all pages
+    // Add professional footers to all pages
     const pageCount = doc.internal.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
       doc.setPage(i);
-      doc.setFontSize(8);
-      doc.setTextColor(150, 150, 150);
-      doc.text(`PurpleBlue House - Scope Builder Report`, margin, pageH - 25);
-      doc.text(`Page ${i} of ${pageCount}`, pageW - margin, pageH - 25, { align: 'right' });
+      // Footer accent line
+      doc.setDrawColor(99, 102, 241);
+      doc.setLineWidth(0.5);
+      doc.line(margin, pageH - 40, pageW - margin, pageH - 40);
+      // Footer text
+      doc.setFontSize(7);
+      doc.setTextColor(140, 140, 160);
+      doc.setFont('helvetica', 'normal');
+      doc.text('PurpleBlue House', margin, pageH - 28);
+      doc.text('pbh.invadecode.ai', margin + 100, pageH - 28);
+      doc.text('Confidential', margin, pageH - 18);
+      doc.setTextColor(99, 102, 241);
+      doc.text(`${i} / ${pageCount}`, pageW - margin, pageH - 28, { align: 'right' });
     }
 
     const safeCompanyName = sanitizedLeadForm.company ? sanitizedLeadForm.company.replace(/[^a-z0-9]/gi, '_').toLowerCase() : 'client';
@@ -2987,11 +3073,14 @@ const StrategicEngine = ({ navigate }) => {
                                 {isSelected && (
                                   <div className="pl-8 flex items-center gap-3 mt-2 border-t border-white/5 pt-3">
                                     <span className="t-body uppercase tracking-widest text-white/40">{sb.deliverablesScreen?.priorityLabel || 'Priority:'}</span>
-                                    <select value={priorities[d.id] || 'Standard'} onChange={e => setPriorities(p => ({ ...p, [d.id]: e.target.value }))} className="bg-white/5 border border-white/10 rounded px-2 py-1 t-body text-white outline-none">
-                                      <option value="Standard">{sb.deliverablesScreen?.priorityStandardLabel || 'Standard'}</option>
-                                      <option value="High">{sb.deliverablesScreen?.priorityHighLabel || 'High'}</option>
-                                      <option value="Critical">{sb.deliverablesScreen?.priorityCriticalLabel || 'Critical'}</option>
-                                    </select>
+                                    <div className="relative">
+                                      <select value={priorities[d.id] || 'Standard'} onChange={e => setPriorities(p => ({ ...p, [d.id]: e.target.value }))} className="appearance-none bg-white/5 border border-white/10 rounded px-2 py-1 pr-7 t-body text-white outline-none">
+                                        <option value="Standard" style={{ backgroundColor: palette.bgDeep }}>{sb.deliverablesScreen?.priorityStandardLabel || 'Standard'}</option>
+                                        <option value="High" style={{ backgroundColor: palette.bgDeep }}>{sb.deliverablesScreen?.priorityHighLabel || 'High'}</option>
+                                        <option value="Critical" style={{ backgroundColor: palette.bgDeep }}>{sb.deliverablesScreen?.priorityCriticalLabel || 'Critical'}</option>
+                                      </select>
+                                      <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/80" />
+                                    </div>
                                   </div>
                                 )}
                               </div>
