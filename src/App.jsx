@@ -4375,7 +4375,7 @@ const HomePage = ({ navigate }) => {
                   <div className="border rounded-[24px] p-10 h-full flex flex-col items-center justify-center hover:border-black/10 transition-all duration-500 w-full text-center" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
                     <div className="mb-10 self-center relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0 flex items-center justify-center">
                       {serviceArtworkByRoute[route.id] ? (
-                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full object-contain" />
+                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full object-contain mix-blend-multiply contrast-125 saturate-150" />
                       ) : (
                         <div className="relative z-10 w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg mx-auto" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
                       )}
