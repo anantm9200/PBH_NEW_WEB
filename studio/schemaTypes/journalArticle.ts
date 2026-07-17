@@ -24,7 +24,7 @@ export default defineType({
       name: 'heroMedia',
       title: 'Hero / Card Media',
       type: 'object',
-      description: 'Image, GIF, or video used on the Journal card and the article page hero.',
+      description: 'Image, GIF, or video used on the Journal card and the article page hero. For best results, use standard widescreen (e.g. 1920x1080px or 1200x630px). The article page will automatically scale to fit your exact uploaded dimensions without cropping.',
       fields: [
         defineField({
           name: 'mediaType',
@@ -42,7 +42,7 @@ export default defineType({
           name: 'image',
           title: 'Image or GIF',
           type: 'image',
-          description: 'Recommended dimensions: 1600x900px or similar (16:9 ratio). This image is used for both the featured card blank space and the article page hero banner.',
+          description: 'Recommended: 1920x1080px (16:9) or 1200x630px. This image is used for both the featured card and the article page hero banner. The article page automatically adapts to your exact dimensions without cutting.',
           options: {hotspot: true},
           hidden: ({parent}) => parent?.mediaType === 'video',
         }),
@@ -50,6 +50,7 @@ export default defineType({
           name: 'video',
           title: 'Video File',
           type: 'file',
+          description: 'Recommended: 1080p (1920x1080px) MP4 format. The website will automatically scale the video player to fit these dimensions.',
           options: {accept: 'video/*'},
           hidden: ({parent}) => parent?.mediaType !== 'video',
         }),
