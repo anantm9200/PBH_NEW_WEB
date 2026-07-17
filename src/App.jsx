@@ -3895,7 +3895,7 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <div className="lg:hidden flex items-center">
-          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-secondary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
+          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-primary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
         </div>
       </div>
     </header>
@@ -3984,7 +3984,7 @@ const Header = ({ navigate, current }) => {
             >
               <button
                 onClick={() => { navigate('assessment'); setMobileMenuOpen(false); }}
-                className="w-full py-4 rounded-[12px] t-body font-semibold text-white font-secondary uppercase tracking-widest"
+                className="w-full py-4 rounded-[12px] t-body font-semibold text-white font-primary uppercase tracking-widest"
                 style={{ backgroundColor: palette.primary }}
               >
                 {BRAND_BLUEPRINT_CTA}
