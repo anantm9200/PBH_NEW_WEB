@@ -1764,6 +1764,7 @@ const StrategicEngine = ({ navigate }) => {
               <p style="margin: 8px 0; color: #374151;"><strong>Email:</strong> <a href="mailto:${sanitizedLeadForm.email}" style="color: #6366f1; text-decoration: none;">${sanitizedLeadForm.email}</a></p>
               <p style="margin: 8px 0; color: #374151;"><strong>Phone:</strong> ${sanitizedLeadForm.phone}</p>
               <p style="margin: 8px 0; color: #374151;"><strong>Company:</strong> ${sanitizedLeadForm.company}</p>
+              <p style="margin: 8px 0; color: #374151;"><strong>Sector:</strong> ${finalIndustry || 'N/A'}</p>
             </div>
             
             <!-- Context -->
@@ -1950,7 +1951,7 @@ const StrategicEngine = ({ navigate }) => {
     y = 165;
 
     // ── Client Details Card ─────────────────────────────────────
-    const clientCardH = 85;
+    const clientCardH = 120;
     doc.setFillColor(248, 248, 255);
     doc.setDrawColor(230, 230, 245);
     doc.roundedRect(margin, y, usableW, clientCardH, 8, 8, 'FD');
@@ -1960,19 +1961,28 @@ const StrategicEngine = ({ navigate }) => {
 
     // Row 1
     doc.setFontSize(8); doc.setTextColor(140, 140, 160); doc.setFont('helvetica', 'normal');
-    doc.text('CLIENT', col1X, y + 20);
-    doc.text('COMPANY', col2X, y + 20);
-    doc.setFontSize(12); doc.setTextColor(30, 30, 50); doc.setFont('helvetica', 'bold');
-    doc.text(String(sanitizedLeadForm.name || ''), col1X, y + 35);
-    doc.text(String(sanitizedLeadForm.company || ''), col2X, y + 35);
+    doc.text('NAME', col1X, y + 25);
+    doc.text('COMPANY', col2X, y + 25);
+
+    doc.setFontSize(11); doc.setTextColor(30, 30, 50); doc.setFont('helvetica', 'bold');
+    doc.text(String(sanitizedLeadForm.name), col1X, y + 40);
+    doc.text(String(sanitizedLeadForm.company), col2X, y + 40);
 
     // Row 2
     doc.setFontSize(8); doc.setTextColor(140, 140, 160); doc.setFont('helvetica', 'normal');
-    doc.text('EMAIL', col1X, y + 55);
-    doc.text('PHONE', col2X, y + 55);
-    doc.setFontSize(10); doc.setTextColor(60, 60, 80); doc.setFont('helvetica', 'normal');
-    doc.text(String(sanitizedLeadForm.email || ''), col1X, y + 68);
-    doc.text(String(sanitizedLeadForm.phone || ''), col2X, y + 68);
+    doc.text('EMAIL', col1X, y + 60);
+    doc.text('PHONE', col2X, y + 60);
+
+    doc.setFontSize(11); doc.setTextColor(30, 30, 50); doc.setFont('helvetica', 'bold');
+    doc.text(String(sanitizedLeadForm.email || ''), col1X, y + 75);
+    doc.text(String(sanitizedLeadForm.phone || ''), col2X, y + 75);
+
+    // Row 3
+    doc.setFontSize(8); doc.setTextColor(140, 140, 160); doc.setFont('helvetica', 'normal');
+    doc.text('SECTOR', col1X, y + 95);
+
+    doc.setFontSize(11); doc.setTextColor(30, 30, 50); doc.setFont('helvetica', 'bold');
+    doc.text(String(finalIndustry || 'N/A'), col1X, y + 110);
 
     y += clientCardH + 20;
 
@@ -2302,6 +2312,7 @@ const StrategicEngine = ({ navigate }) => {
 
       addField("Name", sanitizedLeadForm.name);
       addField("Company", sanitizedLeadForm.company);
+      addField("Sector", finalIndustry || 'N/A');
       addField("Email", sanitizedLeadForm.email);
       addField("Phone", sanitizedLeadForm.phone);
 
