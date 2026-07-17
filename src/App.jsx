@@ -2933,7 +2933,8 @@ const StrategicEngine = ({ navigate }) => {
             <p className="t-body text-white/60 mb-10 border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
           ) : null;
         })()}
-        <div className="max-h-[65vh] overflow-y-auto custom-scrollbar rounded-[20px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
+        <div className="relative">
+          <div className="max-h-[65vh] overflow-y-auto custom-scrollbar rounded-[20px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <StaggerGroup className="space-y-10 w-full pb-10">
           {selectedRoutes.map(rId => {
             const route = ROUTES_INFO[rId];
@@ -3006,6 +3007,13 @@ const StrategicEngine = ({ navigate }) => {
             )
           })}
         </StaggerGroup>
+          </div>
+          {/* Scroll Indicator */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none flex flex-col items-center justify-center opacity-80 animate-bounce">
+            <div className="w-10 h-10 rounded-full border border-white/20 bg-[#0A0A10]/80 backdrop-blur-md flex items-center justify-center shadow-lg">
+              <ChevronDown className="w-5 h-5 text-white/80" />
+            </div>
+          </div>
         </div>
         <div className="pt-8 border-t border-white/10 mt-auto flex gap-6 items-center">
           <PremiumButton disabled={selectedDeliverables.length === 0} onClick={() => setStep(N_QUIZ + 3)}>{finalSettings.assessmentPage?.nextProjectContextBtn || 'Next: Project Context'}</PremiumButton>
