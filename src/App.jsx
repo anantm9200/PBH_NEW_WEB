@@ -1579,6 +1579,8 @@ const StrategicEngine = ({ navigate }) => {
 
     // Auto-select deliverables based on routes and duration
     const autoSelected = new Set();
+    
+    // Rule 1: Auto-select based on recommended routes
     DELIVERABLES_MASTER.forEach(d => {
        if (d.primaryRouteDefault && recRoutes.includes(d.primaryRouteDefault)) {
           if (durationId === 'q6_o3') {
@@ -1589,6 +1591,35 @@ const StrategicEngine = ({ navigate }) => {
              autoSelected.add(d.id);
           }
        }
+    });
+
+    // Rule 2: Auto-select specific deliverables based on selected answers
+    const triggerMap = {
+      'q3_o4': ['D080', 'D081', 'D082', 'D083', 'D084'], // Website framework
+      'q3_o5': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'], // Social and influencer
+      'q3_o7': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'], // Event branding
+      'q3_o8': ['D031'], // Merchandise
+      'q4_o1': ['D080', 'D081', 'D082', 'D083', 'D084'], // Website
+      'q4_o2': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'], // Social media
+      'q4_o5': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'], // Events or conferences
+    };
+
+    Object.values(finalAnswers).forEach(ans => {
+      const opts = Array.isArray(ans) ? ans : [ans];
+      opts.forEach(opt => {
+        if (opt && triggerMap[opt.id]) {
+          triggerMap[opt.id].forEach(dId => {
+            const d = DELIVERABLES_MASTER.find(x => x.id === dId);
+            if (d) {
+              if (durationId === 'q6_o3') {
+                if (d.blueprintTier === '3-month') autoSelected.add(d.id);
+              } else {
+                autoSelected.add(d.id);
+              }
+            }
+          });
+        }
+      });
     });
 
     setRoutes(recRoutes);
@@ -2054,6 +2085,7 @@ const StrategicEngine = ({ navigate }) => {
 
           // Draw Left Card
           const d1 = items[i];
+          const d1Name = (answers['q6_duration']?.id === 'q6_o1' && d1.phaseTwoFor6M) ? `${d1.name} (Phase 2)` : d1.name;
           doc.setFillColor(...fillColor);
           doc.setDrawColor(...strokeColor);
           doc.roundedRect(margin, y, colWidth, 34, 4, 4, 'FD');
@@ -2065,12 +2097,13 @@ const StrategicEngine = ({ navigate }) => {
           doc.setTextColor(40, 40, 50);
           doc.setFontSize(10);
           doc.setFont('helvetica', 'bold');
-          const lines1 = doc.splitTextToSize(d1.name, colWidth - 35);
+          const lines1 = doc.splitTextToSize(d1Name, colWidth - 35);
           doc.text(lines1[0] + (lines1.length > 1 ? '...' : ''), margin + 28, y + 21);
 
           // Draw Right Card (if it exists)
           if (i + 1 < items.length) {
             const d2 = items[i + 1];
+            const d2Name = (answers['q6_duration']?.id === 'q6_o1' && d2.phaseTwoFor6M) ? `${d2.name} (Phase 2)` : d2.name;
             const rightX = margin + colWidth + 15;
 
             doc.setFillColor(...fillColor);
@@ -2084,7 +2117,7 @@ const StrategicEngine = ({ navigate }) => {
             doc.setTextColor(40, 40, 50);
             doc.setFontSize(10);
             doc.setFont('helvetica', 'bold');
-            const lines2 = doc.splitTextToSize(d2.name, colWidth - 35);
+            const lines2 = doc.splitTextToSize(d2Name, colWidth - 35);
             doc.text(lines2[0] + (lines2.length > 1 ? '...' : ''), rightX + 28, y + 21);
           }
 
@@ -2340,7 +2373,8 @@ const StrategicEngine = ({ navigate }) => {
 
           li.items.forEach((d, idx) => {
             const liName = idx === 0 ? li.name : "";
-            const row = sheet.addRow(["", serialNo, liName, d.name]);
+            const dName = (answers['q6_duration']?.id === 'q6_o1' && d.phaseTwoFor6M) ? `${d.name} (Phase 2)` : d.name;
+            const row = sheet.addRow(["", serialNo, liName, dName]);
 
             [2, 3, 4].forEach(colIdx => {
               const cell = row.getCell(colIdx);
