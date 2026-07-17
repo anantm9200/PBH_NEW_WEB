@@ -1595,13 +1595,43 @@ const StrategicEngine = ({ navigate }) => {
 
     // Rule 2: Auto-select specific deliverables based on selected answers
     const triggerMap = {
-      'q3_o4': ['D080', 'D081', 'D082', 'D083', 'D084'], // Website framework
-      'q3_o5': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'], // Social and influencer
-      'q3_o7': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'], // Event branding
-      'q3_o8': ['D031'], // Merchandise
-      'q4_o1': ['D080', 'D081', 'D082', 'D083', 'D084'], // Website
-      'q4_o2': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'], // Social media
-      'q4_o5': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'], // Events or conferences
+      // Q2
+      'q2_o1': ['D002', 'D059', 'D072'],
+      'q2_o2': ['D001', 'D017', 'D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D026', 'D027'],
+      'q2_o3': ['D009', 'D012', 'D013', 'D014'],
+      'q2_o4': ['D051', 'D043'],
+      'q2_o5': ['D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D027', 'D028', 'D029', 'D030', 'D032', 'D033', 'D034'],
+      'q2_o6': ['D051', 'D083', 'D063'],
+      
+      // Q3
+      'q3_o1': ['D001', 'D002', 'D003', 'D004', 'D005', 'D006', 'D007', 'D008', 'D009', 'D010', 'D011', 'D012', 'D013', 'D014', 'D015', 'D016', 'D017', 'D018'],
+      'q3_o2': ['D037', 'D038', 'D039', 'D040', 'D041', 'D042', 'D043', 'D051', 'D054', 'D055', 'D056', 'D057'],
+      'q3_o3': ['D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D026', 'D027'],
+      'q3_o4': ['D080', 'D081', 'D082', 'D083', 'D084', 'D058'],
+      'q3_o5': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'],
+      'q3_o6': ['D058', 'D059', 'D060', 'D061', 'D062', 'D063', 'D064', 'D065'],
+      'q3_o7': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094', 'D095', 'D096', 'D097', 'D098', 'D099', 'D100', 'D101', 'D102', 'D103', 'D104', 'D105', 'D106'],
+      'q3_o8': ['D031', 'D041', 'D091'],
+
+      // Q4
+      'q4_o1': ['D080', 'D081', 'D082', 'D083', 'D084'],
+      'q4_o2': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'],
+      'q4_o3': ['D043', 'D057', 'D024'],
+      'q4_o4': ['D017', 'D027'],
+      'q4_o5': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'],
+      'q4_o6': ['D095', 'D096', 'D097', 'D098', 'D099', 'D100', 'D101', 'D102', 'D103', 'D104', 'D105', 'D106'],
+      'q4_o7': ['D035', 'D036', 'D056'],
+      'q4_o8': ['D045', 'D049'],
+      'q4_o9': ['D038', 'D039'],
+
+      // Q5
+      'q5_o1': ['D001', 'D002', 'D003', 'D004', 'D005', 'D006', 'D007', 'D008'],
+      'q5_o2': ['D001', 'D002', 'D003', 'D004', 'D005', 'D006', 'D007', 'D008', 'D009', 'D010', 'D011', 'D012', 'D013', 'D014', 'D015', 'D016', 'D017', 'D018'],
+      'q5_o3': ['D037', 'D038', 'D039', 'D040', 'D041', 'D042', 'D043'],
+      'q5_o4': ['D009', 'D010', 'D011', 'D012', 'D013', 'D014', 'D015', 'D016', 'D017', 'D018', 'D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D026', 'D027'],
+      'q5_o5': ['D058', 'D059', 'D060', 'D061', 'D062', 'D063', 'D064', 'D065'],
+      'q5_o6': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'],
+      'q5_o7': ['D044', 'D045', 'D046', 'D047', 'D048', 'D049', 'D050', 'D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'],
     };
 
     Object.values(finalAnswers).forEach(ans => {
@@ -3581,7 +3611,10 @@ const Header = ({ navigate, current }) => {
   const timeoutRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > 50;
+      setScrolled(prev => (prev === isScrolled ? prev : isScrolled));
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -4186,6 +4219,18 @@ const HomePage = ({ navigate }) => {
   const gridX = useTransform(smoothMouseX, v => v * 20); const gridY = useTransform(smoothMouseY, v => v * 20);
   const spotlightX = useTransform(smoothMousePx, v => v - 400); const spotlightY = useTransform(smoothMousePy, v => v - 400);
 
+  // PERF: the three decorative ambient mesh-glow blobs below (blurred +
+  // mix-blend-screen + infinite loop) are expensive to keep compositing while
+  // scrolled far out of view, so each is only rendered while its section is
+  // near the viewport — same useInView-gating pattern already used for
+  // decorative loops in the case-study experience components.
+  const meshGlowRef1 = useRef(null);
+  const isMeshGlow1InView = useInView(meshGlowRef1, { margin: '200px' });
+  const meshGlowRef2 = useRef(null);
+  const isMeshGlow2InView = useInView(meshGlowRef2, { margin: '200px' });
+  const meshGlowRef3 = useRef(null);
+  const isMeshGlow3InView = useInView(meshGlowRef3, { margin: '200px' });
+
   const rgbPrimary = hexToRgbStr(palette.primary);
 
   const handleMouseMove = (e) => {
@@ -4237,10 +4282,10 @@ const HomePage = ({ navigate }) => {
         </div>
       </section>
 
-      <section className="py-24 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${SURFACE.purpleDeep})` }}>
+      <section ref={meshGlowRef1} className="py-24 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${SURFACE.purpleDeep})` }}>
         {/* Ambient Mesh Glow (Primary Purple) */}
         <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <motion.div animate={{ x: ['-5%', '5%', '-5%'], y: ['-5%', '5%', '-5%'] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vh] rounded-full blur-[140px] opacity-40 mix-blend-screen" style={{ backgroundColor: palette.primary }} />
+          {isMeshGlow1InView && <motion.div animate={{ x: ['-5%', '5%', '-5%'], y: ['-5%', '5%', '-5%'] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vh] rounded-full blur-[140px] opacity-40 mix-blend-screen" style={{ backgroundColor: palette.primary }} />}
         </div>
         <div className="relative z-10 w-full">
         <div className="geo-diamond hidden md:block" style={{ top: '12%', right: '8%' }} />
@@ -4301,10 +4346,10 @@ const HomePage = ({ navigate }) => {
         </div>
       </section>
 
-      <section className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, ${SURFACE.purpleDeep}, #100e46)` }}>
+      <section ref={meshGlowRef2} className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, ${SURFACE.purpleDeep}, #100e46)` }}>
         {/* Ambient Mesh Glow (Light Purple) */}
         <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <motion.div animate={{ x: ['5%', '-5%', '5%'], y: ['5%', '-5%', '5%'] }} transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vh] rounded-full blur-[140px] opacity-30 mix-blend-screen" style={{ backgroundColor: palette.secondary }} />
+          {isMeshGlow2InView && <motion.div animate={{ x: ['5%', '-5%', '5%'], y: ['5%', '-5%', '5%'] }} transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vh] rounded-full blur-[140px] opacity-30 mix-blend-screen" style={{ backgroundColor: palette.secondary }} />}
         </div>
         <div className="relative z-10 w-full">
           <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.servicesHeader || "We connect strategy, story, and execution."}</h2></RevealText>
@@ -4336,10 +4381,10 @@ const HomePage = ({ navigate }) => {
         </div>
       </section>
 
-      <section className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${palette.bgDeep})` }}>
+      <section ref={meshGlowRef3} className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${palette.bgDeep})` }}>
         {/* Ambient Mesh Glow (Light Purple) */}
         <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary, willChange: 'transform' }} />
+          {isMeshGlow3InView && <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary, willChange: 'transform' }} />}
         </div>
         <div className="relative z-10 w-full">
           <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.homePage?.howItWorksTitle || "How It"} <AnimatedItalic>{SITE_SETTINGS?.homePage?.howItWorksTitleItalic || "Works."}</AnimatedItalic></h2></RevealText>
@@ -6578,31 +6623,37 @@ export default function App() {
   const [activeServiceModal, setActiveServiceModal] = useState(null);
 
   const { data: sanityJournal } = useSanity(GET_JOURNAL_ARTICLES);
-  const finalJournal = sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES;
+  const finalJournal = useMemo(() => (
+    sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES
+  ), [sanityJournal]);
 
   const { data: sanityProblems } = useSanity(GET_PROBLEM_DATA);
-  const finalProblems = sanityProblems?.length > 0 ? sortByRef(sanityProblems, PROBLEM_DATA, 'title').map(p => {
-    const localItem = PROBLEM_DATA.find(pd => pd.title === p.title);
-    return {
-      ...p,
-      type: localItem?.type || p.type || 'primary',
-      icon: p.iconName === 'MessageSquare' ? <MessageSquare className="w-5 h-5" /> :
-        p.iconName === 'Fingerprint' ? <Fingerprint className="w-5 h-5" /> :
-          p.iconName === 'Activity' ? <Activity className="w-5 h-5" /> :
-            p.iconName === 'Layers' ? <Layers className="w-5 h-5" /> : <Command className="w-5 h-5" />
-    };
-  }) : PROBLEM_DATA;
+  const finalProblems = useMemo(() => (
+    sanityProblems?.length > 0 ? sortByRef(sanityProblems, PROBLEM_DATA, 'title').map(p => {
+      const localItem = PROBLEM_DATA.find(pd => pd.title === p.title);
+      return {
+        ...p,
+        type: localItem?.type || p.type || 'primary',
+        icon: p.iconName === 'MessageSquare' ? <MessageSquare className="w-5 h-5" /> :
+          p.iconName === 'Fingerprint' ? <Fingerprint className="w-5 h-5" /> :
+            p.iconName === 'Activity' ? <Activity className="w-5 h-5" /> :
+              p.iconName === 'Layers' ? <Layers className="w-5 h-5" /> : <Command className="w-5 h-5" />
+      };
+    }) : PROBLEM_DATA
+  ), [sanityProblems]);
 
   const { data: sanitySettings } = useSanity(GET_SITE_SETTINGS);
-  const finalSettings = sanitySettings || {
-    homeHeroTitle: "Breakthroughs happen when strategy and execution move as one.",
-    homeHeroSubtitle: "PurpleBlue House partners with visionary teams to build clear, scalable brand systems that turn complex innovations into market breakthroughs.",
-    servicesHeader: "Three strategic routes.\nOne connected brand system.",
-    servicesSubtext: "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution.",
-    journalHeader: "Thoughts, theories, and unpolished truths.",
-    journalSubtext: "Explore our latest essays on brand building, deep-tech storytelling, and the SciArt methodology.",
-    footerCTA: "Experience the method yourself."
-  };
+  const finalSettings = useMemo(() => (
+    sanitySettings || {
+      homeHeroTitle: "Breakthroughs happen when strategy and execution move as one.",
+      homeHeroSubtitle: "PurpleBlue House partners with visionary teams to build clear, scalable brand systems that turn complex innovations into market breakthroughs.",
+      servicesHeader: "Three strategic routes.\nOne connected brand system.",
+      servicesSubtext: "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution.",
+      journalHeader: "Thoughts, theories, and unpolished truths.",
+      journalSubtext: "Explore our latest essays on brand building, deep-tech storytelling, and the SciArt methodology.",
+      footerCTA: "Experience the method yourself."
+    }
+  ), [sanitySettings]);
   useEditableUiCopy(finalSettings?.uiCopy);
 
   // Union lineItems by id rather than letting Sanity's array wholesale-replace
@@ -6621,41 +6672,45 @@ export default function App() {
   };
 
   const { data: sanityRoutes } = useSanity(GET_ROUTES_INFO);
-  const finalRoutes = sanityRoutes?.length > 0 ? (() => {
-    const sortedAcc = {};
-    Object.keys(ROUTES_INFO).forEach(key => {
-      const r = sanityRoutes.find(sr => sr.id === key);
-      if (r) {
-        sortedAcc[key] = {
-          ...ROUTES_INFO[key],
-          ...r,
-          lineItems: mergeRouteLineItems(ROUTES_INFO[key].lineItems, r.lineItems),
-          icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
-            r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
-        };
-      } else {
-        sortedAcc[key] = ROUTES_INFO[key];
-      }
-    });
-    sanityRoutes.forEach(r => {
-      if (!sortedAcc[r.id]) {
-        sortedAcc[r.id] = {
-          ...ROUTES_INFO[r.id],
-          ...r,
-          lineItems: mergeRouteLineItems(ROUTES_INFO[r.id]?.lineItems, r.lineItems),
-          icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
-            r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
-        };
-      }
-    });
-    return sortedAcc;
-  })() : ROUTES_INFO;
+  const finalRoutes = useMemo(() => (
+    sanityRoutes?.length > 0 ? (() => {
+      const sortedAcc = {};
+      Object.keys(ROUTES_INFO).forEach(key => {
+        const r = sanityRoutes.find(sr => sr.id === key);
+        if (r) {
+          sortedAcc[key] = {
+            ...ROUTES_INFO[key],
+            ...r,
+            lineItems: mergeRouteLineItems(ROUTES_INFO[key].lineItems, r.lineItems),
+            icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
+              r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
+          };
+        } else {
+          sortedAcc[key] = ROUTES_INFO[key];
+        }
+      });
+      sanityRoutes.forEach(r => {
+        if (!sortedAcc[r.id]) {
+          sortedAcc[r.id] = {
+            ...ROUTES_INFO[r.id],
+            ...r,
+            lineItems: mergeRouteLineItems(ROUTES_INFO[r.id]?.lineItems, r.lineItems),
+            icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
+              r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
+          };
+        }
+      });
+      return sortedAcc;
+    })() : ROUTES_INFO
+  ), [sanityRoutes]);
 
   const { data: sanityDeliverables } = useSanity(GET_DELIVERABLES);
-  const finalDeliverables = (sanityDeliverables?.length > 0
-    ? mergeDeliverablesWithFallback(DELIVERABLES_MASTER, sanityDeliverables)
-    : DELIVERABLES_MASTER
-  ).filter(d => !RETIRED_DELIVERABLE_IDS.has(d.id));
+  const finalDeliverables = useMemo(() => (
+    (sanityDeliverables?.length > 0
+      ? mergeDeliverablesWithFallback(DELIVERABLES_MASTER, sanityDeliverables)
+      : DELIVERABLES_MASTER
+    ).filter(d => !RETIRED_DELIVERABLE_IDS.has(d.id))
+  ), [sanityDeliverables]);
 
   const { data: sanityQuiz } = useSanity(GET_QUIZ_QUESTIONS);
   // Only trust Sanity's quiz content if at least one of its question ids matches
@@ -6663,77 +6718,81 @@ export default function App() {
   // content predates that schema (different ids, flat `weight`+`cluster` fields,
   // no `routes` array) and merging it positionally produces a mismatched quiz —
   // safer to fall back to the local questions entirely until the CMS is updated.
-  const localQuizIds = new Set(QUIZ_QUESTIONS.map(q => q.id));
-  const isQuizCmsCompatible = sanityQuiz?.length > 0 && sanityQuiz.some(q => localQuizIds.has(q.id));
-  const finalQuiz = isQuizCmsCompatible ? sortByRef(sanityQuiz, QUIZ_QUESTIONS).map((q, index) => {
-    const fallbackQ = QUIZ_QUESTIONS.find(fq => fq.id === q.id || fq.title === q.title) || QUIZ_QUESTIONS[index];
-    if (!fallbackQ) return q;
-    return {
-      ...q,
-      title: q.title || fallbackQ.title,
-      multiSelect: q.multiSelect ?? fallbackQ.multiSelect,
-      options: (q.options && q.options.length > 0)
-        ? q.options.map((sOpt, i) => {
-            const fallbackOpt = fallbackQ.options[i];
-            if (!fallbackOpt) return sOpt;
-            return {
-              ...fallbackOpt,
-              ...sOpt,
-              id: fallbackOpt.id,
-              routes: sOpt.routes || fallbackOpt.routes
-            };
-          })
-        : fallbackQ.options
-    };
-  }) : QUIZ_QUESTIONS;
+  const finalQuiz = useMemo(() => {
+    const localQuizIds = new Set(QUIZ_QUESTIONS.map(q => q.id));
+    const isQuizCmsCompatible = sanityQuiz?.length > 0 && sanityQuiz.some(q => localQuizIds.has(q.id));
+    return isQuizCmsCompatible ? sortByRef(sanityQuiz, QUIZ_QUESTIONS).map((q, index) => {
+      const fallbackQ = QUIZ_QUESTIONS.find(fq => fq.id === q.id || fq.title === q.title) || QUIZ_QUESTIONS[index];
+      if (!fallbackQ) return q;
+      return {
+        ...q,
+        title: q.title || fallbackQ.title,
+        multiSelect: q.multiSelect ?? fallbackQ.multiSelect,
+        options: (q.options && q.options.length > 0)
+          ? q.options.map((sOpt, i) => {
+              const fallbackOpt = fallbackQ.options[i];
+              if (!fallbackOpt) return sOpt;
+              return {
+                ...fallbackOpt,
+                ...sOpt,
+                id: fallbackOpt.id,
+                routes: sOpt.routes || fallbackOpt.routes
+              };
+            })
+          : fallbackQ.options
+      };
+    }) : QUIZ_QUESTIONS;
+  }, [sanityQuiz]);
 
   const { data: sanityCaseStudies } = useSanity(CASE_STUDIES_QUERY);
-  const finalCaseStudiesSource = sanityCaseStudies?.length > 0 ? sanityCaseStudies : CASE_STUDIES;
-  const finalCaseStudies = finalCaseStudiesSource
-    .filter(cs => cs && cs.client && String(cs.client).trim().length > 0)
-    .map(cs => {
-      const id = normalizeCaseStudyUrlId(cs, CASE_STUDIES);
-      const fallbackCaseStudy = CASE_STUDIES.find((item) => (
-        item.id === id ||
-        String(item.client || '').trim().toLowerCase() === String(cs.client || '').trim().toLowerCase()
-      ));
-      const tags = normalizeCaseStudyTags(cs.tags);
+  const finalCaseStudies = useMemo(() => {
+    const finalCaseStudiesSource = sanityCaseStudies?.length > 0 ? sanityCaseStudies : CASE_STUDIES;
+    return finalCaseStudiesSource
+      .filter(cs => cs && cs.client && String(cs.client).trim().length > 0)
+      .map(cs => {
+        const id = normalizeCaseStudyUrlId(cs, CASE_STUDIES);
+        const fallbackCaseStudy = CASE_STUDIES.find((item) => (
+          item.id === id ||
+          String(item.client || '').trim().toLowerCase() === String(cs.client || '').trim().toLowerCase()
+        ));
+        const tags = normalizeCaseStudyTags(cs.tags);
 
-      return {
-        ...cs,
-        id,
-        tags: tags.length > 0 ? tags : normalizeCaseStudyTags(fallbackCaseStudy?.tags),
-      };
-    });
+        return {
+          ...cs,
+          id,
+          tags: tags.length > 0 ? tags : normalizeCaseStudyTags(fallbackCaseStudy?.tags),
+        };
+      });
+  }, [sanityCaseStudies]);
 
   const { data: sanityTeamMembers } = useSanity(GET_TEAM_MEMBERS);
   // Team members support free add/remove from Sanity (unlike the other fixed-
   // roster sections), so this intentionally doesn't call assertParity — a
   // different team-member count than the local placeholder list is expected.
-  const finalTeamMembers = mergeTeamMembersWithFallback(TEAM_MEMBERS_MASTER, sanityTeamMembers);
+  const finalTeamMembers = useMemo(() => mergeTeamMembersWithFallback(TEAM_MEMBERS_MASTER, sanityTeamMembers), [sanityTeamMembers]);
 
   const { data: sanityCoreValues } = useSanity(GET_CORE_VALUES);
-  const finalCoreValues = mergeWithFallback(CORE_VALUES_MASTER, sanityCoreValues, "Core Values");
+  const finalCoreValues = useMemo(() => mergeWithFallback(CORE_VALUES_MASTER, sanityCoreValues, "Core Values"), [sanityCoreValues]);
   assertParity(CORE_VALUES_MASTER, finalCoreValues, "Core Values");
 
   // Get Timeline directly from the new Site Settings fields
-  const finalTimeline = finalSettings?.storyPage?.timeline?.length > 0 
-    ? finalSettings.storyPage.timeline 
+  const finalTimeline = finalSettings?.storyPage?.timeline?.length > 0
+    ? finalSettings.storyPage.timeline
     : TIMELINE_MASTER;
 
   const { data: sanityFramework } = useSanity(GET_FRAMEWORK);
-  const finalFramework = mergeWithFallback(FRAMEWORK_MASTER, sanityFramework, "Framework");
+  const finalFramework = useMemo(() => mergeWithFallback(FRAMEWORK_MASTER, sanityFramework, "Framework"), [sanityFramework]);
   assertParity(FRAMEWORK_MASTER, finalFramework, "Framework");
 
   const { data: sanityFaqs } = useSanity(GET_FAQS);
-  const finalFaqs = sanityFaqs?.length > 0 ? sanityFaqs : FAQS_MASTER;
+  const finalFaqs = useMemo(() => (sanityFaqs?.length > 0 ? sanityFaqs : FAQS_MASTER), [sanityFaqs]);
 
   // Brand Scope Builder copy — a dedicated Sanity section covering the
   // assessment tool's interface text not already covered by
   // SITE_SETTINGS.assessmentPage. No local master list needed since every
   // reference below already carries its own hardcoded fallback text.
   const { data: sanityScopeBuilder } = useSanity(GET_SCOPE_BUILDER_CONTENT);
-  const finalScopeBuilder = sanityScopeBuilder || {};
+  const finalScopeBuilder = useMemo(() => sanityScopeBuilder || {}, [sanityScopeBuilder]);
 
   const globalData = useMemo(() => ({
     JOURNAL_ARTICLES: finalJournal,
