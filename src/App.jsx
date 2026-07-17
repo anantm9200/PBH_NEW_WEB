@@ -5582,7 +5582,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   );
 };
 
-const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-24 text-white/5' }) => {
+const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-24 text-white/5', imageClassName = 'absolute inset-0 h-full w-full object-cover' }) => {
   const media = article?.heroMedia;
   const isVideo = media?.mediaType === 'video' && media?.videoUrl;
   const imageUrl = media?.imageUrl;
@@ -5593,7 +5593,7 @@ const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-
       {isVideo ? (
         <video
           src={media.videoUrl}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+          className={`${imageClassName} transition-transform duration-1000 ease-out group-hover:scale-105`}
           autoPlay
           muted
           loop
@@ -5606,7 +5606,7 @@ const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-
           alt={alt}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+          className={`${imageClassName} transition-transform duration-1000 ease-out group-hover:scale-105`}
         />
       ) : (
         <>
@@ -5959,7 +5959,11 @@ const ArticlePage = ({ navigate, articleId }) => {
         </FadeUp>
 
         <FadeUp delay={0.1} className="max-w-5xl mx-auto mb-16 w-full">
-          <JournalArticleMedia article={article} className="w-full h-[300px] md:h-[400px] rounded-[24px] border border-white/5" />
+          <JournalArticleMedia 
+            article={article} 
+            className="w-full rounded-[24px] border border-white/5 overflow-hidden flex items-center justify-center bg-black/20"
+            imageClassName="w-full h-auto object-contain max-h-[70vh]" 
+          />
         </FadeUp>
 
         <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 max-w-3xl mx-auto w-full">
