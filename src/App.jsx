@@ -3846,6 +3846,7 @@ const Header = ({ navigate, current }) => {
   );
 
   return (
+    <>
     <header
       onMouseEnter={() => {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -3862,9 +3863,21 @@ const Header = ({ navigate, current }) => {
       }}
     >
       <div className="w-full px-[3%] flex justify-between items-center relative z-[10001]">
-        <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
-          <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
-          PurpleBlue House
+        <div className="flex items-center gap-3 lg:gap-0">
+          <button
+            onClick={() => setMobileMenuOpen(o => !o)}
+            aria-label="Toggle navigation menu"
+            className="lg:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 shrink-0 rounded-[6px] border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-colors"
+          >
+            <span className={`block w-5 h-0.5 bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-5 h-0.5 bg-white transition-all duration-300 ${mobileMenuOpen ? 'opacity-0 scale-x-0' : ''}`} />
+            <span className={`block w-5 h-0.5 bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          </button>
+          
+          <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
+            <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
+            <span className="leading-tight">PurpleBlue<br className="sm:hidden" /> House</span>
+          </div>
         </div>
 
         <nav className="hidden lg:flex items-center gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-5 py-3 xl:py-2 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
@@ -3881,19 +3894,11 @@ const Header = ({ navigate, current }) => {
           </PremiumButton>
         </div>
 
-        <div className="lg:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center">
           <button onClick={() => navigate('assessment')} className="t-body font-medium text-white px-2.5 py-1.5 rounded-[6px] uppercase tracking-wider md:tracking-widest shadow-md font-secondary leading-tight" style={{ backgroundColor: '#6865fa' }}>{BRAND_DISCOVERY_CTA}</button>
-          <button
-            onClick={() => setMobileMenuOpen(o => !o)}
-            aria-label="Toggle navigation menu"
-            className="flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-[6px] border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-colors"
-          >
-            <span className={`block w-5 h-0.5 bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-5 h-0.5 bg-white transition-all duration-300 ${mobileMenuOpen ? 'opacity-0 scale-x-0' : ''}`} />
-            <span className={`block w-5 h-0.5 bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-          </button>
         </div>
       </div>
+    </header>
 
       {/* Mobile full-screen navigation drawer */}
       <AnimatePresence>
@@ -3912,29 +3917,10 @@ const Header = ({ navigate, current }) => {
             }}
           >
             <nav className="flex flex-col gap-1 font-secondary">
-              {/* Work Accordion */}
-              <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 0 * 0.045, ease: [0.16, 1, 0.3, 1] }} className="border-b border-white/5">
-                <button onClick={() => setExpandedMobile(expandedMobile === 'work' ? null : 'work')} className="w-full text-left t-display font-light py-4 flex justify-between items-center transition-colors text-white">
-                  {finalSettings.navigation?.navWork || 'Work'}
-                  <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${expandedMobile === 'work' ? 'rotate-180 text-white' : 'text-white/50'}`} />
-                </button>
-                <AnimatePresence>
-                  {expandedMobile === 'work' && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                      <div className="flex flex-col gap-4 pb-6 pl-4 border-l border-white/10 ml-2 mt-2">
-                        {CASE_STUDIES.slice(0, 5).map(study => (
-                          <button key={study.id} onClick={() => { navigate('work/' + study.id); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors ${current === 'work/' + study.id ? 'text-white' : 'text-white/50 hover:text-white'}`}>
-                            {study.title}
-                          </button>
-                        ))}
-                        <button onClick={() => { navigate('work'); setMobileMenuOpen(false); }} className={`text-left t-body transition-colors flex items-center gap-2 mt-2 ${current === 'work' ? 'text-white' : 'text-white/70 hover:text-white'}`}>
-                          View All Work <ArrowRight className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+              {/* Work */}
+              <motion.button initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 0 * 0.045, ease: [0.16, 1, 0.3, 1] }} onClick={() => { navigate('work'); setMobileMenuOpen(false); }} className={`w-full text-left t-display font-light py-4 border-b border-white/5 transition-colors ${current === 'work' || current.startsWith('work/') ? 'text-white' : 'text-white/50 hover:text-white'}`}>
+                {finalSettings.navigation?.navWork || 'Work'}
+              </motion.button>
 
               {/* Services Accordion */}
               <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25, delay: 1 * 0.045, ease: [0.16, 1, 0.3, 1] }} className="border-b border-white/5">
@@ -4093,7 +4079,7 @@ const Header = ({ navigate, current }) => {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 
