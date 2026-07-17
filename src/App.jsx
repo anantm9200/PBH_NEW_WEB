@@ -2240,9 +2240,9 @@ const StrategicEngine = ({ navigate }) => {
 
       // Column Widths
       sheet.getColumn(1).width = 4;
-      sheet.getColumn(2).width = 8;
-      sheet.getColumn(3).width = 35;
-      sheet.getColumn(4).width = 50;
+      sheet.getColumn(2).width = 20; // Increased to prevent 'Generated Date' clipping
+      sheet.getColumn(3).width = 40; // Slightly widened for better proportions
+      sheet.getColumn(4).width = 60; // Slightly widened for long answers/deliverables
 
       // Count total deliverables
       const totalDeliverables = selectedDeliverables.length;
