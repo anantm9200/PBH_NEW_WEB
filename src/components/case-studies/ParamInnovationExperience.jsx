@@ -9,8 +9,8 @@ import CaseStudySectorPill from './CaseStudySectorPill';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import PreVideoMedia from './PreVideoMedia';
 
-
 const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
+
 const palette = {
   bgDeep: '#001525',
   panel: '#002038',
@@ -45,8 +45,6 @@ const ChicAmbientBackground = () => (
         className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full blur-[120px]"
         style={{ background: `radial-gradient(circle, ${palette.secondary}70 0%, transparent 60%)` }}
       />
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   </div>
 );
@@ -94,9 +92,6 @@ const CreativeHeroReveal = ({ src, alt, aspectRatio }) => {
         priority
         sizes="(min-width: 1280px) 1280px, 95vw"
       />
-
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );
 };
@@ -168,9 +163,7 @@ const SolutionVisualizer = () => {
           <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-[#7adcf0] rounded-full shadow-[0_0_10px_#7adcf0]" />
           <div className="absolute bottom-1/4 right-1/4 w-2.5 h-2.5 bg-white rounded-full shadow-[0_0_15px_white]" />
         </motion.div>
-        <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+      </div>
 
       {/* Sophisticated Central Core */}
       <motion.div 
@@ -178,8 +171,6 @@ const SolutionVisualizer = () => {
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-28 h-28 bg-gradient-to-tr from-[#00b8d9] to-[#7adcf0] rounded-full mix-blend-normal md:mix-blend-screen opacity-30 md:opacity-50"
       />
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );
 };
@@ -216,12 +207,8 @@ const ParallaxImage = ({ src, alt, delay = 0, yOffset = 50 }) => {
            <svg className="w-6 h-6 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 4v16m8-8H4" />
            </svg>
-          <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
-        <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+        </div>
+      </div>
     </motion.div>
   );
 };
@@ -285,9 +272,9 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
           {isInView && motionGraphic}
         </motion.div>
 
-        {/* Ambient Edge Masking (Prevents graphics from hard-cutting at the top/bottom of the screen) */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#001525] to-transparent z-0 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#001525] to-transparent z-0 pointer-events-none" />
+        {/* Ambient Edge Masking — tall gradient for seamless section blending */}
+        <div className="absolute top-0 left-0 right-0 h-60 bg-gradient-to-b from-[#001525] to-transparent z-[1] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-60 bg-gradient-to-t from-[#001525] to-transparent z-[1] pointer-events-none" />
         
         {/* Title Container */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
@@ -304,9 +291,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
               {title}
             </motion.h2>
           </motion.div>
-          <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+        </div>
         
         {/* Content Container */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
@@ -322,16 +307,10 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
                     </p>
                   ))
                 : <p className="t-body text-white/90 max-w-3xl mx-auto">{content}</p>}
-              <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+            </div>
           </motion.div>
-          <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
-        <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+        </div>
+      </div>
     </section>
   );
 };
@@ -360,9 +339,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
         <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> <span className="hidden md:inline">Back</span>
         </button>
-        <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+      </div>
 
       {/* ── 1. CINEMATIC HERO (Boxed) ── */}
       <section className="relative w-full flex flex-col items-center justify-start z-10 pb-20 md:pb-24 pt-44 md:pt-48 px-4 md:px-8">
@@ -372,9 +349,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
             sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
             className="border border-white/[0.16] bg-white/5 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md"
           />
-          <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+        </div>
         
         {/* Floating Box Hero Banner */}
         <div
@@ -390,9 +365,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
            ) : (
              <div className="w-full h-full bg-[#002038]" />
            )}
-          <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+        </div>
 
         {/* Text Below the Banner Box */}
         <div className="relative z-20 flex flex-col items-center text-center px-4 mt-12 md:mt-16">
@@ -417,9 +390,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
               {project?.client || 'Arise Ventures'}
             </motion.h1>
           </ElegantFade>
-          <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+        </div>
       </section>
 
       {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
@@ -462,9 +433,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
                 "{project.results[0]}"
               </h2>
             </ElegantFade>
-            <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+          </div>
         </section>
       )}
 
@@ -572,17 +541,11 @@ const ParamInnovationExperience = ({ navigate, project }) => {
                       delay={0.1 * ((index % 3) + 1)} 
                       yOffset={parallaxY} 
                     />
-                    <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+                  </div>
                 );
               })}
-              <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
-            <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-    </div>
+            </div>
+          </div>
         </section>
       )}
 
@@ -601,7 +564,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
         </div>
       </section>
       
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
+      <DynamicBgSetter bg={palette.bgDeep} btnBg={palette.primary} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );

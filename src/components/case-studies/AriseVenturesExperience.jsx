@@ -354,9 +354,9 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
           {isInView && motionGraphic}
         </motion.div>
 
-        {/* Ambient Edge Masking */}
-        <div className="absolute top-0 left-0 right-0 h-40 z-[1] pointer-events-none" style={{ backgroundImage: `linear-gradient(to bottom, ${theme.bgDeep}, transparent)` }} />
-        <div className="absolute bottom-0 left-0 right-0 h-40 z-[1] pointer-events-none" style={{ backgroundImage: `linear-gradient(to top, ${theme.bgDeep}, transparent)` }} />
+        {/* Ambient Edge Masking — tall gradient for seamless section blending */}
+        <div className="absolute top-0 left-0 right-0 h-60 z-[1] pointer-events-none" style={{ backgroundImage: `linear-gradient(to bottom, ${theme.bgDeep}, transparent)` }} />
+        <div className="absolute bottom-0 left-0 right-0 h-60 z-[1] pointer-events-none" style={{ backgroundImage: `linear-gradient(to top, ${theme.bgDeep}, transparent)` }} />
         
         {/* Phase 1: Title Container — appears first, fades before content */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">

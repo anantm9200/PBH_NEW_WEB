@@ -73,7 +73,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
       </section>
 
       {/* Main Content Grid */}
-      <section className="relative w-full px-4 md:px-12 py-20 bg-white/5 backdrop-blur-3xl border-t border-white/10 rounded-t-[3rem] z-20 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.3)]">
+      <section className="relative w-full px-4 md:px-12 py-20 bg-white/5 backdrop-blur-3xl rounded-t-[3rem] z-20 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.3)]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           <div className="lg:col-span-4 flex flex-col gap-12">
             <div className="p-8 rounded-2xl bg-black/20 border border-white/10 shadow-inner">
@@ -189,7 +189,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
       })()}
 
       {/* Footer Navigation */}
-      <section className="px-4 md:px-12 py-20 border-t border-white/10 bg-black/40">
+      <section className="px-4 md:px-12 py-20 bg-black/40">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <button 
             onClick={() => navigate('work')}
