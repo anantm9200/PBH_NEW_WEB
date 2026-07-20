@@ -1178,6 +1178,8 @@ const StartVisual = () => {
 
 const InteractiveHowItWorks = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   const steps = [
     { num: '01', title: 'Discover', desc: 'Answer focused questions about your brand, teams, communication, and growth stage.', color: palette.primary },
     { num: '02', title: 'Map', desc: 'We identify your problem clusters and route you to the right strategic service paths.', color: palette.blue },
@@ -1185,8 +1187,20 @@ const InteractiveHowItWorks = () => {
     { num: '04', title: 'Start', desc: 'Submit your scope and begin the first conversation with clarity, not guesswork.', color: palette.blue }
   ];
 
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isPaused, steps.length]);
+
   return (
-    <div className="flex flex-col lg:flex-row gap-16 items-center w-full relative z-10 text-left">
+    <div 
+      className="flex flex-col lg:flex-row gap-16 items-center w-full relative z-10 text-left"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="w-full lg:w-5/12 flex flex-col relative">
         <div className="absolute left-[47px] top-12 bottom-12 w-[2px] bg-white/5 overflow-hidden">
           <motion.div
