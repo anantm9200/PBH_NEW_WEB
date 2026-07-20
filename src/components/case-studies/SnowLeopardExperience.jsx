@@ -441,8 +441,6 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
 
       </div>
 
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
-
     </div>
   );
 };
@@ -859,6 +857,8 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
           );
         })}
       </div>
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );
 };
