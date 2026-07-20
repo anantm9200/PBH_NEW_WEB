@@ -3108,6 +3108,20 @@ const StrategicEngine = ({ navigate }) => {
         <p className="t-body text-white/50 mb-6">{finalSettings.assessmentPage?.buildScopeText || 'Based on your responses, we have pre-selected the routes and deliverables that may be most relevant to your brand. You can remove anything that does not feel relevant.'}</p>
         {(() => {
           const dId = answers['q6_duration']?.id;
+          const is3Month = dId === 'q6_o3';
+          const overLimit = is3Month && selectedDeliverables.length > 8;
+
+          if (overLimit) {
+            return (
+              <div className="mb-8 bg-cyan-900/10 border border-cyan-500/20 text-cyan-100 p-4 md:px-5 md:py-4 rounded-[10px] flex items-start gap-3 t-body">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span className="opacity-80 leading-relaxed">
+                  <strong className="text-cyan-300 font-medium">Strategic Focus:</strong> You have selected {selectedDeliverables.length} deliverables. A 3-month sprint is most effective when focused on 5-8 foundational items. We suggest prioritizing your immediate needs to keep this initial scope lean.
+                </span>
+              </div>
+            );
+          }
+
           const msgs = {
             q6_o1: sb.deliverablesScreen?.durationMessage6Month || 'This looks like a strong 6-month scope. We have prioritised the most relevant foundations and systems. PBH will refine this further in the proposal.',
             q6_o2: sb.deliverablesScreen?.durationMessage1Year || 'This looks suited to a long-term PBH engagement. We have kept the blueprint broad so the work can be phased thoughtfully.',
@@ -3118,14 +3132,6 @@ const StrategicEngine = ({ navigate }) => {
             <p className="t-body text-white/60 mb-8 border border-white/10 rounded-[10px] px-5 py-3 bg-white/[0.03]">{msg}</p>
           ) : null;
         })()}
-        {answers['q6_duration']?.id === 'q6_o3' && selectedDeliverables.length > 8 && (
-          <div className="mb-8 bg-cyan-900/10 border border-cyan-500/20 text-cyan-100 p-4 rounded-[10px] flex items-center gap-3 t-body">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <span className="opacity-80">
-              <strong className="text-cyan-300 font-medium">Quick Note:</strong> You have selected {selectedDeliverables.length} deliverables. A 3-month engagement is best suited for 5-8 foundational items. We recommend keeping this scope lean.
-            </span>
-          </div>
-        )}
         <div className="relative">
           <div className="max-h-[65vh] overflow-y-auto custom-scrollbar rounded-[20px] border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <StaggerGroup className="space-y-10 w-full pb-10">
