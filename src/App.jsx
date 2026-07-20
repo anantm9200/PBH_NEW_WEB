@@ -6037,9 +6037,7 @@ const ArticlePage = ({ navigate, articleId }) => {
                       ) : (
                         <p>{faq.answer}</p>
                       )
-                    ) : (
-                      <p>Answer content is missing or being updated.</p>
-                    )}
+                    ) : null}
                   </div>
                 </details>
               ))}
