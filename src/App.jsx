@@ -3116,7 +3116,7 @@ const StrategicEngine = ({ navigate }) => {
               <div className="mb-8 bg-cyan-900/10 border border-cyan-500/20 text-cyan-100 p-4 md:px-5 md:py-4 rounded-[10px] flex items-start gap-3 t-body">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
                 <span className="opacity-80 leading-relaxed">
-                  <strong className="text-cyan-300 font-medium">Strategic Focus:</strong> You have selected {selectedDeliverables.length} deliverables. A 3-month sprint is most effective when focused on 5-8 foundational items. We suggest prioritizing your immediate needs to keep this initial scope lean.
+                  <strong className="text-cyan-300 font-medium">Strategic Focus:</strong> Your suggested blueprint currently contains {selectedDeliverables.length} deliverables. However, a 3-month engagement is most effective when focused on 5-8 foundational items. We recommend unchecking lower-priority items below to keep this initial scope lean.
                 </span>
               </div>
             );
