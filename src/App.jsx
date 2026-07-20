@@ -4012,31 +4012,21 @@ const Header = ({ navigate, current }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[10000] pointer-events-auto w-full"
+            className="absolute top-[64px] left-[3%] right-[3%] z-[10000] pointer-events-auto"
             onMouseEnter={() => {
               if (timeoutRef.current) clearTimeout(timeoutRef.current);
             }}
             onMouseLeave={handleMouseLeave}
           >
-            {/* Invisible backdrop to capture mouse leave and clicks */}
-            <div
-              className="absolute inset-0 w-full"
-              onMouseEnter={handleMouseLeave}
-              onClick={() => {
-                if (timeoutRef.current) clearTimeout(timeoutRef.current);
-                setActiveMenu(null);
-              }}
-            />
-
             {/* Invisible hover bridge between nav and mega menu */}
-            <div className="absolute top-[64px] left-[3%] right-[3%] h-[28px] w-[94%]" />
+            <div className="h-[28px] w-full" />
 
             <motion.div
               initial={{ opacity: 0, y: -8, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.985 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-[92px] left-[3%] right-[3%] origin-top w-[94%]"
+              className="origin-top w-full"
             >
               <div
                 className="relative overflow-hidden rounded-[28px] border p-10 shadow-[0_80px_180px_rgba(0,0,0,0.95)] w-full"
