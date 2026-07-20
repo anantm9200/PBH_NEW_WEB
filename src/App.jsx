@@ -760,7 +760,27 @@ const CASE_STUDIES = [
     solution: 'A SciArt narrative system that bridges institutional authority with human emotion, activating conservation through cultural reach and scientific rigour.',
     roles: ['Strategic Narrative', 'Experience Design', 'GTM Communication', 'Cultural Outreach'],
     results: ['Engagement from governments of Kyrgyzstan and Bhutan', 'Cultural voices including Dia Mirza and Jubin Nautiyal', 'Narrative reached across 12+ countries'],
-    colors: ['#6865fa', '#010d54', '#d4cefc', '#F4F4F5']
+    colors: ['#6865fa', '#010d54', '#d4cefc', '#F4F4F5'],
+    fullStory: {
+      images: [
+        'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/c6b544378f7ac942d730b7e993562408a6faf550-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/ab72e36533c51613f046d57a03b243df91c0e8d3-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/405789bcbd664de65650e522376685daa791f14d-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/45199026d1fd8e9fa9f20981f6f0c5d15848b407-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/d6b85fa4728dfde7624e13ee2434374ac63d9fe0-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/d82892b2fc65bc70e2bc9b49a0507495c1330d1e-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/7ee8e25a124d89d9049d5b32a8a41b115a6d3d5e-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/5e809d2e0aa855a425ac687e1b832a4a4bd785e6-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/2b9bdd18857be92128fa2287e1431b75d88ddedf-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/d6e6e30d65901d4b2fa58554a180702dd1e8b770-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/87e821cb7a52f41d7ee6acf0ef508b1d81cd8ee2-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/405cf67bf462d5e3fdea3a12095971043168b89f-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/c26867ef32b23b82efc6eab34c1fda4e94e8d2ed-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/7030e716d1669fb2723aef1c002f086318f87118-1736x2316.jpg',
+        'https://cdn.sanity.io/images/5nzj8z3i/production/98f5515d8f54ef1b30fc15bccbc511308adbf541-1736x2316.jpg'
+      ]
+    }
   },
 ];
 
@@ -3099,9 +3119,11 @@ const StrategicEngine = ({ navigate }) => {
           ) : null;
         })()}
         {answers['q6_duration']?.id === 'q6_o3' && selectedDeliverables.length > 8 && (
-          <div className="mb-8 bg-yellow-900/20 border border-yellow-500/30 text-yellow-400 p-4 rounded-[10px] flex items-center gap-3 t-body">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            Warning: You have selected {selectedDeliverables.length} deliverables. A 3-month engagement is best suited for 5-8 foundational items. We recommend keeping this scope lean.
+          <div className="mb-8 bg-cyan-900/10 border border-cyan-500/20 text-cyan-100 p-4 rounded-[10px] flex items-center gap-3 t-body">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span className="opacity-80">
+              <strong className="text-cyan-300 font-medium">Quick Note:</strong> You have selected {selectedDeliverables.length} deliverables. A 3-month engagement is best suited for 5-8 foundational items. We recommend keeping this scope lean.
+            </span>
           </div>
         )}
         <div className="relative">
