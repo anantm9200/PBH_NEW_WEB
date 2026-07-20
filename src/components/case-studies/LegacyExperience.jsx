@@ -8,6 +8,8 @@ import CaseStudySectorPill from './CaseStudySectorPill';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import PreVideoMedia from './PreVideoMedia';
 
+
+const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
 const LegacyExperience = ({ project, navigate, palette }) => {
   const hexColor = palette[project.type] || palette.primary;
   const mediaItems = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
@@ -199,6 +201,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
         </div>
       </section>
 
+      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
     </div>

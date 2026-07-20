@@ -11,6 +11,8 @@ import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import { DEFAULT_STORY_CHAPTERS } from '../../lib/defaultStoryChapters';
 import PreVideoMedia from './PreVideoMedia';
 
+
+const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
 const ease = [0.16, 1, 0.3, 1];
 
 const hexToRgba = (hex, alpha) => {
@@ -513,6 +515,7 @@ const GenericStorytellingExperience = ({ navigate, project }) => {
         );
       })()}
 
+      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
     </div>

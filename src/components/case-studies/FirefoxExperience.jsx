@@ -661,6 +661,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         </div>
       </section>
 
+      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
     </div>

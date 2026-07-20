@@ -3865,7 +3865,7 @@ const Header = ({ navigate, current }) => {
         : 'py-6 xl:py-4 border-transparent bg-transparent'
         }`}
       style={{
-        backgroundColor: scrolled || activeMenu ? `${palette.bgDeep}FA` : 'transparent',
+        backgroundColor: scrolled || activeMenu ? 'color-mix(in srgb, var(--dynamic-bg, #010836) 98%, transparent)' : 'transparent',
         backdropFilter: scrolled || activeMenu ? 'blur(18px) saturate(140%)' : 'none',
         WebkitBackdropFilter: scrolled || activeMenu ? 'blur(18px) saturate(140%)' : 'none'
       }}
@@ -6453,7 +6453,7 @@ const LatestCredentialsPage = ({ navigate }) => {
 const Footer = ({ navigate }) => {
   const { SITE_SETTINGS } = useContext(GlobalContext);
   return (
-    <footer className="border-t border-white/5 pt-20 pb-12 px-[3%] relative z-10 w-full text-left overflow-hidden" style={{ backgroundColor: palette.bgDeep }}>
+    <footer className="border-t border-white/5 pt-20 pb-12 px-[3%] relative z-10 w-full text-left overflow-hidden" style={{ backgroundColor: 'var(--dynamic-bg, #010836)' }}>
       {/* Decorative geometric shapes — Flat illustration accent */}
       <div className="absolute top-8 right-[4%] w-[90px] h-[90px] rounded-full border-[3px] opacity-[0.04] pointer-events-none" style={{ borderColor: palette.primary }} />
       <div className="absolute bottom-12 right-[12%] w-[50px] h-[50px] rounded-[12px] border-[3px] opacity-[0.04] pointer-events-none rotate-45" style={{ borderColor: palette.accent }} />

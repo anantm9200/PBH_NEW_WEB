@@ -10,6 +10,8 @@ import MediaRibbon3D from './MediaRibbon3D';
 import { useInViewport } from '../../lib/useInViewport';
 import PreVideoMedia from './PreVideoMedia';
 
+
+const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
 const palettes = {
   default: {
     bgDeep: '#010d54',
@@ -708,7 +710,8 @@ const AriseVenturesExperience = ({ navigate, project }) => {
       </section>
 
       
-        <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+        <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
       
       </div>
