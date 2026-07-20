@@ -240,7 +240,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
     <section
       ref={containerRef}
       className="w-full relative"
-      style={{ height: `${sections.length * 100}dvh`, clipPath: 'inset(0)' }}
+      style={{ height: `${sections.length * 75}dvh`, clipPath: 'inset(0)' }}
     >
 
       {/* ── THE PINNED/STICKY VIEWPORT ── */}
@@ -292,8 +292,8 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
                 animate={{ opacity: 0.45, x: 0, filter: 'blur(2px)' }}
                 exit={{ opacity: 0, filter: 'blur(16px)' }}
                 transition={{ 
-                  opacity: { duration: 1.5, ease: [0.16, 1, 0.3, 1] },
-                  filter: { duration: 1.5, ease: [0.16, 1, 0.3, 1] }
+                  opacity: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  filter: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
                 }}
                 className={`absolute text-[16vw] md:text-[11vw] lg:text-[9.5vw] xl:text-[9vw] font-primary font-bold leading-none tracking-tight ${isCreatorsConnect ? 'text-[#c4b5fd]' : isObserverResearch ? 'text-[#fbcfe8]' : 'text-[#1e2e54]'} whitespace-nowrap origin-left mix-blend-screen`}
               >
@@ -327,7 +327,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -40 }}
-                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className={`w-full pointer-events-auto relative ${isSolutionSection ? 'max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)] lg:max-w-[1080px] xl:max-w-[1180px] 2xl:max-w-[1260px]' : 'max-w-[780px] lg:translate-x-0'}`}
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
@@ -382,12 +382,12 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
             backgroundRepeat: 'no-repeat',
             // Turn black map white, then tint it cyan/blue with a massive glow drop-shadow (or lilac for Creators Connect)
             filter: isObserverResearch
-              ? 'invert(1) opacity(0.4)'
+              ? 'invert(1) opacity(0.8)'
               : isAmericanChemical
-              ? 'invert(1) opacity(0.5)'
+              ? 'invert(1) opacity(0.8)'
               : isCreatorsConnect 
-              ? 'invert(1) sepia(1) hue-rotate(230deg) saturate(3) opacity(0.4) drop-shadow(0 0 30px rgba(168,145,235,0.6))'
-              : 'invert(1) sepia(1) hue-rotate(180deg) saturate(5) opacity(0.15) drop-shadow(0 0 30px rgba(34,211,238,0.6))'
+              ? 'invert(1) sepia(1) hue-rotate(230deg) saturate(3) opacity(0.7) drop-shadow(0 0 15px rgba(168,145,235,0.4))'
+              : 'invert(1) sepia(1) hue-rotate(180deg) saturate(5) opacity(0.65) drop-shadow(0 0 15px rgba(34,211,238,0.4))'
           }}
         />
 
