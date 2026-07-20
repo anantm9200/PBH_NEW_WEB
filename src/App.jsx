@@ -4018,31 +4018,18 @@ const Header = ({ navigate, current }) => {
             }}
             onMouseLeave={handleMouseLeave}
           >
-            {/* Strong glass backdrop */}
+            {/* Invisible backdrop to capture mouse leave and clicks */}
             <div
               className="absolute inset-0 w-full"
               onMouseEnter={handleMouseLeave}
-              style={{
-                backgroundColor: `${palette.bgDeep}B8`,
-                backdropFilter: 'blur(26px) saturate(160%)',
-                WebkitBackdropFilter: 'blur(26px) saturate(160%)'
-              }}
-            />
-
-            {/* Soft premium gradient wash */}
-            <div
-              className="absolute inset-0 pointer-events-none opacity-100 w-full"
-              style={{
-                background: `
-                  radial-gradient(circle at 20% 10%, ${hexToRgba(palette.primary, 0.15)}, transparent 40%),
-                  radial-gradient(circle at 80% 20%, ${hexToRgba(palette.secondary, 0.12)}, transparent 40%),
-                  linear-gradient(180deg, ${hexToRgba(palette.bgDeep, 0.55)}, ${hexToRgba(palette.bg, 0.75)})
-                `
+              onClick={() => {
+                if (timeoutRef.current) clearTimeout(timeoutRef.current);
+                setActiveMenu(null);
               }}
             />
 
             {/* Invisible hover bridge between nav and mega menu */}
-            <div className="absolute top-[64px] left-0 right-0 h-[48px] w-full" />
+            <div className="absolute top-[64px] left-[3%] right-[3%] h-[28px] w-[94%]" />
 
             <motion.div
               initial={{ opacity: 0, y: -8, scale: 0.985 }}
