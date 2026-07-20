@@ -733,6 +733,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         )}
 
       </div>
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );
 };
@@ -857,8 +858,6 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
           );
         })}
       </div>
-
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );
 };
