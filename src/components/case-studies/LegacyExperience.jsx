@@ -2,6 +2,8 @@ import React from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
+import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
+import { GlobalContext } from '../../App';
 import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
@@ -11,6 +13,7 @@ import PreVideoMedia from './PreVideoMedia';
 
 const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
 const LegacyExperience = ({ project, navigate, palette }) => {
+  const { SITE_SETTINGS } = React.useContext(GlobalContext) || {};
   const hexColor = palette[project.type] || palette.primary;
   const mediaItems = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
   const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
@@ -189,17 +192,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
       })()}
 
       {/* Footer Navigation */}
-      <section className="px-4 md:px-12 py-20 bg-black/40">
-        <div className="max-w-7xl mx-auto flex flex-col items-center">
-          <button 
-            onClick={() => navigate('work')}
-            className="group flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 hover:bg-white hover:text-black transition-all duration-300 font-secondary uppercase tracking-widest text-[17px] md:text-[22px]"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            All Case Studies
-          </button>
-        </div>
-      </section>
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />

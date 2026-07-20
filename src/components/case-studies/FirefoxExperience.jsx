@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
+import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
 import { GlobalContext } from '../../App';
 import CaseStudyMedia, { normalizeMediaItems, getMediaUrl } from './CaseStudyMedia';
 import MediaRibbon3D from './MediaRibbon3D';
@@ -653,19 +654,7 @@ const FirefoxExperience = ({ navigate, project }) => {
       )}
 
       {/* ── FOOTER ── */}
-      <section className="pt-12 pb-20 px-6 md:px-12 text-center relative z-10">
-        <div className="max-w-[1200px] mx-auto">
-          <ElegantFade>
-            <p className="text-[17px] md:text-[22px] tracking-widest uppercase text-[#f5c240] mb-6 font-medium font-secondary">{SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}</p>
-            <motion.h2
-              onClick={() => navigate('work')}
-              className="font-primary t-display text-white font-medium cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
-            >
-              <ArrowLeft className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20" /> {SITE_SETTINGS?.csAllProjects || 'All Case Studies'}
-            </motion.h2>
-          </ElegantFade>
-        </div>
-      </section>
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#e8800a')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
+import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
 import { GlobalContext } from '../../App';
 import CaseStudyVideoHero, { hasVideoHeroSource, toComparableVideoUrl } from './CaseStudyVideoHero';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
@@ -697,21 +698,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
       )}
 
       {/* ── 7. FOOTER ── */}
-      <section className="pt-12 pb-20 px-6 md:px-12 text-center relative z-10">
-        <div className="max-w-[1200px] mx-auto">
-          <ElegantFade>
-            <p className="text-[12px] md:text-[13px] tracking-[0.4em] uppercase mb-6 font-medium font-secondary" style={{ color: activeTheme.secondary }}>
-              {SITE_SETTINGS?.csBackToWork || 'Back to Portfolio'}
-            </p>
-            <motion.h2 
-              onClick={() => navigate('work')} 
-              className="font-primary t-body font-medium text-white cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center gap-6"
-            >
-              <ArrowLeft className="w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20" /> {SITE_SETTINGS?.csAllProjects || 'All Case Studies'}
-            </motion.h2>
-          </ElegantFade>
-        </div>
-      </section>
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       
         <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />

@@ -7,6 +7,8 @@ import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
 import PreVideoMedia from './PreVideoMedia';
+import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
+import { GlobalContext } from '../../App';
 
 // --- PLANETARY SWARM COMPONENT (World Map Background, Full Screen, Tap to cycle) ---
 const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
@@ -352,11 +354,21 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
 const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage, isCreatorsConnect, isObserverResearch, isAmericanChemical }) => {
   const hasIntro = title || subtext;
   const backgroundSlots = [
-    { left: '24%', top: '34%', scale: 0.52, rotate: -8, opacity: 0.38 },
-    { left: '76%', top: '34%', scale: 0.5, rotate: 7, opacity: 0.36 },
-    { left: '22%', top: '68%', scale: 0.46, rotate: 6, opacity: 0.3 },
-    { left: '78%', top: '68%', scale: 0.44, rotate: -6, opacity: 0.28 },
-    { left: '50%', top: '80%', scale: 0.4, rotate: 4, opacity: 0.24 }
+    { left: '16%', top: '30%', scale: 0.34, opacity: 0.42 },
+    { left: '29%', top: '24%', scale: 0.3, opacity: 0.36 },
+    { left: '42%', top: '20%', scale: 0.26, opacity: 0.31 },
+    { left: '58%', top: '20%', scale: 0.26, opacity: 0.31 },
+    { left: '71%', top: '24%', scale: 0.3, opacity: 0.36 },
+    { left: '84%', top: '30%', scale: 0.34, opacity: 0.42 },
+    { left: '14%', top: '52%', scale: 0.31, opacity: 0.38 },
+    { left: '30%', top: '48%', scale: 0.25, opacity: 0.3 },
+    { left: '70%', top: '48%', scale: 0.25, opacity: 0.3 },
+    { left: '86%', top: '52%', scale: 0.31, opacity: 0.38 },
+    { left: '18%', top: '73%', scale: 0.32, opacity: 0.4 },
+    { left: '34%', top: '78%', scale: 0.27, opacity: 0.32 },
+    { left: '50%', top: '82%', scale: 0.24, opacity: 0.28 },
+    { left: '66%', top: '78%', scale: 0.27, opacity: 0.32 },
+    { left: '82%', top: '73%', scale: 0.32, opacity: 0.4 }
   ];
 
   return (
@@ -423,25 +435,25 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
                 y: '-50%',
                 scale: isActive ? 1 : slot.scale,
                 opacity: isActive ? 1 : slot.opacity,
-                rotate: isActive ? 0 : slot.rotate,
+                rotate: 0,
                 zIndex: isActive ? 50 : 10,
               }}
               transition={{
-                duration: 0.8,
+                duration: isActive ? 0.9 : 1.35,
                 ease: [0.16, 1, 0.3, 1]
               }}
-              className={`absolute items-center justify-center ${isActive ? 'flex drop-shadow-2xl' : 'hidden md:flex pointer-events-none blur-[0.2px]'}`}
+              className={`absolute items-center justify-center ${isActive ? 'flex drop-shadow-2xl' : 'hidden md:flex pointer-events-none'}`}
               style={{
-                 width: isActive ? 'auto' : 'clamp(180px, 24vw, 420px)',
+                 width: isActive ? 'auto' : 'clamp(120px, 14vw, 240px)',
                  height: 'auto',
-                 maxWidth: isActive ? '90vw' : '32vw',
-                 maxHeight: isActive ? '85vh' : '42vh',
+                 maxWidth: isActive ? '90vw' : '18vw',
+                 maxHeight: isActive ? '85vh' : '28vh',
               }}
             >
               <CaseStudyMedia
                  item={img}
                  alt={img.alt || `Memory Node ${i + 1}`}
-                 className={`${isActive ? 'w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-2xl shadow-2xl' : 'w-full h-auto max-h-[42vh] rounded-xl shadow-[0_20px_70px_rgba(0,0,0,0.35)]'} object-contain`}
+                 className={`${isActive ? 'w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-2xl border border-white/15 shadow-2xl' : 'w-auto h-auto max-w-[18vw] max-h-[28vh] drop-shadow-[0_14px_34px_rgba(0,0,0,0.24)]'} object-contain`}
                  draggable={false}
                  sizes="80vw"
               />
@@ -489,6 +501,7 @@ const FlowConnection = ({ d }) => {
 
 // --- BENTO DASHBOARD LAYOUT ---
 const SnowLeopardExperience = ({ navigate, project }) => {
+  const { SITE_SETTINGS } = React.useContext(GlobalContext) || {};
   const isCreatorsConnect = (project?.client || '').toLowerCase().includes('creators connect');
   const isObserverResearch = (project?.client || '').toLowerCase().includes('observer research') || (project?.client || '').toLowerCase().includes('orf');
   const isAmericanChemical = (project?.client || '').toLowerCase().includes('american chemical');
@@ -749,6 +762,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         )}
 
       </div>
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
       <DynamicBgSetter bg={dynamicBgColor} btnBg={dynamicBtnBg} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>

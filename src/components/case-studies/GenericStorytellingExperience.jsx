@@ -7,6 +7,7 @@ import { GlobalContext } from '../../App';
 import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
+import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import { DEFAULT_STORY_CHAPTERS } from '../../lib/defaultStoryChapters';
 import PreVideoMedia from './PreVideoMedia';
@@ -514,6 +515,9 @@ const GenericStorytellingExperience = ({ navigate, project }) => {
           <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} />
         );
       })()}
+
+      {/* ── FOOTER ── */}
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />

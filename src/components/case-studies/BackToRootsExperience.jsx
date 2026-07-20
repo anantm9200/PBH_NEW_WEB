@@ -9,6 +9,7 @@ import CaseStudySectorPill from './CaseStudySectorPill';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import { DEFAULT_STORY_CHAPTERS } from '../../lib/defaultStoryChapters';
 import PreVideoMedia from './PreVideoMedia';
+import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
 
 // ── Palette ───────────────────────────────────────────────────────────────
 const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
@@ -521,6 +522,9 @@ const BackToRootsExperience = ({ navigate, project }) => {
           />
         );
       })()}
+
+      {/* ── FOOTER ── */}
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       <DynamicBgSetter bg={targetColor || C.soilDeep} btnBg={C.terra} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
