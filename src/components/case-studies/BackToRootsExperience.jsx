@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useContext } from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
@@ -157,17 +158,6 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
         </h1>
       </motion.div>
 
-
-
-      {/* Scroll cue (fades in after curtain) */}
-      <motion.div className="absolute bottom-10 inset-x-0 z-30 flex flex-col items-center gap-3"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.5, duration: 1 }}>
-        {/* Removed text as requested */}
-        <motion.div className="w-5 h-8 rounded-full border flex justify-center pt-1.5" style={{ borderColor: `${C.cream}40` }}>
-          <motion.div className="w-1 h-1.5 rounded-full" style={{ backgroundColor: C.terra }}
-            animate={{ y: [0, 8, 0], opacity: [1, 0.3, 1] }} transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }} />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };
@@ -529,6 +519,9 @@ const BackToRootsExperience = ({ navigate, project }) => {
           />
         );
       })()}
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
     </div>
   );
 };

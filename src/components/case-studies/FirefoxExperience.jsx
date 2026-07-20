@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
@@ -659,6 +660,9 @@ const FirefoxExperience = ({ navigate, project }) => {
           </ElegantFade>
         </div>
       </section>
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
     </div>
   );
 };

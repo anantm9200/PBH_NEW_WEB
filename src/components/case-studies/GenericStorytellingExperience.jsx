@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useContext } from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue } from 'framer-motion';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import HTMLFlipBook from 'react-pageflip';
@@ -511,6 +512,9 @@ const GenericStorytellingExperience = ({ navigate, project }) => {
           <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} />
         );
       })()}
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
     </div>
   );
 };

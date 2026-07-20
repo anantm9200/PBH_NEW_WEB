@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
@@ -705,6 +706,10 @@ const AriseVenturesExperience = ({ navigate, project }) => {
           </ElegantFade>
         </div>
       </section>
+
+      
+        <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
       
       </div>
     </ThemeContext.Provider>

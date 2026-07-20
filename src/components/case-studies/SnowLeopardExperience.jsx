@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useInView, AnimatePresence, useSpring, useMotionValue, animate, useMotionValueEvent } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
@@ -439,6 +440,9 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
 
 
       </div>
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
     </div>
   );
 };

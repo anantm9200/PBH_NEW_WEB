@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useInView } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { GlobalContext } from '../../App';
@@ -89,6 +90,9 @@ const CreativeHeroReveal = ({ src, alt, aspectRatio }) => {
         priority
         sizes="(min-width: 1280px) 1280px, 95vw"
       />
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
     </div>
   );
 };

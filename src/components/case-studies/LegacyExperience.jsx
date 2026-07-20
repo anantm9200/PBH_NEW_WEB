@@ -1,4 +1,5 @@
 import React from 'react';
+import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
@@ -197,6 +198,9 @@ const LegacyExperience = ({ project, navigate, palette }) => {
           </button>
         </div>
       </section>
+
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+
     </div>
   );
 };

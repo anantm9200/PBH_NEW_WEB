@@ -20,7 +20,7 @@ const getInitials = (name = '') =>
     .join('')
     .toUpperCase();
 
-const CaseStudyTeamCredits = ({ project }) => {
+const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
   const credits = project?.teamCredits;
   const members = (credits?.members || []).filter((m) => m && (m.name || m.title));
   if (members.length === 0) return null;
@@ -36,7 +36,7 @@ const CaseStudyTeamCredits = ({ project }) => {
   return (
     <section
       className="relative w-full overflow-hidden py-24 md:py-32 px-6 md:px-12"
-      style={{ backgroundColor: '#010836' }}
+      style={{ backgroundColor: bgDeep }}
     >
       {/* Ambient brand glows — hidden on mobile for performance */}
       <div

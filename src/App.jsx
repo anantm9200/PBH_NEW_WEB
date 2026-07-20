@@ -4703,7 +4703,6 @@ const WorkDetailPage = ({ navigate, projectId }) => {
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center" style={{ background: palette.bgDeep }}><div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" /></div>}>
       {experience}
-      <CaseStudyTeamCredits project={project} />
     </Suspense>
   );
 };
