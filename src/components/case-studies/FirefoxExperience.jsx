@@ -27,7 +27,7 @@ import ecosystem2 from '../../assets/firefox/ecosystem_2_v2.webp';
 import ecosystem3 from '../../assets/firefox/ecosystem_3_v2.webp';
 
 /* ── Arise Visual DNA (palette, utilities) ─────────────────────────── */
-const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
+const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
 
 const palette = {
   bgDeep: '#0d0600',
@@ -663,7 +663,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         </div>
       </section>
 
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
+      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#e8800a')} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
     </div>

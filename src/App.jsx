@@ -3897,7 +3897,7 @@ const Header = ({ navigate, current }) => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body shadow-lg">
+          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body shadow-lg" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)', boxShadow: 'none' }}>
             {BRAND_BLUEPRINT_CTA}
           </PremiumButton>
         </div>

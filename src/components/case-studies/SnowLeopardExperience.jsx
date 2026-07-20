@@ -9,7 +9,7 @@ import CaseStudySectorPill from './CaseStudySectorPill';
 import PreVideoMedia from './PreVideoMedia';
 
 // --- PLANETARY SWARM COMPONENT (World Map Background, Full Screen, Tap to cycle) ---
-const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
+const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
 
 const asOptionalText = (value) => {
   if (typeof value !== 'string') return null;
@@ -351,6 +351,13 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
 
 const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage, isCreatorsConnect, isObserverResearch, isAmericanChemical }) => {
   const hasIntro = title || subtext;
+  const backgroundSlots = [
+    { left: '24%', top: '34%', scale: 0.52, rotate: -8, opacity: 0.38 },
+    { left: '76%', top: '34%', scale: 0.5, rotate: 7, opacity: 0.36 },
+    { left: '22%', top: '68%', scale: 0.46, rotate: 6, opacity: 0.3 },
+    { left: '78%', top: '68%', scale: 0.44, rotate: -6, opacity: 0.28 },
+    { left: '50%', top: '80%', scale: 0.4, rotate: 4, opacity: 0.24 }
+  ];
 
   return (
     <div className="w-[100vw] relative left-1/2 -translate-x-1/2 mt-32 z-20">
@@ -401,6 +408,8 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
         {/* The Centered Image Nodes */}
         {images.map((img, i) => {
           const isActive = i === currentAssetIndex;
+          const relativeIndex = (i - currentAssetIndex + images.length) % images.length;
+          const slot = backgroundSlots[(relativeIndex - 1) % backgroundSlots.length] || backgroundSlots[0];
 
           return (
             <motion.div
@@ -408,30 +417,31 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
               layout
               initial={false}
               animate={{
-                left: '50%',
-                top: '50%',
+                left: isActive ? '50%' : slot.left,
+                top: isActive ? '50%' : slot.top,
                 x: '-50%',
                 y: '-50%',
-                scale: isActive ? 1 : 0.95,
-                opacity: isActive ? 1 : 0,
+                scale: isActive ? 1 : slot.scale,
+                opacity: isActive ? 1 : slot.opacity,
+                rotate: isActive ? 0 : slot.rotate,
                 zIndex: isActive ? 50 : 10,
               }}
               transition={{
                 duration: 0.8,
                 ease: [0.16, 1, 0.3, 1]
               }}
-              className={`absolute flex items-center justify-center ${isActive ? 'drop-shadow-2xl' : 'pointer-events-none'}`}
+              className={`absolute items-center justify-center ${isActive ? 'flex drop-shadow-2xl' : 'hidden md:flex pointer-events-none blur-[0.2px]'}`}
               style={{
-                 width: 'auto',
+                 width: isActive ? 'auto' : 'clamp(180px, 24vw, 420px)',
                  height: 'auto',
-                 maxWidth: '90vw',
-                 maxHeight: '85vh',
+                 maxWidth: isActive ? '90vw' : '32vw',
+                 maxHeight: isActive ? '85vh' : '42vh',
               }}
             >
               <CaseStudyMedia
                  item={img}
                  alt={img.alt || `Memory Node ${i + 1}`}
-                 className={`w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain ${isActive ? 'rounded-2xl shadow-2xl' : 'rounded-md opacity-0'}`}
+                 className={`${isActive ? 'w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-2xl shadow-2xl' : 'w-full h-auto max-h-[42vh] rounded-xl shadow-[0_20px_70px_rgba(0,0,0,0.35)]'} object-contain`}
                  draggable={false}
                  sizes="80vw"
               />
@@ -499,6 +509,8 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   }, [images.length]);
 
   const dynamicBgColor = isCreatorsConnect ? '#2a1b41' : isObserverResearch ? '#4A143C' : isAmericanChemical ? '#4B7AB8' : '#001e2e';
+  const dynamicBtnBg = isCreatorsConnect ? '#8a70d6' : isObserverResearch ? '#be185d' : isAmericanChemical ? '#2563eb' : '#0d9488';
+
 
   const reachTitle = asOptionalText(project.reachHeading) || asOptionalText(project.carouselTitle);
   const reachSubtext = asOptionalText(project.reachSubtext) || asOptionalText(project.carouselSubtext);
@@ -737,7 +749,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         )}
 
       </div>
-      <DynamicBgSetter bg={dynamicBgColor} />
+      <DynamicBgSetter bg={dynamicBgColor} btnBg={dynamicBtnBg} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );

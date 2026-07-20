@@ -11,7 +11,7 @@ import { DEFAULT_STORY_CHAPTERS } from '../../lib/defaultStoryChapters';
 import PreVideoMedia from './PreVideoMedia';
 
 // ── Palette ───────────────────────────────────────────────────────────────
-const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
+const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
 
 const C = {
   soil: '#1E120D',
@@ -522,7 +522,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
         );
       })()}
 
-      <DynamicBgSetter bg={targetColor || C.soilDeep} />
+      <DynamicBgSetter bg={targetColor || C.soilDeep} btnBg={C.terra} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
     </div>
