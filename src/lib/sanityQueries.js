@@ -239,9 +239,7 @@ export const GET_CORE_VALUES = `*[_type == "coreValue" ] | order(order asc) { id
 export const GET_TIMELINE = `*[_type == "timelineEvent" ] | order(order asc) { id, year, title, description }`;
 
 export const GET_FRAMEWORK = `*[_type == "frameworkStep" ] | order(order asc) { id, stepNumber, title, description, outputs }`;
-
-export const GET_FAQS = `*[_type == "faq" ] | order(order asc) { id, question, answer, category }`;
-
+export const GET_FAQS = `*[_type == "faq" && defined(answer)] | order(order asc) { id, question, answer, category }`;
 export const GET_SCOPE_BUILDER_CONTENT = `*[_type == "brandScopeBuilder" ][0] {
   openingScreen,
   deliverablesScreen,
