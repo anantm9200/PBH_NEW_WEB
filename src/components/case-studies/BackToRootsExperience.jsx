@@ -123,7 +123,7 @@ const Cover = ({ project, navigate, SITE_SETTINGS }) => {
           />
         )}
         {/* We keep a subtle gradient so it blends into the rest of the site */}
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${coverBg}cc 0%, ${coverBg}22 40%, ${C.soilDeep}f2 100%)` }} />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${coverBg}cc 0%, ${coverBg}22 40%, ${C.soilDeep} 100%)` }} />
       </motion.div>
       <div className="pointer-events-none absolute left-1/2 top-5 z-10 -translate-x-1/2 px-4 md:top-6">
         <CaseStudySectorPill
@@ -207,7 +207,7 @@ const Narrative = ({ project }) => {
   const bgStyle = { background: `linear-gradient(180deg, ${C.soilDeep}, ${targetColor})` };
 
   return (
-    <section className="relative py-28 md:py-40 px-[7%]" style={bgStyle}>
+    <section className="relative py-28 md:py-40 px-[7%] -mt-1" style={bgStyle}>
       <div className="max-w-6xl mx-auto relative z-10 flex flex-col items-center">
         
         {/* Parallel About & Problem */}

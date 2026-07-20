@@ -350,13 +350,17 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
       <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
 
         {/* Circular graphic — scales dramatically from small to huge */}
-        <motion.div style={{ scale: graphicScale, opacity: graphicOpacity }} className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+        <motion.div 
+          style={{ 
+            scale: graphicScale, 
+            opacity: graphicOpacity,
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)'
+          }} 
+          className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
+        >
           {isInView && motionGraphic}
         </motion.div>
-
-        {/* Ambient Edge Masking — tall gradient for seamless section blending */}
-        <div className="absolute top-0 left-0 right-0 h-60 z-[1] pointer-events-none" style={{ backgroundImage: `linear-gradient(to bottom, ${theme.bgDeep}, transparent)` }} />
-        <div className="absolute bottom-0 left-0 right-0 h-60 z-[1] pointer-events-none" style={{ backgroundImage: `linear-gradient(to top, ${theme.bgDeep}, transparent)` }} />
         
         {/* Phase 1: Title Container — appears first, fades before content */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
