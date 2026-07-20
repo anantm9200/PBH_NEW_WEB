@@ -5988,118 +5988,283 @@ const groupPortableTextBlocks = (blocks) => {
   return groups;
 };
 
+const ReadingProgress = ({ color }) => {
+  const { scrollYProgress } = useScroll();
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left"
+      style={{ scaleX: scrollYProgress, backgroundColor: color, opacity: 0.8 }}
+    />
+  );
+};
+
+const ArticleTableOfContents = ({ chapters, activeChapter, artColor }) => {
+  if (!chapters || chapters.length === 0) return null;
+  return (
+    <div className="sticky top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6 w-[220px] shrink-0 opacity-90 h-fit max-h-[80vh] overflow-y-auto no-scrollbar pb-10">
+      <div className="t-label text-white/30 mb-2 tracking-[0.4em] text-sm uppercase">Contents</div>
+      {chapters.map((chap, i) => (
+        <a 
+          key={i} 
+          href={`#chapter-${i}`}
+          className={`t-body text-[14px] font-secondary leading-snug transition-all duration-500 relative pl-5 py-1 ${activeChapter === i ? 'text-white translate-x-1' : 'text-white/30 hover:text-white/70'}`}
+        >
+          {activeChapter === i && (
+            <motion.span 
+              layoutId="toc-indicator" 
+              className="absolute left-0 top-0 w-[2px] h-full rounded-full"
+              style={{ backgroundColor: artColor, boxShadow: `0 0 12px ${artColor}80` }}
+            />
+          )}
+          <span className="line-clamp-2">{chap.title}</span>
+        </a>
+      ))}
+    </div>
+  );
+};
+
+const EditorialChapter = ({ group, idx, artColor }) => {
+  const isHeading = group[0] && group[0]._type === 'block' && /^h[1-6]$/.test(group[0].style);
+  const isHighlight = idx % 4 === 1 && !isHeading; 
+  
+  return (
+    <motion.div 
+      id={`chapter-${idx}`}
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative w-full mb-16 ${
+        isHeading 
+          ? 'rounded-[24px] p-8 md:p-10 backdrop-blur-md shadow-2xl border' 
+          : 'pt-8 border-t border-white/[0.06]'
+      }`}
+      style={isHeading ? {
+        borderColor: hexToRgba(artColor, 0.2),
+        backgroundColor: hexToRgba(artColor, 0.05)
+      } : {}}
+    >
+      {isHeading && (
+        <div className="flex flex-col gap-2 mb-8">
+          <div className="t-label tracking-[0.4em] opacity-60 text-lg font-bold" style={{ color: artColor }}>
+            {String(idx + 1).padStart(2, '0')}
+          </div>
+        </div>
+      )}
+      
+      <div className={`
+        text-white/75 font-secondary t-body font-light
+        [&>h1]:t-display [&>h1]:mb-10 [&>h1]:text-white [&>h1]:font-bold
+        [&>h2]:text-3xl md:text-4xl [&>h2]:mb-8 [&>h2]:text-white [&>h2]:font-bold [&>h2]:leading-tight
+        [&>h3]:text-2xl [&>h3]:mb-6 [&>h3]:text-white/90 [&>h3]:font-bold
+        [&>h4]:text-xl [&>h4]:mb-4 [&>h4]:text-white/80 [&>h4]:font-bold
+        [&>p]:mb-8 [&>p]:leading-relaxed
+        [&>ul]:list-none [&>ul]:pl-0 [&>ul]:mb-8 [&>ul>li]:relative [&>ul>li]:pl-6 [&>ul>li]:mb-4
+        [&>ul>li::before]:content-[''] [&>ul>li::before]:absolute [&>ul>li::before]:left-0 [&>ul>li::before]:top-3 [&>ul>li::before]:w-1.5 [&>ul>li::before]:h-1.5 [&>ul>li::before]:bg-white/20 [&>ul>li::before]:rounded-full
+        [&_a]:text-white [&_a]:relative [&_a]:inline-block [&_a]:transition-colors [&_a:hover]:text-white/70
+        [&_a::after]:content-[''] [&_a::after]:absolute [&_a::after]:w-full [&_a::after]:h-[1px] [&_a::after]:bg-current [&_a::after]:bottom-0 [&_a::after]:left-0 [&_a::after]:opacity-30
+        ${isHighlight ? 'text-2xl md:text-3xl font-primary text-white/90 leading-snug !max-w-[45ch] py-8 pl-8 md:pl-10 border-l border-white/20 my-16' : ''}
+        [&>*:last-child]:mb-0
+      `}>
+        <PortableText value={group} />
+      </div>
+    </motion.div>
+  );
+};
+
 const ArticlePage = ({ navigate, articleId }) => {
   const { JOURNAL_ARTICLES, FAQS, SITE_SETTINGS } = useContext(GlobalContext);
   const article = JOURNAL_ARTICLES.find(a => a.id === articleId) || JOURNAL_ARTICLES[0];
   const artColor = palette[article.type] || palette.primary;
+  
   const bodyParagraphs = typeof article.body === 'string' ? article.body
     .split(/\n{2,}/)
     .map(paragraph => paragraph.trim())
     .filter(Boolean) : [];
 
+  const articleBodyGroups = Array.isArray(article.body) ? groupPortableTextBlocks(article.body) : [];
+  
+  const chapters = useMemo(() => {
+    return articleBodyGroups.map((group, idx) => {
+      const isHeading = group[0] && group[0]._type === 'block' && /^h[1-6]$/.test(group[0].style);
+      let title = isHeading ? getBlockText(group[0]) : `Section ${idx + 1}`;
+      if (!isHeading && idx === 0) title = "Introduction";
+      return { id: `chapter-${idx}`, title };
+    });
+  }, [articleBodyGroups]);
+
+  const [activeChapter, setActiveChapter] = useState(0);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id.replace('chapter-', '');
+          setActiveChapter(parseInt(id, 10));
+        }
+      });
+    }, { rootMargin: "-20% 0px -60% 0px" });
+    
+    const els = document.querySelectorAll('[id^="chapter-"]');
+    els.forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, [chapters]);
+
+  const { scrollY } = useScroll();
+  const heroY = useTransform(scrollY, [0, 800], [0, 120]);
+
   return (
-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
-      <div className="w-full text-left">
+    <div className="min-h-screen text-[#F4F4F5] w-full" style={{ backgroundColor: palette.bgDeep }}>
+      <ReadingProgress color={artColor} />
+      
+      {/* Paper feeling overlay */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.03] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} />
+
+      <div className="relative z-10 w-full pt-40 pb-32 px-6 md:px-12 xl:px-16 text-left max-w-[120rem] mx-auto">
         <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.journalPage?.articlePage?.backToLabel || "Back to Journal"}</button>
 
-        <FadeUp className="w-full max-w-4xl mx-auto">
-          <div className="t-body tracking-widest uppercase mb-6 font-primary font-medium" style={{ color: artColor }}>{article.tag}</div>
-          <h1 className="t-display font-light tracking-tight mb-8 leading-tight">{article.title}</h1>
-          <div className="flex items-center gap-6 text-white/40 font-secondary t-body mb-16 pb-8 border-b border-white/10">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-4xl mx-auto"
+        >
+          <div className="t-label tracking-[0.3em] uppercase mb-8 font-primary font-bold" style={{ color: artColor }}>{article.tag}</div>
+          <h1 className="t-display font-light tracking-tight mb-12 leading-[1.1] md:text-6xl">{article.title}</h1>
+          <div className="flex items-center gap-6 text-white/50 font-secondary t-body mb-24 pb-8 border-b border-white/10 uppercase tracking-wide text-sm">
             <span>{SITE_SETTINGS?.journalPage?.articlePage?.byLabel || "By"} {article.author}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.date}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.time}</span>
           </div>
-        </FadeUp>
+        </motion.div>
 
-        <FadeUp delay={0.1} className="max-w-5xl mx-auto mb-16 w-full">
-          <JournalArticleMedia 
-            article={article} 
-            className="w-full rounded-[24px] border border-white/5 overflow-hidden flex items-center justify-center bg-black/20"
-            imageClassName="w-full h-auto object-contain max-h-[70vh]" 
-          />
-        </FadeUp>
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5, delay: 0.2 }}
+          className="max-w-6xl mx-auto mb-32 w-full overflow-hidden rounded-[2px]"
+        >
+          <motion.div style={{ y: heroY }}>
+            <JournalArticleMedia 
+              article={article} 
+              className="w-full bg-black/20"
+              imageClassName="w-full h-auto object-cover max-h-[75vh]" 
+            />
+          </motion.div>
+        </motion.div>
 
-        <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 max-w-3xl mx-auto w-full">
-          <StaggerItem><p className="t-body text-white font-medium mb-10">{article.excerpt}</p></StaggerItem>
-          {Array.isArray(article.body) ? (
-            <div className="flex flex-col gap-8">
-              {groupPortableTextBlocks(article.body).map((group, idx) => {
-                const isCard = group[0] && group[0]._type === 'block' && /^h[1-6]$/.test(group[0].style);
-                const baseClasses = "text-white/70 [&>p]:mb-8 [&>h1]:mb-6 [&>h1]:font-bold [&>h2]:mb-6 [&>h2]:font-bold [&>h3]:mb-6 [&>h3]:font-bold [&>h4]:mb-6 [&>h4]:font-bold [&>ul]:list-disc [&>ul]:ml-6 [&>ul]:mb-8 [&>ol]:list-decimal [&>ol]:ml-6 [&>ol]:mb-8 [&>table]:w-full [&>table]:border-collapse [&>table]:mb-8 [&_td]:border [&_td]:border-white/20 [&_td]:p-4 [&_th]:border [&_th]:border-white/20 [&_th]:p-4 [&_a]:text-white [&_a]:underline max-w-none";
-                
-                return (
-                  <div key={idx} className={isCard 
-                    ? `border border-[#c4b5fd]/20 rounded-3xl p-8 md:p-10 bg-[#c4b5fd]/[0.08] backdrop-blur-md shadow-2xl ${baseClasses} [&>*:last-child]:mb-0` 
-                    : baseClasses}>
-                    <PortableText value={group} />
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            bodyParagraphs.map((paragraph, index) => (
-              <StaggerItem key={`${article.id || article.title}-body-${index}`}>
-                <p className="whitespace-pre-line">{paragraph}</p>
-              </StaggerItem>
-            ))
-          )}
-        </StaggerGroup>
+        <div className="flex gap-8 lg:gap-12 w-full items-start">
+          <ArticleTableOfContents chapters={chapters} activeChapter={activeChapter} artColor={artColor} />
+          
+          <div className="flex-1 w-full min-w-0">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <p className="t-body text-white/90 font-medium mb-16 text-2xl md:text-3xl leading-relaxed">{article.excerpt}</p>
+            </motion.div>
 
-        {/* FAQs — rendered from pageFaqs Sanity references */}
-        {article.pageFaqs?.length > 0 && (
-          <div className="max-w-3xl mx-auto w-full mb-24">
-            <h2 className="t-display font-light mb-10 text-white">Frequently Asked Questions</h2>
-            <div className="space-y-4">
-              {article.pageFaqs.map((faq, i) => (
-                <details key={faq.id || i} className="group border border-white/10 rounded-[16px] p-6 relative z-10 pointer-events-auto" style={{ backgroundColor: palette.panel }}>
-                  <summary className="cursor-pointer list-none outline-none relative z-10 pointer-events-auto">
-                    <div className="flex justify-between items-center gap-4 t-body font-medium text-white pointer-events-auto">
-                      {faq.question}
-                      <ChevronDown className="w-4 h-4 text-white/40 group-open:rotate-180 transition-transform flex-shrink-0" />
-                    </div>
-                  </summary>
-                  <div className="t-body text-white/60 mt-4 whitespace-pre-line pointer-events-auto">
-                    {faq.answer ? (
-                      Array.isArray(faq.answer) ? (
-                        <div className="[&>p]:mb-4"><PortableText value={faq.answer} /></div>
-                      ) : (
-                        <p>{faq.answer}</p>
-                      )
-                    ) : null}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        )}
+            {Array.isArray(article.body) ? (
+              <div className="flex flex-col">
+                {articleBodyGroups.map((group, idx) => (
+                  <EditorialChapter key={idx} group={group} idx={idx} artColor={artColor} />
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-8 t-body text-white/75 font-light leading-relaxed max-w-[68ch]">
+                {bodyParagraphs.map((paragraph, index) => (
+                  <motion.div 
+                    key={`legacy-body-${index}`}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.7 }}
+                  >
+                    <p className="whitespace-pre-line">{paragraph}</p>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+            
+            {/* FAQs — rendered from pageFaqs Sanity references */}
+            {article.pageFaqs?.length > 0 && (
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.7 }}
+                className="w-full mb-32 pt-16 border-t border-white/[0.06]"
+              >
+                <div className="t-label tracking-[0.4em] opacity-50 mb-12" style={{ color: artColor }}>FAQ</div>
+                <h2 className="t-display font-light mb-12 text-white">Frequently Asked Questions</h2>
+                <div className="space-y-4 max-w-[68ch]">
+                  {article.pageFaqs.map((faq, i) => (
+                    <details key={faq.id || i} className="group border-b border-white/10 py-6 relative z-10 pointer-events-auto">
+                      <summary className="cursor-pointer list-none outline-none relative z-10 pointer-events-auto">
+                        <div className="flex justify-between items-center gap-6 t-body font-primary text-xl text-white pointer-events-auto hover:text-white/80 transition-colors">
+                          {faq.question}
+                          <ChevronDown className="w-5 h-5 text-white/40 group-open:rotate-180 transition-transform flex-shrink-0" />
+                        </div>
+                      </summary>
+                      <div className="t-body text-white/60 mt-6 whitespace-pre-line pointer-events-auto leading-relaxed font-light">
+                        {faq.answer ? (
+                          Array.isArray(faq.answer) ? (
+                            <div className="[&>p]:mb-4"><PortableText value={faq.answer} /></div>
+                          ) : (
+                            <p>{faq.answer}</p>
+                          )
+                        ) : null}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
-        {/* CTA Block — from Sanity ctaBlock field */}
-        {(article.ctaBlock?.text || article.ctaBlock?.buttonLabel) && (
-          <div className="max-w-3xl mx-auto w-full mb-24 border border-white/10 rounded-[24px] p-10 text-center" style={{ backgroundColor: palette.panel }}>
-            {article.ctaBlock.text && <p className="t-body text-white/70 mb-8">{article.ctaBlock.text}</p>}
-            {article.ctaBlock.buttonLabel && (
-              <PremiumButton onClick={() => navigate('assessment')} className="mx-auto">
-                {BRAND_DISCOVERY_CTA}
-              </PremiumButton>
+            {/* CTA Block */}
+            {(article.ctaBlock?.text || article.ctaBlock?.buttonLabel) && (
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.7 }}
+                className="w-full my-32 py-24 text-center border-y border-white/[0.06]"
+              >
+                {article.ctaBlock.text && <p className="t-body text-white/80 mb-10 text-2xl font-primary">{article.ctaBlock.text}</p>}
+                {article.ctaBlock.buttonLabel && (
+                  <PremiumButton onClick={() => navigate('assessment')} className="mx-auto">
+                    {BRAND_DISCOVERY_CTA}
+                  </PremiumButton>
+                )}
+              </motion.div>
             )}
           </div>
-        )}
+        </div>
 
-        <div className="border-t border-white/10 pt-16 mt-16 w-full">
-          <h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.journalPage?.articlePage?.moreFromLabel || "More from the Journal"}</h3>
-          <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
+        <div className="border-t border-white/10 pt-24 mt-16 w-full max-w-6xl mx-auto">
+          <h3 className="t-display font-light mb-16 text-center">{SITE_SETTINGS?.journalPage?.articlePage?.moreFromLabel || "More from the Journal"}</h3>
+          <div className="grid sm:grid-cols-2 gap-8 w-full">
             {JOURNAL_ARTICLES.filter(a => a.id !== article.id).slice(0, 2).map((a, i) => (
-              <div key={i} onClick={() => navigate('article/' + a.id)} className="border border-white/10 rounded-[16px] p-6 flex flex-col hover:-translate-y-1 transition-transform cursor-pointer group w-full" style={{ backgroundColor: palette.panel }}>
-                <div className="t-label mb-4" style={{ color: palette[a.type] || palette.primary }}>{a.tag}</div>
-                <h4 className="t-body font-primary font-medium text-white mb-6 group-hover:text-white/80">{a.title}</h4>
-                <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary">
+              <motion.div 
+                key={i} 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                onClick={() => navigate('article/' + a.id)} 
+                className="border border-white/10 rounded-[2px] p-10 flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group w-full bg-white/[0.02]"
+              >
+                <div className="t-label mb-6 tracking-[0.3em]" style={{ color: palette[a.type] || palette.primary }}>{a.tag}</div>
+                <h4 className="t-body font-primary font-medium text-white mb-8 text-2xl group-hover:text-white/80 leading-snug">{a.title}</h4>
+                <div className="mt-auto flex justify-between items-center t-body text-white/40 font-secondary text-sm uppercase tracking-wider">
                   <span>{a.time}</span>
-                  <ArrowRight className="w-3 h-3 group-hover:text-white" />
+                  <ArrowRight className="w-4 h-4 group-hover:text-white group-hover:translate-x-1 transition-all" />
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
