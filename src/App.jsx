@@ -5942,12 +5942,23 @@ const JournalPage = ({ navigate }) => {
   );
 };
 
+const getBlockText = (block) => {
+  if (block.children && Array.isArray(block.children)) {
+    return block.children.map(child => child.text || '').join('');
+  }
+  return '';
+};
+
 const groupPortableTextBlocks = (blocks) => {
   if (!Array.isArray(blocks)) return blocks;
   const groups = [];
   let currentGroup = [];
   blocks.forEach(block => {
-    if (block._type === 'block' && /^h[1-6]$/.test(block.style)) {
+    const isHeading = block._type === 'block' && /^h[1-6]$/.test(block.style);
+    const text = getBlockText(block).trim();
+    
+    // Only break into a new card if the heading is an actual question (ends in ?)
+    if (isHeading && text.endsWith('?')) {
       if (currentGroup.length > 0) groups.push(currentGroup);
       currentGroup = [block];
     } else {
