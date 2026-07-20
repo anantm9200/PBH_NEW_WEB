@@ -6058,8 +6058,8 @@ const EditorialChapter = ({ group, idx, artColor }) => {
         [&>h2]:text-3xl md:text-4xl [&>h2]:mb-8 [&>h2]:text-white [&>h2]:font-bold [&>h2]:leading-tight
         [&>h3]:text-2xl [&>h3]:mb-6 [&>h3]:text-white/90 [&>h3]:font-bold
         [&>h4]:text-xl [&>h4]:mb-4 [&>h4]:text-white/80 [&>h4]:font-bold
-        [&>p]:mb-8 [&>p]:leading-relaxed
-        [&>ul]:list-none [&>ul]:pl-0 [&>ul]:mb-8 [&>ul>li]:relative [&>ul>li]:pl-6 [&>ul>li]:mb-4
+        [&>p]:mb-8 [&>p]:max-w-[68ch] [&>p]:leading-relaxed
+        [&>ul]:list-none [&>ul]:pl-0 [&>ul]:mb-8 [&>ul>li]:relative [&>ul>li]:pl-6 [&>ul>li]:mb-4 [&>ul>li]:max-w-[68ch]
         [&>ul>li::before]:content-[''] [&>ul>li::before]:absolute [&>ul>li::before]:left-0 [&>ul>li::before]:top-3 [&>ul>li::before]:w-1.5 [&>ul>li::before]:h-1.5 [&>ul>li::before]:bg-white/20 [&>ul>li::before]:rounded-full
         [&_a]:text-white [&_a]:relative [&_a]:inline-block [&_a]:transition-colors [&_a:hover]:text-white/70
         [&_a::after]:content-[''] [&_a::after]:absolute [&_a::after]:w-full [&_a::after]:h-[1px] [&_a::after]:bg-current [&_a::after]:bottom-0 [&_a::after]:left-0 [&_a::after]:opacity-30
@@ -6165,7 +6165,7 @@ const ArticlePage = ({ navigate, articleId }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <p className="t-body text-white/90 font-medium mb-16 text-2xl md:text-3xl leading-relaxed">{article.excerpt}</p>
+              <p className="t-body text-white font-medium mb-16">{article.excerpt}</p>
             </motion.div>
 
             {Array.isArray(article.body) ? (
