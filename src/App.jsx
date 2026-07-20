@@ -6014,7 +6014,7 @@ const ArticlePage = ({ navigate, articleId }) => {
             <div className="flex flex-col gap-8">
               {groupPortableTextBlocks(article.body).map((group, idx) => {
                 const isCard = group[0] && group[0]._type === 'block' && /^h[1-6]$/.test(group[0].style);
-                const baseClasses = "text-white/70 [&>p]:mb-8 [&>h1]:mb-6 [&>h2]:mb-6 [&>h3]:mb-6 [&>ul]:list-disc [&>ul]:ml-6 [&>ul]:mb-8 [&>ol]:list-decimal [&>ol]:ml-6 [&>ol]:mb-8 [&>table]:w-full [&>table]:border-collapse [&>table]:mb-8 [&_td]:border [&_td]:border-white/20 [&_td]:p-4 [&_th]:border [&_th]:border-white/20 [&_th]:p-4 [&_a]:text-white [&_a]:underline max-w-none";
+                const baseClasses = "text-white/70 [&>p]:mb-8 [&>h1]:mb-6 [&>h1]:font-bold [&>h2]:mb-6 [&>h2]:font-bold [&>h3]:mb-6 [&>h3]:font-bold [&>h4]:mb-6 [&>h4]:font-bold [&>ul]:list-disc [&>ul]:ml-6 [&>ul]:mb-8 [&>ol]:list-decimal [&>ol]:ml-6 [&>ol]:mb-8 [&>table]:w-full [&>table]:border-collapse [&>table]:mb-8 [&_td]:border [&_td]:border-white/20 [&_td]:p-4 [&_th]:border [&_th]:border-white/20 [&_th]:p-4 [&_a]:text-white [&_a]:underline max-w-none";
                 
                 return (
                   <div key={idx} className={isCard 
