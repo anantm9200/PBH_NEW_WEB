@@ -1191,7 +1191,7 @@ const InteractiveHowItWorks = () => {
     if (isPaused) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
-    }, 4000);
+    }, 2500);
     return () => clearInterval(interval);
   }, [isPaused, steps.length]);
 
