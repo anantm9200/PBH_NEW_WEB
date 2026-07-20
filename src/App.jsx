@@ -5576,7 +5576,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
           {route.lineItems.map((li, i) => (
             <StaggerItem key={li.id}>
               <div className="border border-white/5 rounded-[24px] p-8 h-full w-full bg-white/[0.02] hover:bg-white/[0.04] transition-colors shadow-lg">
-                <h4 className="t-display font-medium mb-8 text-white">{li.name}</h4>
+                <h4 className="t-body font-primary font-medium mb-8 text-white">{li.name}</h4>
                 <ul className="space-y-4 font-secondary">
                   {DELIVERABLES_MASTER.filter(d => d.lineItem === li.id).map(d => (
                     <li key={d.id} className="t-body font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
