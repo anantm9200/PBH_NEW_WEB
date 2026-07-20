@@ -79,11 +79,11 @@ const palettes = {
     ambientGlow: '#93c5fd',
   },
   leverage: {
-    bgDeep: '#041024',
-    panel: '#0a2347',
+    bgDeep: '#240410',
+    panel: '#3d0a1e',
     primary: '#b62841', 
     secondary: '#ffffff',
-    blue: '#0056d2', 
+    blue: '#d2003a', 
     text: '#F4F4F5',
   },
   sayre: {
