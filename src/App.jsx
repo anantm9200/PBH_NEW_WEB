@@ -4021,6 +4021,7 @@ const Header = ({ navigate, current }) => {
             {/* Strong glass backdrop */}
             <div
               className="absolute inset-0 w-full"
+              onMouseEnter={handleMouseLeave}
               style={{
                 backgroundColor: `${palette.bgDeep}B8`,
                 backdropFilter: 'blur(26px) saturate(160%)',
