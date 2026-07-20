@@ -4040,7 +4040,7 @@ const Header = ({ navigate, current }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-[64px] left-[3%] right-[3%] z-[10000] pointer-events-auto"
+            className="fixed top-[88px] md:top-[96px] xl:top-[88px] left-[3%] right-[3%] z-[10000] pointer-events-auto"
             onMouseEnter={() => {
               if (timeoutRef.current) clearTimeout(timeoutRef.current);
             }}
