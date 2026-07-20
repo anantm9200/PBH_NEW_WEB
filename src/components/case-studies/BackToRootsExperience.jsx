@@ -11,6 +11,8 @@ import { DEFAULT_STORY_CHAPTERS } from '../../lib/defaultStoryChapters';
 import PreVideoMedia from './PreVideoMedia';
 
 // ── Palette ───────────────────────────────────────────────────────────────
+const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
+
 const C = {
   soil: '#1E120D',
   soilDeep: '#150B07',

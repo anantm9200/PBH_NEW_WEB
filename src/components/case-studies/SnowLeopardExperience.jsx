@@ -9,6 +9,8 @@ import CaseStudySectorPill from './CaseStudySectorPill';
 import PreVideoMedia from './PreVideoMedia';
 
 // --- PLANETARY SWARM COMPONENT (World Map Background, Full Screen, Tap to cycle) ---
+const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
+
 const asOptionalText = (value) => {
   if (typeof value !== 'string') return null;
   const trimmed = value.trim();

@@ -27,6 +27,8 @@ import ecosystem2 from '../../assets/firefox/ecosystem_2_v2.webp';
 import ecosystem3 from '../../assets/firefox/ecosystem_3_v2.webp';
 
 /* ── Arise Visual DNA (palette, utilities) ─────────────────────────── */
+const DynamicBgSetter = ({ bg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); return () => document.documentElement.style.removeProperty('--dynamic-bg'); }, [bg]); return null; };
+
 const palette = {
   bgDeep: '#0d0600',
   panel: '#1e0e00',
