@@ -522,7 +522,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
         );
       })()}
 
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
+      <DynamicBgSetter bg={targetColor || C.soilDeep} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
 
     </div>

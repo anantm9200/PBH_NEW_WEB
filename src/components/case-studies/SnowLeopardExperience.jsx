@@ -498,6 +498,8 @@ const SnowLeopardExperience = ({ navigate, project }) => {
     return () => clearInterval(interval);
   }, [images.length]);
 
+  const dynamicBgColor = isCreatorsConnect ? '#2a1b41' : isObserverResearch ? '#4A143C' : isAmericanChemical ? '#4B7AB8' : '#001e2e';
+
   const reachTitle = asOptionalText(project.reachHeading) || asOptionalText(project.carouselTitle);
   const reachSubtext = asOptionalText(project.reachSubtext) || asOptionalText(project.carouselSubtext);
   const outcomeHeading = asOptionalText(project.outcomeHeading);
@@ -735,7 +737,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         )}
 
       </div>
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} />
+      <DynamicBgSetter bg={dynamicBgColor} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" />
     </div>
   );
