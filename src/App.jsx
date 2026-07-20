@@ -5942,6 +5942,22 @@ const JournalPage = ({ navigate }) => {
   );
 };
 
+const groupPortableTextBlocks = (blocks) => {
+  if (!Array.isArray(blocks)) return blocks;
+  const groups = [];
+  let currentGroup = [];
+  blocks.forEach(block => {
+    if (block._type === 'block' && /^h[1-6]$/.test(block.style)) {
+      if (currentGroup.length > 0) groups.push(currentGroup);
+      currentGroup = [block];
+    } else {
+      currentGroup.push(block);
+    }
+  });
+  if (currentGroup.length > 0) groups.push(currentGroup);
+  return groups;
+};
+
 const ArticlePage = ({ navigate, articleId }) => {
   const { JOURNAL_ARTICLES, FAQS, SITE_SETTINGS } = useContext(GlobalContext);
   const article = JOURNAL_ARTICLES.find(a => a.id === articleId) || JOURNAL_ARTICLES[0];
@@ -5979,8 +5995,19 @@ const ArticlePage = ({ navigate, articleId }) => {
         <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 max-w-3xl mx-auto w-full">
           <StaggerItem><p className="t-body text-white font-medium mb-10">{article.excerpt}</p></StaggerItem>
           {Array.isArray(article.body) ? (
-            <div className="text-white/70 [&>p]:mb-8 [&>h1]:mb-6 [&>h2]:mb-6 [&>h3]:mb-6 [&>ul]:list-disc [&>ul]:ml-6 [&>ul]:mb-8 [&>ol]:list-decimal [&>ol]:ml-6 [&>ol]:mb-8 [&>table]:w-full [&>table]:border-collapse [&>table]:mb-8 [&_td]:border [&_td]:border-white/20 [&_td]:p-4 [&_th]:border [&_th]:border-white/20 [&_th]:p-4 [&_a]:text-white [&_a]:underline max-w-none">
-              <PortableText value={article.body} />
+            <div className="flex flex-col gap-8">
+              {groupPortableTextBlocks(article.body).map((group, idx) => {
+                const isCard = group[0] && group[0]._type === 'block' && /^h[1-6]$/.test(group[0].style);
+                const baseClasses = "text-white/70 [&>p]:mb-8 [&>h1]:mb-6 [&>h2]:mb-6 [&>h3]:mb-6 [&>ul]:list-disc [&>ul]:ml-6 [&>ul]:mb-8 [&>ol]:list-decimal [&>ol]:ml-6 [&>ol]:mb-8 [&>table]:w-full [&>table]:border-collapse [&>table]:mb-8 [&_td]:border [&_td]:border-white/20 [&_td]:p-4 [&_th]:border [&_th]:border-white/20 [&_th]:p-4 [&_a]:text-white [&_a]:underline max-w-none";
+                
+                return (
+                  <div key={idx} className={isCard 
+                    ? `border border-[#c4b5fd]/20 rounded-3xl p-8 md:p-10 bg-[#c4b5fd]/[0.08] backdrop-blur-md shadow-2xl ${baseClasses} [&>*:last-child]:mb-0` 
+                    : baseClasses}>
+                    <PortableText value={group} />
+                  </div>
+                );
+              })}
             </div>
           ) : (
             bodyParagraphs.map((paragraph, index) => (
