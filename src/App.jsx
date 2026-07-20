@@ -6036,10 +6036,12 @@ const ArticlePage = ({ navigate, articleId }) => {
             <h2 className="t-display font-light mb-10 text-white">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {article.pageFaqs.map((faq, i) => (
-                <details key={faq.id || i} className="group border border-white/10 rounded-[16px] p-6" style={{ backgroundColor: palette.panel }}>
-                  <summary className="cursor-pointer t-body font-medium text-white list-none flex justify-between items-center gap-4">
-                    {faq.question}
-                    <ChevronDown className="w-4 h-4 text-white/40 group-open:rotate-180 transition-transform flex-shrink-0" />
+                <details key={faq.id || i} className="group border border-white/10 rounded-[16px] p-6 relative z-10 pointer-events-auto" style={{ backgroundColor: palette.panel }}>
+                  <summary className="cursor-pointer list-none outline-none relative z-10 pointer-events-auto" onClick={(e) => { e.preventDefault(); const details = e.currentTarget.parentElement; details.open = !details.open; }}>
+                    <div className="flex justify-between items-center gap-4 t-body font-medium text-white pointer-events-auto">
+                      {faq.question}
+                      <ChevronDown className="w-4 h-4 text-white/40 group-open:rotate-180 transition-transform flex-shrink-0" />
+                    </div>
                   </summary>
                   <p className="t-body text-white/60 mt-4 whitespace-pre-line">{faq.answer}</p>
                 </details>
