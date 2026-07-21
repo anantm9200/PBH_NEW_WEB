@@ -3945,7 +3945,7 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolledPastHero ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
-          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: '#6865fa' }}>
+          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)' }}>
             Begin Brand<br className="sm:hidden" />Discovery
           </button>
         </div>
@@ -6001,7 +6001,7 @@ const ReadingProgress = ({ color }) => {
 const ArticleTableOfContents = ({ chapters, activeChapter, artColor }) => {
   if (!chapters || chapters.length === 0) return null;
   return (
-    <div className="sticky top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6 w-[220px] shrink-0 opacity-90 h-fit max-h-[80vh] overflow-y-auto no-scrollbar pb-10">
+    <div className="sticky top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6 w-[220px] shrink-0 opacity-90 h-fit max-h-[80vh] overflow-y-auto overflow-x-hidden pb-10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <div className="t-label text-white/30 mb-2 tracking-[0.4em] text-sm uppercase">Contents</div>
       {chapters.map((chap, i) => (
         <a 
