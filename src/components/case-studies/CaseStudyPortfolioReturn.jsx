@@ -41,8 +41,12 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
 
   return (
     <section className="relative z-10 w-full overflow-hidden">
-      {/* ── Rich gradient background ── */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#010836]/40 via-[#0c185c]/60 to-[#010d54]" />
+      {/* ── Soft blended gradient background ── */}
+      <div 
+        className="absolute inset-0 pointer-events-none mix-blend-screen" 
+        style={{ background: `linear-gradient(to bottom, transparent 0%, ${hexToRgba(centerColor, 0.05)} 50%, ${hexToRgba(centerColor, 0.15)} 100%)` }} 
+      />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent to-black/40" />
 
       {/* ── Animated ambient orbs (Bolder Colors) ── */}
       <motion.div
@@ -58,8 +62,7 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
         style={{ background: `radial-gradient(circle, ${hexToRgba(nextColor, 0.4)} 0%, transparent 70%)` }}
       />
 
-      {/* ── Top decorative line ── */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      {/* ── Top decorative line (Removed for smooth gradient blending) ── */}
 
       {/* ── Content ── */}
       <div className="relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center w-full py-16 md:py-24">
@@ -111,7 +114,7 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
           onClick={() => navigate('work')}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.97 }}
-          className="group flex flex-col items-center justify-center gap-6 px-14 py-10 transition-all duration-500 hover:bg-white/[0.08] border-y md:border-y-0 md:border-x border-white/[0.15] bg-black/20 backdrop-blur-sm"
+          className="group flex flex-col items-center justify-center gap-6 px-14 py-10 transition-all duration-500 hover:bg-white/[0.08] bg-white/[0.02] hover:bg-white/[0.04] backdrop-blur-sm rounded-3xl mx-4 md:mx-0 shadow-[0_0_40px_rgba(0,0,0,0.2)]"
           aria-label="All Case Studies"
         >
           {/* Animated 3×3 grid */}
@@ -186,8 +189,7 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
 
       </div>
 
-      {/* ── Bottom decorative line ── */}
-      <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      {/* ── Bottom decorative line (Removed for smooth gradient blending) ── */}
     </section>
   );
 };
