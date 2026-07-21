@@ -2771,6 +2771,11 @@ const StrategicEngine = ({ navigate }) => {
     const circumference = 2 * Math.PI * 40;
     const strokeDashoffset = circumference - (completeness / 100) * circumference;
 
+    const currentQuestionId = step > 0 && step <= QUIZ_QUESTIONS.length ? QUIZ_QUESTIONS[step - 1].id : null;
+    const currentAnswer = currentQuestionId ? answers[currentQuestionId] : null;
+    const currentAnswersArray = currentAnswer ? (Array.isArray(currentAnswer) ? currentAnswer : [currentAnswer]) : [];
+    const hasSelection = currentAnswersArray.length > 0;
+
     return (
     <div className="border border-white/20 rounded-[24px] flex flex-col h-full shadow-[0_40px_80px_rgba(0,0,0,0.6),_inset_0_0_40px_rgba(255,255,255,0.05)] relative overflow-hidden w-full print-blueprint-container backdrop-blur-3xl" style={{ backgroundColor: hexToRgba(palette.orange, 0.15) }}>
       
@@ -2846,7 +2851,7 @@ const StrategicEngine = ({ navigate }) => {
                 />
                 
                 <AnimatePresence mode="popLayout">
-                  {answers.q1_stage ? (
+                  {hasSelection ? (
                     <motion.div 
                       key="stage-selected"
                       initial={{ opacity: 0, x: -20 }}
@@ -2855,9 +2860,12 @@ const StrategicEngine = ({ navigate }) => {
                     >
                       <div className="flex justify-between items-start mb-2">
                         <div className="text-[15px] text-white font-primary tracking-tight">{sb.liveBlueprintSidebar?.activeProfileLabel || 'Active Profile'}</div>
-                        <div className="text-[13px] font-secondary text-white/40 tracking-widest uppercase">{sb.liveBlueprintSidebar?.idPrefixLabel || 'ID:'} {answers.q1_stage ? answers.q1_stage.id : 'SYS-001'}</div>
                       </div>
-                      <div className="text-[13px] font-light text-white/70 font-secondary leading-snug drop-shadow-sm">{answers.q1_stage ? answers.q1_stage.label : (sb.liveBlueprintSidebar?.evaluatingMetricsText || 'Evaluating profile metrics...')}</div>
+                      <div className="text-[13px] font-light text-white/70 font-secondary leading-snug drop-shadow-sm">
+                        {currentAnswersArray.map((ans, idx) => (
+                          <div key={idx} className="mb-1">{ans.label}</div>
+                        ))}
+                      </div>
                     </motion.div>
                   ) : (
                     <motion.div
