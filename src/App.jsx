@@ -6164,25 +6164,25 @@ const PTLinkInterceptor = ({ children, navigate }) => {
   const lowerText = text.toLowerCase();
   
   const linkMap = {
-    "brand boulevard": { page: "service-detail", data: "bb" },
-    "sciart saga": { page: "service-detail", data: "sas" },
-    "storytelling corner": { page: "service-detail", data: "stc" },
-    "case studies": { page: "work" },
-    "about purpleblue house": { page: "about" },
-    "contact": { page: "contact" },
-    "contact purpleblue house": { page: "contact" },
-    "brand strategy and consulting": { page: "service-detail", data: "bb" },
-    "personal branding and thought leadership": { page: "service-detail", data: "stc" },
-    "sayre therapeutics case study": { page: "work-detail", data: "sayre-therapeutics" },
-    "arise ventures case study": { page: "work-detail", data: "arise-ventures" },
-    "iit delhi centre of excellence in regulatory affairs case study": { page: "work-detail", data: "iitd-cera" },
-    "net zero india case study": { page: "work-detail", data: "nzi" }
+    "brand boulevard": "service-detail/bb",
+    "sciart saga": "service-detail/sas",
+    "storytelling corner": "service-detail/stc",
+    "case studies": "work",
+    "about purpleblue house": "about",
+    "contact": "contact",
+    "contact purpleblue house": "contact",
+    "brand strategy and consulting": "service-detail/bb",
+    "personal branding and thought leadership": "service-detail/stc",
+    "sayre therapeutics case study": "work/sayre-therapeutics",
+    "arise ventures case study": "work/arise-ventures",
+    "iit delhi centre of excellence in regulatory affairs case study": "work/iitd-cera",
+    "net zero india case study": "work/nzi"
   };
 
   if (linkMap[lowerText]) {
     return (
       <button 
-        onClick={() => navigate(linkMap[lowerText].page, linkMap[lowerText].data)}
+        onClick={() => navigate(linkMap[lowerText])}
         className="text-white relative inline-block transition-colors hover:text-white/70 after:content-[''] after:absolute after:w-full after:h-[1px] after:bg-current after:bottom-0 after:left-0 after:opacity-30 cursor-pointer text-left"
       >
         {children}
