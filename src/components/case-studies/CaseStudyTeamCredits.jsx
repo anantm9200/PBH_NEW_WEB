@@ -79,9 +79,9 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
       className="relative w-full overflow-hidden py-24 md:py-32 px-6 md:px-12"
       style={{ 
         backgroundColor: bgDeep, 
-        '--brand-color': getBrandColor(project, '#22d3ee'),
-        '--brand-color-30': hexToRgba(getBrandColor(project, '#22d3ee'), 0.3),
-        '--brand-color-60': hexToRgba(getBrandColor(project, '#22d3ee'), 0.6)
+        '--brand-color': finalBrandColor,
+        '--brand-color-30': hexToRgba(finalBrandColor, 0.3),
+        '--brand-color-60': hexToRgba(finalBrandColor, 0.6)
       }}
     >
       {/* Ambient brand glows — hidden on mobile for performance */}
@@ -142,7 +142,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
                     <span 
                       className="w-1.5 h-1.5 rounded-full bg-[var(--brand-color-30)] group-hover:bg-[var(--brand-color)] transition-all duration-300 shrink-0" 
                       style={{ boxShadow: 'var(--hover-shadow)' }}
-                      onMouseEnter={(e) => e.target.style.setProperty('--hover-shadow', `0 0 10px ${getBrandColor(project, '#22d3ee')}`)}
+                      onMouseEnter={(e) => e.target.style.setProperty('--hover-shadow', `0 0 10px ${finalBrandColor}`)}
                       onMouseLeave={(e) => e.target.style.removeProperty('--hover-shadow')}
                     />
                     <span className="min-w-0 break-words">{m.title}</span>
