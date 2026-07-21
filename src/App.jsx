@@ -5745,11 +5745,11 @@ const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-
   const alt = media?.alt || article?.title || 'Journal article media';
 
   return (
-    <div className={`relative overflow-hidden bg-[#05050A] ${className}`}>
+    <div className={`relative bg-[#05050A] ${className}`}>
       {isVideo ? (
         <video
           src={media.videoUrl}
-          className={`${imageClassName} transition-transform duration-1000 ease-out group-hover:scale-105`}
+          className={`${imageClassName} transition-transform duration-1000 ease-out`}
           autoPlay
           muted
           loop
@@ -5762,7 +5762,7 @@ const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-
           alt={alt}
           loading="lazy"
           decoding="async"
-          className={`${imageClassName} transition-transform duration-1000 ease-out group-hover:scale-105`}
+          className={`${imageClassName} transition-transform duration-1000 ease-out`}
         />
       ) : (
         <>
@@ -6329,15 +6329,15 @@ const ArticlePage = ({ navigate, articleId }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, delay: 0.2 }}
-          className="max-w-6xl mx-auto mb-32 w-full overflow-hidden rounded-[2px]"
+          className="max-w-6xl mx-auto mb-32 w-full rounded-[2px]"
         >
-          <motion.div style={{ y: heroY }}>
+          <div className="w-full h-full relative">
             <JournalArticleMedia 
               article={article} 
               className="w-full bg-transparent flex items-center justify-center"
               imageClassName="w-full h-auto object-contain max-h-[85vh]" 
             />
-          </motion.div>
+          </div>
         </motion.div>
 
         <div className="flex gap-8 lg:gap-12 w-full items-start">
