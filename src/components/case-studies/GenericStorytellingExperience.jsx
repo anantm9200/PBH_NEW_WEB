@@ -520,7 +520,7 @@ const GenericStorytellingExperience = ({ navigate, project }) => {
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
 
     </div>
   );

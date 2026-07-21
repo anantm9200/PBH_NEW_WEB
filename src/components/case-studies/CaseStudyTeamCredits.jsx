@@ -32,14 +32,36 @@ const hexToRgba = (hex, opacity) => {
 const getBrandColor = (cs, fallback) => {
   if (cs?.colors?.length > 0) return cs.colors[0];
   if (cs?.theme?.primary) return cs.theme.primary;
+  
+  const clientStr = cs?.client?.toLowerCase() || '';
+  if (clientStr.includes('piston')) return '#93c572';
+  if (clientStr.includes('ega')) return '#d47b4a';
+  if (clientStr.includes('param')) return '#c0906e';
+  if (clientStr.includes('bellavita')) return '#d4af37';
+  if (clientStr.includes('chien')) return '#d4af37';
+  if (clientStr.includes('earthy')) return '#fcbcb8';
+  if (clientStr.includes('hero')) return '#60a5fa';
+  if (clientStr.includes('leverage')) return '#b62841';
+  if (clientStr.includes('sayre')) return '#4bc0c0';
+  if (clientStr.includes('veauli')) return '#ffb6b9';
+  if (clientStr.includes('world')) return '#c5a059';
+  if (clientStr.includes('best')) return '#ffffff';
+  if (clientStr.includes('leading business family')) return '#cbb9ef';
+  if (clientStr.includes('snow leopard')) return '#6865fa';
+  if (clientStr.includes('arise')) return '#6865fa';
+  if (clientStr.includes('firefox')) return '#e25114';
+  if (clientStr.includes('back to roots')) return '#e6a456';
+  
   if (cs?.type === 'purple') return '#AF73DD';
   if (cs?.type === 'blue') return '#2A97D9';
   if (cs?.type === 'accent') return '#FFCD00';
   if (cs?.type === 'green') return '#93D435';
+  
   return fallback;
 };
 
-const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
+const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) => {
+  const finalBrandColor = brandColor || getBrandColor(project, '#22d3ee');
   const credits = project?.teamCredits;
   const members = (credits?.members || []).filter((m) => m && (m.name || m.title));
   if (members.length === 0) return null;

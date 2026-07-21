@@ -557,7 +557,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
       
       <DynamicBgSetter bg={palette.bgDeep} btnBg={palette.primary} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={palette.primary} />
     </div>
   );
 };

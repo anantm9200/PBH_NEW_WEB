@@ -527,7 +527,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
 
       <DynamicBgSetter bg={targetColor || C.soilDeep} btnBg={C.terra} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={C.terra} />
 
     </div>
   );

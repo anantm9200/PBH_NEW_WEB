@@ -354,21 +354,21 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
 const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title, subtext, worldMapImage, isCreatorsConnect, isObserverResearch, isAmericanChemical }) => {
   const hasIntro = title || subtext;
   const backgroundSlots = [
-    { left: '16%', top: '30%', scale: 0.34, opacity: 0.42 },
-    { left: '29%', top: '24%', scale: 0.3, opacity: 0.36 },
-    { left: '42%', top: '20%', scale: 0.26, opacity: 0.31 },
-    { left: '58%', top: '20%', scale: 0.26, opacity: 0.31 },
-    { left: '71%', top: '24%', scale: 0.3, opacity: 0.36 },
-    { left: '84%', top: '30%', scale: 0.34, opacity: 0.42 },
-    { left: '14%', top: '52%', scale: 0.31, opacity: 0.38 },
-    { left: '30%', top: '48%', scale: 0.25, opacity: 0.3 },
-    { left: '70%', top: '48%', scale: 0.25, opacity: 0.3 },
-    { left: '86%', top: '52%', scale: 0.31, opacity: 0.38 },
-    { left: '18%', top: '73%', scale: 0.32, opacity: 0.4 },
-    { left: '34%', top: '78%', scale: 0.27, opacity: 0.32 },
-    { left: '50%', top: '82%', scale: 0.24, opacity: 0.28 },
-    { left: '66%', top: '78%', scale: 0.27, opacity: 0.32 },
-    { left: '82%', top: '73%', scale: 0.32, opacity: 0.4 }
+    { left: '16%', top: '30%', scale: 0.34, opacity: 0.48 },
+    { left: '29%', top: '24%', scale: 0.3, opacity: 0.4 },
+    { left: '42%', top: '20%', scale: 0.26, opacity: 0.35 },
+    { left: '58%', top: '20%', scale: 0.26, opacity: 0.35 },
+    { left: '71%', top: '24%', scale: 0.3, opacity: 0.4 },
+    { left: '84%', top: '30%', scale: 0.34, opacity: 0.48 },
+    { left: '14%', top: '52%', scale: 0.31, opacity: 0.43 },
+    { left: '30%', top: '48%', scale: 0.25, opacity: 0.34 },
+    { left: '70%', top: '48%', scale: 0.25, opacity: 0.34 },
+    { left: '86%', top: '52%', scale: 0.31, opacity: 0.43 },
+    { left: '18%', top: '73%', scale: 0.32, opacity: 0.45 },
+    { left: '34%', top: '78%', scale: 0.27, opacity: 0.36 },
+    { left: '50%', top: '82%', scale: 0.24, opacity: 0.32 },
+    { left: '66%', top: '78%', scale: 0.27, opacity: 0.36 },
+    { left: '82%', top: '73%', scale: 0.32, opacity: 0.45 }
   ];
 
   return (
@@ -426,7 +426,6 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
           return (
             <motion.div
               key={img.key}
-              layout
               initial={false}
               animate={{
                 left: isActive ? '50%' : slot.left,
@@ -444,16 +443,14 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
               }}
               className={`absolute items-center justify-center ${isActive ? 'flex drop-shadow-2xl' : 'hidden md:flex pointer-events-none'}`}
               style={{
-                 width: isActive ? 'auto' : 'clamp(120px, 14vw, 240px)',
+                 width: 'auto',
                  height: 'auto',
-                 maxWidth: isActive ? '90vw' : '18vw',
-                 maxHeight: isActive ? '85vh' : '28vh',
               }}
             >
               <CaseStudyMedia
                  item={img}
                  alt={img.alt || `Memory Node ${i + 1}`}
-                 className={`${isActive ? 'w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-2xl border border-white/15 shadow-2xl' : 'w-auto h-auto max-w-[18vw] max-h-[28vh] drop-shadow-[0_14px_34px_rgba(0,0,0,0.24)]'} object-contain`}
+                 className={`${isActive ? 'w-auto h-auto max-w-[90vw] max-h-[85vh] rounded-2xl border border-white/15 shadow-2xl' : 'block w-auto h-auto max-w-[18vw] max-h-[28vh]'} object-contain`}
                  draggable={false}
                  sizes="80vw"
               />
@@ -764,7 +761,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       </div>
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
       <DynamicBgSetter bg={dynamicBgColor} btnBg={dynamicBtnBg} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" />
+      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={dynamicBtnBg} />
     </div>
   );
 };
