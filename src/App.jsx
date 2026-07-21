@@ -6295,7 +6295,7 @@ const EditorialChapter = ({ group, idx, artColor, navigate }) => {
 };
 
 const ArticlePage = ({ navigate, articleId }) => {
-  const { JOURNAL_ARTICLES, FAQS, SITE_SETTINGS } = useContext(GlobalContext);
+  const { JOURNAL_ARTICLES, FAQS, SITE_SETTINGS, CASE_STUDIES } = useContext(GlobalContext);
   const article = JOURNAL_ARTICLES.find(a => a.id === articleId) || JOURNAL_ARTICLES[0];
   const artColor = palette[article.type] || palette.primary;
   
@@ -6458,8 +6458,26 @@ const ArticlePage = ({ navigate, articleId }) => {
               >
                 {article.ctaBlock.text && <p className="t-body text-white/80 mb-10 text-2xl font-primary">{article.ctaBlock.text}</p>}
                 {article.ctaBlock.buttonLabel && (
-                  <PremiumButton onClick={() => navigate('assessment')} className="mx-auto">
-                    {BRAND_DISCOVERY_CTA}
+                  <PremiumButton 
+                    onClick={() => {
+                      if (article.title.toLowerCase().includes('personal branding and thought leadership')) {
+                        const targetStudy = CASE_STUDIES.find(cs => {
+                          const clientName = normalizeWorkCategoryText(cs.client);
+                          return clientName.includes('leading business family') || 
+                                 (clientName.includes('india') && clientName.includes('business family'));
+                        });
+                        if (targetStudy) {
+                          navigate('work/' + targetStudy.id);
+                        } else {
+                          navigate('assessment');
+                        }
+                      } else {
+                        navigate('assessment');
+                      }
+                    }} 
+                    className="mx-auto"
+                  >
+                    {article.title.toLowerCase().includes('personal branding and thought leadership') ? "View Case Study" : BRAND_DISCOVERY_CTA}
                   </PremiumButton>
                 )}
               </motion.div>
@@ -7098,9 +7116,13 @@ export default function App() {
   const [activeServiceModal, setActiveServiceModal] = useState(null);
 
   const { data: sanityJournal } = useSanity(GET_JOURNAL_ARTICLES);
-  const finalJournal = useMemo(() => (
-    sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES
-  ), [sanityJournal]);
+  const finalJournal = useMemo(() => {
+    const arr = sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES;
+    return arr.filter(a => {
+      const t = a.title.toLowerCase();
+      return !t.includes('iit') && !t.includes('net zero');
+    });
+  }, [sanityJournal]);
 
   const { data: sanityProblems } = useSanity(GET_PROBLEM_DATA);
   const finalProblems = useMemo(() => (
