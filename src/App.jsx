@@ -2709,7 +2709,7 @@ const StrategicEngine = ({ navigate }) => {
 
     // Send a copy to the respondent as well
     // Send a highly professional, dedicated copy to the respondent
-    const clientSubject = `Your Scope Snapshot | PurpleBlue House`;
+    const clientSubject = `Your Brand Strategy Blue Print by PurpleBlue House`;
     const clientHtmlContent = `
       <!DOCTYPE html>
       <html>
@@ -2717,20 +2717,27 @@ const StrategicEngine = ({ navigate }) => {
         <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
           <!-- Header -->
           <div style="background-color: #010836; padding: 40px 30px; text-align: center;">
-            <h1 style="color: white; margin: 0; font-size: 24px; font-weight: 600;">Your Strategic Scope Snapshot</h1>
+            <h1 style="color: white; margin: 0; font-size: 24px; font-weight: 600;">Your Brand Strategy Blueprint</h1>
             <p style="color: #94a3b8; margin: 10px 0 0 0; font-size: 14px;">Customized Blueprint for ${sanitizedLeadForm.company}</p>
           </div>
           
           <!-- Content -->
           <div style="padding: 40px 30px;">
-            <p style="color: #334155; font-size: 16px; margin-bottom: 20px;">Hi ${sanitizedLeadForm.name},</p>
+            <p style="color: #334155; font-size: 16px; margin-bottom: 20px;">Hello. Namaste. ${sanitizedLeadForm.name},</p>
             <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
-              Thank you for completing the PurpleBlue House Scope Builder. Based on your brand audit responses, we have compiled a customized Scope Snapshot outlining your brand's current positioning and recommended strategic deliverables.
+              Thank you for completing the PurpleBlue House Scope Builder.<br/>
+              Based on your responses, we've prepared your Brand Strategy Blueprint, a personalised assessment of your brand's current position, key opportunities, and the strategic initiatives that can help accelerate its next phase of growth.
+            </p>
+            <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
+              You'll find your Brand Strategy Blueprint attached to this email. We hope it provides valuable clarity as you evaluate your brand's next steps.
             </p>
             <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 30px;">
-              Please find your detailed Scope Snapshot attached as a PDF. This document serves as a factual, actionable blueprint for your brand's growth trajectory.
+              Our team will review your Brand Strategy Blueprint and reach out shortly to discuss the recommendations, answer any questions, and explore the most relevant path forward for your brand. In the meantime, explore our work at <a href="https://pbh.invadecode.ai/work" style="color: #6865fa; text-decoration: underline;">our case studies</a>.
             </p>
-            
+            <p style="color: #334155; font-size: 15px; line-height: 1.6; margin-bottom: 0;">
+              Warm Regards,<br/>
+              Team PurpleBlue House
+            </p>
           </div>
           
           <!-- Footer -->

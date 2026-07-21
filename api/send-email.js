@@ -4,7 +4,9 @@ export default async function handler(req, res) {
   }
 
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  const EMAIL_FROM = process.env.EMAIL_FROM || 'PBH Client <no-reply@emails.liaisonit.com>';
+  const rawEmailFrom = process.env.EMAIL_FROM || 'PurpleBlue House <no-reply@emails.liaisonit.com>';
+  // If the env variable uses 'PBH Client', force it to use 'PurpleBlue House' as requested by the user
+  const EMAIL_FROM = rawEmailFrom.replace('PBH Client', 'PurpleBlue House');
   const EMAIL_TO = process.env.EMAIL_TO || 'prerita@purplebluehouse.com';
 
   if (!RESEND_API_KEY) {
