@@ -2083,7 +2083,7 @@ const StrategicEngine = ({ navigate }) => {
     
     // URL
     doc.setTextColor(165, 180, 252);
-    doc.text('pbh.invadecode.ai', nameX, 74);
+    doc.text('purplebluehouse.com', nameX, 74);
 
     // Report title
     doc.setFontSize(18);
@@ -2142,7 +2142,7 @@ const StrategicEngine = ({ navigate }) => {
       const ans = answers[q.id];
       if (ans) {
         // Calculate height
-        const titleLines = doc.splitTextToSize(`Q${i + 1}. ${q.title}`, usableW - 20);
+        const titleLines = doc.splitTextToSize(`${q.title}`, usableW - 20);
         const labelText = Array.isArray(ans) ? ans.map(a => a.label).join(', ') : ans.label;
         const notesText = Array.isArray(ans) ? ans.map(a => a.desc).filter(Boolean).join(', ') : ans.desc;
         const ansLines = doc.splitTextToSize(`${labelText}`, usableW - 40);
@@ -2379,7 +2379,7 @@ const StrategicEngine = ({ navigate }) => {
       doc.setTextColor(140, 140, 160);
       doc.setFont('helvetica', 'normal');
       doc.text('PurpleBlue House', margin, pageH - 28);
-      doc.text('pbh.invadecode.ai', margin + 100, pageH - 28);
+      doc.text('purplebluehouse.com', margin + 100, pageH - 28);
       doc.text('Confidential', margin, pageH - 18);
       doc.setTextColor(99, 102, 241);
       doc.text(`${i} / ${pageCount}`, pageW - margin, pageH - 28, { align: 'right' });
@@ -2732,7 +2732,7 @@ const StrategicEngine = ({ navigate }) => {
               You'll find your Brand Strategy Blueprint attached to this email. We hope it provides valuable clarity as you evaluate your brand's next steps.
             </p>
             <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 30px;">
-              Our team will review your Brand Strategy Blueprint and reach out shortly to discuss the recommendations, answer any questions, and explore the most relevant path forward for your brand. In the meantime, explore our work at <a href="https://pbh.invadecode.ai/work" style="color: #6865fa; text-decoration: underline;">our case studies</a>.
+              Our team will review your Brand Strategy Blueprint and reach out shortly to discuss the recommendations, answer any questions, and explore the most relevant path forward for your brand. In the meantime, explore our work at <a href="https://purplebluehouse.com/work" style="color: #6865fa; text-decoration: underline;">our case studies</a>.
             </p>
             <p style="color: #334155; font-size: 15px; line-height: 1.6; margin-bottom: 0;">
               Warm Regards,<br/>
