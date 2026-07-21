@@ -19,6 +19,25 @@ const getInitials = (name = '') =>
     .map((w) => w[0] || '')
     .join('')
     .toUpperCase();
+const hexToRgba = (hex, opacity) => {
+  if (!hex) return `rgba(34, 211, 238, ${opacity})`;
+  let c = hex.replace('#', '');
+  if (c.length === 3) c = c.split('').map(char => char + char).join('');
+  const r = parseInt(c.substring(0, 2), 16);
+  const g = parseInt(c.substring(2, 4), 16);
+  const b = parseInt(c.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+};
+
+const getBrandColor = (cs, fallback) => {
+  if (cs?.colors?.length > 0) return cs.colors[0];
+  if (cs?.theme?.primary) return cs.theme.primary;
+  if (cs?.type === 'purple') return '#AF73DD';
+  if (cs?.type === 'blue') return '#2A97D9';
+  if (cs?.type === 'accent') return '#FFCD00';
+  if (cs?.type === 'green') return '#93D435';
+  return fallback;
+};
 
 const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
   const credits = project?.teamCredits;
@@ -36,7 +55,12 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
   return (
     <section
       className="relative w-full overflow-hidden py-24 md:py-32 px-6 md:px-12"
-      style={{ backgroundColor: bgDeep }}
+      style={{ 
+        backgroundColor: bgDeep, 
+        '--brand-color': getBrandColor(project, '#22d3ee'),
+        '--brand-color-30': hexToRgba(getBrandColor(project, '#22d3ee'), 0.3),
+        '--brand-color-60': hexToRgba(getBrandColor(project, '#22d3ee'), 0.6)
+      }}
     >
       {/* Ambient brand glows — hidden on mobile for performance */}
       <div
@@ -60,8 +84,8 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
             className="lg:w-1/3 flex flex-col lg:sticky lg:top-32"
           >
             <div className="inline-flex items-center gap-4 mb-8">
-              <span className="h-[1px] w-12 bg-cyan-400" />
-              <span className="t-body font-bold uppercase tracking-[0.4em] text-cyan-400">
+              <span className="h-[1px] w-12 bg-[var(--brand-color)]" />
+              <span className="t-body font-bold uppercase tracking-[0.4em] text-[var(--brand-color)]">
                 Credits & Architecture
               </span>
             </div>
@@ -92,8 +116,13 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
                 <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-purple-500/0 to-cyan-500/0 group-hover:from-indigo-500/10 group-hover:via-purple-500/5 group-hover:to-cyan-500/10 transition-all duration-700 pointer-events-none" />
                 
                 {m.title && (
-                  <p className="t-body text-cyan-400/60 font-bold uppercase tracking-[0.2em] mb-4 group-hover:text-cyan-300 transition-colors duration-300 flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/30 group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(34,211,238,0.8)] transition-all duration-300 shrink-0" />
+                  <p className="t-body text-[var(--brand-color-60)] font-bold uppercase tracking-[0.2em] mb-4 group-hover:text-[var(--brand-color)] transition-colors duration-300 flex items-center gap-3">
+                    <span 
+                      className="w-1.5 h-1.5 rounded-full bg-[var(--brand-color-30)] group-hover:bg-[var(--brand-color)] transition-all duration-300 shrink-0" 
+                      style={{ boxShadow: 'var(--hover-shadow)' }}
+                      onMouseEnter={(e) => e.target.style.setProperty('--hover-shadow', `0 0 10px ${getBrandColor(project, '#22d3ee')}`)}
+                      onMouseLeave={(e) => e.target.style.removeProperty('--hover-shadow')}
+                    />
                     <span className="min-w-0 break-words">{m.title}</span>
                   </p>
                 )}
@@ -104,7 +133,10 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
                 )}
                 
                 {/* Animated Bottom Accent Line */}
-                <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 group-hover:w-full transition-all duration-700 ease-out opacity-70" />
+                <div 
+                  className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-700 ease-out opacity-70"
+                  style={{ background: `linear-gradient(to right, var(--brand-color), #8b5cf6, #d946ef)` }}
+                />
               </motion.div>
             ))}
           </div>
