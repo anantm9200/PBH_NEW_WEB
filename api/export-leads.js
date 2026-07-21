@@ -236,7 +236,7 @@ export default async function handler(req, res) {
           excelRow.getCell(deliverablesColIndex).dataValidation = {
             type: 'list',
             allowBlank: true,
-            formulae: [rangeName],
+            formulae: [`=${rangeName}`],
           };
         }
       });
