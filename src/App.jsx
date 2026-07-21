@@ -1394,6 +1394,118 @@ const StrategicEngine = ({ navigate }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [step]);
 
+  // Live preview updates for the sidebar during the quiz
+  useEffect(() => {
+    if (step > 0 && step <= QUIZ_QUESTIONS.length) {
+      const problemSet = new Set();
+      const q2Ans = answers['q2_unclear'];
+      if (q2Ans) {
+        const selectedIds = Array.isArray(q2Ans) ? q2Ans.map(a => a.id) : [q2Ans.id];
+        if (selectedIds.includes('q2_o2') || selectedIds.includes('q2_o5')) problemSet.add('Messaging Inconsistency');
+        if (selectedIds.includes('q2_o3')) problemSet.add('Generic Identity');
+        if (selectedIds.includes('q2_o4')) problemSet.add('Weak Narrative');
+        if (selectedIds.includes('q2_o1')) problemSet.add('Lack of Systems');
+        if (selectedIds.includes('q2_o6')) problemSet.add('Execution Gap');
+      }
+      if (problemSet.size > 0) setClusters(Array.from(problemSet));
+      else setClusters([]);
+
+      const autoSelected = new Set();
+      const routeScores = { BB: 0, SAS: 0, STC: 0 };
+      Object.values(answers).forEach(ans => {
+        const opts = Array.isArray(ans) ? ans : [ans];
+        opts.forEach(opt => {
+          if (opt && opt.routes) {
+            opt.routes.forEach(r => {
+              routeScores[r.id] = (routeScores[r.id] || 0) + (r.weight || 1);
+            });
+          }
+        });
+      });
+      
+      const sortedRoutes = Object.entries(routeScores).filter(([, score]) => score > 0).sort(([, a], [, b]) => b - a);
+      let recRoutes = [];
+      const durationAns = answers['q6_duration'];
+      const durationId = durationAns?.id || 'q6_o1';
+
+      if (sortedRoutes.length > 0) {
+        const primaryRoute = sortedRoutes[0][0];
+        const maxScore = sortedRoutes[0][1];
+        recRoutes.push(primaryRoute);
+        if (durationId !== 'q6_o3') {
+          const supporting = sortedRoutes.filter(([id, score]) => id !== primaryRoute && score >= maxScore * 0.3).map(([id]) => id);
+          recRoutes = [...recRoutes, ...supporting];
+        }
+        
+        DELIVERABLES_MASTER.forEach(d => {
+           if (d.primaryRouteDefault && recRoutes.includes(d.primaryRouteDefault)) {
+              if (durationId === 'q6_o3') {
+                if (d.blueprintTier === '3-month') autoSelected.add(d.id);
+              } else {
+                autoSelected.add(d.id);
+              }
+           }
+        });
+      }
+      
+      const triggerMap = {
+        'q2_o1': ['D002', 'D059', 'D072'],
+        'q2_o2': ['D001', 'D017', 'D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D026', 'D027'],
+        'q2_o3': ['D009', 'D012', 'D013', 'D014'],
+        'q2_o4': ['D051', 'D043'],
+        'q2_o5': ['D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D027', 'D028', 'D029', 'D030', 'D032', 'D033', 'D034'],
+        'q2_o6': ['D051', 'D083', 'D063'],
+        'q3_o1': ['D001', 'D002', 'D003', 'D004', 'D005', 'D006', 'D007', 'D008', 'D009', 'D010', 'D011', 'D012', 'D013', 'D014', 'D015', 'D016', 'D017', 'D018'],
+        'q3_o2': ['D037', 'D038', 'D039', 'D040', 'D041', 'D042', 'D043', 'D051', 'D054', 'D055', 'D056', 'D057'],
+        'q3_o3': ['D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D026', 'D027'],
+        'q3_o4': ['D080', 'D081', 'D082', 'D083', 'D084', 'D058'],
+        'q3_o5': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'],
+        'q3_o6': ['D058', 'D059', 'D060', 'D061', 'D062', 'D063', 'D064', 'D065'],
+        'q3_o7': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094', 'D095', 'D096', 'D097', 'D098', 'D099', 'D100', 'D101', 'D102', 'D103', 'D104', 'D105', 'D106'],
+        'q3_o8': ['D031', 'D041', 'D091'],
+        'q4_o1': ['D080', 'D081', 'D082', 'D083', 'D084'],
+        'q4_o2': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'],
+        'q4_o3': ['D043', 'D057', 'D024'],
+        'q4_o4': ['D017', 'D027'],
+        'q4_o5': ['D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'],
+        'q4_o6': ['D095', 'D096', 'D097', 'D098', 'D099', 'D100', 'D101', 'D102', 'D103', 'D104', 'D105', 'D106'],
+        'q4_o7': ['D035', 'D036', 'D056'],
+        'q4_o8': ['D045', 'D049'],
+        'q4_o9': ['D038', 'D039'],
+        'q5_o1': ['D001', 'D002', 'D003', 'D004', 'D005', 'D006', 'D007', 'D008'],
+        'q5_o2': ['D001', 'D002', 'D003', 'D004', 'D005', 'D006', 'D007', 'D008', 'D009', 'D010', 'D011', 'D012', 'D013', 'D014', 'D015', 'D016', 'D017', 'D018'],
+        'q5_o3': ['D037', 'D038', 'D039', 'D040', 'D041', 'D042', 'D043'],
+        'q5_o4': ['D009', 'D010', 'D011', 'D012', 'D013', 'D014', 'D015', 'D016', 'D017', 'D018', 'D019', 'D020', 'D021', 'D022', 'D023', 'D024', 'D025', 'D026', 'D027'],
+        'q5_o5': ['D058', 'D059', 'D060', 'D061', 'D062', 'D063', 'D064', 'D065'],
+        'q5_o6': ['D072', 'D073', 'D074', 'D075', 'D077', 'D078', 'D079'],
+        'q5_o7': ['D044', 'D045', 'D046', 'D047', 'D048', 'D049', 'D050', 'D087', 'D088', 'D089', 'D090', 'D091', 'D092', 'D094'],
+      };
+
+      Object.values(answers).forEach(ans => {
+        const opts = Array.isArray(ans) ? ans : [ans];
+        opts.forEach(opt => {
+          if (opt && triggerMap[opt.id]) {
+            triggerMap[opt.id].forEach(dId => {
+              const d = DELIVERABLES_MASTER.find(x => x.id === dId);
+              if (d) {
+                if (durationId === 'q6_o3') {
+                  if (d.blueprintTier === '3-month') autoSelected.add(d.id);
+                } else {
+                  autoSelected.add(d.id);
+                }
+              } else {
+                autoSelected.add(dId);
+              }
+            });
+          }
+        });
+      });
+
+      if (autoSelected.size > 0) setSelectedDeliverables(Array.from(autoSelected));
+      else setSelectedDeliverables([]);
+    }
+  }, [answers, step, QUIZ_QUESTIONS.length, DELIVERABLES_MASTER]);
+
   const isValidLeadEmail = (email) => {
     const value = String(email || '').trim();
     const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Z0-9-]+\.)+[A-Z]{2,}$/i;
