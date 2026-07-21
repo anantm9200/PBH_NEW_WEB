@@ -6001,7 +6001,7 @@ const JournalPage = ({ navigate }) => {
     setStatus('loading');
     setErrorMsg('');
     try {
-      const response = await fetch('/api/send-email', {
+      const emailPromise = fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -6011,9 +6011,18 @@ const JournalPage = ({ navigate }) => {
             <p><strong>Email:</strong> ${email}</p>
           `
         })
-      });
-      const data = await response.json();
-      if (!data.success) throw new Error(data.error || 'Subscription failed');
+      }).then(res => res.json());
+
+      const dbPromise = fetch('/api/save-newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      }).then(res => res.json());
+
+      const [emailData, dbData] = await Promise.all([emailPromise, dbPromise]);
+      
+      if (!emailData.success && !dbData.success) throw new Error(emailData.error || dbData.error || 'Subscription failed');
+      
       setStatus('success');
       setEmail('');
     } catch (err) {
