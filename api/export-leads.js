@@ -103,9 +103,11 @@ const styleWorksheet = (worksheet) => {
 };
 
 export default async function handler(req, res) {
-  // Simple security check so only you can download this
+  // Security check: Match against a secure environment variable instead of hardcoded text
   const { key } = req.query;
-  if (key !== "pbhadmin2024") {
+  const validKey = process.env.EXPORT_SECRET_KEY;
+
+  if (!validKey || key !== validKey) {
     return res.status(401).json({ message: "Unauthorized" });
   }
 
