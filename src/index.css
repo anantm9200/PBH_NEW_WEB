@@ -349,6 +349,26 @@ html.mega-menu-open body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   TEAM SECTION MOBILE AUTO-REVEAL
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  @keyframes mobileColorReveal {
+    0% { filter: grayscale(100%); }
+    100% { filter: grayscale(0%); }
+  }
+  @keyframes mobileLinkedinReveal {
+    0% { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .mobile-team-reveal-img {
+    animation: mobileColorReveal 1s ease-out 1.5s forwards !important;
+  }
+  .mobile-team-reveal-linkedin {
+    animation: mobileLinkedinReveal 1s ease-out 1.5s forwards !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
    PRINT STYLES — PBH Brand White Theme
    ═══════════════════════════════════════════════════════════════ */
 @media print {
