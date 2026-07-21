@@ -6150,10 +6150,67 @@ const ArticleTableOfContents = ({ chapters, activeChapter, artColor }) => {
   );
 };
 
-const EditorialChapter = ({ group, idx, artColor }) => {
+const PTLinkInterceptor = ({ children, navigate }) => {
+  const extractText = (nodes) => {
+    let text = '';
+    React.Children.forEach(nodes, (child) => {
+      if (typeof child === 'string') text += child;
+      else if (React.isValidElement(child)) text += extractText(child.props.children);
+    });
+    return text;
+  };
+  
+  const text = extractText(children).trim();
+  const lowerText = text.toLowerCase();
+  
+  const linkMap = {
+    "brand boulevard": { page: "service-detail", data: "bb" },
+    "sciart saga": { page: "service-detail", data: "sas" },
+    "storytelling corner": { page: "service-detail", data: "stc" },
+    "case studies": { page: "work" },
+    "about purpleblue house": { page: "about" },
+    "contact": { page: "contact" },
+    "contact purpleblue house": { page: "contact" },
+    "brand strategy and consulting": { page: "service-detail", data: "bb" },
+    "personal branding and thought leadership": { page: "service-detail", data: "stc" },
+    "sayre therapeutics case study": { page: "work-detail", data: "sayre-therapeutics" },
+    "arise ventures case study": { page: "work-detail", data: "arise-ventures" },
+    "iit delhi centre of excellence in regulatory affairs case study": { page: "work-detail", data: "iitd-cera" },
+    "net zero india case study": { page: "work-detail", data: "nzi" }
+  };
+
+  if (linkMap[lowerText]) {
+    return (
+      <button 
+        onClick={() => navigate(linkMap[lowerText].page, linkMap[lowerText].data)}
+        className="text-white relative inline-block transition-colors hover:text-white/70 after:content-[''] after:absolute after:w-full after:h-[1px] after:bg-current after:bottom-0 after:left-0 after:opacity-30 cursor-pointer text-left"
+      >
+        {children}
+      </button>
+    );
+  }
+
+  return <>{children}</>;
+};
+
+const EditorialChapter = ({ group, idx, artColor, navigate }) => {
   const isHeading = group[0] && group[0]._type === 'block' && /^h[1-6]$/.test(group[0].style);
   const isHighlight = idx % 4 === 1 && !isHeading; 
   
+  const ptComponents = {
+    block: {
+      normal: ({children}) => <p><PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor></p>
+    },
+    listItem: {
+      bullet: ({children}) => <li><PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor></li>
+    },
+    marks: {
+      link: ({children, value}) => (
+        <PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor>
+      )
+    }
+  };
+
   return (
     <motion.div 
       id={`chapter-${idx}`}
@@ -6193,7 +6250,7 @@ const EditorialChapter = ({ group, idx, artColor }) => {
         ${isHighlight ? 'text-2xl md:text-3xl font-primary text-white/90 leading-snug !max-w-[45ch] py-8 pl-8 md:pl-10 border-l border-white/20 my-16' : ''}
         [&>*:last-child]:mb-0
       `}>
-        <PortableText value={group} />
+        <PortableText value={group} components={ptComponents} />
       </div>
     </motion.div>
   );
@@ -6298,7 +6355,7 @@ const ArticlePage = ({ navigate, articleId }) => {
             {Array.isArray(article.body) ? (
               <div className="flex flex-col">
                 {articleBodyGroups.map((group, idx) => (
-                  <EditorialChapter key={idx} group={group} idx={idx} artColor={artColor} />
+                  <EditorialChapter key={idx} group={group} idx={idx} artColor={artColor} navigate={navigate} />
                 ))}
               </div>
             ) : (
