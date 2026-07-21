@@ -5991,6 +5991,37 @@ const WorkPage = ({ navigate }) => {
 const JournalPage = ({ navigate }) => {
   const { JOURNAL_ARTICLES, SITE_SETTINGS } = useContext(GlobalContext);
   const [activeTab, setActiveTab] = useState('All Perspectives');
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    if (!email) return;
+    setStatus('loading');
+    setErrorMsg('');
+    try {
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subject: 'New Newsletter Subscriber',
+          htmlContent: `
+            <h3>New Newsletter Subscriber</h3>
+            <p><strong>Email:</strong> ${email}</p>
+          `
+        })
+      });
+      const data = await response.json();
+      if (!data.success) throw new Error(data.error || 'Subscription failed');
+      setStatus('success');
+      setEmail('');
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+      setErrorMsg(err.message || 'Something went wrong. Please try again.');
+    }
+  };
 
   const featuredArticlesSource = SITE_SETTINGS?.journalPage?.featuredArticles?.length > 0
     ? SITE_SETTINGS.journalPage.featuredArticles.map(ref => JOURNAL_ARTICLES.find(a => a.id === ref.id)).filter(Boolean)
@@ -6077,10 +6108,27 @@ const JournalPage = ({ navigate }) => {
             <p className="t-body text-white/50 max-w-lg">{SITE_SETTINGS?.journalPage?.newsletter?.subtext || "Join innovators receiving our monthly digest on brand strategy, SciArt philosophy, and design thinking."}</p>
           </div>
           <div className="md:w-1/2 w-full">
-            <form className="flex flex-col sm:flex-row gap-4 w-full" onSubmit={(e) => e.preventDefault()}>
-              <input required type="email" placeholder={SITE_SETTINGS?.journalPage?.newsletter?.placeholder || "Email Address"} className="w-full bg-white/[0.05] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none font-secondary" style={{ '--tw-ring-color': palette.primary }} />
-              <PremiumButton type="submit" className="shrink-0 sm:px-8 w-full sm:w-auto">{SITE_SETTINGS?.journalPage?.newsletter?.buttonText || "Subscribe"}</PremiumButton>
+            <form className="flex flex-col sm:flex-row gap-4 w-full" onSubmit={handleSubscribe}>
+              <input 
+                required 
+                type="email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={SITE_SETTINGS?.journalPage?.newsletter?.placeholder || "Email Address"} 
+                className="w-full bg-white/[0.05] border border-white/10 rounded-[12px] px-5 py-4 text-white focus:outline-none font-secondary disabled:opacity-50" 
+                style={{ '--tw-ring-color': palette.primary }} 
+                disabled={status === 'loading' || status === 'success'}
+              />
+              <PremiumButton 
+                type="submit" 
+                className="shrink-0 sm:px-8 w-full sm:w-auto" 
+                disabled={status === 'loading' || status === 'success'}
+              >
+                {status === 'loading' ? 'Subscribing...' : status === 'success' ? 'Subscribed!' : (SITE_SETTINGS?.journalPage?.newsletter?.buttonText || "Subscribe")}
+              </PremiumButton>
             </form>
+            {status === 'error' && <p className="text-red-400 t-label mt-4 font-secondary">{errorMsg}</p>}
+            {status === 'success' && <p className="text-green-400 t-label mt-4 font-secondary">Thank you for subscribing!</p>}
           </div>
         </FadeUp>
       </div>
