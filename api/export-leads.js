@@ -147,20 +147,6 @@ export default async function handler(req, res) {
       properties: { tabColor: { argb: 'FF6865FA' } }
     });
 
-    // Hidden helper sheet: one column per lead, listing every one of their
-    // deliverables as "D001 - Name (Priority)". The visible "Selected
-    // Deliverables" cell gets a native Excel dropdown (Data Validation list)
-    // pointing at that lead's column — click the cell, then the dropdown
-    // arrow, to scroll a list showing both the code and the name together.
-    const lookupSheet = workbook.addWorksheet("_DeliverablesLookup");
-    lookupSheet.state = 'veryHidden';
-
-    const colLetter = (index) => {
-      let n = index, s = '';
-      while (n >= 0) { s = String.fromCharCode((n % 26) + 65) + s; n = Math.floor(n / 26) - 1; }
-      return s;
-    };
-
     if (leads.length > 0) {
       const scopeFormatted = leads.map((lead, leadIndex) => {
         // "Brand Stage" was stored under a column that a legacy code path
@@ -177,15 +163,12 @@ export default async function handler(req, res) {
         const deliverableIds = Array.isArray(lead.selected_deliverables) ? lead.selected_deliverables : [];
         const priorities = lead.priorities || {};
 
-        // Write this lead's full deliverable list into their own column on
-        // the hidden lookup sheet.
-        const col = colLetter(leadIndex);
-        deliverableIds.forEach((id, i) => {
-          lookupSheet.getCell(`${col}${i + 1}`).value = `${id} - ${getDeliverableName(id)} (${priorities[id] || "Standard"})`;
-        });
+        const formattedDeliverables = deliverableIds.length > 0 
+          ? deliverableIds.map(id => `• ${id} - ${getDeliverableName(id)} (${priorities[id] || "Standard"})`).join("\n")
+          : "None";
 
         const row = {
-          "Date Submitted": new Date(lead.created_at).toLocaleString(),
+          "Date Submitted": new Date(lead.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
           Name: lead.name,
           Email: lead.email,
           Company: lead.company,
@@ -194,9 +177,7 @@ export default async function handler(req, res) {
           "Identified Gaps": Array.isArray(lead.identified_gaps) ? lead.identified_gaps.map(g => `• ${g}`).join("\n") : "",
           "Recommended Routes": Array.isArray(lead.recommended_routes) ? lead.recommended_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
           "Selected Routes": Array.isArray(lead.selected_routes) ? lead.selected_routes.map(r => `• ${getRouteName(r)}`).join("\n") : "",
-          "Selected Deliverables": deliverableIds.length > 0
-            ? `▼ ${deliverableIds.length} deliverables — click, then click the arrow, to browse`
-            : "None",
+          "Selected Deliverables": formattedDeliverables,
         };
 
         // Extract quiz answers into readable columns, showing which numbered
@@ -208,14 +189,7 @@ export default async function handler(req, res) {
           }
         });
 
-        // Excel's Data Validation "list" type doesn't reliably accept a raw
-        // cross-sheet range in the formula — it needs a Named Range instead.
-        const rangeName = `DeliverablesLead${leadIndex}`;
-        if (deliverableIds.length > 0) {
-          workbook.definedNames.add(`_DeliverablesLookup!$${col}$1:$${col}$${deliverableIds.length}`, rangeName);
-        }
-
-        return { row, deliverableCount: deliverableIds.length, rangeName };
+        return { row };
       });
 
       // Build columns from all unique keys
@@ -225,20 +199,12 @@ export default async function handler(req, res) {
       const scopeColumns = Array.from(scopeHeaders).map(header => ({
         header,
         key: header,
-        width: header === "Selected Deliverables" ? 55 : 35
+        width: header === "Selected Deliverables" ? 65 : 35
       }));
       scopeSheet.columns = scopeColumns;
-      const deliverablesColIndex = scopeColumns.findIndex(c => c.key === "Selected Deliverables") + 1;
 
-      scopeFormatted.forEach(({ row, deliverableCount, rangeName }) => {
-        const excelRow = scopeSheet.addRow(row);
-        if (deliverableCount > 0) {
-          excelRow.getCell(deliverablesColIndex).dataValidation = {
-            type: 'list',
-            allowBlank: true,
-            formulae: [`=${rangeName}`],
-          };
-        }
+      scopeFormatted.forEach(({ row }) => {
+        scopeSheet.addRow(row);
       });
     } else {
       scopeSheet.columns = [{ header: "Info", key: "info", width: 50 }];
@@ -264,7 +230,7 @@ export default async function handler(req, res) {
 
       inquiries.forEach(inq => {
         inquiriesSheet.addRow({
-          date: new Date(inq.created_at).toLocaleString(),
+          date: new Date(inq.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
           name: inq.name,
           email: inq.email,
           message: inq.message || "",
