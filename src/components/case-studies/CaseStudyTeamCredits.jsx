@@ -93,8 +93,8 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent' }) => {
                 
                 {m.title && (
                   <p className="t-body text-cyan-400/60 font-bold uppercase tracking-[0.2em] mb-4 group-hover:text-cyan-300 transition-colors duration-300 flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/30 group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(34,211,238,0.8)] transition-all duration-300" />
-                    {m.title}
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/30 group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(34,211,238,0.8)] transition-all duration-300 shrink-0" />
+                    <span className="min-w-0 break-words">{m.title}</span>
                   </p>
                 )}
                 {m.name && (
