@@ -6236,7 +6236,7 @@ const PTLinkInterceptor = ({ children, navigate }) => {
     "about purpleblue house": "about",
     "contact": "contact",
     "contact purpleblue house": "contact",
-    "brand strategy and consulting": "service-detail/bb",
+    "brand strategy and consulting": "work",
     "personal branding and thought leadership": "work/leading-business-family",
     "sayre therapeutics case study": "work/sayre-therapeutics",
     "arise ventures case study": "work/arise-ventures"
