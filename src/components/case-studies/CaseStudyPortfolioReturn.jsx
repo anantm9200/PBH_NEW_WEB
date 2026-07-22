@@ -44,11 +44,8 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
   const nextProject = allCaseStudies[nextIndex];
 
   const centerColor = getBrandColor(project, '#6865fa');
-  const originalPrevColor = getBrandColor(prevProject, '#6865fa');
-  const originalNextColor = getBrandColor(nextProject, '#f5d35f');
-
-  const prevColor = isMobile ? centerColor : originalPrevColor;
-  const nextColor = isMobile ? centerColor : originalNextColor;
+  const prevColor = centerColor;
+  const nextColor = centerColor;
 
   return (
     <section className="relative z-10 w-full overflow-hidden">
