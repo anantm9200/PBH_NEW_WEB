@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { GlobalContext } from '../../App';
@@ -27,6 +27,14 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
   const globalData = useContext(GlobalContext);
   const allCaseStudies = globalData?.CASE_STUDIES || [];
 
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   const currentId = project?.id || project?._id || '';
   const currentIndex = allCaseStudies.findIndex(cs => cs.id === currentId);
 
@@ -35,9 +43,12 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
   const prevProject = allCaseStudies[prevIndex];
   const nextProject = allCaseStudies[nextIndex];
 
-  const prevColor = getBrandColor(prevProject, '#6865fa');
   const centerColor = getBrandColor(project, '#6865fa');
-  const nextColor = getBrandColor(nextProject, '#f5d35f');
+  const originalPrevColor = getBrandColor(prevProject, '#6865fa');
+  const originalNextColor = getBrandColor(nextProject, '#f5d35f');
+
+  const prevColor = isMobile ? centerColor : originalPrevColor;
+  const nextColor = isMobile ? centerColor : originalNextColor;
 
   return (
     <section className="relative z-10 w-full overflow-hidden">

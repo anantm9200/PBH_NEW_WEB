@@ -2480,6 +2480,17 @@ const StrategicEngine = ({ navigate }) => {
 
       sheet.addRow([]);
 
+      // 3.5. Strategic Assessment Section (Identified Gaps & Routes)
+      const gapsHeader = sheet.addRow(["", "STRATEGIC ASSESSMENT", "", ""]);
+      gapsHeader.font = { size: 12, bold: true, color: { argb: 'FF6366F1' } };
+      sheet.mergeCells(`B${gapsHeader.number}:D${gapsHeader.number}`);
+
+      addField("Identified Gaps", clusters.length > 0 ? clusters.join(', ') : 'None identified');
+      addField("Recommended Routes", routes.length > 0 ? routes.map(r => ROUTES_INFO[r]?.title || r).join(', ') : 'N/A');
+      addField("Selected Routes", selectedRoutes.length > 0 ? selectedRoutes.map(r => ROUTES_INFO[r]?.title || r).join(', ') : 'N/A');
+
+      sheet.addRow([]);
+
       // 4. Brand Audit Responses (Quiz Q&A) - This is what the PDF shows
       const quizHeader = sheet.addRow(["", "BRAND AUDIT RESPONSES", "", ""]);
       quizHeader.font = { size: 12, bold: true, color: { argb: 'FF6366F1' } };
@@ -2501,7 +2512,9 @@ const StrategicEngine = ({ navigate }) => {
         const ans = answers[q.id];
         if (ans) {
           const labelText = Array.isArray(ans) ? ans.map(a => a.label).join(', ') : ans.label;
-          const row = sheet.addRow(["", qNo, q.title, labelText]);
+          const comment = comments[q.id];
+          const fullAnswer = comment ? `${labelText}\n(Note: ${comment})` : labelText;
+          const row = sheet.addRow(["", qNo, q.title, fullAnswer]);
           const isEven = qNo % 2 === 0;
           row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
           row.getCell(3).alignment = { wrapText: true, vertical: 'middle' };
@@ -2565,7 +2578,9 @@ const StrategicEngine = ({ navigate }) => {
           li.items.forEach((d, idx) => {
             const liName = idx === 0 ? li.name : "";
             const dName = (answers['q6_duration']?.id === 'q6_o1' && d.phaseTwoFor6M) ? `${d.name} (Phase 2)` : d.name;
-            const row = sheet.addRow(["", serialNo, liName, dName]);
+            const priority = priorities[d.id];
+            const dNameFinal = (priority && priority !== 'Standard') ? `${dName} — ${priority} Priority` : dName;
+            const row = sheet.addRow(["", serialNo, liName, dNameFinal]);
 
             [2, 3, 4].forEach(colIdx => {
               const cell = row.getCell(colIdx);
@@ -2628,7 +2643,9 @@ const StrategicEngine = ({ navigate }) => {
 
         ungroupedIds.forEach((dId, idx) => {
           const name = DELIVERABLE_NAME_FALLBACKS[dId] || dId;
-          const row = sheet.addRow(["", serialNo, "Ungrouped", name]);
+          const priority = priorities[dId];
+          const nameFinal = (priority && priority !== 'Standard') ? `${name} — ${priority} Priority` : name;
+          const row = sheet.addRow(["", serialNo, "Ungrouped", nameFinal]);
           row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
           [2, 3, 4].forEach(colIdx => {
             const cell = row.getCell(colIdx);
@@ -3703,7 +3720,7 @@ const StrategicEngine = ({ navigate }) => {
           </div>
         </div>
       )}
-      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step === 0 ? 'max-md:pt-[160px] md:pt-[100px] xl:pt-[80px]' : step < (N_QUIZ + 5) ? 'max-md:pt-[100px] md:pt-[60px] xl:pt-[40px]' : ''}`}>
+      <div className={`w-full px-[3%] flex flex-col md:flex-row justify-between relative gap-8 print:flex-col print:gap-12 ${step === 0 ? 'max-md:pt-[145px] md:pt-[100px] xl:pt-[80px]' : step < (N_QUIZ + 5) ? 'max-md:pt-[100px] md:pt-[60px] xl:pt-[40px]' : ''}`}>
         <div className="flex-1 flex max-md:items-start md:items-center justify-start max-md:pt-0 md:pt-4 xl:pt-0 pb-32 md:pb-12 min-h-[70vh] md:min-h-[80vh] w-full print:min-h-0 print:pt-0 print:pb-0">
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }} className="w-full h-full flex flex-col max-md:justify-start md:justify-center">
