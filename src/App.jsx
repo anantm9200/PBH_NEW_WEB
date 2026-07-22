@@ -6236,11 +6236,9 @@ const PTLinkInterceptor = ({ children, navigate }) => {
     "contact": "contact",
     "contact purpleblue house": "contact",
     "brand strategy and consulting": "service-detail/bb",
-    "personal branding and thought leadership": "service-detail/stc",
+    "personal branding and thought leadership": "work/leading-business-family",
     "sayre therapeutics case study": "work/sayre-therapeutics",
-    "arise ventures case study": "work/arise-ventures",
-    "iit delhi centre of excellence in regulatory affairs case study": "work/iitd-cera",
-    "net zero india case study": "work/nzi"
+    "arise ventures case study": "work/arise-ventures"
   };
 
   if (linkMap[lowerText]) {
