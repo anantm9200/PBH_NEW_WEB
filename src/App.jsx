@@ -6737,13 +6737,13 @@ const ContactPage = ({ navigate }) => {
             <h3 className="t-display font-light mb-8">{finalSettings.forms?.directContactSectionTitle || 'Direct Contact'}</h3>
             <div className="space-y-6 font-secondary">
               <div className="flex items-start gap-4 group">
-                <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}`} className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors cursor-pointer">
+                <a href="mailto:namaste@purplebluehouse.com" className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors cursor-pointer">
                   <Mail className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
                 </a>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Email</p>
-                  <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}`} className="t-body text-white hover:text-white/80 transition-colors cursor-pointer break-all">
-                    {SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}
+                  <a href="mailto:namaste@purplebluehouse.com" className="t-body text-white hover:text-white/80 transition-colors cursor-pointer break-all">
+                    namaste@purplebluehouse.com
                   </a>
                 </div>
               </div>
@@ -6915,7 +6915,7 @@ const LatestCredentialsPage = ({ navigate }) => {
             <Mail className="w-5 h-5 text-white/70" />
           </div>
           <h3 className="t-display font-light mb-4 text-white">Ready to start?</h3>
-          <p className="t-body text-white/50 mb-8">You can reach out <a href="mailto:prerita@purplebluehouse.com" className="text-white hover:underline transition-all">prerita@purplebluehouse.com</a></p>
+          <p className="t-body text-white/50 mb-8">You can reach out <a href="mailto:namaste@purplebluehouse.com" className="text-white hover:underline transition-all">namaste@purplebluehouse.com</a></p>
           <button onClick={() => navigate('assessment')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors t-body font-medium font-secondary">{BRAND_DISCOVERY_CTA}</button>
         </FadeUp>
       </div>
