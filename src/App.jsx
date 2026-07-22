@@ -6214,15 +6214,16 @@ const ArticleTableOfContents = ({ chapters, activeChapter, artColor }) => {
   );
 };
 
+const extractText = (nodes) => {
+  let text = '';
+  React.Children.forEach(nodes, (child) => {
+    if (typeof child === 'string') text += child;
+    else if (React.isValidElement(child)) text += extractText(child.props.children);
+  });
+  return text;
+};
+
 const PTLinkInterceptor = ({ children, navigate }) => {
-  const extractText = (nodes) => {
-    let text = '';
-    React.Children.forEach(nodes, (child) => {
-      if (typeof child === 'string') text += child;
-      else if (React.isValidElement(child)) text += extractText(child.props.children);
-    });
-    return text;
-  };
   
   const text = extractText(children).trim();
   const lowerText = text.toLowerCase();
@@ -6261,10 +6262,18 @@ const EditorialChapter = ({ group, idx, artColor, navigate }) => {
   
   const ptComponents = {
     block: {
-      normal: ({children}) => <p><PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor></p>
+      normal: ({children}) => {
+        const text = extractText(children).trim().toLowerCase();
+        if (text === "net zero india case study" || text === "iit delhi centre of excellence in regulatory affairs case study") return null;
+        return <p><PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor></p>;
+      }
     },
     listItem: {
-      bullet: ({children}) => <li><PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor></li>
+      bullet: ({children}) => {
+        const text = extractText(children).trim().toLowerCase();
+        if (text === "net zero india case study" || text === "iit delhi centre of excellence in regulatory affairs case study") return null;
+        return <li><PTLinkInterceptor navigate={navigate}>{children}</PTLinkInterceptor></li>;
+      }
     },
     marks: {
       link: ({children, value}) => (
