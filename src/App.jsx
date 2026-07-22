@@ -6082,7 +6082,7 @@ const JournalPage = ({ navigate }) => {
               <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
                 <span className="t-label tracking-widest block mb-6" style={{ color: palette.primary }}>Featured • {featuredArticle.tag}</span>
                 <h3 className="t-body font-primary font-medium mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{featuredArticle.title}</h3>
-                <p className="t-body text-white/50 mb-10 line-clamp-3 max-w-xl">{featuredArticle.excerpt}</p>
+                <p className="t-body text-white/50 mb-9 pb-1 line-clamp-3 max-w-xl">{featuredArticle.excerpt}</p>
                 <div className="mt-auto flex items-center justify-between font-secondary t-body border-t border-white/5 pt-6 text-white/40">
                   <span>{featuredArticle.author}</span>
                   <span>{featuredArticle.time}</span>
@@ -6100,8 +6100,8 @@ const JournalPage = ({ navigate }) => {
             <StaggerItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
                 <div className="t-label mb-6" style={{ color: '#000000' }}>{article.tag}</div>
-                <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-relaxed line-clamp-2">{article.title}</h4>
-                <p className="t-body text-[#010d54]/65 line-clamp-3 mb-8">{article.excerpt}</p>
+                <h4 className="t-body font-primary font-medium text-[#010d54] mb-5 pb-1 group-hover:text-[#6865fa] transition-colors leading-relaxed line-clamp-2">{article.title}</h4>
+                <p className="t-body text-[#010d54]/65 line-clamp-3 mb-7 pb-1">{article.excerpt}</p>
                 <div className="mt-auto flex justify-between items-center t-body text-[#010d54]/55 font-secondary pt-6 border-t border-[#010d54]/10">
                   <span>{article.time}</span>
                   <div className="w-8 h-8 rounded-full border border-[#010d54]/15 flex items-center justify-center group-hover:border-[#6865fa]/50 group-hover:bg-[#6865fa]/10 transition-all">
