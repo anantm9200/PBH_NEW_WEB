@@ -6350,6 +6350,10 @@ const ArticlePage = ({ navigate, articleId }) => {
 
   const [activeChapter, setActiveChapter] = useState(0);
 
+  const moveExcerptAboveImage = 
+    article.excerpt?.includes("Discover what PurpleBlue House learns") || 
+    article.excerpt?.includes("Learn how SciArt for brands");
+
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver((entries) => {
@@ -6387,13 +6391,17 @@ const ArticlePage = ({ navigate, articleId }) => {
         >
           <div className="t-label tracking-[0.3em] uppercase mb-8 font-primary font-bold" style={{ color: artColor }}>{article.tag}</div>
           <h1 className="t-display font-light tracking-tight mb-12 leading-[1.1] md:text-6xl">{article.title}</h1>
-          <div className="flex items-center gap-6 text-white/50 font-secondary t-body mb-24 pb-8 border-b border-white/10 uppercase tracking-wide text-sm">
+          <div className={`flex items-center gap-6 text-white/50 font-secondary t-body pb-8 border-b border-white/10 uppercase tracking-wide text-sm ${moveExcerptAboveImage ? 'mb-12' : 'mb-24'}`}>
             <span>{SITE_SETTINGS?.journalPage?.articlePage?.byLabel || "By"} {article.author}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.date}</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>{article.time}</span>
           </div>
+          
+          {moveExcerptAboveImage && (
+             <p className="t-body text-white font-medium mb-16">{article.excerpt}</p>
+          )}
         </motion.div>
 
         <motion.div 
@@ -6415,13 +6423,15 @@ const ArticlePage = ({ navigate, articleId }) => {
           <ArticleTableOfContents chapters={chapters} activeChapter={activeChapter} artColor={artColor} />
           
           <div className="flex-1 w-full min-w-0">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <p className="t-body text-white font-medium mb-16">{article.excerpt}</p>
-            </motion.div>
+            {!moveExcerptAboveImage && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                <p className="t-body text-white font-medium mb-16">{article.excerpt}</p>
+              </motion.div>
+            )}
 
             {Array.isArray(article.body) ? (
               <div className="flex flex-col">
