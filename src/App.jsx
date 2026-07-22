@@ -6755,11 +6755,13 @@ const ContactPage = ({ navigate }) => {
               </PremiumButton>
             </form>
           </div>
-          <div className="border rounded-[24px] p-10 flex flex-col justify-center text-center items-center relative overflow-hidden w-full" style={{ background: `linear-gradient(to bottom right, ${hexToRgba(palette.primary, 0.1)}, transparent)`, borderColor: hexToRgba(palette.primary, 0.2) }}>
-            <div className="w-16 h-16 rounded-[16px] flex items-center justify-center mb-6" style={{ backgroundColor: hexToRgba(palette.primary, 0.2), color: palette.primary }}><Fingerprint className="w-8 h-8" /></div>
-            <h3 className="t-display font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
-            <p className="t-body text-white/70 mb-8 max-w-sm">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
-            <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary">{BRAND_BLUEPRINT_CTA}</PremiumButton>
+          <div className="border rounded-[24px] p-10 flex flex-col justify-between text-center items-center relative overflow-hidden w-full h-full" style={{ background: `linear-gradient(to bottom right, ${hexToRgba(palette.primary, 0.1)}, transparent)`, borderColor: hexToRgba(palette.primary, 0.2) }}>
+            <div className="flex flex-col items-center justify-center flex-1 w-full">
+              <div className="w-16 h-16 rounded-[16px] flex items-center justify-center mb-6" style={{ backgroundColor: hexToRgba(palette.primary, 0.2), color: palette.primary }}><Fingerprint className="w-8 h-8" /></div>
+              <h3 className="t-display font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
+              <p className="t-body text-white/70 mb-8 max-w-sm">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
+            </div>
+            <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary mt-auto">{BRAND_BLUEPRINT_CTA}</PremiumButton>
           </div>
         </FadeUp>
 
