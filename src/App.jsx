@@ -6100,7 +6100,7 @@ const JournalPage = ({ navigate }) => {
             <StaggerItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
                 <div className="t-label mb-6" style={{ color: '#000000' }}>{article.tag}</div>
-                <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-snug line-clamp-2">{article.title}</h4>
+                <h4 className="t-body font-primary font-medium text-[#010d54] mb-6 group-hover:text-[#6865fa] transition-colors leading-relaxed line-clamp-2">{article.title}</h4>
                 <p className="t-body text-[#010d54]/65 line-clamp-3 mb-8">{article.excerpt}</p>
                 <div className="mt-auto flex justify-between items-center t-body text-[#010d54]/55 font-secondary pt-6 border-t border-[#010d54]/10">
                   <span>{article.time}</span>
