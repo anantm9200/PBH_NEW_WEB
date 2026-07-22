@@ -111,7 +111,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
                 Credits & Architecture
               </span>
             </div>
-            <h2 className="t-display font-primary font-medium tracking-tighter leading-[0.9] text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/30 drop-shadow-2xl">
+            <h2 className="t-display font-primary font-medium tracking-tighter leading-[0.9] text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/30 drop-shadow-2xl pb-[0.15em] -mb-[0.15em]">
               {heading.split(' ').map((word, i) => (
                  <span key={i} className="block">{word}</span>
               ))}

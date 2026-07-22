@@ -653,7 +653,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                     className={`col-span-1 ${stats.length === 1 ? 'lg:col-span-12' : 'lg:col-span-5'} flex flex-col justify-center pt-12 ${index === 1 ? 'lg:mt-32' : ''}`}
                   >
                      <div className="flex items-baseline gap-6 mb-6">
-                        <span className={`t-body font-medium font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl`}>
+                        <span className={`t-body font-medium font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl pb-[0.15em] -mb-[0.15em]`}>
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         {stat.label && <h4 className="text-[17px] md:text-[22px] font-bold uppercase tracking-[0.4em] text-white/80 font-primary">{stat.label}</h4>}

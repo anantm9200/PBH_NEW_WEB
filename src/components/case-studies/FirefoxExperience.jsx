@@ -127,7 +127,7 @@ const SectionTitle = ({ children, label, className = '' }) => (
     <motion.h2
       animate={{ backgroundPosition: ['200% center', '-200% center'] }}
       transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-      className="font-primary t-body font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.3)]"
+      className="font-primary t-body font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.3)] pb-[0.15em] -mb-[0.15em]"
       style={{
         backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #e8800a 45%, #f5c240 50%, #e8800a 55%, #FFFFFF 70%, #FFFFFF 100%)',
         backgroundSize: '300% auto',
@@ -287,7 +287,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
             <motion.h2 
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-              className="font-primary t-display font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.5)]" 
+              className="font-primary t-display font-medium tracking-tight text-transparent bg-clip-text drop-shadow-[0_0_30px_rgba(232,128,10,0.5)] pb-[0.15em] -mb-[0.15em]" 
               style={{ 
                 backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #e8800a 45%, #f5c240 50%, #e8800a 55%, #FFFFFF 70%, #FFFFFF 100%)',
                 backgroundSize: '300% auto',
@@ -403,7 +403,7 @@ const FirefoxExperience = ({ navigate, project }) => {
             <motion.h1
               animate={{ backgroundPosition: ['200% center', '-200% center'] }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              className="font-primary t-display leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+              className="font-primary t-display leading-[0.9] text-transparent bg-clip-text font-medium tracking-tight drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] pb-[0.15em] -mb-[0.15em]"
               style={{
                 backgroundImage: 'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #f5c240 45%, #e8800a 50%, #f5c240 55%, #FFFFFF 70%, #FFFFFF 100%)',
                 backgroundSize: '300% auto',
