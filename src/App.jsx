@@ -5755,7 +5755,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   );
 };
 
-const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-24 text-white/5', imageClassName = 'absolute inset-0 h-full w-full object-contain' }) => {
+const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-24 text-white/5', imageClassName = 'absolute inset-0 h-full w-full object-cover' }) => {
   const media = article?.heroMedia;
   const isVideo = media?.mediaType === 'video' && media?.videoUrl;
   const imageUrl = media?.imageUrl;
@@ -6398,8 +6398,8 @@ const ArticlePage = ({ navigate, articleId }) => {
           <div className="w-full h-full relative">
             <JournalArticleMedia 
               article={article} 
-              className="w-full bg-transparent flex items-center justify-center"
-              imageClassName="w-full h-auto object-contain max-h-[85vh]" 
+              className="w-full bg-[#05050A] flex items-center justify-center overflow-hidden rounded-[16px] md:rounded-[32px]"
+              imageClassName="w-full h-[50vh] md:h-[70vh] object-cover" 
             />
           </div>
         </motion.div>
