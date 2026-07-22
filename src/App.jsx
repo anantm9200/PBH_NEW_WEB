@@ -6564,8 +6564,7 @@ const LeafletMap = () => {
     const initMap = () => {
       const mapEl = document.getElementById('pbh-hq-map');
       if (mapEl && window.L && !mapEl._leaflet_id) {
-        // Nehru Place, Delhi Coordinates
-        const map = window.L.map('pbh-hq-map', { zoomControl: false }).setView([28.5494, 77.2517], 13);
+        const map = window.L.map('pbh-hq-map', { zoomControl: false });
         window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
           attribution: '&copy; OpenStreetMap',
           subdomains: 'abcd',
@@ -6574,7 +6573,12 @@ const LeafletMap = () => {
 
         const markerHtml = `<div style="background-color:${palette.primary}; width:16px; height:16px; border-radius:50%; border:3px solid ${palette.bgDeep}; box-shadow: 0 0 15px ${palette.primary};"></div>`;
         const customIcon = window.L.divIcon({ className: 'custom-pin', html: markerHtml, iconSize: [16, 16], iconAnchor: [8, 8] });
-        window.L.marker([28.5494, 77.2517], { icon: customIcon }).addTo(map);
+        
+        const localMarker = window.L.marker([28.5494, 77.2517], { icon: customIcon }).bindPopup('<b style="color:black">Local Address</b><br><span style="color:black">Chiranjiv Tower, Nehru Place</span>');
+        const regMarker = window.L.marker([23.0366, 72.5122], { icon: customIcon }).bindPopup('<b style="color:black">Registered Address</b><br><span style="color:black">Pushp Van Apartment, Ahmedabad</span>');
+        
+        const group = window.L.featureGroup([localMarker, regMarker]).addTo(map);
+        map.fitBounds(group.getBounds(), { padding: [50, 50], maxZoom: 6 });
       }
     };
 
@@ -6766,8 +6770,8 @@ const ContactPage = ({ navigate }) => {
         </FadeUp>
 
         {/* Section 3 & 4: Direct Info & Map */}
-        <FadeUp className="grid md:grid-cols-2 gap-8 mb-24 md:h-[400px] w-full">
-          <div className="border border-white/10 rounded-[24px] p-10 flex flex-col justify-center w-full" style={{ backgroundColor: palette.panel }}>
+        <FadeUp className="grid md:grid-cols-2 gap-8 mb-24 min-h-[400px] w-full">
+          <div className="border border-white/10 rounded-[24px] p-8 md:p-10 flex flex-col justify-center w-full" style={{ backgroundColor: palette.panel }}>
             <h3 className="t-display font-light mb-8">{finalSettings.forms?.directContactSectionTitle || 'Direct Contact'}</h3>
             <div className="space-y-6 font-secondary">
               <div className="flex items-start gap-4 group">
@@ -6776,7 +6780,7 @@ const ContactPage = ({ navigate }) => {
                 </a>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Email</p>
-                  <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}`} className="t-body text-white hover:text-white/80 transition-colors cursor-pointer">
+                  <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}`} className="t-body text-white hover:text-white/80 transition-colors cursor-pointer break-all">
                     {SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}
                   </a>
                 </div>
@@ -6795,8 +6799,15 @@ const ContactPage = ({ navigate }) => {
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
-                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Global HQ</p>
-                  <p className="t-body text-white">{SITE_SETTINGS?.contactAddress || 'Nehru Place, Delhi, IN'}</p>
+                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Local Address</p>
+                  <p className="t-body text-white text-sm md:text-base leading-relaxed">Chiranjiv Tower, 43, Nehru Place, New Delhi, Delhi 110019</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
+                <div>
+                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Registered Address</p>
+                  <p className="t-body text-white text-sm md:text-base leading-relaxed">B-302, Pushp Van Apartment, Off Judges Bungalow Road, Ahmedabad 380054 Gujarat</p>
                 </div>
               </div>
             </div>
