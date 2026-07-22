@@ -6768,18 +6768,26 @@ const ContactPage = ({ navigate }) => {
           <div className="border border-white/10 rounded-[24px] p-10 flex flex-col justify-center w-full" style={{ backgroundColor: palette.panel }}>
             <h3 className="t-display font-light mb-8">{finalSettings.forms?.directContactSectionTitle || 'Direct Contact'}</h3>
             <div className="space-y-6 font-secondary">
-              <div className="flex items-start gap-4">
-                <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><Mail className="w-4 h-4 text-white/70" /></div>
+              <div className="flex items-start gap-4 group">
+                <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}`} className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors cursor-pointer">
+                  <Mail className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
+                </a>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Email</p>
-                  <p className="t-body text-white">{SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}</p>
+                  <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}`} className="t-body text-white hover:text-white/80 transition-colors cursor-pointer">
+                    {SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}
+                  </a>
                 </div>
               </div>
-              <div className="flex items-start gap-4">
-                <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><Phone className="w-4 h-4 text-white/70" /></div>
+              <div className="flex items-start gap-4 group">
+                <a href={`https://wa.me/${(SITE_SETTINGS?.contactPhone || '+91 75671 18899').replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors cursor-pointer">
+                  <Phone className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
+                </a>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Phone</p>
-                  <p className="t-body text-white">{SITE_SETTINGS?.contactPhone || '+91 (123) 456-7890'}</p>
+                  <a href={`https://wa.me/${(SITE_SETTINGS?.contactPhone || '+91 75671 18899').replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="t-body text-white hover:text-white/80 transition-colors cursor-pointer">
+                    {SITE_SETTINGS?.contactPhone || '+91 75671 18899'}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
