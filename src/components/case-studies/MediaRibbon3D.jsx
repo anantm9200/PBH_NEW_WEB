@@ -90,11 +90,13 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
     else v.pause();
   }, [isActive]);
 
-  const handleMouseEnter = () => {
+  const handlePointerEnter = (e) => {
+    if (e.pointerType === 'touch') return;
     setIsHovered(true);
     onHoverChange?.(index, true);
   };
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (e) => {
+    if (e.pointerType === 'touch') return;
     setIsHovered(false);
     onHoverChange?.(index, false);
   };
@@ -114,8 +116,8 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
         zIndex: isHovered ? 200 : 'auto',
         cursor: isHovered ? 'zoom-in' : 'grab',
       }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       <motion.div
         className="relative h-full w-full overflow-hidden rounded-[16px] will-change-transform"
