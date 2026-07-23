@@ -6663,6 +6663,23 @@ const ContactPage = ({ navigate }) => {
       </div>
     `;
 
+    // Auto-Responder for the Client
+    const clientSubject = "The House has received your Message!";
+    const clientHtmlContent = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a; background-color: #ffffff; padding: 40px 20px;">
+        <p style="font-size: 16px; margin-bottom: 20px;">Hi ${formData.name},</p>
+        <p style="font-size: 16px; margin-bottom: 20px;">Thank you for reaching out to PurpleBlue House.</p>
+        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px;">We have received your enquiry and are reviewing the details you shared. Our team will get back to you shortly to explore how we can help move your idea forward with clarity, creativity, and purpose.</p>
+        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px;">In the meantime, explore our work and discover how we have helped breakthrough ideas find their voice: <a href="https://pbh.invadecode.ai/work" style="color: #6865FA; text-decoration: none;">Explore Our Work</a></p>
+        <p style="font-size: 16px; margin-bottom: 10px;">For your reference, here is a copy of your message:</p>
+        <blockquote style="margin: 0 0 20px 0; padding: 15px 20px; border-left: 3px solid #e5e7eb; background-color: #f9fafb; font-size: 15px; font-style: italic; color: #4b5563; white-space: pre-wrap;">"${formData.message}"</blockquote>
+        <p style="font-size: 16px; margin-bottom: 5px;">Warmly,</p>
+        <p style="font-size: 16px; margin-bottom: 0;">Team PurpleBlue House</p>
+      </div>
+    `;
+
+    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, [], formData.email);
+
     // Fire email + Supabase save in parallel so no data is lost
     const saveInquiryPromise = fetch('/api/save-contact-inquiry', {
       method: 'POST',
@@ -6670,9 +6687,10 @@ const ContactPage = ({ navigate }) => {
       body: JSON.stringify({ name: formData.name, email: formData.email, message: formData.message })
     }).then(r => r.json()).catch(err => ({ success: false, error: err.message }));
 
-    const [result, saveResult] = await Promise.all([
+    const [result, saveResult, clientResult] = await Promise.all([
       sendEmailViaResend(subject, htmlContent), // Internal notification
-      saveInquiryPromise
+      saveInquiryPromise,
+      clientEmailPromise // Auto-responder to client
     ]);
 
     setIsSubmitting(false);
