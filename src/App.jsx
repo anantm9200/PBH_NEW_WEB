@@ -5391,7 +5391,7 @@ const TeamPage = ({ navigate }) => {
                         </StaggerItem>
                         {founderBio && (
                           <StaggerItem>
-                            <p className="t-body text-white/60 max-w-lg leading-snug line-clamp-3 mb-4">
+                            <p className="t-body text-white/60 max-w-lg leading-snug whitespace-pre-wrap mb-4">
                               {founderBio}
                             </p>
                             <button 
