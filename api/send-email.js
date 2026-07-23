@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   const rawEmailFrom = process.env.EMAIL_FROM || 'PurpleBlue House <no-reply@emails.liaisonit.com>';
   // If the env variable uses 'PBH Client', force it to use 'PurpleBlue House' as requested by the user
   const EMAIL_FROM = rawEmailFrom.replace('PBH Client', 'PurpleBlue House');
-  const EMAIL_TO = process.env.EMAIL_TO || 'prerita@purplebluehouse.com';
+  const EMAIL_TO = 'namaste@purplebluehouse.com';
 
   if (!RESEND_API_KEY) {
     return res.status(500).json({ success: false, error: 'Missing RESEND_API_KEY environment variable.' });
