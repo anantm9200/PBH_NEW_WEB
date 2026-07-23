@@ -514,11 +514,20 @@ const BackToRootsExperience = ({ navigate, project }) => {
 
         if (allVideos.length === 0) return null;
 
+        const currentTheme = {
+          primary: C.terra,
+          panel: targetColor || C.soilDeep,
+          bgDeep: targetColor || C.soilDeep,
+          secondary: C.cream,
+          ambientGlow: C.terra
+        };
+
         return (
           <CaseStudyVideoHero 
             videoHero={{ enabled: true, backgroundColor: targetColor || C.soilDeep || '#010836', backgroundText: project.client || 'Case Study' }}
             fallbackName={project.client} 
             allVideos={allVideos} 
+            theme={currentTheme}
           />
         );
       })()}

@@ -724,13 +724,19 @@ const SnowLeopardExperience = ({ navigate, project }) => {
             uploadedVideoUrl: allVideos[0]?.videoFileUrl,
             thumbnailUrl: allVideos[0]?.thumbnailUrl
           };
-          
-          return isCreatorsConnect ? (
+
+          const currentTheme = {
+            primary: dynamicBtnBg,
+            panel: dynamicBgColor,
+            bgDeep: dynamicBgColor,
+            secondary: dynamicBtnBg,
+            ambientGlow: dynamicBtnBg
+          };
+
+          return (
             <div className="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-              <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} />
+              <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} theme={currentTheme} />
             </div>
-          ) : (
-            <CaseStudyVideoHero videoHero={mainVideoData} fallbackName={project.client} allVideos={allVideos} />
           );
         })()}
 
