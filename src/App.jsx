@@ -498,7 +498,7 @@ const ROUTE_BLUEPRINTS_3M = {
 };
 
 const TEAM_MEMBERS_MASTER = [
-  { id: "leader_1", category: "founder", name: "Founder Name", role: "Chief Executive Officer", bio: "Visionary leader driving the SciArt philosophy and global strategy.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends.", linkedin: "https://linkedin.com" },
+  { id: "leader_1", category: "founder", name: "Founder Name", role: "Chief Executive Officer", bio: "Creative leadership shaped by government, media tech, and SciArt.\nPrerita brings clarity, storytelling instinct, and a global lens to breakthrough ideas.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends.", linkedin: "https://linkedin.com" },
   { id: "leader_2", category: "founder", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800", quote: "Design is not decoration — it's communication at its most refined.", linkedin: "https://linkedin.com" },
   { id: "creator_1", category: "coreTeam", name: "Creator One", role: "Brand Strategist", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
   { id: "creator_2", category: "coreTeam", name: "Creator Two", role: "Lead Designer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800", quote: "Every pixel should earn its place on the screen.", linkedin: "https://linkedin.com" },
@@ -6755,13 +6755,13 @@ const ContactPage = ({ navigate }) => {
             <h3 className="t-display font-light mb-8">{finalSettings.forms?.directContactSectionTitle || 'Direct Contact'}</h3>
             <div className="space-y-6 font-secondary">
               <div className="flex items-start gap-4 group">
-                <a href="mailto:namaste@purplebluehouse.com" className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors cursor-pointer">
+                <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'namaste@purplebluehouse.com'}`} className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors cursor-pointer">
                   <Mail className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
                 </a>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Email</p>
-                  <a href="mailto:namaste@purplebluehouse.com" className="t-body text-white hover:text-white/80 transition-colors cursor-pointer break-all">
-                    namaste@purplebluehouse.com
+                  <a href={`mailto:${SITE_SETTINGS?.contactEmail || 'namaste@purplebluehouse.com'}`} className="t-body text-white hover:text-white/80 transition-colors cursor-pointer break-all">
+                    {SITE_SETTINGS?.contactEmail || 'namaste@purplebluehouse.com'}
                   </a>
                 </div>
               </div>
@@ -6780,14 +6780,14 @@ const ContactPage = ({ navigate }) => {
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Local Address</p>
-                  <p className="t-body text-white leading-relaxed">Chiranjiv Tower, 43, Nehru Place, New Delhi, Delhi 110019</p>
+                  <p className="t-body text-white leading-relaxed whitespace-pre-wrap">{SITE_SETTINGS?.localAddress || 'Chiranjiv Tower, 43, Nehru Place, New Delhi, Delhi 110019'}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Registered Address</p>
-                  <p className="t-body text-white leading-relaxed">B-302, Pushp Van Apartment, Off Judges Bungalow Road, Ahmedabad 380054 Gujarat</p>
+                  <p className="t-body text-white leading-relaxed whitespace-pre-wrap">{SITE_SETTINGS?.registeredAddress || 'B-302, Pushp Van Apartment, Off Judges Bungalow Road, Ahmedabad 380054 Gujarat'}</p>
                 </div>
               </div>
             </div>
