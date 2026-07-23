@@ -325,7 +325,7 @@ const CareersModal = ({ onClose, formDataSettings }) => {
               accept="application/pdf"
               onChange={handleFileChange}
               required
-              className="w-full t-body text-white/60 file:mr-4 file:py-3 file:px-6 file:rounded-full file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20 file:cursor-pointer font-secondary cursor-pointer"
+              className="w-full text-[12px] md:text-[13px] tracking-[0.2em] uppercase font-bold text-white/60 file:mr-4 file:py-3 file:px-6 file:rounded-full file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/20 file:cursor-pointer font-secondary cursor-pointer"
             />
           </div>
 
