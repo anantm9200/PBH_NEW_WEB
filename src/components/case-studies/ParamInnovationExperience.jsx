@@ -554,7 +554,7 @@ const ParamInnovationExperience = ({ navigate, project }) => {
       )}
 
       {/* ── 7. FOOTER ── */}
-      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} />
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={palette.primary} />
       
       <DynamicBgSetter bg={palette.bgDeep} btnBg={palette.primary} />
       <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={palette.primary} />

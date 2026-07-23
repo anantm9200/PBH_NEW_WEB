@@ -23,7 +23,7 @@ const getBrandColor = (cs, fallback) => {
   return fallback;
 };
 
-const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) => {
+const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, brandColor }) => {
   const globalData = useContext(GlobalContext);
   const allCaseStudies = globalData?.CASE_STUDIES || [];
 
@@ -43,7 +43,7 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project }) =
   const prevProject = allCaseStudies[prevIndex];
   const nextProject = allCaseStudies[nextIndex];
 
-  const centerColor = getBrandColor(project, '#6865fa');
+  const centerColor = brandColor || getBrandColor(project, '#6865fa');
   const prevColor = centerColor;
   const nextColor = centerColor;
 
