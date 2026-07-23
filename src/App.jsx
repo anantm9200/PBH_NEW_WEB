@@ -262,10 +262,21 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         </div>
       `;
 
+      try {
+        await fetch('/api/save-job-application', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+      } catch (e) {
+        console.error("Failed to save to db", e);
+      }
+
       const result = await sendEmailViaResend(
         `New Application: ${formData.name}`,
         htmlContent,
-        [{ filename: file.name, content: base64Content }]
+        [{ filename: file.name, content: base64Content }],
+        'namaste@purplebluehouse.com'
       );
 
       setIsSubmitting(false);
@@ -303,7 +314,7 @@ const CareersModal = ({ onClose, formDataSettings }) => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input required name="email" value={formData.email} onChange={handleInputChange} type="email" placeholder={formDataSettings?.emailPlaceholder || 'Email Address'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary" />
-            <input required name="linkedin" value={formData.linkedin} onChange={handleInputChange} type="url" placeholder={formDataSettings?.linkedinPlaceholder || 'LinkedIn Profile URL'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary" />
+            <input required name="linkedin" value={formData.linkedin} onChange={handleInputChange} type="url" placeholder={formDataSettings?.linkedinPlaceholder || 'LinkedIn Profile URL'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-3 sm:px-4 py-3 text-white t-body placeholder:text-[13px] sm:placeholder:text-[14px] focus:outline-none transition-colors focus:border-white/30 font-secondary text-ellipsis overflow-hidden min-w-0" />
           </div>
 
           <textarea required name="summary" value={formData.summary} onChange={handleInputChange} placeholder={formDataSettings?.summaryPlaceholder || 'Tell us about yourself and what you do best...'} rows="4" className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body focus:outline-none transition-colors focus:border-white/30 font-secondary resize-none custom-scrollbar" />
