@@ -5667,22 +5667,30 @@ const ServicesPage = ({ navigate }) => {
         {/* FAQ for Services */}
         <div className="w-full border-t border-white/10 pt-16 mb-24">
           <FadeUp><h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.serviceFaqs?.title || "Service FAQs"}</h3></FadeUp>
-          <StaggerGroup className="space-y-4 font-secondary max-w-4xl mx-auto">
-            <StaggerItem>
-              <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
-                <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[0]?.question || "Can we choose just one deliverable?"}</h4>
-                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[0]?.answer || "We strongly recommend going through our assessment first. If a single deliverable solves the root problem, yes. If not, we will recommend a connected system."}</p>
-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+          <div className="w-full max-w-4xl mx-auto px-4">
+            <details className="group border-b border-white/10 py-6 relative z-10 pointer-events-auto">
+              <summary className="font-secondary text-[20px] md:text-[24px] font-light text-white cursor-pointer list-none flex justify-between items-center pr-4">
+                {SITE_SETTINGS?.serviceFaqs?.[0]?.question || "Can we choose just one deliverable?"}
+                <span className="transition-transform duration-300 group-open:rotate-180 text-white/50">
+                  <ChevronDown className="w-5 h-5 text-white/40 flex-shrink-0" />
+                </span>
+              </summary>
+              <div className="pt-6 t-body text-white/60 max-w-3xl pr-12">
+                <p>{SITE_SETTINGS?.serviceFaqs?.[0]?.answer || "We strongly recommend going through our assessment first. If a single deliverable solves the root problem, yes. If not, we will recommend a connected system."}</p>
               </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
-                <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[1]?.question || "How do we know which route is right for us?"}</h4>
-                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Blueprint" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            </details>
+            <details className="group border-b border-white/10 py-6 relative z-10 pointer-events-auto">
+              <summary className="font-secondary text-[20px] md:text-[24px] font-light text-white cursor-pointer list-none flex justify-between items-center pr-4">
+                {SITE_SETTINGS?.serviceFaqs?.[1]?.question || "How do we know which route is right for us?"}
+                <span className="transition-transform duration-300 group-open:rotate-180 text-white/50">
+                  <ChevronDown className="w-5 h-5 text-white/40 flex-shrink-0" />
+                </span>
+              </summary>
+              <div className="pt-6 t-body text-white/60 max-w-3xl pr-12">
+                <p>{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Blueprint" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
               </div>
-            </StaggerItem>
-          </StaggerGroup>
+            </details>
+          </div>
         </div>
 
         <FadeUp className="text-center w-full">
@@ -6833,16 +6841,21 @@ const ContactPage = ({ navigate }) => {
         {/* Section 6: FAQ */}
         <div className="w-full border-t border-white/10 pt-16">
           <FadeUp><h3 className="t-display font-light mb-8 text-center">Frequently Asked Questions</h3></FadeUp>
-          <StaggerGroup className="space-y-4 font-secondary max-w-4xl mx-auto w-full">
+          <div className="w-full max-w-4xl mx-auto px-4">
             {FAQS.map((faq, i) => (
-              <StaggerItem key={i}>
-                <div className="p-6 border border-white/10 rounded-[12px] bg-white/[0.01] w-full">
-                  <h4 className="font-medium text-white mb-2">{faq.question}</h4>
-                  <p className="t-body text-white/50">{faq.answer}</p>
+              <details key={faq.id || i} className="group border-b border-white/10 py-6 relative z-10 pointer-events-auto">
+                <summary className="font-secondary text-[20px] md:text-[24px] font-light text-white cursor-pointer list-none flex justify-between items-center pr-4">
+                  {faq.question}
+                  <span className="transition-transform duration-300 group-open:rotate-180 text-white/50">
+                    <ChevronDown className="w-5 h-5 text-white/40 flex-shrink-0" />
+                  </span>
+                </summary>
+                <div className="pt-6 t-body text-white/60 max-w-3xl pr-12">
+                  <p>{faq.answer}</p>
                 </div>
-              </StaggerItem>
+              </details>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
 
       </div>
