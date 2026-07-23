@@ -497,17 +497,19 @@ const ROUTE_BLUEPRINTS_3M = {
   'STC': ['D066','D067','D068','D069','D070','D087','D088','D072'],
 };
 
+const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 const TEAM_MEMBERS_MASTER = [
-  { id: "leader_1", category: "founder", name: "Founder Name", role: "Chief Executive Officer", bio: "Creative leadership shaped by government, media tech, and SciArt.\nPrerita brings clarity, storytelling instinct, and a global lens to breakthrough ideas.", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800", quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends.", linkedin: "https://linkedin.com" },
-  { id: "leader_2", category: "founder", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800", quote: "Design is not decoration — it's communication at its most refined.", linkedin: "https://linkedin.com" },
-  { id: "creator_1", category: "coreTeam", name: "Creator One", role: "Brand Strategist", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
-  { id: "creator_2", category: "coreTeam", name: "Creator Two", role: "Lead Designer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800", quote: "Every pixel should earn its place on the screen.", linkedin: "https://linkedin.com" },
-  { id: "creator_3", category: "coreTeam", name: "Creator Three", role: "Storyteller", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
-  { id: "creator_4", category: "coreTeam", name: "Creator Four", role: "Digital Architect", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
-  { id: "creator_5", category: "coreTeam", name: "Creator Five", role: "Motion Designer", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=800", quote: "Movement is the language of emotion.", linkedin: "https://linkedin.com" },
-  { id: "creator_6", category: "coreTeam", name: "Creator Six", role: "Content Strategist", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
-  { id: "creator_7", category: "coreTeam", name: "Creator Seven", role: "UX Researcher", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" },
-  { id: "creator_8", category: "coreTeam", name: "Creator Eight", role: "Creative Producer", image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800", quote: null, linkedin: "https://linkedin.com" }
+  { id: "leader_1", category: "founder", name: "Founder Name", role: "Chief Executive Officer", bio: "Creative leadership shaped by government, media tech, and SciArt.\nPrerita brings clarity, storytelling instinct, and a global lens to breakthrough ideas.", image: TRANSPARENT_PIXEL, quote: "I'm a big idea person, who loves to tell stories, problem solve and build brands that outlast trends.", linkedin: "https://linkedin.com" },
+  { id: "leader_2", category: "founder", name: "Partner Name", role: "Creative Director", bio: "The artistic force translating complex logic into stunning visual narratives.", image: TRANSPARENT_PIXEL, quote: "Design is not decoration — it's communication at its most refined.", linkedin: "https://linkedin.com" },
+  { id: "creator_1", category: "coreTeam", name: "Creator One", role: "Brand Strategist", image: TRANSPARENT_PIXEL, quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_2", category: "coreTeam", name: "Creator Two", role: "Lead Designer", image: TRANSPARENT_PIXEL, quote: "Every pixel should earn its place on the screen.", linkedin: "https://linkedin.com" },
+  { id: "creator_3", category: "coreTeam", name: "Creator Three", role: "Storyteller", image: TRANSPARENT_PIXEL, quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_4", category: "coreTeam", name: "Creator Four", role: "Digital Architect", image: TRANSPARENT_PIXEL, quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_5", category: "coreTeam", name: "Creator Five", role: "Motion Designer", image: TRANSPARENT_PIXEL, quote: "Movement is the language of emotion.", linkedin: "https://linkedin.com" },
+  { id: "creator_6", category: "coreTeam", name: "Creator Six", role: "Content Strategist", image: TRANSPARENT_PIXEL, quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_7", category: "coreTeam", name: "Creator Seven", role: "UX Researcher", image: TRANSPARENT_PIXEL, quote: null, linkedin: "https://linkedin.com" },
+  { id: "creator_8", category: "coreTeam", name: "Creator Eight", role: "Creative Producer", image: TRANSPARENT_PIXEL, quote: null, linkedin: "https://linkedin.com" }
 ];
 
 const CORE_VALUES_MASTER = [
@@ -5212,7 +5214,7 @@ const TeamPage = ({ navigate }) => {
       || TEAM_MEMBERS_MASTER.find(m => m.name === member.name)
       || TEAM_MEMBERS_MASTER[globalIndex];
       
-    const dummyImage = masterMatch?.image || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800";
+    const dummyImage = masterMatch?.image || TRANSPARENT_PIXEL;
     
     // Ensure finalImage is a valid string. If member.image is an object or invalid, force dummyImage.
     const finalImage = (typeof member.image === 'string' && member.image.trim() !== '') ? member.image : dummyImage;
@@ -5292,7 +5294,7 @@ const TeamPage = ({ navigate }) => {
                 const fallbackBio = masterMatch?.bio || "A visionary leader dedicated to innovation and strategic growth.";
                 const founderImage = (typeof readMoreFounder.image === 'string' && readMoreFounder.image.trim() !== '') 
                   ? readMoreFounder.image 
-                  : (masterMatch?.image || "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800");
+                  : (masterMatch?.image || TRANSPARENT_PIXEL);
 
                 return (
                   <>
@@ -5332,7 +5334,6 @@ const TeamPage = ({ navigate }) => {
         {/* Leadership Section — any number of founders, each rendered the same way */}
         {founders.length > 0 && (
           <FadeUp className="mb-32">
-            <h3 className="t-display font-light mb-12 text-center">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
             <div className="flex flex-col gap-16 w-full max-w-[1050px] mx-auto">
               {founders.map((founder, i) => {
                 const masterMatch = TEAM_MEMBERS_MASTER.find(m => m.id === founder.id)
@@ -5341,7 +5342,7 @@ const TeamPage = ({ navigate }) => {
 
                 const founderImage = (typeof founder.image === 'string' && founder.image.trim() !== '')
                   ? founder.image
-                  : "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=800";
+                  : TRANSPARENT_PIXEL;
                 
                 const linkedinUrl = founder.linkedin || masterMatch?.linkedin;
                 const founderBio = founder.bio || masterMatch?.bio || "A visionary leader dedicated to innovation and strategic growth.";
@@ -6574,7 +6575,7 @@ const LeafletMap = () => {
         const markerHtml = `<div style="background-color:${palette.primary}; width:16px; height:16px; border-radius:50%; border:3px solid ${palette.bgDeep}; box-shadow: 0 0 15px ${palette.primary};"></div>`;
         const customIcon = window.L.divIcon({ className: 'custom-pin', html: markerHtml, iconSize: [16, 16], iconAnchor: [8, 8] });
         
-        const localMarker = window.L.marker([28.5494, 77.2517], { icon: customIcon }).bindPopup('<b style="color:black">Local Address</b><br><span style="color:black">Chiranjiv Tower, Nehru Place</span>');
+        const localMarker = window.L.marker([28.5494, 77.2517], { icon: customIcon }).bindPopup('<b style="color:black">Global Address</b><br><span style="color:black">Chiranjiv Tower, Nehru Place</span>');
         const regMarker = window.L.marker([23.0366, 72.5122], { icon: customIcon }).bindPopup('<b style="color:black">Registered Address</b><br><span style="color:black">Pushp Van Apartment, Ahmedabad</span>');
         
         const group = window.L.featureGroup([localMarker, regMarker]).addTo(map);
@@ -6779,7 +6780,7 @@ const ContactPage = ({ navigate }) => {
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
-                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Local Address</p>
+                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Global Address</p>
                   <p className="t-body text-white leading-relaxed whitespace-pre-wrap">{SITE_SETTINGS?.localAddress || 'Chiranjiv Tower, 43, Nehru Place, New Delhi, Delhi 110019'}</p>
                 </div>
               </div>
