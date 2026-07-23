@@ -4096,13 +4096,13 @@ const Header = ({ navigate, current }) => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <PremiumButton onClick={() => { navigate('assessment'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body shadow-lg" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)', boxShadow: 'none' }}>
+          <PremiumButton onClick={() => { navigate('build-my-brand-blueprint'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body shadow-lg" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)', boxShadow: 'none' }}>
             {BRAND_BLUEPRINT_CTA}
           </PremiumButton>
         </div>
 
         <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolledPastHero ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
-          <button onClick={() => navigate('assessment')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)' }}>
+          <button onClick={() => navigate('build-my-brand-blueprint')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)' }}>
             Begin Brand<br className="sm:hidden" />Discovery
           </button>
         </div>
@@ -4192,7 +4192,7 @@ const Header = ({ navigate, current }) => {
               className="mt-10"
             >
               <button
-                onClick={() => { navigate('assessment'); setMobileMenuOpen(false); }}
+                onClick={() => { navigate('build-my-brand-blueprint'); setMobileMenuOpen(false); }}
                 className="w-full py-4 rounded-[12px] t-body font-semibold text-white font-primary uppercase tracking-widest"
                 style={{ backgroundColor: palette.primary }}
               >
@@ -4470,7 +4470,7 @@ const HomePage = ({ navigate }) => {
           </RevealText>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5 }} className="mt-8 t-body text-white/60 max-w-3xl">{SITE_SETTINGS?.homeHeroSubtitle || "PurpleBlue House partners with visionary teams to build clear, scalable brand systems that turn complex innovations into market breakthroughs."}</motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="mt-12 flex flex-col sm:flex-row gap-6">
-            <PremiumButton onClick={() => navigate('assessment')} className="w-full sm:w-auto sm:min-w-[240px]" style={{ boxShadow: `0 0 40px rgba(255, 205, 0, 0.28)` }}>{BRAND_BLUEPRINT_CTA}</PremiumButton>
+            <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="w-full sm:w-auto sm:min-w-[240px]" style={{ boxShadow: `0 0 40px rgba(255, 205, 0, 0.28)` }}>{BRAND_BLUEPRINT_CTA}</PremiumButton>
             <PremiumButton variant="secondary" onClick={() => navigate('work')} className="w-full sm:w-auto sm:min-w-[240px]">{SITE_SETTINGS.homeExploreButton || 'Explore Our Work'}</PremiumButton>
           </motion.div>
         </div>
@@ -4711,7 +4711,7 @@ const HomePage = ({ navigate }) => {
         <FadeUp className="relative z-10 w-full flex flex-col items-center">
           <h2 className="t-label mb-6" style={{ color: '#ffcd00' }}>{SITE_SETTINGS?.homePage?.finalCtaEyebrow || "Start with clarity."}</h2>
           <h1 className="t-display mb-12">{SITE_SETTINGS?.homePage?.finalCtaTitle || "Build your brand scope"} <br /><AnimatedItalic className="text-white/60">{SITE_SETTINGS?.homePage?.finalCtaTitleItalic || "before the first call."}</AnimatedItalic></h1>
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-6 t-body font-medium w-full sm:w-auto">{BRAND_DISCOVERY_CTA}</PremiumButton>
+          <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="px-12 py-6 t-body font-medium w-full sm:w-auto">{BRAND_DISCOVERY_CTA}</PremiumButton>
         </FadeUp>
       </section>
     </motion.div>
@@ -4982,7 +4982,7 @@ const AboutPage = ({ navigate }) => {
 
         {/* Section 7: Final CTA */}
         <FadeUp className="text-center pt-16 border-t border-white/10 w-full">
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 t-body">{BRAND_DISCOVERY_CTA}</PremiumButton>
+          <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="px-12 py-5 t-body">{BRAND_DISCOVERY_CTA}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -5606,7 +5606,7 @@ const MethodPage = ({ navigate }) => {
         {/* Section 6: Final CTA */}
         <FadeUp className="pt-16 border-t border-white/10 text-center w-full">
           <h2 className="t-display font-light mb-8">{SITE_SETTINGS?.methodPage?.finalCTA || "Experience the method yourself."}</h2>
-          <PremiumButton onClick={() => navigate('assessment')}>{BRAND_BLUEPRINT_CTA}</PremiumButton>
+          <PremiumButton onClick={() => navigate('build-my-brand-blueprint')}>{BRAND_BLUEPRINT_CTA}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -5694,7 +5694,7 @@ const ServicesPage = ({ navigate }) => {
         </div>
 
         <FadeUp className="text-center w-full">
-          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 t-body">{BRAND_BLUEPRINT_CTA}</PremiumButton>
+          <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="px-12 py-5 t-body">{BRAND_BLUEPRINT_CTA}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -5768,7 +5768,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
         <FadeUp className="border border-white/10 rounded-[24px] p-12 text-center w-full relative overflow-hidden" >
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
           <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
-          <PremiumButton onClick={() => navigate('assessment')} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
+          <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -5867,7 +5867,7 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="border border-white/10 rounded-[24px] p-12 text-center w-full relative overflow-hidden" >
             <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
             <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
-            <PremiumButton onClick={() => { onClose(); navigate('assessment'); }} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
+            <PremiumButton onClick={() => { onClose(); navigate('build-my-brand-blueprint'); }} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
           </motion.div>
         </div>
       </motion.div>
@@ -6018,7 +6018,7 @@ const WorkPage = ({ navigate }) => {
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20" style={{ backgroundColor: palette.blue }} />
           <h3 className="t-display font-light mb-6 text-white">Ready to start your project?</h3>
           <p className="t-body text-white/50 mb-10 max-w-xl mx-auto">Skip the generic agency pitch. Map your brand needs instantly using our Scope Builder.</p>
-          <PremiumButton onClick={() => navigate('assessment')} className="px-10 py-4">{BRAND_BLUEPRINT_CTA}</PremiumButton>
+          <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="px-10 py-4">{BRAND_BLUEPRINT_CTA}</PremiumButton>
         </FadeUp>
       </div>
     </div>
@@ -6532,10 +6532,10 @@ const ArticlePage = ({ navigate, articleId }) => {
                         if (targetStudy) {
                           navigate('work/' + targetStudy.id);
                         } else {
-                          navigate('assessment');
+                          navigate('build-my-brand-blueprint');
                         }
                       } else {
-                        navigate('assessment');
+                        navigate('build-my-brand-blueprint');
                       }
                     }} 
                     className="mx-auto"
@@ -6765,7 +6765,7 @@ const ContactPage = ({ navigate }) => {
               <h3 className="t-display font-light mb-4 text-white font-primary">{finalSettings.forms?.scopeTitle || 'I need help defining the scope.'}</h3>
               <p className="t-body text-white/70 mb-8 max-w-sm">{finalSettings.forms?.scopeText || 'Use our strategic tool to map your exact deliverables before the first call.'}</p>
             </div>
-            <PremiumButton onClick={() => navigate('assessment')} className="w-full font-secondary mt-auto">{BRAND_BLUEPRINT_CTA}</PremiumButton>
+            <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="w-full font-secondary mt-auto">{BRAND_BLUEPRINT_CTA}</PremiumButton>
           </div>
         </FadeUp>
 
@@ -6959,7 +6959,7 @@ const LatestCredentialsPage = ({ navigate }) => {
           </div>
           <h3 className="t-display font-light mb-4 text-white">Ready to start?</h3>
           <p className="t-body text-white/50 mb-8">You can reach out <a href="mailto:namaste@purplebluehouse.com" className="text-white hover:underline transition-all">namaste@purplebluehouse.com</a></p>
-          <button onClick={() => navigate('assessment')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors t-body font-medium font-secondary">{BRAND_DISCOVERY_CTA}</button>
+          <button onClick={() => navigate('build-my-brand-blueprint')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors t-body font-medium font-secondary">{BRAND_DISCOVERY_CTA}</button>
         </FadeUp>
       </div>
     </div>
@@ -7017,7 +7017,7 @@ const Footer = ({ navigate }) => {
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerConnectLabel || 'Connect'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
               <button onClick={() => navigate('contact')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</button>
-              <button onClick={() => navigate('assessment')} className="hover:text-white transition-colors text-left">{BRAND_BLUEPRINT_CTA}</button>
+              <button onClick={() => navigate('build-my-brand-blueprint')} className="hover:text-white transition-colors text-left">{BRAND_BLUEPRINT_CTA}</button>
             </div>
           </div>
         </div>
@@ -7177,7 +7177,7 @@ export default function App() {
     if (path.startsWith('work/') && path !== 'work') return { page: 'work-detail', data: path.split('/')[1] };
     if (path.startsWith('service-detail/')) return { page: 'service-detail', data: path.split('/')[1] };
     
-    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'assessment', 'admin', 'latest'];
+    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
     if (validPages.includes(path)) return { page: path, data: null };
     
     return { page: 'home', data: null };
@@ -7430,7 +7430,7 @@ export default function App() {
         return;
       }
       
-      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'assessment', 'admin', 'latest'];
+      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
       if (validPages.includes(path)) {
         setRouteState({ page: path, data: null });
         return;
@@ -7494,6 +7494,7 @@ export default function App() {
         title = "Contact Us | PurpleBlue House";
         description = "Start with a conversation. Or start with clarity. Reach out to the PurpleBlue House team.";
         break;
+      case 'build-my-brand-blueprint':
       case 'assessment':
         title = "Build Your Brand Scope | PurpleBlue House";
         description = "Map your brand gaps and build a strategic scope before the first call.";
@@ -7588,7 +7589,7 @@ export default function App() {
               {routeState.page === 'journal' && <JournalPage key="journal" navigate={navigate} />}
               {routeState.page === 'article-detail' && <ArticlePage key="article-detail" navigate={navigate} articleId={routeState.data} />}
               {routeState.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
-              {routeState.page === 'assessment' && <StrategicEngine key="engine" navigate={navigate} />}
+              {(routeState.page === 'build-my-brand-blueprint' || routeState.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
               {routeState.page === 'latest' && <LatestCredentialsPage key="latest" navigate={navigate} />}
               {routeState.page === 'admin' && <AdminDashboard key="admin" navigate={navigate} />}
             </AnimatePresence>
