@@ -6762,14 +6762,14 @@ const ContactPage = ({ navigate }) => {
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Local Address</p>
-                  <p className="t-body text-white text-sm md:text-base leading-relaxed">Chiranjiv Tower, 43, Nehru Place, New Delhi, Delhi 110019</p>
+                  <p className="t-body text-white leading-relaxed">Chiranjiv Tower, 43, Nehru Place, New Delhi, Delhi 110019</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="mt-1 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center shrink-0"><MapPin className="w-4 h-4 text-white/70" /></div>
                 <div>
                   <p className="t-body text-white/40 uppercase tracking-widest mb-1">Registered Address</p>
-                  <p className="t-body text-white text-sm md:text-base leading-relaxed">B-302, Pushp Van Apartment, Off Judges Bungalow Road, Ahmedabad 380054 Gujarat</p>
+                  <p className="t-body text-white leading-relaxed">B-302, Pushp Van Apartment, Off Judges Bungalow Road, Ahmedabad 380054 Gujarat</p>
                 </div>
               </div>
             </div>
