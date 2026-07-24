@@ -4553,18 +4553,18 @@ const HomePage = ({ navigate }) => {
             return (
               <StaggerItem key={route.id}>
                 <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
-                  <div className="border rounded-[24px] p-10 h-full flex flex-col items-center justify-center hover:border-black/10 transition-all duration-500 w-full text-center" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
-                    <div className="mb-10 self-center relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0 flex items-center justify-center">
+                  <div className="border rounded-[24px] p-6 md:p-10 aspect-[4/3] md:aspect-auto h-full flex flex-row md:flex-col items-center justify-center gap-6 md:gap-0 hover:border-black/10 transition-all duration-500 w-full text-left md:text-center" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
+                    <div className="md:mb-10 self-center relative w-1/2 md:w-64 aspect-square md:aspect-auto md:h-64 flex-shrink-0 flex items-center justify-center">
                       {serviceArtworkByRoute[route.id] ? (
                         <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full object-contain mix-blend-multiply contrast-125 saturate-150" />
                       ) : (
                         <div className="relative z-10 w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg mx-auto" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
                       )}
                     </div>
-                    <div className="flex flex-col items-center flex-grow w-full">
-                      <h4 className="font-primary t-body font-semibold leading-snug mb-4 text-center" style={{ color: palette.bgDeep }}>{route.title}</h4>
-                      <p className="t-body mb-10 flex-grow text-center" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
-                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-center px-0 group hover:bg-transparent t-label flex items-center justify-center" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                    <div className="flex flex-col items-start md:items-center justify-center flex-grow w-1/2 md:w-full">
+                      <h4 className="font-primary t-body font-semibold leading-snug mb-2 md:mb-4 text-left md:text-center" style={{ color: palette.bgDeep }}>{route.title}</h4>
+                      <p className="t-label md:t-body mb-4 md:mb-10 text-left md:text-center line-clamp-4 md:line-clamp-none" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
+                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start md:self-center px-0 group hover:bg-transparent t-label flex items-center" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                     </div>
                   </div>
                 </SpotlightCard>
