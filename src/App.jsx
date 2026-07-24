@@ -720,6 +720,16 @@ const CASE_STUDIES = [
     }
   },
   {
+    id: 'earthy-souls',
+    client: 'Earthy Souls',
+    sector: 'FMCG',
+    route: 'Brand Boulevard',
+    tags: ['Branding', 'Visual Identity', 'Packaging'],
+    type: 'accent',
+    overview: 'Loading Earthy Souls case study...',
+    solution: 'A craft-forward identity rooted in earthy warmth, editorial restraint, and system-led packaging that travels across retail and digital touchpoints.',
+  },
+  {
     id: 'cs1', client: 'Aura Skincare', sector: 'Beauty', challenge: 'Elevating a cult favorite skincare line into a globally recognized luxury lifestyle brand.', route: 'Visual Identity', tags: ['Beauty', 'Packaging', 'Identity'], type: 'primary',
     overview: 'Aura Skincare was beloved by dermatologists but ignored by the luxury lifestyle market. Their clinical aesthetic was highly functional but lacked the emotional resonance required to compete on a global stage.',
     solution: 'We stripped away the clinical sterility and introduced a warm, ethereal aesthetic. The new system relies on subtle gradients, elegant serif typography, and tactile, sustainable packaging that feels like a premium lifestyle choice rather than a medical prescription.',
@@ -3958,8 +3968,8 @@ const Header = ({ navigate, current }) => {
               </div>
               
               {/* Hover panel — slides up from bottom */}
-              <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
-                <div className="bg-gradient-to-t from-black/90 to-black/40 backdrop-blur-xl border-t border-white/10 px-4 py-4 text-left">
+              <div className="absolute inset-x-0 bottom-0 z-10 max-h-full translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1] flex flex-col">
+                <div className="bg-gradient-to-t from-black/90 to-black/40 backdrop-blur-xl border-t border-white/10 px-4 py-4 text-left overflow-y-auto custom-scrollbar">
                   <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
                   {(cs.preview || cs.challenge) && (
                     <p className="t-body text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
@@ -5701,7 +5711,9 @@ const ServicesPage = ({ navigate }) => {
 
 const ServiceDetailPage = ({ navigate, routeId }) => {
   const { ROUTES_INFO, DELIVERABLES_MASTER } = useContext(GlobalContext);
-  const route = ROUTES_INFO[routeId?.toUpperCase()] || ROUTES_INFO['BB'];
+  const route = ROUTES_INFO[routeId?.toUpperCase()] 
+    || Object.values(ROUTES_INFO).find(r => r.id.toLowerCase() === routeId?.toLowerCase() || r.title.toLowerCase().replace(/[^a-z0-9]/g, '').includes(routeId?.toLowerCase().replace(/[^a-z0-9]/g, ''))) 
+    || ROUTES_INFO['BB'];
   const rColor = palette[route.type] || palette.primary;
   const serviceArtwork = serviceArtworkByRoute[route.id];
 
@@ -5812,7 +5824,10 @@ const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-
 };
 
 const ServiceModal = ({ navigate, routeId, onClose }) => {
-  const route = ROUTES_INFO[routeId.toUpperCase()] || ROUTES_INFO['BB'];
+  const { ROUTES_INFO } = useContext(GlobalContext);
+  const route = ROUTES_INFO[routeId?.toUpperCase()] 
+    || Object.values(ROUTES_INFO).find(r => r.id.toLowerCase() === routeId?.toLowerCase() || r.title.toLowerCase().replace(/[^a-z0-9]/g, '').includes(routeId?.toLowerCase().replace(/[^a-z0-9]/g, ''))) 
+    || ROUTES_INFO['BB'];
   const rColor = palette[route.type] || palette.primary;
 
   useEffect(() => {
