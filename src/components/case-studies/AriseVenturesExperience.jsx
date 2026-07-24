@@ -348,7 +348,7 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
 
   return (
     <section ref={ref} className="h-[250dvh] relative w-full">
-      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-x-hidden">
 
         {/* Circular graphic — scales dramatically from small to huge */}
         <motion.div 

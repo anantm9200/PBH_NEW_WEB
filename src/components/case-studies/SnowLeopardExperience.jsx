@@ -249,7 +249,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
     >
 
       {/* ── THE PINNED/STICKY VIEWPORT ── */}
-      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-x-hidden">
 
         {/* SMOOTH DARKENING OVERLAY */}
         {isCreatorsConnect ? (
