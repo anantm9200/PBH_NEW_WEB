@@ -275,7 +275,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   }, [items, isArise, isEga, isSnug, isStory]);
 
   const rotation = useMotionValue(0);
-  const BASE_VEL = reduce ? 0 : (isStory ? 5 : 26);
+  const BASE_VEL = reduce ? 0 : (isStory ? 5 : 12);
   const pointerVelocityInfluence = isStory ? 3 : 15;
   const velocity = useRef(BASE_VEL);
   const targetVel = useRef(BASE_VEL);

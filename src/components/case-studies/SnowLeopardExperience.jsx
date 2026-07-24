@@ -514,7 +514,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
     if (images.length === 0) return;
     const interval = setInterval(() => {
       setCurrentAssetIndex((prev) => (prev + 1) % images.length);
-    }, 4500); // Cycles every 4.5 seconds
+    }, 2000); // Cycles every 2 seconds
     return () => clearInterval(interval);
   }, [images.length]);
 
