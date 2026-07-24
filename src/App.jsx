@@ -6198,6 +6198,9 @@ const getBlockText = (block) => {
   return '';
 };
 
+const normalizeArticleText = (text = '') =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
 const groupPortableTextBlocks = (blocks) => {
   if (!Array.isArray(blocks)) return blocks;
   const groups = [];
@@ -6216,6 +6219,21 @@ const groupPortableTextBlocks = (blocks) => {
   });
   if (currentGroup.length > 0) groups.push(currentGroup);
   return groups;
+};
+
+const removeRepeatedOpeningQuestion = (groups, articleTitle) => {
+  if (!Array.isArray(groups) || groups.length === 0) return groups;
+
+  const [firstGroup, ...remainingGroups] = groups;
+  const firstBlock = firstGroup?.[0];
+  const firstGroupStartsWithHeading = firstBlock?._type === 'block' && /^h[1-6]$/.test(firstBlock.style);
+
+  if (!firstGroupStartsWithHeading) return groups;
+
+  const headingText = normalizeArticleText(getBlockText(firstBlock));
+  const titleText = normalizeArticleText(articleTitle);
+
+  return headingText && titleText && headingText === titleText ? remainingGroups : groups;
 };
 
 const ReadingProgress = ({ color }) => {
@@ -6376,7 +6394,9 @@ const ArticlePage = ({ navigate, articleId }) => {
     .map(paragraph => paragraph.trim())
     .filter(Boolean) : [];
 
-  const articleBodyGroups = Array.isArray(article.body) ? groupPortableTextBlocks(article.body) : [];
+  const articleBodyGroups = Array.isArray(article.body)
+    ? removeRepeatedOpeningQuestion(groupPortableTextBlocks(article.body), article.title)
+    : [];
   
   const chapters = useMemo(() => {
     return articleBodyGroups.map((group, idx) => {
@@ -7270,6 +7290,9 @@ export default function App() {
             // if a document is duplicated or has bad data in the CMS.
             title: ROUTES_INFO[key].title,
             desc: ROUTES_INFO[key].desc,
+            bestFor: ROUTES_INFO[key].bestFor,
+            expandedDesc: ROUTES_INFO[key].expandedDesc,
+            type: ROUTES_INFO[key].type,
             lineItems: mergeRouteLineItems(ROUTES_INFO[key].lineItems, r.lineItems),
             icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
               r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
@@ -7285,6 +7308,9 @@ export default function App() {
             ...r,
             title: ROUTES_INFO[r.id]?.title || r.title,
             desc: ROUTES_INFO[r.id]?.desc || r.desc,
+            bestFor: ROUTES_INFO[r.id]?.bestFor || r.bestFor,
+            expandedDesc: ROUTES_INFO[r.id]?.expandedDesc || r.expandedDesc,
+            type: ROUTES_INFO[r.id]?.type || r.type,
             lineItems: mergeRouteLineItems(ROUTES_INFO[r.id]?.lineItems, r.lineItems),
             icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
               r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
