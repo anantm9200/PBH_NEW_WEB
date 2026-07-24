@@ -4675,16 +4675,14 @@ const HomePage = ({ navigate }) => {
             const articleColor = palette[article.type] || palette.primary;
             return (
             <StaggerItem key={i}>
-              <div onClick={() => navigate('article/' + article.id)} className="relative rounded-[24px] p-8 h-full flex flex-col hover:-translate-y-2 transition-all duration-300 cursor-pointer group w-full" style={{ backgroundColor: palette.bgDeep, border: `2px solid rgba(104, 101, 250, 0.15)`, boxShadow: `5px 5px 0px 0px rgba(104, 101, 250, 0.08)` }}>
-                {/* Hatching texture overlay */}
-                <div className="absolute inset-0 rounded-[24px] pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, white 0px, white 1px, transparent 1px, transparent 10px)', mixBlendMode: 'overlay' }} />
+              <div onClick={() => navigate('article/' + article.id)} className="relative rounded-[24px] p-8 h-full flex flex-col hover:-translate-y-2 transition-all duration-300 cursor-pointer group w-full border" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.bgDeep, 0.1) }}>
                 <div className="relative z-10 flex flex-col h-full">
-                  <span className="t-label mb-6 px-3 py-1 rounded-full w-fit" style={{ color: articleColor, border: `2px solid ${articleColor}30`, backgroundColor: `${articleColor}10` }}>{article.tag}</span>
-                  <h4 className="t-body font-primary font-medium text-white mb-12 group-hover:text-white/80 transition-colors">{article.title}</h4>
-                  <div className="mt-auto flex justify-between items-center t-label text-white/40 pt-6 w-full" style={{ borderTop: `2px solid rgba(104, 101, 250, 0.1)` }}>
+                  <span className="t-label mb-6 px-3 py-1 rounded-full w-fit" style={{ color: palette.bgDeep, border: `1px solid ${hexToRgba(palette.bgDeep, 0.2)}`, backgroundColor: hexToRgba(palette.bgDeep, 0.05) }}>{article.tag}</span>
+                  <h4 className="t-body font-primary font-semibold mb-12 group-hover:opacity-70 transition-opacity" style={{ color: palette.bgDeep }}>{article.title}</h4>
+                  <div className="mt-auto flex justify-between items-center t-label pt-6 w-full" style={{ borderTop: `1px solid ${hexToRgba(palette.bgDeep, 0.1)}`, color: hexToRgba(palette.bgDeep, 0.7) }}>
                     <span>{article.time}</span>
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center group-hover:bg-white/10 transition-all" style={{ border: `2px solid rgba(255,255,255,0.15)` }}>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:text-white transition-colors" />
+                    <div className="w-9 h-9 rounded-full flex items-center justify-center group-hover:bg-black/5 transition-all" style={{ border: `1px solid ${hexToRgba(palette.bgDeep, 0.2)}` }}>
+                      <ArrowRight className="w-3.5 h-3.5" style={{ color: palette.bgDeep }} />
                     </div>
                   </div>
                 </div>
