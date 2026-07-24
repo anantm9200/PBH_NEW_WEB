@@ -4553,18 +4553,18 @@ const HomePage = ({ navigate }) => {
             return (
               <StaggerItem key={route.id}>
                 <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
-                  <div className="border rounded-[24px] p-6 md:p-10 aspect-[4/3] md:aspect-auto h-full flex flex-row md:flex-col items-center justify-center gap-6 md:gap-0 hover:border-black/10 transition-all duration-500 w-full text-left md:text-center" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
-                    <div className="md:mb-10 self-center relative w-1/2 md:w-64 aspect-square md:aspect-auto md:h-64 flex-shrink-0 flex items-center justify-center">
+                  <div className="border rounded-[24px] p-6 md:p-8 aspect-[4/3] flex flex-row md:flex-col items-center md:items-start md:justify-between gap-6 md:gap-4 hover:border-black/10 transition-all duration-500 w-full text-left" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
+                    <div className="md:mt-4 self-center md:self-start relative w-1/2 md:w-full aspect-square md:aspect-auto md:h-[40%] flex-shrink-0 flex items-center justify-center md:justify-start">
                       {serviceArtworkByRoute[route.id] ? (
-                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full object-contain mix-blend-multiply contrast-125 saturate-150" />
+                        <img src={serviceArtworkByRoute[route.id]} alt={route.title} className="relative z-10 w-full h-full md:w-auto md:h-full max-h-[140px] object-contain mix-blend-multiply contrast-125 saturate-150" />
                       ) : (
-                        <div className="relative z-10 w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg mx-auto" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
+                        <div className="relative z-10 w-14 h-14 rounded-[12px] flex items-center justify-center shadow-lg" style={{ backgroundColor: rColor, color: 'white' }}>{route.icon}</div>
                       )}
                     </div>
-                    <div className="flex flex-col items-start md:items-center justify-center flex-grow w-1/2 md:w-full">
-                      <h4 className="font-primary t-body font-semibold leading-snug mb-2 md:mb-4 text-left md:text-center" style={{ color: palette.bgDeep }}>{route.title}</h4>
-                      <p className="t-body mb-4 md:mb-10 text-left md:text-center line-clamp-4 md:line-clamp-none" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
-                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start md:self-center !px-5 !py-2.5 !rounded-full border border-black/10 group hover:!bg-black/5 t-label flex items-center whitespace-nowrap" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                    <div className="flex flex-col items-start justify-center md:justify-end flex-grow w-1/2 md:w-full min-h-0">
+                      <h4 className="font-primary t-body font-semibold leading-snug mb-2 md:mb-3 text-left" style={{ color: palette.bgDeep }}>{route.title}</h4>
+                      <p className="t-body mb-4 md:mb-6 text-left line-clamp-4 md:line-clamp-2" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
+                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start !px-5 !py-2.5 !rounded-full border border-black/10 group hover:!bg-black/5 t-label flex items-center whitespace-nowrap" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                     </div>
                   </div>
                 </SpotlightCard>
