@@ -227,13 +227,13 @@ const SolutionGraphic = () => {
       <motion.div 
         animate={{ rotate: 360, scale: [1, 1.15, 1] }} 
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        className="absolute w-[75vw] h-[75vw] md:w-[45vw] md:h-[45vw] rounded-[40%] border-[2px] opacity-20 md:opacity-70 mix-blend-normal md:mix-blend-screen pointer-events-none"
+        className="absolute w-[75vw] h-[75vw] md:w-[45vw] md:h-[45vw] rounded-[40%] border-[2px] opacity-45 md:opacity-85 mix-blend-normal md:mix-blend-screen pointer-events-none"
         style={{ borderColor: `${theme.ambientGlow || theme.primary}66`, boxShadow: `0 0 120px ${theme.ambientGlow || theme.primary}4D` }}
       />
       <motion.div 
         animate={{ rotate: -360, scale: [1, 1.25, 1] }} 
         transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-        className="absolute w-[65vw] h-[65vw] md:w-[35vw] md:h-[35vw] rounded-[50%] border opacity-15 md:opacity-60 mix-blend-normal md:mix-blend-screen pointer-events-none"
+        className="absolute w-[65vw] h-[65vw] md:w-[35vw] md:h-[35vw] rounded-[50%] border opacity-40 md:opacity-75 mix-blend-normal md:mix-blend-screen pointer-events-none"
         style={{ borderColor: `${theme.blue}4D`, boxShadow: `inset 0 0 80px ${theme.blue}33` }}
       />
     </>
@@ -289,13 +289,13 @@ const AboutGraphic = () => {
       <motion.div 
         animate={{ rotate: 360, scale: [1, 1.1, 1] }} 
         transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-        className="absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border opacity-15 md:opacity-60 mix-blend-normal md:mix-blend-screen pointer-events-none"
+        className="absolute w-[80vw] h-[80vw] md:w-[50vw] md:h-[50vw] rounded-[40%] border opacity-40 md:opacity-75 mix-blend-normal md:mix-blend-screen pointer-events-none"
         style={{ borderColor: `${theme.ambientGlow || theme.primary}4D`, boxShadow: `inset 0 0 100px ${theme.ambientGlow || theme.primary}33` }}
       />
       <motion.div 
         animate={{ rotate: -360, scale: [1, 1.2, 1] }} 
         transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-        className="absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border opacity-10 md:opacity-50 mix-blend-normal md:mix-blend-screen pointer-events-none"
+        className="absolute w-[70vw] h-[70vw] md:w-[40vw] md:h-[40vw] rounded-[45%] border opacity-35 md:opacity-65 mix-blend-normal md:mix-blend-screen pointer-events-none"
         style={{ borderColor: `${theme.secondary}33`, boxShadow: `0 0 80px ${theme.secondary}1A` }}
       />
     </>
@@ -307,13 +307,13 @@ const ProblemGraphic = () => {
   return (
     <>
       <motion.div
-        animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.4, 0.1] }}
+        animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] mix-blend-normal md:mix-blend-screen blur-[40px] md:blur-[120px] pointer-events-none"
         style={{ backgroundColor: theme.secondary, willChange: 'transform' }}
       />
       <motion.div
-        animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.5, 0.2] }}
+        animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] mix-blend-normal md:mix-blend-screen blur-[50px] md:blur-[140px] pointer-events-none"
         style={{ backgroundColor: theme.ambientGlow || theme.primary, willChange: 'transform' }}
