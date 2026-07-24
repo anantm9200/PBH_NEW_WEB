@@ -7266,6 +7266,10 @@ export default function App() {
           sortedAcc[key] = {
             ...ROUTES_INFO[key],
             ...r,
+            // Force the static core identifiers so Sanity data doesn't accidentally overwrite them
+            // if a document is duplicated or has bad data in the CMS.
+            title: ROUTES_INFO[key].title,
+            desc: ROUTES_INFO[key].desc,
             lineItems: mergeRouteLineItems(ROUTES_INFO[key].lineItems, r.lineItems),
             icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
               r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
@@ -7279,6 +7283,8 @@ export default function App() {
           sortedAcc[r.id] = {
             ...ROUTES_INFO[r.id],
             ...r,
+            title: ROUTES_INFO[r.id]?.title || r.title,
+            desc: ROUTES_INFO[r.id]?.desc || r.desc,
             lineItems: mergeRouteLineItems(ROUTES_INFO[r.id]?.lineItems, r.lineItems),
             icon: r.iconName === 'Fingerprint' ? <Fingerprint className="w-6 h-6" /> :
               r.iconName === 'Lightbulb' ? <Lightbulb className="w-6 h-6" /> : <Rocket className="w-6 h-6" />
