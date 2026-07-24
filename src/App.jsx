@@ -4552,7 +4552,7 @@ const HomePage = ({ navigate }) => {
             const rColor = palette[route.type] || palette.primary;
             return (
               <StaggerItem key={route.id}>
-                <SpotlightCard className="rounded-[24px] h-full w-full backdrop-blur-2xl">
+                <div className="rounded-[24px] h-full w-full">
                   <div className="border rounded-[24px] p-6 md:p-8 aspect-[4/3] flex flex-row items-center justify-between gap-4 md:gap-6 hover:border-black/10 transition-all duration-500 w-full text-left" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
                     <div className="self-center relative w-1/2 aspect-square flex-shrink-0 flex items-center justify-center">
                       {serviceArtworkByRoute[route.id] ? (
@@ -4567,7 +4567,7 @@ const HomePage = ({ navigate }) => {
                       <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start !px-5 !py-2.5 !rounded-full border border-black/30 bg-black/[0.03] group hover:!bg-black/10 t-label flex items-center whitespace-nowrap" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                     </div>
                   </div>
-                </SpotlightCard>
+                </div>
               </StaggerItem>
             )
           })}
