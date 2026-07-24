@@ -4563,7 +4563,7 @@ const HomePage = ({ navigate }) => {
                     </div>
                     <div className="flex flex-col items-start md:items-center justify-center flex-grow w-1/2 md:w-full">
                       <h4 className="font-primary t-body font-semibold leading-snug mb-2 md:mb-4 text-left md:text-center" style={{ color: palette.bgDeep }}>{route.title}</h4>
-                      <p className="t-label md:t-body mb-4 md:mb-10 text-left md:text-center line-clamp-4 md:line-clamp-none" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
+                      <p className="t-body mb-4 md:mb-10 text-left md:text-center line-clamp-4 md:line-clamp-none" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
                       <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start md:self-center px-0 group hover:bg-transparent t-label flex items-center" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                     </div>
                   </div>
