@@ -415,7 +415,7 @@ const EcosystemCarousel = ({ media }) => {
   useEffect(() => {
     let raf;
     let last = performance.now();
-    const speed = 0.45; // px per ~16ms frame
+    const speed = 0.5; // px per ~16ms frame
     const loop = (time) => {
       const dt = time - last;
       last = time;
