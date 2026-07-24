@@ -3968,8 +3968,8 @@ const Header = ({ navigate, current }) => {
               </div>
               
               {/* Hover panel — slides up from bottom */}
-              <div className="absolute inset-x-0 bottom-0 z-10 max-h-full translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1] flex flex-col">
-                <div className="bg-gradient-to-t from-black/90 to-black/40 backdrop-blur-xl border-t border-white/10 px-4 py-4 text-left overflow-y-auto custom-scrollbar">
+              <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
+                <div className="max-h-[240px] overflow-y-auto custom-scrollbar bg-gradient-to-t from-black/90 to-black/40 backdrop-blur-xl border-t border-white/10 px-4 py-4 text-left">
                   <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
                   {(cs.preview || cs.challenge) && (
                     <p className="t-body text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
