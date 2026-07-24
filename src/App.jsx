@@ -4564,7 +4564,7 @@ const HomePage = ({ navigate }) => {
                     <div className="flex flex-col items-start justify-center flex-grow w-1/2 min-h-0 pl-2">
                       <h4 className="font-primary t-body font-semibold leading-snug mb-2 md:mb-3 text-left" style={{ color: palette.bgDeep }}>{route.title}</h4>
                       <p className="t-body mb-4 md:mb-6 text-left line-clamp-4 md:line-clamp-3" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
-                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start !px-5 !py-2.5 !rounded-full border border-black/10 group hover:!bg-black/5 t-label flex items-center whitespace-nowrap" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+                      <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start !px-5 !py-2.5 !rounded-full border border-black/30 bg-black/[0.03] group hover:!bg-black/10 t-label flex items-center whitespace-nowrap" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
                     </div>
                   </div>
                 </SpotlightCard>
