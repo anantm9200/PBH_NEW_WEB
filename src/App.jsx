@@ -4620,8 +4620,8 @@ const HomePage = ({ navigate }) => {
                   </div>
 
                   {/* Hover panel — slides up from bottom */}
-                  <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
-                    <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-6 py-5 text-left">
+                  <div className="absolute inset-x-0 bottom-0 z-10 max-h-full translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
+                    <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-6 py-5 text-left overflow-hidden">
                       <h3 className="font-primary text-white t-body font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
                         <p className="t-body font-secondary text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
@@ -5995,8 +5995,8 @@ const WorkPage = ({ navigate }) => {
                   </div>
 
                   {/* Hover panel — slides up from bottom */}
-                  <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
-                    <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left">
+                  <div className="absolute inset-x-0 bottom-0 z-10 max-h-full translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16,1,0.3,1]">
+                    <div className="bg-gradient-to-t from-black/80 to-black/40 backdrop-blur-xl border-t border-white/10 px-7 py-6 text-left overflow-hidden">
                       <h3 className="font-primary text-white t-body font-semibold leading-snug mb-1 drop-shadow-md">{cs.client}</h3>
                       {(cs.preview || cs.challenge) && (
                         <p className="t-body text-white/60 mb-3 line-clamp-2">{cs.preview || cs.challenge}</p>
