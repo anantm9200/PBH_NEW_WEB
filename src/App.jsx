@@ -4582,7 +4582,7 @@ const HomePage = ({ navigate }) => {
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-24 gap-6 w-full text-left">
           <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.selectedWorkTitle || "Selected"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.selectedWorkTitleItalic || "Work."}</AnimatedItalic></h2></RevealText>
-          <PremiumButton variant="ghost" onClick={() => navigate('work')} className="px-0 py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+          <PremiumButton variant="ghost" onClick={() => navigate('work')} className="!px-0 !py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
           {CASE_STUDIES.slice(0, 4).map((cs, i) => {
