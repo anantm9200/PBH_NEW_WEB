@@ -807,7 +807,50 @@ const CASE_STUDIES = [
   },
 ];
 
+const journalBlock = (text, style = 'normal') => ({
+  _type: 'block',
+  style,
+  children: [{ _type: 'span', text, marks: [] }]
+});
+
+const journalBullet = (text) => ({
+  ...journalBlock(text),
+  listItem: 'bullet',
+  level: 1
+});
+
 const JOURNAL_ARTICLES = [
+  {
+    id: 'brand-communication-studio',
+    tag: 'Perspective',
+    title: 'Why Do We Call Ourselves a Brand Communication Studio, Not an Agency?',
+    time: '5 min read',
+    type: 'primary',
+    excerpt: 'A brand communication studio works closely with an organisation to understand its ideas, define its strategic direction and shape how the brand is experienced across different touchpoints. PurpleBlue House operates as a studio because our role is not limited to executing communication requirements. We work alongside founders, innovators and institutions to decode complexity, identify the central brand problem and build a connected system of strategy, identity, storytelling and design. The distinction matters because breakthrough ideas rarely need more content alone. They need clarity, interpretation and sustained creative involvement.',
+    author: 'PurpleBlue House',
+    date: '2026-07-24',
+    body: [
+      journalBlock('What Is a Brand Communication Studio?', 'h3'),
+      journalBlock('A brand communication studio brings strategy, narrative and design into one connected process.'),
+      journalBlock('Instead of treating a logo, website, campaign, presentation or social media page as separate deliverables, a studio examines the thinking that should connect them. This begins with understanding the organisation, its audience, its competitive context and the perception it wants to build.'),
+      journalBlock('At PurpleBlue House, this process often starts with a workshop, research or a brand audit. The objective is to understand the idea before deciding how it should look or sound.'),
+      journalBlock('How Is a Creative Studio Different from an Agency?', 'h3'),
+      journalBlock('The difference is not simply about size. It is about the nature of the relationship and the depth of involvement.'),
+      journalBullet('Traditional agency model often receives a defined brief. A Studio model frequently helps define the brief.'),
+      journalBullet('An agency focuses on communication execution. A studio connects strategy, storytelling and design.'),
+      journalBullet('An agency may work through separate departments. A studio builds through close interdisciplinary collaboration.'),
+      journalBullet('An agency usually responds to individual requirements. A studio examines the larger brand system.'),
+      journalBlock('An agency may be the right partner when an organisation needs high-volume or recurring execution against an established direction. A studio becomes valuable when the direction itself needs to be discovered, clarified or reimagined.'),
+      journalBlock('Why Does This Distinction Matter for Innovators?', 'h3'),
+      journalBlock('Breakthrough innovators frequently work with ideas that are technical, unfamiliar or difficult to explain. The product may be strong, but its meaning is not always immediately clear to investors, customers, partners or the wider public.'),
+      journalBlock('In such cases, communication cannot begin with aesthetics alone. It must begin by answering a few fundamental questions:'),
+      journalBullet('What is the real breakthrough?'),
+      journalBullet('Why should the audience care?'),
+      journalBullet('What makes the idea credible?'),
+      journalBullet('How should the brand be understood and remembered?'),
+      journalBlock('A brand strategy studio helps translate the answers into a coherent narrative and visual system without diluting the complexity of the innovation.')
+    ]
+  },
   { id: 'a1', tag: "Framework", title: "The Anatomy of a Breakthrough Brand.", time: "5 min read", type: "primary", excerpt: "Why some brands become movements while others remain just products.", author: "PBH Strategy", date: "Oct 12, 2025" },
   { id: 'a2', tag: "Perspective", title: "Why Aesthetics Cannot Save a Bad Strategy.", time: "4 min read", type: "blue", excerpt: "Design without direction is just decoration. Here is why strategy must lead.", author: "PBH Design", date: "Sep 28, 2025" },
   { id: 'a3', tag: "Analysis", title: "Humanizing Complex Tech for the Enterprise.", time: "6 min read", type: "purple", excerpt: "How to tell a compelling story when your product is highly technical.", author: "PBH Content", date: "Sep 15, 2025" },
@@ -3792,7 +3835,7 @@ const MenuHoverCard = ({ children, color, onClick }) => {
       onMouseMove={handleMouseMove}
       initial="initial"
       whileHover="hover"
-      className="group relative cursor-pointer p-6 rounded-[16px] transition-all duration-500 overflow-hidden h-full flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.45)] hover:-translate-y-1 w-full"
+      className="group relative cursor-pointer p-6 rounded-[16px] transition-all duration-500 h-full flex flex-col shadow-[0_20px_60px_rgba(0,0,0,0.45)] w-full"
       style={{
         background: `linear-gradient(135deg, ${hexToRgba(palette.secondary, 0.08)} 0%, ${hexToRgba(palette.secondary, 0.02)} 100%)`,
         border: `1px solid ${hexToRgba(palette.secondary, 0.15)}`,
@@ -4496,7 +4539,7 @@ const HomePage = ({ navigate }) => {
         <div className="relative z-10 w-full">
         <div className="geo-diamond hidden md:block" style={{ top: '12%', right: '8%' }} />
         <RevealText><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></RevealText>
-        <FadeUp><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues—they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></FadeUp>
+        <FadeUp><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></FadeUp>
         <StaggerGroup className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
           {PROBLEM_DATA.map((prob, i) => (
             <StaggerItem key={i}><ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} /></StaggerItem>
