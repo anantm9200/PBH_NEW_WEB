@@ -16,7 +16,7 @@ import {
   Quote, Printer, Download, MonitorPlay, MapPin, Phone, Clock, Plus, Loader2, AlertCircle,
   UploadCloud, Paperclip, Linkedin, Instagram
 } from 'lucide-react';
-import { LinkedInOriginal, InstagramOriginal, WhatsAppOriginal, EmailOriginal } from './components/BrandIcons';
+import { LinkedInOriginal, InstagramOriginal, WhatsAppOriginal, EmailOriginal, XOriginal } from './components/BrandIcons';
 const BackToRootsExperience = lazy(() => import('./components/case-studies/BackToRootsExperience'));
 const ParamInnovationExperience = lazy(() => import('./components/case-studies/ParamInnovationExperience'));
 const SnowLeopardExperience = lazy(() => import('./components/case-studies/SnowLeopardExperience'));
@@ -7119,6 +7119,9 @@ const Footer = ({ navigate }) => {
               </a>
               <a href={SITE_SETTINGS?.contactPhone ? `https://wa.me/${SITE_SETTINGS.contactPhone.replace(/\D/g, '')}` : "https://wa.me/917567118899"} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full flex items-center justify-center hover:opacity-80 transition-all">
                 <WhatsAppOriginal className="w-6 h-6" />
+              </a>
+              <a href="https://x.com/PurpleBlueHouse" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full flex items-center justify-center hover:opacity-80 transition-all">
+                <XOriginal className="w-6 h-6" />
               </a>
             </div>
           </div>
