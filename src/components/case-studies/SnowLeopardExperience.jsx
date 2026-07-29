@@ -594,7 +594,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         {/* ROW 1: HERO (Main Character) */}
         <div
           style={bannerStyle}
-          className={`${isIndiaGlobalForum ? 'h-[60vh] md:h-[70vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !isIndiaGlobalForum ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative rounded-[32px] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)] flex flex-col justify-between`}
+          className={`${isIndiaGlobalForum ? 'h-[75vh] md:h-[85vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !isIndiaGlobalForum ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative rounded-[32px] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)] flex flex-col justify-between`}
         >
           {heroImage && (
             <div className="absolute inset-0 z-0">
