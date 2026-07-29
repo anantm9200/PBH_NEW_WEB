@@ -404,6 +404,12 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
           </motion.div>
         </div>
         
+        {/* Phase 3: Background Darkening Overlay for Readability */}
+        <motion.div 
+          className="absolute inset-0 pointer-events-none z-10 bg-black/50"
+          style={{ opacity: contentOpacity }}
+        />
+
         {/* Phase 3: Content Container — perfectly center aligned */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
           <motion.div style={{ opacity: contentOpacity, y: contentY }} className="w-full max-h-[85vh] overflow-y-auto px-6 md:px-12 flex flex-col items-center text-center pointer-events-auto custom-scrollbar py-12 md:py-20">
