@@ -502,11 +502,12 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   const isCreatorsConnect = (project?.client || '').toLowerCase().includes('creators connect');
   const isObserverResearch = (project?.client || '').toLowerCase().includes('observer research') || (project?.client || '').toLowerCase().includes('orf');
   const isAmericanChemical = (project?.client || '').toLowerCase().includes('american chemical');
+  const isIndiaGlobalForum = (project?.client || '').toLowerCase().includes('india global forum');
   const images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
 
   const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
   const heroImageDimensions = project.bannerImageDimensions || project.fullStory?.heroImgDimensions;
-  const bannerStyle = (heroImageDimensions && !isCreatorsConnect) ? { aspectRatio: heroImageDimensions.aspectRatio } : {};
+  const bannerStyle = (heroImageDimensions && !isCreatorsConnect && !isIndiaGlobalForum) ? { aspectRatio: heroImageDimensions.aspectRatio } : {};
 
   const [currentAssetIndex, setCurrentAssetIndex] = useState(0);
 
@@ -600,7 +601,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
               <CaseStudyMedia
                 src={heroImage}
                 alt={`${project.client || 'Case study'} hero`}
-                className={`w-full h-full ${bannerStyle.aspectRatio ? 'object-cover' : 'object-contain md:object-cover'}`}
+                className={`w-full h-full ${isIndiaGlobalForum ? 'object-contain' : (bannerStyle.aspectRatio ? 'object-cover' : 'object-contain md:object-cover')}`}
                 priority
                 sizes="100vw"
                 motionProps={{
