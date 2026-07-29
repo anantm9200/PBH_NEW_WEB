@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useInView, AnimatePresence, useSpring, useMotionValue, animate, useMotionValueEvent } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
@@ -249,7 +249,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
     >
 
       {/* ── THE PINNED/STICKY VIEWPORT ── */}
-      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-x-hidden">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
 
         {/* SMOOTH DARKENING OVERLAY */}
         {isCreatorsConnect ? (
@@ -257,7 +257,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
         ) : isObserverResearch ? (
           <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#4A143C]/50 to-[#4A143C] transition-colors duration-1000" />
         ) : isAmericanChemical ? (
-          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#2A4B7C]/70 to-[#2A4B7C] transition-colors duration-1000" />
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#0b1423]/95 to-[#070c14] transition-colors duration-1000" />
         ) : (
           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#001e2e] to-[#00111e] transition-colors duration-1000" />
         )}
@@ -310,19 +310,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
 
         <div className="relative flex flex-col w-full max-w-[1400px] mx-auto px-6 md:px-12 z-10 h-full">
           
-          {/* MOBILE STICKY HEADER (Simplified) */}
-          <div className="lg:hidden absolute top-[80px] z-50 w-[calc(100%-3rem)] py-4 mb-8 px-6 flex justify-between items-center pointer-events-none">
-             <AnimatePresence mode="wait">
-                <motion.h2 key={activeData.word}
-                   initial={{ opacity: 0, y: 10 }}
-                   animate={{ opacity: 1, y: 0 }}
-                   exit={{ opacity: 0, y: -10 }}
-                   className="t-body font-medium text-white/50 tracking-[0.3em] uppercase"
-                >
-                   {activeData.word}
-                </motion.h2>
-             </AnimatePresence>
-          </div>
+
 
           {/* ASYMMETRICAL EDITORIAL CONTENT BLOCK (Spatial Orbital) */}
           <div className={`h-full flex items-center relative z-20 pointer-events-none ${isSolutionSection ? 'w-screen left-1/2 -translate-x-1/2 justify-end px-4 md:px-8 lg:px-12' : 'w-full lg:justify-end lg:-mr-4 xl:-mr-8'}`}>
@@ -337,7 +325,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
               >
-                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : isObserverResearch ? 'border-transparent bg-[#4A143C]/40' : isAmericanChemical ? 'border-transparent bg-[#2A4B7C]/40' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
+                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : isObserverResearch ? 'border-transparent bg-[#4A143C]/40' : isAmericanChemical ? 'border-transparent bg-[#070d17]/80' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
                   {/* PERF: same in-view gating as the ambient particle layers above — this component drives several infinite Framer Motion loops (rotating ring, orbit progress) that shouldn't keep running once the sticky section is scrolled out of view */}
                   {isSectionInView && <SpatialOrbitalText activeData={activeData} isHovered={isOrbHovered} />}
                 </div>
@@ -383,8 +371,7 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
       )}
 
       <div 
-        onClick={() => setCurrentAssetIndex(prev => (prev + 1) % images.length)}
-        className="w-full h-[100vh] relative bg-transparent overflow-hidden flex items-center justify-center cursor-pointer group"
+        className="w-full h-[100vh] relative bg-transparent overflow-hidden flex items-center justify-center group"
       >
         {/* SciArt HUD Architectural Grid & Radar Scanlines */}
         {!isCreatorsConnect && !isObserverResearch && !isAmericanChemical && (
@@ -396,12 +383,9 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
 
         {/* World Map Background (SciArt Glowing Edition) */}
         <div 
-          className="absolute inset-0 pointer-events-none mix-blend-screen"
+          className="absolute inset-0 pointer-events-none mix-blend-screen bg-no-repeat bg-center bg-cover md:bg-[length:90%_auto]"
           style={{
             backgroundImage: `url('${worldMapImage || 'https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg'}')`,
-            backgroundSize: '90%',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
             // Turn black map white, then tint it cyan/blue with a massive glow drop-shadow (or lilac for Creators Connect)
             filter: isObserverResearch
               ? 'invert(1) opacity(0.8)'
@@ -441,7 +425,7 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
                 duration: isActive ? 0.9 : 1.35,
                 ease: [0.16, 1, 0.3, 1]
               }}
-              className={`absolute items-center justify-center ${isActive ? 'flex drop-shadow-2xl' : 'hidden md:flex pointer-events-none'}`}
+              className={`absolute items-center justify-center ${isActive ? 'flex drop-shadow-2xl' : 'flex pointer-events-none'}`}
               style={{
                  width: 'auto',
                  height: 'auto',
@@ -459,6 +443,22 @@ const PlanetarySwarm = ({ images, currentAssetIndex, setCurrentAssetIndex, title
         })}
 
 
+        {/* Navigation Buttons */}
+        <button 
+          onClick={(e) => { e.stopPropagation(); setCurrentAssetIndex(prev => (prev - 1 + images.length) % images.length); }}
+          className="absolute left-4 md:left-12 top-1/2 -translate-y-1/2 z-[60] p-3 md:p-4 rounded-full bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-all shadow-lg"
+          aria-label="Previous image"
+        >
+          <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
+        </button>
+        
+        <button 
+          onClick={(e) => { e.stopPropagation(); setCurrentAssetIndex(prev => (prev + 1) % images.length); }}
+          className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 z-[60] p-3 md:p-4 rounded-full bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-all shadow-lg"
+          aria-label="Next image"
+        >
+          <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />
+        </button>
 
       </div>
 
@@ -514,12 +514,12 @@ const SnowLeopardExperience = ({ navigate, project }) => {
     if (images.length === 0) return;
     const interval = setInterval(() => {
       setCurrentAssetIndex((prev) => (prev + 1) % images.length);
-    }, 2000); // Cycles every 2 seconds
+    }, 3000); // Cycles every 3 seconds, interval resets on manual click
     return () => clearInterval(interval);
-  }, [images.length]);
+  }, [images.length, currentAssetIndex]);
 
   const dynamicBgColor = isCreatorsConnect ? '#2a1b41' : isObserverResearch ? '#4A143C' : isAmericanChemical ? '#4B7AB8' : '#001e2e';
-  const dynamicBtnBg = isCreatorsConnect ? '#8a70d6' : isObserverResearch ? '#be185d' : isAmericanChemical ? '#2563eb' : '#0d9488';
+  const dynamicBtnBg = isCreatorsConnect ? '#8a70d6' : isObserverResearch ? '#be185d' : isAmericanChemical ? '#60A5FA' : '#0d9488';
 
 
   const reachTitle = asOptionalText(project.reachHeading) || asOptionalText(project.carouselTitle);
@@ -536,7 +536,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#4A143C]' : isAmericanChemical ? 'bg-[#4B7AB8]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className={`min-h-screen w-full relative overflow-clip ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#4A143C]' : isAmericanChemical ? 'bg-[#070c14]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
       {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
@@ -609,7 +609,6 @@ const SnowLeopardExperience = ({ navigate, project }) => {
                   transition: { duration: 10, ease: "easeOut" },
                 }}
               />
-              <div className={`absolute inset-0 bg-gradient-to-t ${isCreatorsConnect ? 'hidden' : isObserverResearch ? 'from-[#4A143C] via-[#4A143C]/40 to-transparent' : isAmericanChemical ? 'from-[#4B7AB8] via-[#4B7AB8]/40 to-transparent' : 'from-[#001e2e] via-[#001e2e]/40 to-transparent'}`} />
             </div>
           )}
         </div>
@@ -766,8 +765,8 @@ const SnowLeopardExperience = ({ navigate, project }) => {
 
       </div>
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={dynamicBtnBg} />
-      <DynamicBgSetter bg={dynamicBgColor} btnBg={dynamicBtnBg} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={dynamicBtnBg} />
+<DynamicBgSetter bg={dynamicBgColor} btnBg={dynamicBtnBg} />
+<CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={dynamicBtnBg} />
     </div>
   );
 };

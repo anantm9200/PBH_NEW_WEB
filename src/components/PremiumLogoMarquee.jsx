@@ -313,8 +313,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
           onMouseLeave={() => { speedTarget.current = 1; }}
         >
           {/* Edge fades into the panel */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 md:w-40" style={{ background: 'linear-gradient(to right, #d4cefc, transparent)' }} />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 md:w-40" style={{ background: 'linear-gradient(to left, #d4cefc, transparent)' }} />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 md:w-40" style={{ background: 'linear-gradient(to right, #d4cefc, rgba(212,206,252,0))' }} />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 md:w-40" style={{ background: 'linear-gradient(to left, #d4cefc, rgba(212,206,252,0))' }} />
 
           {/* Track — two identical sets translated by a single motion value */}
           <motion.div className="absolute top-0 left-0 h-full flex w-max items-center will-change-transform gap-16 md:gap-28" style={{ x }}>

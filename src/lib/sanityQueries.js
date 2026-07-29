@@ -197,7 +197,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
     newsletter { title, subtext, placeholder, buttonText },
     articlePage { backToLabel, byLabel, moreFromLabel }
   },
-  contactEmail, contactPhone, contactAddress,
+  contactEmail, contactPhone, contactAddress, localAddress, registeredAddress,
   homeExploreButton, servicesExploreButton, assessmentButton, allProjectsButton, homeSection3Subtitle, homePage, backToHomeLabel,
   workPageHeader, workPageSubtext, methodPageHeader, methodPageSubtext, teamPageHeader, teamPageSubtext,
   coreValuesHeader, ourJourneyHeader, frameworkHeader, timelineHeader,

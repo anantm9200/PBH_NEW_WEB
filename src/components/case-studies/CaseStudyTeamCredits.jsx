@@ -79,6 +79,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
       className="relative w-full overflow-hidden py-24 md:py-32 px-6 md:px-12"
       style={{ 
         backgroundColor: bgDeep, 
+        isolation: 'isolate',
         '--brand-color': finalBrandColor,
         '--brand-color-30': hexToRgba(finalBrandColor, 0.3),
         '--brand-color-60': hexToRgba(finalBrandColor, 0.6)
@@ -87,11 +88,11 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
       {/* Ambient brand glows — hidden on mobile for performance */}
       <div
         className="hidden md:block pointer-events-none absolute top-[-20%] right-[-10%] w-[60vw] h-[60vw] rounded-full mix-blend-screen blur-[150px] opacity-40"
-        style={{ background: 'radial-gradient(circle, #6865FA 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #6865FA 0%, transparent 70%)', willChange: 'transform' }}
       />
       <div
         className="hidden md:block pointer-events-none absolute bottom-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-screen blur-[150px] opacity-30"
-        style={{ background: 'radial-gradient(circle, #22D3EE 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #22D3EE 0%, transparent 70%)', willChange: 'transform' }}
       />
 
       <div className="relative z-10 max-w-[1400px] mx-auto">

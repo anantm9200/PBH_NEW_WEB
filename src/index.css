@@ -39,6 +39,13 @@
   .t-display {
     @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
   }
+  /* Smaller laptops (1024–1279px): scale display headings down slightly
+     so content doesn't overflow on 1366×768 / 1280×800 screens. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .t-display {
+      font-size: clamp(2.25rem, 4vw, 2.8rem);
+    }
+  }
   /* Workflow variant: same family/weight/tracking as .t-display, ~6% smaller
      clamp, desktop only (xl:, 1280px+). For repeated-step application screens
      (e.g. the Brand Scope Builder question titles) where oversized marketing
@@ -54,6 +61,11 @@
   }
   .t-body {
     @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .t-body {
+      font-size: 19px;
+    }
   }
   .t-label {
     @apply font-secondary text-[12px] md:text-[13px] tracking-[0.2em] uppercase font-bold;

@@ -443,7 +443,9 @@ export default defineType({
     defineField({ name: 'footerCTA', title: 'Footer CTA', type: 'string', group: 'footer' }),
     defineField({ name: 'contactEmail', title: 'Contact Email', type: 'string', group: 'footer' }),
     defineField({ name: 'contactPhone', title: 'Contact Phone', type: 'string', group: 'footer' }),
-    defineField({ name: 'contactAddress', title: 'Contact Address', type: 'string', group: 'footer' }),
+    defineField({ name: 'contactAddress', title: 'Contact Address (Legacy)', type: 'string', group: 'footer' }),
+    defineField({ name: 'localAddress', title: 'Local Address', type: 'text', group: 'footer' }),
+    defineField({ name: 'registeredAddress', title: 'Registered Address', type: 'text', group: 'footer' }),
 
     // ── GLOBAL UI COPY ──
     defineField({

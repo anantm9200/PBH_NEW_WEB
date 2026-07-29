@@ -66,6 +66,7 @@ export default async function handler(req, res) {
       email: sanitizedLeadForm.email,
       phone: sanitizedLeadForm.phone,
       company: sanitizedLeadForm.company || "Unknown",
+      industry: sanitizedLeadForm.industry || "",
       identified_gaps: clusters || [],
       recommended_routes: routes || [],
       selected_routes: selectedRoutes || [],

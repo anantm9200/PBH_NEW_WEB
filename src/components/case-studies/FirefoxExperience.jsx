@@ -269,18 +269,22 @@ const DramaticSection = ({ title, content, motionGraphic }) => {
 
   return (
     <section ref={ref} className="h-[200dvh] relative w-full z-10">
-      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-x-hidden">
+      <div className="sticky top-0 h-dvh w-full flex items-center justify-center overflow-hidden">
 
-        <motion.div 
-          style={{ 
-            scale: graphicScale,
+        <div 
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{
             WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
             maskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)'
-          }} 
-          className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
+          }}
         >
-          {isInView && motionGraphic}
-        </motion.div>
+          <motion.div 
+            style={{ scale: graphicScale }} 
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            {isInView && motionGraphic}
+          </motion.div>
+        </div>
         
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
           <motion.div style={{ opacity: titleOpacity, scale: titleScale, y: titleY }} className="flex flex-col items-center justify-center w-full px-6 text-center pointer-events-auto">
@@ -365,7 +369,7 @@ const FirefoxExperience = ({ navigate, project }) => {
       <ChicAmbientBackground />
 
       {/* Navigation */}
-      <div className="fixed top-0 left-0 w-full z-50 px-6 pt-36 min-[440px]:pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 flex items-center gap-3 pointer-events-none">
+      <div className="fixed top-0 left-0 w-full z-50 px-6 pt-24 pb-6 md:px-12 md:pt-28 md:pb-8 flex items-center gap-3 pointer-events-none">
         <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> <span className="hidden md:inline">Back</span>
         </button>
@@ -468,7 +472,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         body=""
         images={[{ url: imgInsight, alt: 'Insight Mapping' }]}
         layoutVariant="visual-first"
-        imageClassName="object-contain max-h-[500px]"
+        imageClassName="w-full h-auto"
         titleClassName="text-center flex flex-col items-center justify-center w-full"
       />
 
@@ -478,7 +482,7 @@ const FirefoxExperience = ({ navigate, project }) => {
         body=""
         images={[{ url: imgTheme, alt: 'Theme Mapping' }]}
         layoutVariant="visual-first"
-        imageClassName="object-contain max-h-[500px]"
+        imageClassName="w-full h-auto"
         titleClassName="text-center flex flex-col items-center justify-center w-full"
       />
 
@@ -654,11 +658,10 @@ const FirefoxExperience = ({ navigate, project }) => {
       )}
 
       {/* ── FOOTER ── */}
+
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#e8800a"} />
-
-      <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#e8800a')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#e8800a"} />
-
+<DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#e8800a')} />
+<CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#e8800a"} />
     </div>
   );
 };

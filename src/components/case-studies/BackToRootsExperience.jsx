@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useContext } from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
-import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue, animate } from 'framer-motion';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GlobalContext } from '../../App';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudyVideoHero from './CaseStudyVideoHero';
@@ -276,6 +276,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   const isKanti = (project?.client || '').toLowerCase().includes('kanti');
   const isKafe = (project?.client || '').toLowerCase().includes('kafe');
   const [isPaused, setIsPaused] = useState(false);
+  const isManuallyAnimating = useRef(false);
   const firstSetRef = useRef(null);
   const x = useMotionValue(0);
   const projectChapters = getEditableChapters(project?.fullStory?.storyChapters, { preserveSlots: true });
@@ -309,12 +310,13 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
 
   useAnimationFrame((time, delta) => {
     if (!hasImages) return;
-    if (isPaused) return;
+    if (isPaused || isManuallyAnimating.current) return;
     // PERF: skip when off-screen
     if (!isVisible.current) return;
 
     // Adjust speed here (higher = faster)
-    let moveBy = 0.5 * (delta / 16);
+    const speedMultiplier = window.innerWidth < 768 ? 0.9 : 0.5;
+    let moveBy = speedMultiplier * (delta / 16);
     let currentX = x.get() - moveBy;
 
     const wrapWidth = firstSetRef.current?.offsetWidth || 0;
@@ -326,6 +328,29 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
 
     x.set(currentX);
   });
+
+  const handleManualShift = (direction) => {
+    const wrapWidth = firstSetRef.current?.offsetWidth || 0;
+    if (wrapWidth === 0) return;
+    
+    isManuallyAnimating.current = true;
+    
+    const shiftAmount = window.innerWidth < 768 ? window.innerWidth * 0.85 : 420;
+    let currentX = x.get();
+    
+    if (direction === 'left') {
+      currentX += shiftAmount;
+    } else {
+      currentX -= shiftAmount;
+    }
+    
+    animate(x, currentX, { 
+      type: 'spring', stiffness: 200, damping: 25,
+      onComplete: () => {
+        isManuallyAnimating.current = false;
+      }
+    });
+  };
 
   if (!hasImages) return null;
 
@@ -416,12 +441,14 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
       </div>
 
       <div 
-        className="w-full overflow-hidden pb-16 pt-8 cursor-grab active:cursor-grabbing"
+        className="w-full overflow-hidden pb-4 pt-8 cursor-grab active:cursor-grabbing relative group"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
       >
+
+
         <motion.div 
           className="flex w-max"
           style={{ x }}
@@ -445,6 +472,24 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
             {baseImages.map((img, i) => renderCard(img, i, 'b'))}
           </div>
         </motion.div>
+      </div>
+
+      {/* Navigation Buttons */}
+      <div className="pb-8 flex justify-center items-center gap-6 z-[60] w-full mt-4">
+        <button 
+          onClick={(e) => { e.stopPropagation(); handleManualShift('left'); }}
+          className="p-3 rounded-full bg-[#1E120D]/60 hover:bg-[#1E120D]/80 backdrop-blur-md border border-[#F5E6C8]/20 text-[#F5E6C8]/70 hover:text-[#F5E6C8] transition-all shadow-lg pointer-events-auto"
+          aria-label="Previous image"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button 
+          onClick={(e) => { e.stopPropagation(); handleManualShift('right'); }}
+          className="p-3 rounded-full bg-[#1E120D]/60 hover:bg-[#1E120D]/80 backdrop-blur-md border border-[#F5E6C8]/20 text-[#F5E6C8]/70 hover:text-[#F5E6C8] transition-all shadow-lg pointer-events-auto"
+          aria-label="Next image"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
       </div>
     </section>
   );
@@ -473,7 +518,7 @@ const BackToRootsExperience = ({ navigate, project }) => {
       <ScrollProgress />
       
       {/* Global Top Navigation */}
-      <motion.div className="fixed top-0 left-0 w-full z-[100] flex flex-wrap items-center gap-3 px-6 pt-36 min-[440px]:pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 pointer-events-none"
+      <motion.div className="fixed top-0 left-0 w-full z-[100] flex flex-wrap items-center gap-3 px-6 pt-24 pb-6 md:px-12 md:pt-28 md:pb-8 pointer-events-none"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 3.2 }}>
         <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> <span className="hidden md:inline">Back</span>
@@ -533,11 +578,10 @@ const BackToRootsExperience = ({ navigate, project }) => {
       })()}
 
       {/* ── FOOTER ── */}
+
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={C.terra} />
-
-      <DynamicBgSetter bg={targetColor || C.soilDeep} btnBg={C.terra} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={C.terra} />
-
+<DynamicBgSetter bg={targetColor || C.soilDeep} btnBg={C.terra} />
+<CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={C.terra} />
     </div>
   );
 };

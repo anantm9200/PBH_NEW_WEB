@@ -7,6 +7,7 @@ import {
   useSpring,
   useMotionTemplate,
   useReducedMotion,
+  animate
 } from 'framer-motion';
 import CaseStudyMedia from './CaseStudyMedia';
 
@@ -30,7 +31,7 @@ const getMediaAspect = (m) => {
   return clamp(ar, 0.45, 3.0);
 };
 
-const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActive, onHoverChange, theme, isStory = false }) => {
+const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActive, onHoverChange, theme, isStory = false, isMobileView = false }) => {
   const aspect = getMediaAspect(media);
   const width = height * aspect;
 
@@ -118,10 +119,11 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
       }}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
+      onClick={() => onHoverChange?.(index, true)}
     >
       <motion.div
         className="relative h-full w-full overflow-hidden rounded-[16px] will-change-transform"
-        style={{ backgroundColor: theme?.panel || '#0b1340', scale: combinedScale, opacity, filter, boxShadow: staticBoxShadow, outline: ringBorder }}
+        style={{ backgroundColor: theme?.panel || '#0b1340', scale: combinedScale, opacity, filter: isMobileView ? 'none' : filter, boxShadow: staticBoxShadow, outline: ringBorder }}
       >
         {useVideoTag ? (
           <video
@@ -185,6 +187,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   const [dims, setDims] = useState({ height: 320, radius: 720, angles: [] });
   const [hoverPaused, setHoverPaused] = useState(false);
   const [expandedMediaIndex, setExpandedMediaIndex] = useState(null);
+  const [isMobileView, setIsMobileView] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
   const hoverTimeout = useRef(null);
 
   const isDragging = useRef(false);
@@ -197,27 +201,29 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   useEffect(() => {
     const measure = () => {
       const w = sceneRef.current?.clientWidth || window.innerWidth;
+      const isMobile = w < 768;
+      setIsMobileView(isMobile);
       let heightMultiplier = 0.20;
-      let minHeight = 200;
+      let minHeight = isMobile ? 180 : 200;
       let maxHeight = 340;
 
       if (isStory) {
         heightMultiplier = 0.16;
-        minHeight = 170;
+        minHeight = isMobile ? 140 : 170;
         maxHeight = 280;
       } else if (isEga || isSnug) {
         heightMultiplier = 0.32;
-        minHeight = 340;
+        minHeight = isMobile ? 220 : 340;
         maxHeight = 550;
       } else if (isArise) {
         heightMultiplier = 0.28;
-        minHeight = 300;
+        minHeight = isMobile ? 220 : 300;
         maxHeight = 500;
       }
       
       const height = clamp(w * heightMultiplier, minHeight, maxHeight);
       
-      const minRadius = isArise ? clamp(w * 0.5, 450, 800) : clamp(w * 0.5, 450, 750);
+      const minRadius = isArise ? clamp(w * 0.5, 300, 800) : clamp(w * 0.5, 300, 750);
       const maxRadius = clamp(w * 2.5, 1800, 4200);
       
       let contentWidth = 0;
@@ -298,16 +304,22 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   const step = N > 0 ? 360 / N : 0;
 
   useAnimationFrame((_, deltaMs) => {
-    if (N === 0 || !isVisible.current) return;
+    if (N === 0 || !isVisible.current || isNavigating) return;
     const dt = Math.min(deltaMs, 50) / 1000;
-    // Slow to ~10% speed when a panel is hovered, so it stays readable
-    const effective = hoverPaused ? BASE_VEL * 0.08 : targetVel.current;
+    // Slow down when a panel is hovered or opened, but keep it moving visibly
+    const effective = hoverPaused ? BASE_VEL * 0.4 : targetVel.current;
     velocity.current += (effective - velocity.current) * Math.min(1, dt * 4);
     rotation.set(rotation.get() + velocity.current * dt);
     const r = rotation.get();
     const idx = ((Math.round(-r / step) % N) + N) % N;
     setActiveIndex((prev) => (prev === idx ? prev : idx));
   });
+
+  const handleCloseOverlay = useCallback(() => {
+    setExpandedMediaIndex(null);
+    setHoverPaused(false);
+    hoverCount.current = 0;
+  }, []);
 
   // PERF: stable reference (empty deps — only touches refs + setters) so
   // Panel's onHoverChange prop doesn't change every render, letting
@@ -321,12 +333,13 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       setExpandedMediaIndex(index);
     } else {
       hoverTimeout.current = setTimeout(() => {
-        setExpandedMediaIndex(null);
+        handleCloseOverlay();
       }, 150); // Small delay prevents flicker when moving to overlay
     }
-  }, []);
+  }, [handleCloseOverlay]);
 
   const handlePointerDown = (e) => {
+    if (isMobileView) return;
     isDragging.current = true;
     dragDistance.current = 0;
     lastX.current = e.clientX;
@@ -386,6 +399,25 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
     targetVel.current = BASE_VEL;
   };
 
+  const handleMobileNav = (direction) => {
+    if (N === 0) return;
+    setIsNavigating(true);
+
+    const currentRot = rotation.get();
+    
+    // Calculate the target rotation exactly one step away.
+    // If they were in between steps, this cleanly pushes them a full step relative to their current visual position.
+    const targetRot = currentRot + direction * step;
+    
+    animate(rotation, targetRot, {
+      duration: 0.8,
+      ease: [0.32, 0.72, 0, 1], // Smooth custom easing
+      onComplete: () => {
+        setIsNavigating(false);
+      }
+    });
+  };
+
   const ringTransform = useMotionTemplate`translate(-50%, -50%) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
   const innerRotate = useTransform(rotation, (r) => `rotateY(${r}deg)`);
 
@@ -400,8 +432,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       onPointerCancel={handlePointerUp}
       onPointerLeave={handlePointerLeave}
       onDragStart={(e) => e.preventDefault()}
-      className="relative w-full touch-pan-y cursor-grab active:cursor-grabbing media-ribbon-3d"
-      style={{ height: isStory ? 'clamp(420px, 58vh, 680px)' : (isArise ? 'clamp(650px, 95vh, 1400px)' : 'clamp(560px, 92vh, 1300px)') }}
+      className="relative w-full touch-pan-y cursor-grab active:cursor-grabbing media-ribbon-3d group flex flex-col"
+      style={{ height: isStory ? 'clamp(420px, 58vh, 680px)' : (isArise ? 'clamp(500px, 85vh, 1400px)' : 'clamp(450px, 82vh, 1300px)') }}
     >
       {/* Ambient depth — hidden on mobile for performance */}
       <div className="hidden md:block pointer-events-none absolute inset-0">
@@ -412,7 +444,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
       </div>
 
       {/* 3D scene */}
-      <div className="absolute inset-0" style={{ perspective: '5500px', perspectiveOrigin: '50% 48%' }}>
+      <div className="flex-1 relative w-full min-h-[300px]" style={{ perspective: '5500px', perspectiveOrigin: '50% 48%' }}>
         <motion.div
           className="absolute left-1/2 top-1/2"
           style={{ transformStyle: 'preserve-3d', transform: ringTransform, willChange: 'transform' }}
@@ -430,6 +462,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 isActive={i === activeIndex}
                 theme={theme}
                 isStory={isStory}
+                isMobileView={isMobileView}
                 onHoverChange={handlePanelHoverChange}
               />
             ))}
@@ -437,13 +470,32 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
         </motion.div>
       </div>
 
+      {/* Navigation Buttons */}
+      <div className="pb-6 pt-2 flex justify-center items-center gap-6 z-40 pointer-events-none w-full shrink-0">
+        <button 
+          onClick={(e) => { e.stopPropagation(); handleMobileNav(-1); }}
+          className="w-12 h-12 rounded-full bg-white/5 backdrop-blur-md flex items-center justify-center border border-white/10 text-white/70 hover:bg-white/10 hover:text-white transition-colors pointer-events-auto shadow-lg"
+          aria-label="Previous"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button 
+          onClick={(e) => { e.stopPropagation(); handleMobileNav(1); }}
+          className="w-12 h-12 rounded-full bg-white/5 backdrop-blur-md flex items-center justify-center border border-white/10 text-white/70 hover:bg-white/10 hover:text-white transition-colors pointer-events-auto shadow-lg"
+          aria-label="Next"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
       {/* Static Hover Overlay */}
       {expandedMediaIndex !== null && items[expandedMediaIndex] && (
         <motion.div 
-          initial={{ backgroundColor: 'rgba(0,0,0,0)', backdropFilter: 'blur(0px)' }}
-          animate={{ backgroundColor: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)' }}
-          exit={{ backgroundColor: 'rgba(0,0,0,0)', backdropFilter: 'blur(0px)' }}
-          className="absolute inset-0 z-50 flex items-center justify-center pointer-events-none"
+          initial={{ backgroundColor: 'rgba(0,0,0,0)' }}
+          animate={{ backgroundColor: 'rgba(0,0,0,0.9)' }}
+          exit={{ backgroundColor: 'rgba(0,0,0,0)' }}
+          className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-auto"
+          onClick={handleCloseOverlay}
         >
           <motion.div 
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -452,13 +504,15 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className="relative pointer-events-auto shadow-[0_40px_100px_rgba(0,0,0,0.9)] rounded-[20px] overflow-hidden bg-transparent border border-white/10"
             style={{ 
-              height: '90%', 
-              maxHeight: '980px',
+              height: isMobileView ? 'auto' : '90%', 
+              width: isMobileView ? '92vw' : 'auto',
+              maxHeight: isMobileView ? '85vh' : '980px',
+              maxWidth: '92vw',
               aspectRatio: getMediaAspect(items[expandedMediaIndex]),
               boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
             onMouseEnter={() => clearTimeout(hoverTimeout.current)}
-            onMouseLeave={() => setExpandedMediaIndex(null)}
+            onMouseLeave={handleCloseOverlay}
           >
             {items[expandedMediaIndex].isVideo ? (
               <video

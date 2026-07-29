@@ -126,6 +126,7 @@ const palettes = {
     secondary: '#f3f0fb',
     blue: '#6b4c9a', 
     text: '#F4F4F5',
+    isLeading: true
   }
 };
 
@@ -304,19 +305,32 @@ const AboutGraphic = () => {
 
 const ProblemGraphic = () => {
   const theme = React.useContext(ThemeContext);
+  
+  let color1 = theme.secondary;
+  let color2 = theme.ambientGlow || theme.primary;
+
+  // Specific fixes for challenge section background contrast
+  if (theme.isLeading) {
+    color1 = '#4a3575';
+    color2 = '#2a1a4a';
+  } else if (theme.isArise) {
+    color1 = '#1c1860'; 
+    color2 = '#0b0930';
+  }
+
   return (
     <>
       <motion.div
         animate={{ scale: [1, 1.3, 1], opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] rounded-[40%] mix-blend-normal md:mix-blend-screen blur-[40px] md:blur-[120px] pointer-events-none"
-        style={{ backgroundColor: theme.secondary, willChange: 'transform' }}
+        style={{ backgroundColor: color1, willChange: 'transform' }}
       />
       <motion.div
         animate={{ scale: [1.2, 1, 1.2], opacity: [0.8, 1, 0.8] }}
         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute w-[70vw] h-[70vw] md:w-[45vw] md:h-[45vw] rounded-[45%] mix-blend-normal md:mix-blend-screen blur-[50px] md:blur-[140px] pointer-events-none"
-        style={{ backgroundColor: theme.ambientGlow || theme.primary, willChange: 'transform' }}
+        style={{ backgroundColor: color2, willChange: 'transform' }}
       />
     </>
   );
@@ -503,7 +517,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
   const videoHeroData = hasVideoHeroSource(project?.videoHero) ? project.videoHero : null;
 
   const clientStr = project?.client?.toLowerCase() || '';
-  let activeTheme = palettes.default;
+  let activeTheme = { ...palettes.default }; // Shallow copy to allow adding flags safely
   if (clientStr.includes('piston')) activeTheme = palettes.piston;
   else if (clientStr.includes('ega')) activeTheme = palettes.ega;
   else if (clientStr.includes('param')) activeTheme = palettes.param;
@@ -517,6 +531,9 @@ const AriseVenturesExperience = ({ navigate, project }) => {
   else if (clientStr.includes('world')) activeTheme = palettes.world;
   else if (clientStr.includes('best')) activeTheme = palettes.best;
   else if (clientStr.includes('leading business family')) activeTheme = palettes.leading;
+  else if (clientStr.includes('arise')) {
+    activeTheme.isArise = true;
+  }
 
   return (
     <ThemeContext.Provider value={activeTheme}>
@@ -524,7 +541,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
         <ChicAmbientBackground />
 
       {/* Navigation */}
-      <div className="fixed top-0 left-0 w-full z-50 px-6 pt-36 min-[440px]:pt-28 pb-6 md:px-12 md:pt-32 md:pb-8 flex items-center gap-3 pointer-events-none">
+      <div className="fixed top-0 left-0 w-full z-50 px-6 pt-24 pb-6 md:px-12 md:pt-28 md:pb-8 flex items-center gap-3 pointer-events-none">
         <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> <span className="hidden md:inline">Back</span>
         </button>
@@ -707,13 +724,11 @@ const AriseVenturesExperience = ({ navigate, project }) => {
       )}
 
       {/* ── 7. FOOTER ── */}
+
+      
       <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
-
-      
-        <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
-      <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
-
-      
+<DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
+<CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
       </div>
     </ThemeContext.Provider>
   );

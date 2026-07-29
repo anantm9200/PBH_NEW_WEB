@@ -66,8 +66,6 @@ async function run() {
   await client.patch('brand-communication-studio')
     .set({
       body: [
-        block("Why Do We Call Ourselves a Brand Communication Studio, Not an Agency?", "h3"),
-        block("A brand communication studio works closely with an organisation to understand its ideas, define its strategic direction and shape how the brand is experienced across different touchpoints. PurpleBlue House operates as a studio because our role is not limited to executing communication requirements. We work alongside founders, innovators and institutions to decode complexity, identify the central brand problem and build a connected system of strategy, identity, storytelling and design. The distinction matters because breakthrough ideas rarely need more content alone. They need clarity, interpretation and sustained creative involvement."),
         block("What Is a Brand Communication Studio?", "h3"),
         block("A brand communication studio brings strategy, narrative and design into one connected process."),
         block("Instead of treating a logo, website, campaign, presentation or social media page as separate deliverables, a studio examines the thinking that should connect them. This begins with understanding the organisation, its audience, its competitive context and the perception it wants to build."),

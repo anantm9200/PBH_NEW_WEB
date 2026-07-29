@@ -48,10 +48,10 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, bra
   const nextColor = centerColor;
 
   return (
-    <section className="relative z-10 w-full overflow-hidden">
+    <section className="relative z-10 w-full overflow-hidden isolate" style={{ transform: 'translateZ(0)' }}>
       {/* ── Soft blended gradient background ── */}
       <div 
-        className="absolute inset-0 pointer-events-none mix-blend-screen" 
+        className="absolute inset-0 pointer-events-none" 
         style={{ background: `linear-gradient(to bottom, transparent 0%, ${hexToRgba(centerColor, 0.05)} 50%, ${hexToRgba(centerColor, 0.15)} 100%)` }} 
       />
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent to-black/40" />
@@ -60,13 +60,13 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, bra
       <motion.div
         animate={{ opacity: [0.4, 0.7, 0.4], scale: [1, 1.25, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[-30%] left-[5%] w-[450px] h-[450px] rounded-full blur-[120px] pointer-events-none"
+        className="hidden md:block absolute top-[-30%] left-[5%] w-[450px] h-[450px] rounded-full blur-[120px] pointer-events-none"
         style={{ background: `radial-gradient(circle, ${hexToRgba(prevColor, 0.5)} 0%, transparent 70%)` }}
       />
       <motion.div
         animate={{ opacity: [0.3, 0.6, 0.3], scale: [1, 1.3, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-        className="absolute bottom-[-30%] right-[5%] w-[400px] h-[400px] rounded-full blur-[120px] pointer-events-none"
+        className="hidden md:block absolute bottom-[-30%] right-[5%] w-[400px] h-[400px] rounded-full blur-[120px] pointer-events-none"
         style={{ background: `radial-gradient(circle, ${hexToRgba(nextColor, 0.4)} 0%, transparent 70%)` }}
       />
 
