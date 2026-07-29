@@ -597,11 +597,23 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           className={`w-full ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative rounded-[32px] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)] flex flex-col justify-between`}
         >
           {heroImage && (
-            <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 z-0 bg-[#001e2e]">
+              {isIndiaGlobalForum && (
+                <div className="absolute inset-0 overflow-hidden">
+                  <CaseStudyMedia
+                    src={heroImage}
+                    alt=""
+                    className="w-full h-full object-cover blur-[80px] scale-125 opacity-80"
+                    priority
+                    sizes="100vw"
+                  />
+                  <div className="absolute inset-0 bg-[#001e2e]/30 mix-blend-overlay"></div>
+                </div>
+              )}
               <CaseStudyMedia
                 src={heroImage}
                 alt={`${project.client || 'Case study'} hero`}
-                className={`w-full h-full ${isIndiaGlobalForum ? 'object-contain' : (bannerStyle.aspectRatio ? 'object-cover' : 'object-contain md:object-cover')}`}
+                className={`relative z-10 w-full h-full ${isIndiaGlobalForum ? 'object-contain' : (bannerStyle.aspectRatio ? 'object-cover' : 'object-contain md:object-cover')}`}
                 priority
                 sizes="100vw"
                 motionProps={{
