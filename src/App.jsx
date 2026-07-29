@@ -4649,6 +4649,8 @@ const HomePage = ({ navigate }) => {
                     if (activeMobileCard !== cs.id) {
                       e.preventDefault();
                       setActiveMobileCard(cs.id);
+                    } else {
+                      navigate('work/' + cs.id);
                     }
                   } else {
                     navigate('work/' + cs.id);
@@ -6048,6 +6050,8 @@ const WorkPage = ({ navigate }) => {
                     if (activeMobileCard !== cs.id) {
                       e.preventDefault();
                       setActiveMobileCard(cs.id);
+                    } else {
+                      navigate('work/' + cs.id);
                     }
                   } else {
                     navigate('work/' + cs.id);
