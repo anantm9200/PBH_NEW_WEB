@@ -659,9 +659,9 @@ const FirefoxExperience = ({ navigate, project }) => {
 
       {/* ── FOOTER ── */}
 
-      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#e8800a"} />
 <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#e8800a')} />
 <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#e8800a"} />
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#e8800a"} />
     </div>
   );
 };

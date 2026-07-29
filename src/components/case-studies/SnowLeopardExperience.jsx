@@ -764,9 +764,9 @@ const SnowLeopardExperience = ({ navigate, project }) => {
         )}
 
       </div>
-      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={dynamicBtnBg} />
 <DynamicBgSetter bg={dynamicBgColor} btnBg={dynamicBtnBg} />
 <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={dynamicBtnBg} />
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={dynamicBtnBg} />
     </div>
   );
 };

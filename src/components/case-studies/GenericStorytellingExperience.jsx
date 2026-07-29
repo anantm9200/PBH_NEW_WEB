@@ -518,9 +518,9 @@ const GenericStorytellingExperience = ({ navigate, project }) => {
 
       {/* ── FOOTER ── */}
 
-      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
 <DynamicBgSetter bg={typeof activeTheme !== 'undefined' ? activeTheme.bgDeep : (typeof palette !== 'undefined' ? palette.bgDeep : '#010836')} btnBg={typeof activeTheme !== 'undefined' ? activeTheme.primary : (typeof palette !== 'undefined' ? palette.primary : '#6865fa')} />
 <CaseStudyTeamCredits project={project} bgDeep="transparent" brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
+      <CaseStudyPortfolioReturn navigate={navigate} SITE_SETTINGS={SITE_SETTINGS} project={project} brandColor={typeof activeTheme !== "undefined" ? activeTheme.primary : "#6865fa"} />
     </div>
   );
 };
