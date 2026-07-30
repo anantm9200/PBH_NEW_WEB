@@ -279,7 +279,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   }, [items, isArise, isEga, isSnug, isStory]);
 
   const rotation = useMotionValue(0);
-  const BASE_VEL = reduce ? 0 : (isStory ? 5 : 12);
+  const BASE_VEL = reduce ? 0 : 8;
   const pointerVelocityInfluence = isStory ? 3 : 15;
   const velocity = useRef(BASE_VEL);
   const targetVel = useRef(BASE_VEL);
@@ -516,13 +516,13 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 loop
                 playsInline
                 preload="metadata"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-contain"
               />
             ) : (
               <CaseStudyMedia
                 item={items[expandedMediaIndex]}
                 alt={items[expandedMediaIndex]?.alt}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-contain"
                 sizes="100vw"
               />
             )}
