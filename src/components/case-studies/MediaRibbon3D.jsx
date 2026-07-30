@@ -28,6 +28,11 @@ const getMediaAspect = (m) => {
   const dim = m?.source?.metadata?.dimensions || m?.metadata?.dimensions;
   let ar = dim?.aspectRatio;
   if (!(typeof ar === 'number' && ar > 0) && dim?.width && dim?.height) ar = dim.width / dim.height;
+  
+  if (m?.url && m.url.includes('ef4f337f52adc974a13c74dbeed547cc9e968ce5-1600x1143')) {
+    ar = 1600 / 1143;
+  }
+
   if (!(typeof ar === 'number' && ar > 0)) ar = 4 / 3;
   return clamp(ar, 0.45, 3.0);
 };
