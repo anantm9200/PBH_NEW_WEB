@@ -1393,40 +1393,40 @@ const BrandHealthRadar = ({ clusters }) => {
 
 
 const SECTORS = [
+  '3D Printing',
+  'Advanced Manufacturing',
+  'Agri-tech',
   'Architecture & Urban Design',
+  'Artificial Intelligence',
+  'Aviation & Aerospace',
+  'Ayurveda, Yoga & Wellness',
+  'Biotechnology',
+  'Chemical Industries',
+  'Cognitive Science & Neuroscience',
+  'Consumer Products',
+  'Defence',
   'Education & Research Institutions',
-  'Universities & Centres of Excellence',
+  'Emerging Technology',
+  'Environmental Science',
+  'EV & Clean Transport',
+  'Fashion & Textile',
   'Financial Services',
   'Food & Nutrition',
-  'Ayurveda, Yoga & Wellness',
-  'Personal Care & Beauty',
-  'Mother & Baby Care',
-  'Health & Medical',
-  'Biotechnology',
-  'Pharmaceutical',
-  'Cognitive Science & Neuroscience',
-  'Agri-tech',
-  'Vertical / Urban Farming',
-  'Environmental Science',
-  'Sustainability & Conservation',
-  'Renewable Energy',
-  'EV & Clean Transport',
-  'Advanced Manufacturing',
-  '3D Printing',
-  'Chemical Industries',
-  'Nanotechnology',
-  'Artificial Intelligence',
-  'Emerging Technology',
-  'Information Technology',
-  'Defence',
-  'Aviation & Aerospace',
   'Geology & Earth Sciences',
-  'Sports & Fitness',
-  'Fashion & Textile',
-  'Consumer Products',
-  'Public Policy & Think Tanks',
+  'Health & Medical',
+  'Information Technology',
   'Media, Events & Knowledge Platforms',
+  'Mother & Baby Care',
+  'Nanotechnology',
+  'Personal Care & Beauty',
+  'Pharmaceutical',
+  'Public Policy & Think Tanks',
+  'Renewable Energy',
   'Spiritual Tech / Faith Tech',
+  'Sports & Fitness',
+  'Sustainability & Conservation',
+  'Universities & Centres of Excellence',
+  'Vertical / Urban Farming',
   'Other'
 ];
 
@@ -1448,6 +1448,7 @@ const StrategicEngine = ({ navigate }) => {
   const [context, setContext] = useState({ commencement: 'Immediately' });
   const [leadForm, setLeadForm] = useState({ name: '', email: '', phone: '', company: '' });
   const [isSectorDropdownOpen, setIsSectorDropdownOpen] = useState(false);
+  const [sectorSearch, setSectorSearch] = useState('');
   const [isMobilePreviewOpen, setIsMobilePreviewOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [leadFormErrors, setLeadFormErrors] = useState({});
@@ -3163,13 +3164,24 @@ const StrategicEngine = ({ navigate }) => {
                     <Sparkles className="w-4 h-4 text-white/40" />
                     <span className="t-label text-white/50 uppercase tracking-widest font-primary">{sb.openingScreen?.sectorDropdownHeader || 'Select your Sector'}</span>
                   </div>
+                  <div className="px-3 pt-3 pb-1">
+                    <input
+                      type="text"
+                      value={sectorSearch}
+                      onChange={(e) => setSectorSearch(e.target.value)}
+                      placeholder="Type to search..."
+                      className="w-full bg-white/[0.04] border border-white/10 rounded-[10px] px-4 py-2.5 t-body font-light text-white font-secondary focus:outline-none focus:border-white/25 transition-all placeholder:text-white/30"
+                      autoFocus
+                    />
+                  </div>
                   <div className="max-h-[260px] overflow-y-auto custom-scrollbar p-2 space-y-1">
-                    {SECTORS.map((s, idx) => (
+                    {SECTORS.filter(s => s.toLowerCase().includes(sectorSearch.toLowerCase())).map((s, idx) => (
                       <button
                         key={idx}
                         onClick={() => {
                           setLeadForm({...leadForm, industry: s});
                           setIsSectorDropdownOpen(false);
+                          setSectorSearch('');
                         }}
                         className={`w-full text-left px-4 py-3 rounded-[12px] transition-all font-secondary t-body font-light flex items-center justify-between group ${leadForm.industry === s ? 'text-white bg-white/10 shadow-sm' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
                       >
@@ -3177,6 +3189,9 @@ const StrategicEngine = ({ navigate }) => {
                         {leadForm.industry === s && <Check className="w-4 h-4 text-white" />}
                       </button>
                     ))}
+                    {SECTORS.filter(s => s.toLowerCase().includes(sectorSearch.toLowerCase())).length === 0 && (
+                      <p className="text-white/30 t-body font-light text-center py-4 font-secondary">No sectors found</p>
+                    )}
                   </div>
                 </div>
               </>
