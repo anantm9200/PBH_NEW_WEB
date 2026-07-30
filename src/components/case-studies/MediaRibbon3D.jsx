@@ -497,12 +497,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 10 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="relative pointer-events-auto shadow-[0_40px_100px_rgba(0,0,0,0.9)] rounded-[20px] overflow-hidden bg-transparent border border-white/10"
+            className="relative pointer-events-auto shadow-[0_40px_100px_rgba(0,0,0,0.9)] rounded-[20px] overflow-hidden bg-transparent border border-white/10 flex justify-center items-center"
             style={{ 
-              maxHeight: '85vh',
-              maxWidth: '90vw',
-              width: `calc(85vh * ${getMediaAspect(items[expandedMediaIndex])})`,
-              aspectRatio: getMediaAspect(items[expandedMediaIndex]),
               boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
             onClick={(e) => e.stopPropagation()}
@@ -515,13 +511,13 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 loop
                 playsInline
                 preload="metadata"
-                className="absolute inset-0 h-full w-full object-contain"
+                className="max-h-[85vh] max-w-[92vw] object-contain rounded-[20px]"
               />
             ) : (
               <CaseStudyMedia
                 item={items[expandedMediaIndex]}
                 alt={items[expandedMediaIndex]?.alt}
-                className="absolute inset-0 h-full w-full object-contain"
+                className="max-h-[85vh] max-w-[92vw] object-contain rounded-[20px]"
                 sizes="100vw"
               />
             )}
