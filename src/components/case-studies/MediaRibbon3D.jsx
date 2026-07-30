@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   motion,
   useMotionValue,
@@ -482,8 +483,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
         </button>
       </div>
 
-      {/* Static Hover Overlay */}
-      {expandedMediaIndex !== null && items[expandedMediaIndex] && (
+      {/* Click-to-enlarge lightbox — rendered via portal to escape 3D transform context */}
+      {expandedMediaIndex !== null && items[expandedMediaIndex] && createPortal(
         <motion.div 
           initial={{ backgroundColor: 'rgba(0,0,0,0)' }}
           animate={{ backgroundColor: 'rgba(0,0,0,0.9)' }}
@@ -526,7 +527,8 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
               />
             )}
           </motion.div>
-        </motion.div>
+        </motion.div>,
+        document.body
       )}
     </div>
   );
