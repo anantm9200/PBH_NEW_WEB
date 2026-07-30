@@ -499,10 +499,9 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className="relative pointer-events-auto shadow-[0_40px_100px_rgba(0,0,0,0.9)] rounded-[20px] overflow-hidden bg-transparent border border-white/10"
             style={{ 
-              height: isMobileView ? 'auto' : '90%', 
-              width: isMobileView ? '92vw' : 'auto',
-              maxHeight: isMobileView ? '85vh' : '980px',
-              maxWidth: '92vw',
+              maxHeight: '85vh',
+              maxWidth: '90vw',
+              width: `calc(85vh * ${getMediaAspect(items[expandedMediaIndex])})`,
               aspectRatio: getMediaAspect(items[expandedMediaIndex]),
               boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
