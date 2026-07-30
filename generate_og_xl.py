@@ -1,7 +1,7 @@
 import PIL
 from PIL import Image
 
-bg_color = "#010d54" # Dark purple/navy
+bg_color = "#161534" # Deep purple from website hero
 width = 1200
 height = 630
 
