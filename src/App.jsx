@@ -84,7 +84,10 @@ const getCaseStudyThumbnailMediaProps = (caseStudy) => {
   
   return {
     className: `w-full h-full transition-transform duration-1000 ease-out ${(isSamskara || isFirefox) ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'}`,
-    style: isSLT ? { objectPosition: '14% center' } : undefined,
+    style: {
+      ...(isSLT ? { objectPosition: '14% center' } : {}),
+      ...(isFirefox ? { backgroundColor: '#f7d957' } : {})
+    },
   };
 };
 
@@ -3986,7 +3989,7 @@ const Header = ({ navigate, current }) => {
           return (
             <motion.div
               key={cs.id}
-              className={`absolute top-1/2 left-1/2 rounded-2xl overflow-hidden shadow-2xl cursor-pointer group ${isActive ? 'shadow-black/60 border border-white/10' : 'shadow-black/20'}`}
+              className={`absolute top-1/2 left-[25%] rounded-2xl overflow-hidden shadow-2xl cursor-pointer group ${isActive ? 'shadow-black/60 border border-white/10' : 'shadow-black/20'}`}
               initial={false}
               animate={{
                 x: `calc(-50% + ${offset * 240}px)`,
