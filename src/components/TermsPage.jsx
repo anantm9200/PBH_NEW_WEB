@@ -131,7 +131,7 @@ const TermsPage = ({ navigate }) => {
           <div className={cardClass}>
             <h2 className="text-xl font-bold text-white mb-5 tracking-wide font-primary">10. ELECTRONIC COMMUNICATIONS AND MARKETING</h2>
             <p className="mb-3"><span className="font-semibold text-white">10.1.</span> By submitting your contact details through this Website, you consent to PurpleBlue House contacting you by email, telephone, or other electronic means in connection with your enquiry.</p>
-            <p className="mb-3"><span className="font-semibold text-white">10.2.</span> PurpleBlue House may separately invite you to subscribe to its marketing communications, including newsletters, project showcases, and thought leadership content. We will seek your consent to such communications in accordance with applicable law. You may withdraw your consent at any time by following the unsubscribe link in any such communication or by writing to us at namaste@purplebluehouse.com</p>
+            <p className="mb-3"><span className="font-semibold text-white">10.2.</span> PurpleBlue House may separately invite you to subscribe to its marketing communications, including newsletters, project showcases, and thought leadership content. We will seek your consent to such communications in accordance with applicable law. You may withdraw your consent at any time by following the unsubscribe link in any such communication or by writing to us at <a href="mailto:namaste@purplebluehouse.com" className="text-white hover:underline transition-colors">namaste@purplebluehouse.com</a></p>
             <p><span className="font-semibold text-white">10.3.</span> Withdrawal of marketing consent does not prevent PurpleBlue House from contacting you for non-marketing purposes related to an existing enquiry or engagement.</p>
           </div>
 
@@ -169,11 +169,11 @@ const TermsPage = ({ navigate }) => {
             <p className="mb-3"><span className="font-semibold text-white">14.1.</span> In accordance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, PurpleBlue House has appointed the following Grievance Officer:</p>
             <ul className="list-none pl-6 space-y-2 mb-3">
               <li>a) Grievance Officer: Tanya Ganguli</li>
-              <li>b) Email: tanya@tglaw.in</li>
+              <li>b) Email: <a href="mailto:tanya@tglaw.in" className="text-white hover:underline transition-colors">tanya@tglaw.in</a></li>
             </ul>
             <p className="mb-3"><span className="font-semibold text-white">14.2. Working Hours:</span> Monday to Friday, [10:00 AM to 6:00 PM IST], excluding public holidays</p>
             <p className="mb-3"><span className="font-semibold text-white">14.3.</span> Any grievance or complaint relating to content published on this Website or the handling of your personal data may be directed to the Grievance Officer. We will acknowledge your complaint within 24 hours and aim to resolve it within 90 days of receipt, in accordance with applicable law.</p>
-            <p className="mb-3"><span className="font-semibold text-white">14.4.</span> For general enquiries, contact us at namaste@purplebluehouse.com or at https://www.purplebluehouse.com/contact</p>
+            <p className="mb-3"><span className="font-semibold text-white">14.4.</span> For general enquiries, contact us at <a href="mailto:namaste@purplebluehouse.com" className="text-white hover:underline transition-colors">namaste@purplebluehouse.com</a> or at <a href="https://www.purplebluehouse.com/contact" target="_blank" rel="noopener noreferrer" className="text-white hover:underline transition-colors">https://www.purplebluehouse.com/contact</a></p>
             <p><span className="font-semibold text-white">14.5.</span> Complaints relating to personal data may also be addressed to such other regulatory authority as may be competent under applicable law.</p>
           </div>
 
