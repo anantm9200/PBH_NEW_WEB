@@ -31,17 +31,14 @@ const getMediaAspect = (m) => {
   return clamp(ar, 0.45, 3.0);
 };
 
-const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActive, onHoverChange, theme, isStory = false, isMobileView = false }) => {
+const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActive, onHoverChange, onClickExpand, theme, isStory = false, isMobileView = false }) => {
   const aspect = getMediaAspect(media);
   const width = height * aspect;
 
   const [isHovered, setIsHovered] = useState(false);
 
-  // Spring-based hover scale — multiplies on top of depth scale
+  // Hover scale disabled — enlarge now happens on click via overlay
   const hoverScaleSpring = useSpring(1, { stiffness: 300, damping: 24, mass: 0.8 });
-  useEffect(() => {
-    hoverScaleSpring.set(isHovered ? 1.42 : 1);
-  }, [isHovered, hoverScaleSpring]);
 
   const front = useTransform(rotation, (r) => Math.cos(((baseAngle + r) * Math.PI) / 180));
 
@@ -119,7 +116,7 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
       }}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      onClick={() => onHoverChange?.(index, true)}
+      onClick={() => onClickExpand?.(index)}
     >
       <motion.div
         className="relative h-full w-full overflow-hidden rounded-[16px] will-change-transform"
@@ -327,16 +324,12 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
   const handlePanelHoverChange = useCallback((index, entering) => {
     hoverCount.current = Math.max(0, hoverCount.current + (entering ? 1 : -1));
     setHoverPaused(hoverCount.current > 0);
+  }, []);
 
-    if (entering) {
-      clearTimeout(hoverTimeout.current);
-      setExpandedMediaIndex(index);
-    } else {
-      hoverTimeout.current = setTimeout(() => {
-        handleCloseOverlay();
-      }, 150); // Small delay prevents flicker when moving to overlay
-    }
-  }, [handleCloseOverlay]);
+  const handlePanelClick = useCallback((index) => {
+    setExpandedMediaIndex(index);
+    setHoverPaused(true);
+  }, []);
 
   const handlePointerDown = (e) => {
     if (isMobileView) return;
@@ -464,6 +457,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 isStory={isStory}
                 isMobileView={isMobileView}
                 onHoverChange={handlePanelHoverChange}
+                onClickExpand={handlePanelClick}
               />
             ))}
           </motion.div>
@@ -511,8 +505,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
               aspectRatio: getMediaAspect(items[expandedMediaIndex]),
               boxShadow: `0 0 100px ${theme?.ambientGlow || theme?.primary || '#6865fa'}4D`
             }}
-            onMouseEnter={() => clearTimeout(hoverTimeout.current)}
-            onMouseLeave={handleCloseOverlay}
+            onClick={(e) => e.stopPropagation()}
           >
             {items[expandedMediaIndex].isVideo ? (
               <video
