@@ -79,10 +79,11 @@ const isCreatorsConnectCaseStudy = (caseStudy) => (
 const getCaseStudyThumbnailMediaProps = (caseStudy) => {
   const clientName = (caseStudy?.client || '').toLowerCase();
   const isSamskara = clientName.includes('observer research') || clientName.includes('samskara') || clientName.includes('samskāra') || clientName.includes('orf') || caseStudy?.id === 'orf';
+  const isFirefox = clientName.includes('firefox');
   const isSLT = isSnowLeopardCaseStudy(caseStudy);
   
   return {
-    className: `w-full h-full transition-transform duration-1000 ease-out ${isSamskara ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'}`,
+    className: `w-full h-full transition-transform duration-1000 ease-out ${(isSamskara || isFirefox) ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'}`,
     style: isSLT ? { objectPosition: '14% center' } : undefined,
   };
 };
