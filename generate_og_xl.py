@@ -25,12 +25,12 @@ try:
     # We will use resize to be absolutely sure.
     
     aspect_ratio = logo.width / logo.height
-    target_height = 520
+    target_height = 420
     target_width = int(target_height * aspect_ratio)
     
     # If it's too wide, constrain by width
-    if target_width > 1000:
-        target_width = 1000
+    if target_width > 800:
+        target_width = 800
         target_height = int(target_width / aspect_ratio)
 
     logo = logo.resize((target_width, target_height), Image.Resampling.LANCZOS)
