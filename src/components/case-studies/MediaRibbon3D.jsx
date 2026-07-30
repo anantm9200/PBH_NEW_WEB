@@ -489,7 +489,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
           initial={{ backgroundColor: 'rgba(0,0,0,0)' }}
           animate={{ backgroundColor: 'rgba(0,0,0,0.9)' }}
           exit={{ backgroundColor: 'rgba(0,0,0,0)' }}
-          className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-auto"
+          className="fixed inset-0 z-[99999] flex items-center justify-center pointer-events-auto"
           onClick={handleCloseOverlay}
         >
           <motion.div 
