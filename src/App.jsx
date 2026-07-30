@@ -32,6 +32,7 @@ import sciArtArtworkSvg from '../SciArt.svg?raw';
 import storytellingArtworkSvg from '../Storytelling_Corner.svg?raw';
 
 import PremiumLogoMarquee from './components/PremiumLogoMarquee';
+import TermsPage from './components/TermsPage';
 
 const serviceArtworkByRoute = {
   BB: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(brandBoulevardArtworkSvg)}`,
@@ -7174,7 +7175,7 @@ const Footer = ({ navigate }) => {
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 t-body sm:t-body font-medium text-white/30 uppercase tracking-widest gap-4 font-secondary w-full">
           <p>{SITE_SETTINGS?.footerCopyright || `© ${new Date().getFullYear()} PurpleBlue House. All rights reserved.`}</p>
-          <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</span></div>
+          <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><span className="cursor-pointer hover:text-white" onClick={() => navigate('terms')}>{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</span></div>
         </div>
       </div>
     </footer>
@@ -7328,7 +7329,7 @@ export default function App() {
     if (path.startsWith('work/') && path !== 'work') return { page: 'work-detail', data: path.split('/')[1] };
     if (path.startsWith('service-detail/')) return { page: 'service-detail', data: path.split('/')[1] };
     
-    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
+    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
     if (validPages.includes(path)) return { page: path, data: null };
     
     return { page: 'home', data: null };
@@ -7594,7 +7595,7 @@ export default function App() {
         return;
       }
       
-      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
+      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
       if (validPages.includes(path)) {
         setRouteState({ page: path, data: null });
         return;
@@ -7753,6 +7754,7 @@ export default function App() {
               {routeState.page === 'journal' && <JournalPage key="journal" navigate={navigate} />}
               {routeState.page === 'article-detail' && <ArticlePage key={`article-detail-${routeState.data}`} navigate={navigate} articleId={routeState.data} />}
               {routeState.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
+              {routeState.page === 'terms' && <TermsPage key="terms" navigate={navigate} />}
               {(routeState.page === 'build-my-brand-blueprint' || routeState.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
               {routeState.page === 'latest' && <LatestCredentialsPage key="latest" navigate={navigate} />}
               {routeState.page === 'admin' && <AdminDashboard key="admin" navigate={navigate} />}
