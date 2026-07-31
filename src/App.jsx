@@ -3861,7 +3861,7 @@ const MenuHoverCard = ({ children, color, onClick }) => {
         WebkitBackdropFilter: 'blur(24px) saturate(150%)'
       }}
     >
-      <motion.div variants={{ initial: { opacity: 0 }, hover: { opacity: 0.95 } }} transition={{ duration: 0.4 }} className="absolute inset-0 z-0 pointer-events-none" style={{ backgroundColor: palette.primary }} />
+      <motion.div variants={{ initial: { opacity: 0 }, hover: { opacity: 0.95 } }} transition={{ duration: 0.4 }} className="absolute inset-0 rounded-[16px] z-0 pointer-events-none" style={{ backgroundColor: palette.primary }} />
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-[16px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-0 w-full"
         style={{ background: useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, ${hexToRgba(palette.secondary, 0.2)}, transparent 80%)` }}
