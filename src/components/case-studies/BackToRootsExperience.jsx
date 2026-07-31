@@ -499,12 +499,12 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 md:p-12 backdrop-blur-sm"
+            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/90 p-4 md:p-12 backdrop-blur-sm"
             onClick={() => setSelectedImage(null)}
           >
             <button 
               onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }}
-              className="absolute top-6 right-6 md:top-10 md:right-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-[10000]"
+              className="absolute top-6 right-6 md:top-10 md:right-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-[100000]"
             >
               <X className="w-6 h-6" />
             </button>
