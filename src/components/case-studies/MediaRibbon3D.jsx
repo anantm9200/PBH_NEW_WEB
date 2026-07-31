@@ -29,6 +29,14 @@ const getMediaAspect = (m) => {
   let ar = dim?.aspectRatio;
   if (!(typeof ar === 'number' && ar > 0) && dim?.width && dim?.height) ar = dim.width / dim.height;
   
+  if (!(typeof ar === 'number' && ar > 0) && m?.url) {
+    // Sanity image URLs often contain dimensions, e.g. -2400x1600.jpg
+    const match = m.url.match(/-(\d+)x(\d+)\./);
+    if (match) {
+      ar = parseInt(match[1], 10) / parseInt(match[2], 10);
+    }
+  }
+
   if (m?.url && (
       m.url.includes('ef4f337f52adc974a13c74dbeed547cc9e968ce5-1600x1143') || 
       m.url.includes('32f09f_28b10af106e84cbfbbf05ba35bf0d70d')
@@ -140,13 +148,13 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
             playsInline
             preload="metadata"
             draggable="false"
-            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
+            className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
           />
         ) : (
           <CaseStudyMedia
             item={media}
             alt={media?.alt}
-            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
+            className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
             sizes="(max-width: 768px) 50vw, 33vw"
             draggable="false"
           />
