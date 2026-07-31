@@ -140,13 +140,13 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
             playsInline
             preload="metadata"
             draggable="false"
-            className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
+            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
           />
         ) : (
           <CaseStudyMedia
             item={media}
             alt={media?.alt}
-            className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
+            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
             sizes="(max-width: 768px) 50vw, 33vw"
             draggable="false"
           />
