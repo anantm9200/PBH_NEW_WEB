@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useContext } from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
-import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue, animate } from 'framer-motion';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, useScroll, useTransform, useAnimationFrame, useMotionValue, animate, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GlobalContext } from '../../App';
 import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
 import CaseStudyVideoHero from './CaseStudyVideoHero';
@@ -275,6 +275,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
   const isFermentech = (project?.client || '').toLowerCase().includes('fermentech');
   const isKanti = (project?.client || '').toLowerCase().includes('kanti');
   const isKafe = (project?.client || '').toLowerCase().includes('kafe');
+  const [selectedImage, setSelectedImage] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
   const isManuallyAnimating = useRef(false);
   const firstSetRef = useRef(null);
@@ -375,8 +376,11 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         {/* Adaptive Image Container */}
-        <div className="w-full relative p-3 bg-[#0E0805] shadow-2xl overflow-hidden z-10 hover:scale-[1.02] transition-transform duration-500 cursor-grab active:cursor-grabbing" 
-             style={{ boxShadow: '0 40px 80px rgba(0,0,0,0.8)', transformStyle: 'preserve-3d' }}>
+        <div 
+          className="w-full relative p-3 bg-[#0E0805] shadow-2xl overflow-hidden z-10 hover:scale-[1.02] transition-transform duration-500 cursor-pointer" 
+          style={{ boxShadow: '0 40px 80px rgba(0,0,0,0.8)', transformStyle: 'preserve-3d' }}
+          onClick={() => setSelectedImage(img)}
+        >
           <Sprockets pos="top" />
           <Sprockets pos="bottom" />
           <div className="w-full overflow-hidden bg-white/5 flex items-center justify-center relative border border-white/5 p-2 pointer-events-none">
@@ -442,10 +446,6 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
 
       <div 
         className="w-full overflow-hidden pb-4 pt-8 cursor-grab active:cursor-grabbing relative group"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onTouchStart={() => setIsPaused(true)}
-        onTouchEnd={() => setIsPaused(false)}
       >
 
 
@@ -491,6 +491,42 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS }) => {
           <ChevronRight className="w-6 h-6" />
         </button>
       </div>
+
+      {/* Lightbox Overlay */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4 md:p-12 backdrop-blur-sm"
+            onClick={() => setSelectedImage(null)}
+          >
+            <button 
+              onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }}
+              className="absolute top-6 right-6 md:top-10 md:right-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-[210]"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="relative max-w-7xl max-h-[90vh] flex items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <CaseStudyMedia
+                item={selectedImage}
+                alt="Enlarged case study media"
+                className="max-w-full max-h-[90vh] object-contain shadow-2xl rounded-[12px]"
+                sizes="100vw"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
