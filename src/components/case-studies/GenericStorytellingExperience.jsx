@@ -303,7 +303,8 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
     if (!isVisible.current) return;
 
     // Adjust speed here (higher = faster)
-    let moveBy = 0.5 * (delta / 16);
+    const speedMultiplier = window.innerWidth < 768 ? 1.05 : 0.7;
+    let moveBy = speedMultiplier * (delta / 16);
     let currentX = x.get() - moveBy;
 
     const wrapWidth = firstSetRef.current?.offsetWidth || 0;
