@@ -3883,7 +3883,7 @@ const NavLink = ({ children, onClick, active, onMouseEnter, onMouseLeave }) => {
       onClick={onClick}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className={`relative px-5 py-2.5 cursor-pointer transition-colors capitalize rounded-full overflow-hidden font-secondary ${active ? 'text-white' : 'text-white/50 hover:text-white'}`}
+      className={`relative px-3 xl:px-5 py-2.5 cursor-pointer transition-colors capitalize rounded-full overflow-hidden font-secondary ${active ? 'text-white' : 'text-white/50 hover:text-white'}`}
     >
       {active && <motion.div layoutId="nav-indicator" className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/10 z-0" />}
       <span className="relative z-10">{children}</span>
@@ -4142,11 +4142,11 @@ const Header = ({ navigate, current }) => {
       }}
     >
       <div className="w-full max-w-full box-border px-4 sm:px-6 md:px-[3%] flex flex-wrap justify-between items-center relative z-[10001]">
-        <div className="flex items-center gap-3 xl:gap-0 shrink-0">
+        <div className="flex items-center gap-3 lg:gap-0 shrink-0">
           <button
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle navigation menu"
-            className="xl:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 shrink-0 rounded-[6px] border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-colors"
+            className="lg:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 shrink-0 rounded-[6px] border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-colors"
           >
             <span className={`block w-5 h-0.5 bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
             <span className={`block w-5 h-0.5 bg-white transition-all duration-300 ${mobileMenuOpen ? 'opacity-0 scale-x-0' : ''}`} />
@@ -4159,7 +4159,7 @@ const Header = ({ navigate, current }) => {
           </div>
         </div>
 
-        <nav className="hidden xl:flex items-center gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-5 py-3 xl:py-2 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-3 xl:px-5 py-3 xl:py-2 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
           <NavLink onClick={() => { navigate('work'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('work')} active={current.startsWith('work') || activeMenu === 'work'}>{finalSettings.navigation?.navWork || 'Work'}</NavLink>
           <NavLink onClick={() => { navigate('services'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('services')} active={current.startsWith('services') || activeMenu === 'services'}>{finalSettings.navigation?.navServices || 'Services'}</NavLink>
           <NavLink onClick={() => { navigate('about'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('about')} active={['about', 'method', 'story', 'team'].includes(current) || activeMenu === 'about'}>{finalSettings.navigation?.navAbout || 'About Us'}</NavLink>
@@ -4167,13 +4167,13 @@ const Header = ({ navigate, current }) => {
           <NavLink onClick={() => { navigate('contact'); setActiveMenu(null); }} onMouseEnter={() => setActiveMenu(null)} active={current === 'contact'}>{finalSettings.navigation?.navContact || 'Contact Us'}</NavLink>
         </nav>
 
-        <div className="hidden xl:flex items-center">
-          <PremiumButton onClick={() => { navigate('build-my-brand-blueprint'); setActiveMenu(null); }} className="px-6 py-2.5 rounded-[9px] t-body shadow-lg" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)', boxShadow: 'none' }}>
+        <div className="hidden lg:flex items-center">
+          <PremiumButton onClick={() => { navigate('build-my-brand-blueprint'); setActiveMenu(null); }} className="px-4 xl:px-6 py-2 xl:py-2.5 rounded-[9px] t-body shadow-lg text-sm xl:text-base whitespace-nowrap" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)', boxShadow: 'none' }}>
             {BRAND_BLUEPRINT_CTA}
           </PremiumButton>
         </div>
 
-        <div className={`xl:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolledPastHero ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
+        <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolledPastHero ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
           <button onClick={() => navigate('build-my-brand-blueprint')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)' }}>
             Begin Brand<br className="sm:hidden" />Discovery
           </button>
@@ -4190,7 +4190,7 @@ const Header = ({ navigate, current }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="xl:hidden fixed inset-0 top-0 z-[9999] flex flex-col pt-24 pb-12 px-6 overflow-y-auto"
+            className="lg:hidden fixed inset-0 top-0 z-[9999] flex flex-col pt-24 pb-12 px-6 overflow-y-auto"
             style={{
               backgroundColor: `${palette.bgDeep}F5`,
               backdropFilter: 'blur(24px) saturate(160%)',
