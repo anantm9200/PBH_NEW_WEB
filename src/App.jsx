@@ -4131,7 +4131,7 @@ const Header = ({ navigate, current }) => {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
       }}
       onMouseLeave={handleMouseLeave}
-      className={`fixed top-0 left-0 right-0 z-[10000] isolate w-full transition-all duration-300 border-b ${scrolled || activeMenu
+      className={`fixed top-0 left-0 right-0 z-[10000] isolate w-full max-w-full box-border transition-all duration-300 border-b ${scrolled || activeMenu
         ? 'py-3 xl:py-2 shadow-[0_24px_90px_rgba(0,0,0,0.85)] border-white/10'
         : 'py-6 xl:py-4 border-transparent bg-transparent'
         }`}
@@ -4141,8 +4141,8 @@ const Header = ({ navigate, current }) => {
         WebkitBackdropFilter: scrolled || activeMenu ? 'blur(18px) saturate(140%)' : 'none'
       }}
     >
-      <div className="w-full px-[3%] flex justify-between items-center relative z-[10001]">
-        <div className="flex items-center gap-3 lg:gap-0">
+      <div className="w-full max-w-full box-border px-4 sm:px-6 md:px-[3%] flex flex-wrap justify-between items-center relative z-[10001]">
+        <div className="flex items-center gap-3 lg:gap-0 shrink-0">
           <button
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle navigation menu"
