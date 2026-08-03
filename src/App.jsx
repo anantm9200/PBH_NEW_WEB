@@ -5856,7 +5856,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
           ))}
         </StaggerGroup>
 
-        <FadeUp className="border border-white/10 rounded-[24px] p-12 text-center w-full relative overflow-hidden" >
+        <FadeUp className="border border-white/10 rounded-[24px] p-6 pb-8 sm:p-10 md:p-12 text-center w-full relative overflow-hidden" >
           <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
           <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
           <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
@@ -5958,7 +5958,7 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
             ))}
           </div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="border border-white/10 rounded-[24px] p-12 text-center w-full relative overflow-hidden" >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="border border-white/10 rounded-[24px] p-6 pb-8 sm:p-10 md:p-12 text-center w-full relative overflow-hidden" >
             <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
             <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
             <PremiumButton onClick={() => { onClose(); navigate('build-my-brand-blueprint'); }} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
