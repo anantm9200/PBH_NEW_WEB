@@ -1,0 +1,552 @@
+
+Purple Blue House
+SEO + AIO + GEO Content Template
+Content Production Standard for Website Pages
+
+
+Prepared by Purple Blue House  |  Branding & Marketing Agency
+Version 1.0  |  2025
+This template governs how all web pages are written, structured and published.
+It applies to blogs, case studies, service pages, product pages, location pages and industry pages.
+Every person writing content for a PBH client must follow this template without exception.
+
+How to Use This Template
+
+This document has two parts:
+	•	Part 1 — The Template: Each section is a numbered field to fill out before writing a page.
+	•	Part 2 — A Worked Example: A complete, filled-in example for a PBH client service page.
+
+Follow the order. Fill every field. Do not skip sections. The template exists because inconsistent content structure creates inconsistent search performance.
+
+Page Type
+When to Use
+Blog
+Thought leadership, how-to guides, industry explainers
+Case Study
+Completed client projects with results
+Service Page
+Core services offered by the client
+Product Page
+Physical or digital products
+Location Page
+City or region-specific service targeting
+Industry Page
+Vertical-specific content (real estate, healthcare, etc.)
+
+PART 1
+The Content Template
+01
+Page Objective
+
+What is this page supposed to achieve? Answer in 2–3 sentences. Be specific about the buyer action you want.
+
+Page Type
+Select: Blog / Case Study / Service Page / Product Page / Location Page / Industry Page
+Objective Statement
+Write what this page must do for the visitor and the business.
+Example: This page should help municipal corporations and smart city teams understand how to choose the right fabrication partner for bus shelter infrastructure.
+
+02
+Target Audience
+
+List the exact audience types this page speaks to. Be as specific as possible — avoid generic labels like 'businesses' or 'clients'.
+
+Primary Audience:
+
+Who is the single most important reader for this page?
+Secondary Audience(s):
+
+List 3–6 secondary reader types, one per line.
+
+03
+Primary Keyword
+
+One keyword only. This is the single term the page must rank for. It must appear in the H1, SEO title, meta description, first paragraph and URL.
+
+Primary Keyword
+Write one phrase only.
+Example: Brand identity agency in India
+
+04
+Secondary Keywords
+
+5–8 supporting keywords. These should appear naturally in the body content — in headings, paragraphs and FAQs. Do not stuff them.
+
+Secondary Keywords
+List 5–8 phrases, one per line.
+Example: Logo design agency India / Brand strategy firm / Visual identity designer / Brand naming agency
+
+05
+SEO Title
+
+Use the formula: Primary Keyword + Use Case or Buyer Intent + Geography or Context
+
+Formula: Primary Keyword + Use Case / Buyer Intent + India / Location
+
+SEO Title
+Write your title here. Keep it under 60 characters.
+Example: Brand Identity Agency in India for Startups and Growing Businesses
+
+06
+Meta Description
+
+One sentence. No keyword stuffing. Must be useful to someone scanning search results. Keep it under 155 characters.
+
+Meta Description
+Write your meta description here.
+Example: Learn how Purple Blue House builds brand identities for startups, SMEs and enterprise clients across India.
+
+07
+URL Slug
+
+Short, lowercase, hyphenated. Include the primary keyword. No dates in blog slugs unless the date is the point.
+
+URL Slug
+/section/keyword-phrase
+Example: /services/brand-identity-agency-india
+
+08
+H1 Heading
+
+One H1 per page. It must contain the primary keyword. It should be written for a human reader, not for a search engine.
+
+H1 Heading
+Write your single H1 here.
+Example: Brand Identity Agency in India for Businesses Ready to Stand Out
+
+09
+Opening Answer Paragraph
+
+This is the most important paragraph on the page. It must directly answer the main topic in 80–120 words. It is the paragraph that AIO and GEO systems read first. Write it before writing anything else.
+
+Rules for the opening paragraph:
+— Answer the topic directly in the first sentence.
+— Include the primary keyword naturally.
+— Mention the company name once.
+— Do not start with a question.
+— Do not start with a generic line like 'In today's competitive world...'
+
+Opening Paragraph
+Write your 80–120 word answer paragraph here.
+
+10
+Suggested Page Structure
+
+Use the H2 structure below for every page. Add H3 sub-sections under any H2 where depth is needed. The structure should feel like a reference document, not a brochure.
+
+Standard H2 Structure
+	•	H2: What Is [Topic/Product/Service]?
+	•	H2: Where Is It Used?
+	•	H2: Why This Matters
+	•	H2: Key Components / Features
+	•	H2: Material and Technical Considerations
+	•	H2: Process Followed by [Client Name]
+	•	H2: Comparison Table
+	•	H2: What Buyers Should Check Before Finalising a Vendor
+	•	H2: Why [Client Name]
+	•	H2: FAQs
+
+Not every H2 will apply to every page. Use your judgment. If a section adds no useful information for the target reader, remove it.
+
+11
+Mandatory FAQ Section
+
+Every page must have a FAQ section. Minimum 5 FAQs. Ideal: 6–8 FAQs. Write real questions that buyers, contractors or consultants would actually ask — not questions designed only for keywords.
+
+FAQ #
+Required Question Theme
+Target Length
+FAQ 1
+What is [main topic/product]?
+40–70 words
+FAQ 2
+Where is [product/service] commonly used?
+40–70 words
+FAQ 3
+Which material or approach is best?
+40–70 words
+FAQ 4
+How long does execution take?
+30–50 words
+FAQ 5
+What should buyers check before choosing a vendor?
+40–60 words
+FAQ 6
+Does [client] provide customisation?
+30–50 words
+FAQ 7
+Does [client] handle installation or full delivery?
+30–50 words
+FAQ 8
+Does [client] work across India or internationally?
+30–50 words
+
+12
+Internal Links
+
+Every page must link to 3–6 related pages. Internal links help readers navigate and help search engines understand site structure.
+
+Internal Links to Include
+List 3–6 page names and their URLs.
+Example: /services/logo-design | /services/brand-strategy | /case-studies | /contact
+
+13
+Image Requirements
+
+Each page should have 2–5 images where possible. Every image must have a descriptive file name and alt text.
+
+Element
+Format
+Example
+File Name
+product-location-project-type.jpg
+brand-identity-mumbai-startup-pbh.jpg
+Alt Text
+Product + Material + Location + Brand
+Brand identity design created by Purple Blue House for a Mumbai-based startup
+
+14
+Schema Requirements
+
+Add schema markup wherever applicable. FAQ schema must only be added when FAQs are visible on the published page.
+
+Page Type
+Required Schema
+Blog
+Article, FAQ, Breadcrumb, Organization
+Case Study
+Article, CreativeWork (where applicable), FAQ, Breadcrumb, Organization
+Service / Product Page
+Service, FAQ, Breadcrumb, Organization
+Location Page
+LocalBusiness, FAQ, Breadcrumb, Organization
+
+15
+Writing Rules
+
+These rules apply to every piece of content produced. There are no exceptions.
+
+	•	Write in simple, clear English. No jargon unless the audience expects it.
+	•	Avoid generic marketing language: no 'best', 'leading', 'world-class', 'premium' unless backed by proof.
+	•	Use technical details wherever they add credibility.
+	•	Add real use cases and real project types.
+	•	Write short paragraphs — 2 to 4 sentences maximum.
+	•	Use H2 and H3 headings correctly. H3 supports H2; it does not replace it.
+	•	Add comparison tables wherever two or more options are being discussed.
+	•	Answer the main topic in the first paragraph — not the third.
+	•	Mention the client naturally, not forcefully. The page is for the reader, not for promotion.
+	•	Do not keyword-stuff. Each keyword should appear in a context that makes sense to a human reader.
+	•	Do not copy content from competitors or other websites.
+	•	Do not write filler lines like 'we provide quality solutions' or 'we are committed to excellence.'
+	•	Make every page useful for the target reader — buyer, contractor, consultant or government team.
+
+16
+Final Publishing Checklist
+
+Run through this checklist before publishing any page. If any item is missing, do not publish.
+
+#
+Checklist Item
+Done?
+1
+SEO title added
+☐
+2
+Meta description added (under 155 characters)
+☐
+3
+URL slug clean and keyword-focused
+☐
+4
+One H1 only
+☐
+5
+Main answer in opening paragraph (80–120 words)
+☐
+6
+H2/H3 structure used correctly
+☐
+7
+Primary keyword used naturally throughout
+☐
+8
+Secondary keywords included naturally
+☐
+9
+FAQs added (minimum 5)
+☐
+10
+FAQ schema added
+☐
+11
+Internal links added (3–6)
+☐
+12
+Images added (2–5)
+☐
+13
+Image alt text added to all images
+☐
+14
+Author / reviewer name added where possible
+☐
+15
+Date published added
+☐
+16
+Date last updated added
+☐
+17
+No duplicate content
+☐
+18
+No generic filler content
+☐
+19
+Clear CTA added at bottom of page
+☐
+
+17
+CTA Format
+
+End every page with a practical, action-oriented call to action. The CTA should be relevant to the page topic — not generic.
+
+CTA Formula: Action Verb + Outcome + Client Name + Contact Action
+
+Example 1: Working on a new brand identity project? Talk to Purple Blue House about design, strategy and execution.
+Example 2: Need a brand that works across digital and print? Contact PBH to discuss your requirements.
+
+PART 2
+Worked Example: A PBH Client Service Page
+Page Topic: Brand Identity Design | Page Type: Service Page
+01
+Page Objective — Filled
+
+Page Type: Service Page
+
+Objective: This page should help startup founders, SME owners, marketing managers and brand managers understand how to choose the right brand identity design partner in India — and position Purple Blue House as a credible, capable choice for that work.
+
+02
+Target Audience — Filled
+
+Primary Audience: Startup founders and SME owners looking to build or redesign their brand.
+
+Secondary Audiences:
+  • Marketing managers at mid-size companies
+  • Brand managers at product companies
+  • Business owners preparing for a funding round
+  • E-commerce founders building D2C brands
+  • Enterprise teams managing brand consistency across regions
+
+03
+Primary Keyword — Filled
+
+Brand identity design agency in India
+
+04
+Secondary Keywords — Filled
+
+Logo design agency India
+Visual identity design firm
+Brand strategy and design
+Brand naming and identity
+Startup brand design India
+Corporate identity design
+Brand guidelines design
+D2C brand identity agency
+
+05
+SEO Title — Filled
+
+Brand Identity Design Agency in India for Startups and Growing Businesses
+
+06
+Meta Description — Filled
+
+See how Purple Blue House builds brand identities — from logo and visual language to brand guidelines — for startups, SMEs and product companies across India.
+
+07
+URL Slug — Filled
+
+/services/brand-identity-design-agency-india
+
+08
+H1 Heading — Filled
+
+Brand Identity Design Agency in India for Startups, SMEs and Product Brands
+
+09
+Opening Answer Paragraph — Filled
+
+A brand identity design agency in India should be chosen based on strategic clarity, design depth, industry experience and the ability to build a visual system that works consistently across digital and physical touchpoints. For startup founders, SME owners and marketing managers, the right agency must go beyond a logo — covering naming, visual language, typography, colour, brand voice and guidelines. Purple Blue House works with startups, product companies and enterprise brands across India to build brand identities that are grounded in strategy, built for scale and ready to perform across every medium.
+
+10
+Page Structure — Full Written Example
+
+What Is Brand Identity Design?
+Brand identity design is the process of creating the visual and verbal system that represents a business — how it looks, what it says and how it is recognised across every touchpoint. It includes the logo, colour palette, typography, imagery style, brand voice, iconography and the rules that govern how these elements are used.
+A brand identity is not a logo. A logo is one element of an identity. The identity is the complete system.
+Where Is Brand Identity Design Used?
+A well-designed brand identity applies across:
+	•	Digital: website, mobile app, social media, digital ads
+	•	Print: brochures, stationery, packaging, signage
+	•	Product: labels, tags, inserts, unboxing experience
+	•	Spaces: office environments, retail stores, event booths
+	•	Internal: pitch decks, employee communications, onboarding materials
+
+Consistency across all these touchpoints is the point. A brand that looks different in each channel erodes recognition and trust.
+Why Brand Identity Matters
+A weak or inconsistent brand identity creates real business problems: low recall, difficulty differentiating from competitors, loss of trust with buyers and investors, and higher marketing costs because every campaign starts from scratch.
+A strong brand identity does the opposite. It builds recognition over time, reduces the cost of acquiring trust and gives sales and marketing teams a consistent platform to work from.
+Key Components of a Brand Identity System
+	•	Logo and logo variations (primary, secondary, icon)
+	•	Colour palette (primary, secondary, neutral)
+	•	Typography (headline, body, accent typefaces)
+	•	Imagery and photography style
+	•	Brand voice and tone guidelines
+	•	Iconography and illustration style
+	•	Layout and grid principles
+	•	Brand guidelines document
+What to Look for in a Brand Identity Agency
+Before selecting an agency, check:
+	•	Portfolio depth: can they show work across different industries and scales?
+	•	Strategic process: do they research before designing, or start with moodboards?
+	•	Deliverable clarity: will you receive files in all required formats?
+	•	Guidelines quality: are the brand guidelines usable by your internal team and vendors?
+	•	Experience with your business stage: startup branding and enterprise branding require different approaches.
+Comparison: Brand Refresh vs. Full Brand Identity Build
+
+Factor
+Brand Refresh
+Full Brand Identity Build
+Starting point
+Existing brand with recognition
+New business or complete rebrand
+Scope
+Update specific elements
+Build full system from scratch
+Time required
+2–4 weeks typically
+4–10 weeks depending on complexity
+Deliverables
+Revised logo, updated palette or type
+Logo, palette, type, voice, guidelines
+Best suited for
+Established brands feeling dated
+Startups, launches, post-funding rebrands
+How Purple Blue House Works
+Our brand identity process follows these stages:
+	•	Discovery: Business context, audience mapping, competitor review
+	•	Strategy: Brand positioning, personality and voice definition
+	•	Naming (if required): Name development, screening, shortlisting
+	•	Visual Identity: Logo design, colour, typography, visual language
+	•	Application Design: Key touchpoints designed in the new identity
+	•	Brand Guidelines: Full guidelines document for consistent usage
+	•	Handover: Files in all formats, guidelines, usage training if needed
+Why Purple Blue House
+Purple Blue House is a branding and marketing agency that builds brand identities for startups, product companies and enterprise teams. Our process is strategy-led — we research before we design and we build systems, not just assets.
+We have worked with clients across consumer, B2B, healthcare, technology and e-commerce. We deliver complete brand identity systems with guidelines that your team can actually use.
+Frequently Asked Questions
+
+FAQ 1: What does brand identity design include?
+Brand identity design covers the logo, colour palette, typography, imagery style, brand voice and a guidelines document that defines how all elements are used. Depending on the scope, it may also include naming, tagline development and application design across key touchpoints.
+FAQ 2: How long does a brand identity project take?
+A full brand identity build typically takes 4 to 10 weeks, depending on the number of stakeholders, the complexity of the business and the scope of deliverables. A brand refresh for an existing business is generally faster.
+FAQ 3: What is the difference between a logo and a brand identity?
+A logo is a single mark. A brand identity is the complete system — logo, colour, type, voice, imagery and the rules for how they work together. A business can have a logo without having a brand identity system.
+FAQ 4: Does Purple Blue House handle brand naming?
+Yes. We offer brand naming as part of a full identity project or as a standalone service. The process includes name development, linguistic screening, domain and trademark availability checks, and shortlisting.
+FAQ 5: What files are delivered at the end of the project?
+You receive the logo in all standard formats (AI, EPS, SVG, PDF, PNG, JPG), colour palette codes (hex, CMYK, Pantone where required), font files or licences, and a brand guidelines PDF.
+FAQ 6: Does PBH work with startups?
+Yes. A significant part of our work is with early-stage startups, pre-launch product brands and businesses preparing for funding. We have experience building identities that need to work across pitch decks, investor materials and digital channels simultaneously.
+FAQ 7: Can Purple Blue House manage the brand rollout after delivery?
+Yes. We offer post-identity support including application design, website design, social media templates, pitch deck design and ongoing brand management. The scope depends on the client's requirements.
+FAQ 8: Does PBH work with clients outside India?
+Yes. We work with clients across India, the UAE, Saudi Arabia and other markets. Remote project delivery is standard for us.
+
+
+12
+Internal Links — Filled
+
+/services/logo-design
+/services/brand-strategy
+/services/brand-naming
+/case-studies
+/services/packaging-design
+/contact
+
+14
+Schema — For This Page
+
+Required: Service schema, FAQ schema, Breadcrumb schema, Organization schema
+
+FAQ schema must only be implemented after FAQs are live and visible on the published page.
+
+17
+CTA — For This Page
+
+Building or redesigning your brand?
+Talk to Purple Blue House about brand strategy, identity design and execution.
+Contact us to discuss your project.
+
+Quick Reference: Content Standards
+
+What to Never Write
+❌ Avoid
+✅ Write Instead
+We are a leading agency
+We work with startups and enterprise brands across India
+We provide quality solutions
+Our process covers strategy, design and delivery
+We are committed to excellence
+State what you actually do
+Best-in-class services
+Describe the actual service
+We offer end-to-end solutions
+List what the end-to-end scope actually includes
+We have a passionate team
+Mention the team's experience or specific capabilities
+
+Keyword Placement Rules
+Location
+Requirement
+H1 Heading
+Primary keyword must appear
+SEO Title
+Primary keyword must appear, preferably near the start
+Meta Description
+Primary keyword must appear once
+Opening Paragraph
+Primary keyword must appear in first 100 words
+URL Slug
+Primary keyword must appear
+At least one H2
+Primary keyword should appear naturally
+FAQs
+Primary and secondary keywords should appear naturally
+Image Alt Text
+Relevant keyword included where it fits naturally
+
+Page Length Guidelines
+Page Type
+Minimum Word Count
+Ideal Word Count
+Blog
+800 words
+1,200–2,000 words
+Case Study
+600 words
+900–1,500 words
+Service Page
+700 words
+1,000–1,800 words
+Product Page
+400 words
+600–1,200 words
+Location Page
+600 words
+800–1,400 words
+Industry Page
+700 words
+1,000–1,800 words

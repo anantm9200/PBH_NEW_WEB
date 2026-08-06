@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBH SEO & AIO Execution Directives</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px;
+            background: #fff;
+        }
+        h1 {
+            color: #1a1a1a;
+            font-size: 26px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-top: 35px;
+            background-color: #f4f4f4;
+            padding: 10px 15px;
+            border-left: 4px solid #2c3e50;
+        }
+        h3 {
+            color: #34495e;
+            font-size: 16px;
+            margin-top: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .directive-block {
+            margin-bottom: 25px;
+            padding-left: 15px;
+        }
+        .label {
+            font-weight: 600;
+            color: #1a1a1a;
+            display: inline-block;
+            width: 60px;
+        }
+        .text {
+            display: inline-block;
+            width: calc(100% - 70px);
+            vertical-align: top;
+        }
+        .item {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PBH SEO & AIO Execution Directives</h1>
+    <p><strong>Objective:</strong> Finalize the integration of the PBH Content Template with the backend architecture to ensure maximum Generative Engine Optimization (GEO) and AI Search visibility.</p>
+
+    <h2>PART 1: DEVELOPER DIRECTIVES</h2>
+    
+    <div class="directive-block">
+        <h3>1. Case Study FAQ User Interface (UI)</h3>
+        <div class="item"><span class="label">Where:</span> <span class="text"><code>src/App.jsx</code> (Specifically within Case Study component templates).</span></div>
+        <div class="item"><span class="label">What:</span> <span class="text">Write the React code to visually render the <code>pageFaqs</code> array at the bottom of the case study layouts.</span></div>
+        <div class="item"><span class="label">Why:</span> <span class="text">While the backend correctly generates JSON-LD Schema for these FAQs, Google actively penalizes websites that inject invisible schema without displaying it visually to the user.</span></div>
+    </div>
+
+    <div class="directive-block">
+        <h3>2. Semantic Heading Enforcement</h3>
+        <div class="item"><span class="label">Where:</span> <span class="text">Across all major UI components in <code>src/App.jsx</code>.</span></div>
+        <div class="item"><span class="label">What:</span> <span class="text">Audit and refactor major page titles to ensure they use strict <code>&lt;h1&gt;</code> HTML tags rather than styled <code>&lt;div&gt;</code> elements.</span></div>
+        <div class="item"><span class="label">Why:</span> <span class="text">AI extraction models and traditional crawlers rely on strict HTML syntax (like H1) to determine the hierarchical importance of a page's core topic.</span></div>
+    </div>
+
+    <h2>PART 2: PBH CONTENT TEAM DIRECTIVES</h2>
+
+    <div class="directive-block">
+        <h3>1. Content Template Enhancements</h3>
+        <div class="item"><span class="label">Where:</span> <span class="text">The master <code>PBH_SEO_AIO_GEO_Content_Template.txt</code> document.</span></div>
+        <div class="item"><span class="label">What:</span> <span class="text">The current template is structurally excellent. To elevate it for AI Overviews, add the following four rules to the writing guidelines:
+            <ul style="margin-top: 5px; margin-bottom: 5px;">
+                <li><strong>Mandatory Citations:</strong> Require hard data/statistics.</li>
+                <li><strong>E-E-A-T Statements:</strong> Require explicit statements of direct PBH experience.</li>
+                <li><strong>External Entity Linking:</strong> Require linking to highly authoritative external sources.</li>
+                <li><strong>Semantic Bolding:</strong> Require bolding of the core answer within paragraphs.</li>
+            </ul>
+        </span></div>
+        <div class="item"><span class="label">Why:</span> <span class="text">Generative AI models (like Perplexity and ChatGPT Search) operate as citation engines. They require hard data to cite, algorithmic trust (via external links and proven human experience), and semantic signals (bolding) to extract summaries. Without these specific triggers, structurally sound content is often bypassed by AI engines.</span></div>
+    </div>
+
+    <div class="directive-block">
+        <h3>2. Sanity CMS Data Population</h3>
+        <div class="item"><span class="label">Where:</span> <span class="text">Sanity Studio (Specifically within existing Case Studies and Journal Articles).</span></div>
+        <div class="item"><span class="label">What:</span> <span class="text">Fill out the currently empty <code>seoTitle</code>, <code>metaDescription</code>, and <code>pageFaqs</code> fields for existing pages.
+            <ul style="margin-top: 5px; margin-bottom: 5px;">
+                <li><em>Priority Protocol:</em> Execute this immediately for the Top 3 Services, Top 3 Case Studies, and Top 3 Articles. The remainder of the archive can be updated gradually.</li>
+            </ul>
+        </span></div>
+        <div class="item"><span class="label">Why:</span> <span class="text">The codebase's SEO engine is already built to automatically inject metadata and JSON-LD schema into the browser. However, because the CMS fields are currently empty, the engine has no data to broadcast, causing all pages to default to a generic, unoptimized title.</span></div>
+    </div>
+
+</body>
+</html>

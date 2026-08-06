@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBH SEO, AIO & GEO Strategy Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px;
+            background: #fff;
+        }
+        h1 {
+            color: #1a1a1a;
+            font-size: 28px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-top: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #34495e;
+            font-size: 16px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .highlight {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .missing {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .present {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PBH SEO, AIO & GEO Strategy Audit</h1>
+    <p><strong>Subject:</strong> Deep-Dive Forensic Audit of Content Template & Codebase Implementation</p>
+
+    <div class="highlight">
+        <strong>Executive Summary:</strong> The foundational SEO architecture is actually significantly stronger than initially assessed. The Sanity CMS and React metadata injection are already built. The remaining gap lies strictly in adding 4 advanced AIO rules to the content template, and building the visual UI for Case Study FAQs in the codebase.
+    </div>
+
+    <h2>1. What the Content Template Currently Contains (Strengths)</h2>
+    <p>The current <code>PBH_SEO_AIO_GEO_Content_Template.txt</code> contains highly effective rules for structural readability and traditional SEO:</p>
+    <ul>
+        <li><span class="present">Opening Answer Paragraph:</span> Forces a direct 80-120 word answer at the very top (Excellent for AI extraction).</li>
+        <li><span class="present">Strict H1, Title, and Slug formulas:</span> Ensures consistent keyword targeting.</li>
+        <li><span class="present">Comparison Tables:</span> AI models prioritize structured data when generating answers.</li>
+        <li><span class="present">Mandatory FAQs:</span> Requires 5-8 real buyer questions (critical for Voice Search).</li>
+        <li><span class="present">No Fluff Policy:</span> Bans generic marketing jargon in favor of technical depth.</li>
+    </ul>
+
+    <h2>2. What More Needs to be Added to the Template (The V2 Upgrade)</h2>
+    <p>To dominate Generative AI (Google AI Overviews, Perplexity), the writers must adhere to 4 new rules:</p>
+    <ul>
+        <li><strong>Mandatory Citations & Hard Data:</strong> <em>Why?</em> AI engines are citation machines. Writers must include specific numbers (e.g., "increases revenue by 23%") rather than generalizations, so the AI has hard data to cite.</li>
+        <li><strong>Explicit E-E-A-T (Experience):</strong> <em>Why?</em> Google penalizes generic advice. Writers must explicitly state PBH's direct experience in the text (e.g., "In our experience building 40+ brand identities...") to prove human authority.</li>
+        <li><strong>External Entity Linking:</strong> <em>Why?</em> The content must link out to at least one highly authoritative external source (e.g., a Nielsen report or HBR study). AI builds trust through algorithmic association.</li>
+        <li><strong>Semantic Bolding:</strong> <em>Why?</em> AI scanning algorithms prioritize bolded text. Writers must bold the core answer within paragraphs so AI engines can extract it instantly.</li>
+    </ul>
+
+    <h2>3. What is ALREADY Completed (The Architecture)</h2>
+    <p>A deep forensic audit of the codebase reveals that the core SEO engine is already built and functioning:</p>
+    <ul>
+        <li><span class="present">Sanity CMS is Ready:</span> The fields <code>seoTitle</code>, <code>metaDescription</code>, and <code>pageFaqs</code> already exist in the CMS for both Articles and Case Studies.</li>
+        <li><span class="present">Dynamic Metadata Injection:</span> The React app (<code>App.jsx</code>) successfully pulls those CMS fields and injects them into the browser's <code>&lt;title&gt;</code> and <code>&lt;meta description&gt;</code> dynamically.</li>
+        <li><span class="present">JSON-LD Schema Generator:</span> The codebase silently translates CMS data into invisible Google Schema code in the background.</li>
+    </ul>
+
+    <h2>4. What is LEFT TO BE DONE (Precise Action Plan)</h2>
+    <p>Because the backend and SEO injector are already built, only two precise steps remain:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Missing Element</th>
+                <th>Why it needs to be done</th>
+                <th>Required Action (Developer)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Visual Case Study FAQs</strong></td>
+                <td><span class="missing">CRITICAL:</span> Google penalizes websites that inject FAQ Schema into the background but do not display those FAQs visually to the user. Currently, Case Studies have no UI to render them.</td>
+                <td>Build the React UI section at the bottom of the Case Study templates to visually render the <code>pageFaqs</code> array from Sanity.</td>
+            </tr>
+            <tr>
+                <td><strong>Semantic Headings</strong></td>
+                <td>Search engines and AIO parse structure via <code>&lt;h1&gt;</code> tags. Many current titles are just styled <code>&lt;div&gt;</code>s.</td>
+                <td>Audit React Case Study components and convert major visual headings to strict <code>&lt;h1&gt;</code> tags.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
