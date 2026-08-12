@@ -1,0 +1,568 @@
+3-import { useSanity } from './lib/useSanity';
+4-import { useEditableUiCopy } from './lib/useEditableUiCopy';
+5:import { CASE_STUDIES_QUERY, GET_JOURNAL_ARTICLES, GET_PROBLEM_DATA, GET_QUIZ_QUESTIONS, GET_ROUTES_INFO, GET_DELIVERABLES, GET_SITE_SETTINGS, GET_TEAM_MEMBERS, GET_CORE_VALUES, GET_TIMELINE, GET_FRAMEWORK, GET_FAQS, GET_SCOPE_BUILDER_CONTENT } from './lib/sanityQueries';
+6-import { normalizeCaseStudyUrlId, orderCaseStudies } from './lib/caseStudyOrdering';
+7-import { motion, AnimatePresence, useScroll, useTransform, useInView, useSpring, useMotionValue, useMotionTemplate, useAnimationFrame, useReducedMotion } from 'framer-motion';
+--
+1320-// --- STRATEGIC ENGINE (SCOPE BUILDER) ---
+1321-const StrategicEngine = ({ navigate }) => {
+1322:  const { QUIZ_QUESTIONS, ROUTES_INFO, DELIVERABLES_MASTER, SITE_SETTINGS, SCOPE_BUILDER_CONTENT } = useContext(GlobalContext);
+1323:  const finalSettings = SITE_SETTINGS || {};
+1324-  const sb = SCOPE_BUILDER_CONTENT || {};
+1325-  const [step, setStep] = useState(0);
+--
+3400-
+3401-const Header = ({ navigate, current }) => {
+3402:  const { SITE_SETTINGS, ROUTES_INFO, CASE_STUDIES } = useContext(GlobalContext);
+3403:  const finalSettings = SITE_SETTINGS || {};
+3404-  const [scrolled, setScrolled] = useState(false);
+3405-  const [activeMenu, setActiveMenu] = useState(null);
+--
+3943-
+3944-const HomePage = ({ navigate }) => {
+3945:  const { SITE_SETTINGS, ROUTES_INFO, PROBLEM_DATA, CASE_STUDIES, JOURNAL_ARTICLES } = useContext(GlobalContext);
+3946:  const finalSettings = SITE_SETTINGS || {};
+3947-  const heroRef = useRef(null);
+3948-  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+--
+3998-          >
+3999-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: '#ffcd00', boxShadow: '0 0 10px #ffcd00' }} />
+4000:            <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
+4001-          </motion.div>
+4002-          <RevealText delay={0.1}>
+4003-            <h1 className="text-[clamp(3.2rem,8vw,7rem)] font-light tracking-[-0.06em] leading-[0.95] text-white drop-shadow-lg pb-2 font-primary whitespace-pre-wrap">
+4004:              {renderWithItalics(SITE_SETTINGS?.homeHeroTitle || "Breakthroughs happen when strategy and execution *move as one.*", "text-white/60 mx-1 sm:mx-2 whitespace-normal sm:whitespace-nowrap")}
+4005-            </h1>
+4006-          </RevealText>
+4007:          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5 }} className="mt-8 t-body text-white/60 max-w-3xl">{SITE_SETTINGS?.homeHeroSubtitle || "PurpleBlue House partners with visionary teams to build clear, scalable brand systems that turn complex innovations into market breakthroughs."}</motion.p>
+4008-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="mt-12 flex flex-col sm:flex-row gap-6">
+4009:            <PremiumButton onClick={() => navigate('assessment')} className="w-full sm:w-auto sm:min-w-[240px]" style={{ boxShadow: `0 0 40px rgba(255, 205, 0, 0.28)` }}>{SITE_SETTINGS.assessmentButton || 'Build My Brand Blueprint'} <Sparkles className="w-4 h-4 ml-2" style={{ color: '#ffcd00' }} /></PremiumButton>
+4010:            <PremiumButton variant="secondary" onClick={() => navigate('work')} className="w-full sm:w-auto sm:min-w-[240px]">{SITE_SETTINGS.homeExploreButton || 'Explore Our Work'}</PremiumButton>
+4011-          </motion.div>
+4012-        </div>
+--
+4020-        <div className="relative z-10 w-full">
+4021-        <div className="geo-diamond hidden md:block" style={{ top: '12%', right: '8%' }} />
+4022:        <RevealText><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></RevealText>
+4023:        <FadeUp><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues—they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></FadeUp>
+4024-        <StaggerGroup className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
+4025-          {PROBLEM_DATA.map((prob, i) => (
+--
+4032-      <section className="py-32 px-[3%] w-full text-left" style={{ background: `linear-gradient(to bottom, ${SURFACE.purpleDeep}, ${palette.bgDeep})` }}>
+4033-        <div className="max-w-4xl mb-24">
+4034:          <RevealText><h2 className="t-display mb-6">{SITE_SETTINGS?.homePage?.modelTitle || "Breakthrough innovation"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.modelTitleItalic || "demands a new model."}</AnimatedItalic></h2></RevealText>
+4035:          <FadeUp><p className="t-body text-white/50">{SITE_SETTINGS?.homeSection3Subtitle || "Traditional execution models struggle to translate complex ideas into scalable systems. We build a strategic foundation first, ensuring every asset accelerates your 5-year vision and market impact."}</p></FadeUp>
+4036-        </div>
+4037-        <StaggerGroup className="grid md:grid-cols-2 gap-8 w-full">
+4038-          <StaggerItem>
+4039-            <div className="border border-white/10 rounded-[24px] p-10 md:p-14 h-full w-full backdrop-blur-3xl" style={{ background: `linear-gradient(135deg, ${hexToRgba(palette.panel, 0.5)} 0%, ${hexToRgba(palette.bgDeep, 0.5)} 100%)`, boxShadow: `inset 0 1px 0 ${hexToRgba(palette.secondary, 0.1)}` }}>
+4040:              <h3 className="t-label text-white/40 mb-10">{SITE_SETTINGS?.homePage?.oldWayLabel || "The Old Way"}</h3>
+4041-              <ul className="space-y-8">
+4042:                <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[0] || "Execution disconnected from core business objectives."}</span></li>
+4043:                <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[1] || "Short-term aesthetic fixes over long-term strategic systems."}</span></li>
+4044:                <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[2] || "Disjointed touchpoints that dilute the brand's potential."}</span></li>
+4045-              </ul>
+4046-            </div>
+--
+4050-              <div className="absolute bottom-[-10%] right-[-10%] w-80 h-80 opacity-[0.35] blur-[100px] pointer-events-none" style={{ backgroundColor: palette.primary }} />
+4051-              <div className="absolute top-[-10%] left-[-10%] w-64 h-64 opacity-[0.25] blur-[80px] pointer-events-none" style={{ backgroundColor: palette.secondary }} />
+4052:              <h3 className="t-label mb-10 relative z-10" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.pbhWayLabel || "The PBH Way"}</h3>
+4053-              <ul className="space-y-8 relative z-10">
+4054:                <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[0] || "Mapping the root business gap before designing anything."}</span></li>
+4055:                <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[1] || "Modular scoping based on exact strategic requirements."}</span></li>
+4056:                <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[2] || "Building connected systems where strategy dictates execution."}</span></li>
+4057-              </ul>
+4058-            </div>
+--
+4065-        <div className="grid md:grid-cols-2 gap-16 items-center w-full">
+4066-          <FadeUp>
+4067:            <h3 className="t-label mb-6" style={{ color: palette.primary }}>{SITE_SETTINGS?.aboutPage?.philosophyLabel || "Our Philosophy"}</h3>
+4068:            <h2 className="t-display mb-6" style={{ color: 'white' }}>{SITE_SETTINGS?.aboutPage?.philosophyTitle || "Engineering breakthroughs with the SciArt framework."}</h2>
+4069:            <p className="t-body" style={{ color: 'rgba(255,255,255,0.7)' }}>{SITE_SETTINGS?.aboutPage?.philosophyText || "We bridge the divide between rigorous strategic logic and intense imagination. Science gives us the framework, the data, and the scalable systems. Art gives us the empathy, the visual impact, and the connection. Together, they create brands engineered for the future."}</p>
+4070-          </FadeUp>
+4071-          <FadeUp delay={0.2} className="relative h-[300px] md:h-[400px] flex items-center justify-center rounded-[32px] border border-black/5 overflow-hidden shadow-2xl w-full" style={{ backgroundColor: palette.secondary }}>
+--
+4083-        </div>
+4084-        <div className="relative z-10 w-full">
+4085:          <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.servicesHeader || "We connect strategy, story, and execution."}</h2></RevealText>
+4086-        <StaggerGroup className="grid md:grid-cols-3 gap-6 w-full">
+4087-          {Object.values(ROUTES_INFO).map((route, i) => {
+--
+4094-                    <h4 className="font-primary t-body font-semibold leading-snug mb-4" style={{ color: palette.bgDeep }}>{route.title}</h4>
+4095-                    <p className="t-body mb-10 flex-grow" style={{ color: hexToRgba(palette.bgDeep, 0.7) }}>{route.desc}</p>
+4096:                    <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="self-start px-0 group hover:bg-transparent t-label" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.homePage?.exploreRouteLabel || "Explore Route"} <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+4097-                  </div>
+4098-                </SpotlightCard>
+--
+4110-        </div>
+4111-        <div className="relative z-10 w-full">
+4112:          <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.homePage?.howItWorksTitle || "How It"} <AnimatedItalic>{SITE_SETTINGS?.homePage?.howItWorksTitleItalic || "Works."}</AnimatedItalic></h2></RevealText>
+4113-          <InteractiveHowItWorks />
+4114-        </div>
+--
+4122-        <FadeUp>
+4123-          <Globe className="w-12 h-12 mx-auto mb-8 opacity-40" style={{ color: palette.blue }} />
+4124:          <h2 className="t-display mb-8 max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
+4125:          <p className="t-body text-white/50 max-w-2xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalText || "Championing the rise of breakthrough ideas, fostering a future where creativity and ingenuity fuel human progress on a worldwide scale."}</p>
+4126-        </FadeUp>
+4127-      </section>
+--
+4133-
+4134-        <div className="flex flex-col sm:flex-row justify-between items-end mb-24 gap-6 w-full text-left">
+4135:          <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.selectedWorkTitle || "Selected"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.selectedWorkTitleItalic || "Work."}</AnimatedItalic></h2></RevealText>
+4136:          <PremiumButton variant="ghost" onClick={() => navigate('work')} className="px-0 py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
+4137-        </div>
+4138-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
+--
+4196-
+4197-        <div className="flex flex-col sm:flex-row justify-between items-end mb-16 gap-6 w-full text-left">
+4198:          <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.journalTitle || "From the"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.journalTitleItalic || "House."}</AnimatedItalic></h2></RevealText>
+4199:          <span onClick={() => navigate('journal')} className="t-label text-white/40 hover:text-white cursor-pointer transition-colors flex items-center gap-2 group">{SITE_SETTINGS?.homePage?.journalCta || "View Journal"} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
+4200-        </div>
+4201-        <StaggerGroup className="grid md:grid-cols-3 gap-6 w-full">
+--
+4228-        <div className="relative z-10 w-full overflow-hidden flex whitespace-nowrap">
+4229-          <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ repeat: Infinity, ease: "linear", duration: 20 }} className="flex gap-16 opacity-90" style={{ color: palette.bgDeep }}>
+4230:            <span className="t-display uppercase">{SITE_SETTINGS?.marqueeText || "3 Ecosystems. 1 Connected System. Infinite Breakthroughs."}</span>
+4231:            <span className="t-display uppercase">{SITE_SETTINGS?.marqueeText || "3 Ecosystems. 1 Connected System. Infinite Breakthroughs."}</span>
+4232-          </motion.div>
+4233-        </div>
+--
+4238-        <div className="absolute top-[-10%] left-[-5%] w-[420px] h-[420px] rounded-full blur-[160px] opacity-[0.08] pointer-events-none" style={{ backgroundColor: '#ffffff' }} />
+4239-        <FadeUp className="relative z-10 w-full flex flex-col items-center">
+4240:          <h2 className="t-label mb-6" style={{ color: '#ffcd00' }}>{SITE_SETTINGS?.homePage?.finalCtaEyebrow || "Start with clarity."}</h2>
+4241:          <h1 className="t-display mb-12">{SITE_SETTINGS?.homePage?.finalCtaTitle || "Build your brand scope"} <br /><AnimatedItalic className="text-white/60">{SITE_SETTINGS?.homePage?.finalCtaTitleItalic || "before the first call."}</AnimatedItalic></h1>
+4242:          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-6 t-body font-medium w-full sm:w-auto">{SITE_SETTINGS?.homePage?.finalCtaButton || "Begin Brand Discovery"}</PremiumButton>
+4243-        </FadeUp>
+4244-      </section>
+--
+4438-
+4439-const AboutPage = ({ navigate }) => {
+4440:  const { SITE_SETTINGS, CORE_VALUES, TIMELINE } = useContext(GlobalContext);
+4441-  return (
+4442-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+4443-      <div className="w-full text-left">
+4444:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+4445-
+4446-        {/* Section 1: Hero */}
+4447-        <FadeUp>
+4448:          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.aboutPage?.pageLabel || "About PurpleBlue House"}</h2>
+4449:          <h1 className="t-display font-light mb-12 tracking-tight max-w-5xl">{renderWithItalics(SITE_SETTINGS?.aboutPage?.heroTitle || "We build breakthrough brands backed by cutting-edge innovation, powered by a *SciArt approach.*")}</h1>
+4450-        </FadeUp>
+4451-
+--
+4453-        <FadeUp delay={0.2} className="grid md:grid-cols-2 gap-16 border-t border-white/10 pt-24 mb-24 w-full">
+4454-          <div>
+4455:            <h3 className="t-body tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.visionLabel || "Our Vision"}</h3>
+4456:            <p className="t-body text-white/60">{SITE_SETTINGS?.aboutPage?.visionText || "To be the defining strategic partner for the world's most ambitious breakthrough innovations, shaping the next era of global progress."}</p>
+4457-          </div>
+4458-          <div>
+4459:            <h3 className="t-body tracking-widest uppercase mb-6 font-primary text-white/40">{SITE_SETTINGS?.aboutPage?.missionLabel || "Our Mission"}</h3>
+4460:            <p className="t-body text-white/60">{SITE_SETTINGS?.aboutPage?.missionText || "We empower forward-thinking organizations globally, translating complex capabilities into compelling narratives. By championing breakthrough ideas, we build resilient brand systems that scale across the next decade and beyond."}</p>
+4461-          </div>
+4462-        </FadeUp>
+--
+4465-        <FadeUp className="border border-white/10 rounded-[24px] p-8 md:p-16 mb-24 text-center relative overflow-hidden w-full" style={{ backgroundColor: palette.panel }}>
+4466-          <div className="absolute inset-0 opacity-10 mix-blend-screen pointer-events-none w-full" style={{  }} />
+4467:          <h3 className="t-body tracking-widest uppercase mb-6 font-primary" style={{ color: palette.blue }}>{SITE_SETTINGS?.aboutPage?.purposeLabel || "Our Purpose"}</h3>
+4468:          <h2 className="t-display font-light leading-tight max-w-4xl mx-auto text-white/90">{renderWithItalics(SITE_SETTINGS?.aboutPage?.purposeText || "We exist to turn complex innovations into undeniable *market breakthroughs.*")}</h2>
+4469-        </FadeUp>
+4470-
+4471-        {/* Section 4: Core Values */}
+4472:        <FadeUp><h3 className="t-display font-light mb-12 border-b border-white/10 pb-6">{SITE_SETTINGS?.coreValuesHeader || "Our Core Values"}</h3></FadeUp>
+4473-        <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-32 w-full">
+4474-          {CORE_VALUES.map((v, i) => {
+--
+4489-        <FadeUp className="border border-white/5 rounded-[32px] overflow-hidden grid md:grid-cols-2 mb-32 bg-[#050B2E] w-full">
+4490-          <div className="p-8 md:p-16 flex flex-col justify-center w-full">
+4491:            <h3 className="t-body tracking-widest uppercase mb-6 font-primary" style={{ color: palette.accent }}>{SITE_SETTINGS?.aboutPage?.philosophyLabel || "Our Philosophy"}</h3>
+4492:            <h2 className="t-display font-light mb-6">{SITE_SETTINGS?.aboutPage?.philosophyTitle || "The Fusion of Logic and Aesthetics."}</h2>
+4493-            <p className="t-body text-white/60 mb-8">
+4494:              {SITE_SETTINGS?.aboutPage?.philosophyText || "True innovation requires more than a beautiful facade. It demands rigorous strategic thinking coupled with compelling emotional resonance. Science gives us the framework, the data, and the logic. Art gives us the empathy, the visual impact, and the connection. Together, they create brands that are unbreakable."}
+4495-            </p>
+4496-          </div>
+--
+4504-        <FadeUp className="text-center w-full mb-32">
+4505-          <Globe className="w-12 h-12 mx-auto mb-8 opacity-40" style={{ color: palette.blue }} />
+4506:          <h2 className="t-display font-light mb-8 leading-tight max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
+4507-          <p className="t-body text-white/50 max-w-3xl mx-auto">
+4508:            {SITE_SETTINGS?.aboutPage?.globalText || "We are rooted in the rich scientific and artistic heritage of India. Our ambition is to help local breakthrough innovators communicate with the precision and premium aesthetic required to compete and lead globally."}
+4509-          </p>
+4510-        </FadeUp>
+--
+4512-        {/* Section 7: Final CTA */}
+4513-        <FadeUp className="text-center pt-16 border-t border-white/10 w-full">
+4514:          <PremiumButton onClick={() => navigate('assessment')} className="px-12 py-5 t-body">{SITE_SETTINGS?.aboutPage?.ctaButton || "Co-create your brand scope"}</PremiumButton>
+4515-        </FadeUp>
+4516-      </div>
+--
+4631-
+4632-const OurStoryPage = ({ navigate }) => {
+4633:  const { SITE_SETTINGS, TIMELINE } = useContext(GlobalContext);
+4634-  
+4635-  const dummyHighlights = [
+--
+4638-    { image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80', title: 'Storytelling Corner', desc: 'Building dynamic ecosystems of engagement that convert everyday audiences.' }
+4639-  ];
+4640:  const ecosystemHighlights = SITE_SETTINGS?.storyPage?.ecosystemHighlights?.length > 0 
+4641:    ? SITE_SETTINGS.storyPage.ecosystemHighlights 
+4642-    : dummyHighlights;
+4643-
+--
+4645-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+4646-      <div className="w-full text-left">
+4647:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+4648-
+4649-        {/* Section 1: Hero */}
+4650-        <FadeUp className="flex flex-col items-center text-center">
+4651:          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2>
+4652:          <h1 className="t-display font-light mb-16 tracking-tight">{SITE_SETTINGS?.storyPage?.heroTitle || "Where Science Meets Art."}</h1>
+4653-        </FadeUp>
+4654-
+4655-        {/* Section 2: The Spark */}
+4656-        <StaggerGroup className="space-y-8 t-body text-white/70 mb-32 w-full flex flex-col items-center text-center">
+4657:          <StaggerItem><p className="leading-relaxed max-w-4xl"><AnimatedItalic className="text-white/90 font-light">{SITE_SETTINGS?.storyPage?.sparkPara1 || "PurpleBlue House was founded to solve a critical bottleneck: breakthrough innovations were failing to reach their market potential due to fragmented communication."}</AnimatedItalic></p></StaggerItem>
+4658:          <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara2 || "We observed that visionary teams often struggle to translate complex, cutting-edge technology into clear, scalable narratives. They engineer incredible products, but the strategic story gets lost in execution."}</p></StaggerItem>
+4659:          <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara3 || "Meanwhile, standard creative approaches focus heavily on surface-level aesthetics without grasping the underlying functional truths. This disconnect limits long-term growth and dilutes the breakthrough."}</p></StaggerItem>
+4660:          <StaggerItem><p className="max-w-4xl">{SITE_SETTINGS?.storyPage?.sparkPara4 || "We built a collaborative ecosystem where rigorous logic and strategic imagination drive every decision, ensuring tomorrow's breakthroughs communicate with clarity today."}</p></StaggerItem>
+4661-        </StaggerGroup>
+4662-
+--
+4664-        <FadeUp className="border border-white/5 rounded-[24px] p-8 md:p-16 mb-32 flex flex-col md:flex-row gap-12 items-center w-full" style={{ backgroundColor: palette.panel }}>
+4665-          <div className="flex md:w-1/3 justify-center">
+4666:            <StoryNameMedia media={SITE_SETTINGS?.storyPage?.nameSectionMedia} />
+4667-          </div>
+4668-          <div className="md:w-2/3">
+4669:            <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.storyPage?.nameSectionTitle || "Why Purple and Blue?"}</h3>
+4670-            <p className="t-body text-white/70 mb-4">
+4671:              <strong className="text-white">{SITE_SETTINGS?.storyPage?.purpleLabel || "Purple"}</strong> {SITE_SETTINGS?.storyPage?.purpleDesc || "represents Art. It is the color of imagination, creativity, emotion, and the boundless creator spirit."}
+4672-            </p>
+4673-            <p className="t-body text-white/70 mb-4">
+4674:              <strong className="text-white">{SITE_SETTINGS?.storyPage?.blueLabel || "Blue"}</strong> {SITE_SETTINGS?.storyPage?.blueDesc || "represents Science. It is the color of depth, logic, technology, truth, and structural foundation."}
+4675-            </p>
+4676-            <p className="t-body text-white/70">
+4677:              {SITE_SETTINGS?.storyPage?.houseLabel || "The House"} {SITE_SETTINGS?.storyPage?.houseDesc || "is where they live together. A collaborative ecosystem built for the future."}
+4678-            </p>
+4679-          </div>
+--
+4681-
+4682-        {/* Section 3.5: Ecosystem Highlights Carousel */}
+4683:        <EcosystemCarousel items={ecosystemHighlights} title={SITE_SETTINGS?.storyPage?.ecosystemHighlightsTitle} />
+4684-
+4685-        {/* Section 4: The Timeline */}
+4686-        <div className="mb-32 w-full">
+4687:          <FadeUp><h3 className="t-display font-light mb-16 text-center">{SITE_SETTINGS?.ourJourneyHeader || "Our Journey"}</h3></FadeUp>
+4688-          <StaggerGroup className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent w-full">
+4689-            {TIMELINE.map((milestone, idx) => (
+--
+4706-        {/* Section 5: The Future */}
+4707-        <FadeUp className="text-center mb-24 w-full">
+4708:          <h3 className="t-display font-light mb-8">{SITE_SETTINGS?.storyPage?.lookingAheadTitle || "Looking Ahead"}</h3>
+4709-          <p className="t-body text-white/60 max-w-3xl mx-auto">
+4710:            {SITE_SETTINGS?.storyPage?.lookingAheadText || "Our story is just beginning. We will continue to champion creators, disrupt traditional agency models, and build visual expressions that bridge the past and the future."}
+4711-          </p>
+4712-        </FadeUp>
+--
+4714-        {/* Section 6: CTA */}
+4715-        <FadeUp className="text-center pt-16 border-t border-white/10 w-full">
+4716:          <PremiumButton onClick={() => navigate('contact')} className="px-12 py-5 t-body">{SITE_SETTINGS?.storyPage?.ctaButton || "Be part of our story"}</PremiumButton>
+4717-        </FadeUp>
+4718-      </div>
+--
+4722-
+4723-const TeamPage = ({ navigate }) => {
+4724:  const { TEAM_MEMBERS, SITE_SETTINGS } = useContext(GlobalContext);
+4725:  const finalSettings = SITE_SETTINGS || {};
+4726-  const [showCareers, setShowCareers] = useState(false);
+4727-  const [readMoreFounder, setReadMoreFounder] = useState(null);
+--
+4864-      )}
+4865-      <div className="w-full text-left">
+4866:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+4867-
+4868-        {/* Hero */}
+4869-        <FadeUp className="flex flex-col items-center text-center w-full">
+4870:          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.teamPage?.pageLabel || "The Team"}</h2>
+4871:          <h1 className="t-display font-light mb-24 tracking-tight">{renderWithItalics(SITE_SETTINGS?.teamPage?.heroTitle || "The minds behind the magic.")}</h1>
+4872-        </FadeUp>
+4873-
+--
+4875-        {founders.length > 0 && (
+4876-          <FadeUp className="mb-32">
+4877:            <h3 className="t-display font-light mb-12 text-center">{SITE_SETTINGS?.teamPage?.leadershipLabel || "Leadership"}</h3>
+4878-            <div className="flex flex-col gap-16 w-full max-w-[1050px] mx-auto">
+4879-              {founders.map((founder, i) => {
+--
+4962-          <>
+4963-            <FadeUp className="flex flex-col items-center text-center w-full">
+4964:              <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3>
+4965-            </FadeUp>
+4966-
+--
+5012-        {/* Our Culture */}
+5013-        <FadeUp className="border border-white/10 rounded-[32px] p-8 md:p-16 mb-32 w-full" >
+5014:          <h3 className="t-display font-light mb-10 text-center">{SITE_SETTINGS?.teamPage?.cultureTitle || "Our Culture"}</h3>
+5015-          <StaggerGroup className="grid md:grid-cols-3 gap-8 w-full">
+5016-            <StaggerItem className="text-center">
+5017-              <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Globe className="w-5 h-5 text-white/70" /></div>
+5018:              <h4 className="t-body font-primary font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.title || "No Silos"}</h4>
+5019:              <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[0]?.description || "Strategy, design, and execution sit at the same table. We believe in cross-pollination of ideas."}</p>
+5020-            </StaggerItem>
+5021-            <StaggerItem className="text-center">
+5022-              <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><Zap className="w-5 h-5 text-white/70" /></div>
+5023:              <h4 className="t-body font-primary font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.title || "Creator-First"}</h4>
+5024:              <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[1]?.description || "We empower our team to take ownership, innovate fearlessly, and challenge the status quo."}</p>
+5025-            </StaggerItem>
+5026-            <StaggerItem className="text-center">
+5027-              <div className="w-12 h-12 rounded-full mx-auto mb-6 flex items-center justify-center bg-white/5"><BookOpen className="w-5 h-5 text-white/70" /></div>
+5028:              <h4 className="t-body font-primary font-medium text-white mb-3">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.title || "Continuous Learning"}</h4>
+5029:              <p className="t-body text-white/50">{SITE_SETTINGS?.teamPage?.cultureItems?.[2]?.description || "In a world driven by rapid innovation, we are perpetual students of science, art, and human behavior."}</p>
+5030-            </StaggerItem>
+5031-          </StaggerGroup>
+--
+5035-        <FadeUp className="text-center pt-32 pb-16 border-t border-white/10 w-full flex flex-col items-center">
+5036-          <div className="w-3 h-3 rounded-full bg-[#FDE68A] mb-8 shadow-[0_0_20px_#FDE68A]" />
+5037:          <h3 className="t-display font-light mb-6 text-white">{SITE_SETTINGS?.teamPage?.joinTitle || "Want to join the House?"}</h3>
+5038:          <p className="t-body text-white/50 mb-10 max-w-2xl mx-auto">{SITE_SETTINGS?.teamPage?.joinSubtext || "We are always looking for visionary strategists and artists."}</p>
+5039-          <button
+5040-            onClick={() => setShowCareers(true)}
+5041-            className="px-8 py-3 rounded-[12px] border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] transition-all text-white t-body font-medium font-secondary"
+5042-          >
+5043:            {SITE_SETTINGS?.teamPage?.joinButton || "View Open Roles"}
+5044-          </button>
+5045-        </FadeUp>
+--
+5054-
+5055-const MethodPage = ({ navigate }) => {
+5056:  const { SITE_SETTINGS, FRAMEWORK } = useContext(GlobalContext);
+5057-  return (
+5058-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+5059-      <div className="w-full text-left">
+5060:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+5061-
+5062-        {/* Section 1: Hero */}
+5063-        <FadeUp>
+5064:          <h2 className="t-body font-medium uppercase tracking-widest mb-6 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.methodPage?.pageLabel || "The PBH Method"}</h2>
+5065:          <h1 className="t-display font-light mb-24 tracking-tight max-w-4xl">{renderWithItalics(SITE_SETTINGS?.methodPage?.heroTitle || "The blueprint for *breakthrough brands.*")}</h1>
+5066-        </FadeUp>
+5067-
+--
+5069-        <FadeUp className="grid md:grid-cols-2 gap-8 w-full mb-32">
+5070-          <div className="border border-white/5 rounded-[24px] p-10 relative overflow-hidden w-full" style={{ backgroundColor: palette.panel }}>
+5071:            <h3 className="text-white/40 t-body tracking-widest uppercase mb-8 font-primary">{SITE_SETTINGS?.methodPage?.traditionalTitle || "The Traditional Model"}</h3>
+5072-            <ul className="space-y-6 font-secondary">
+5073:              <li className="flex gap-4 text-white/50 font-light t-body"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[0] || "Execution disconnected from core business objectives."}</span></li>
+5074:              <li className="flex gap-4 text-white/50 font-light t-body"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[1] || "Short-term aesthetic fixes over long-term systems."}</span></li>
+5075:              <li className="flex gap-4 text-white/50 font-light t-body"><X className="w-5 h-5 shrink-0 text-red-500/50 mt-0.5" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[2] || "Disjointed touchpoints that dilute brand potential."}</span></li>
+5076-            </ul>
+5077-          </div>
+5078-          <div className="border rounded-[24px] p-10 relative overflow-hidden w-full" style={{ background: `linear-gradient(to bottom right, ${hexToRgba(palette.primary, 0.1)}, transparent)`, borderColor: hexToRgba(palette.primary, 0.2) }}>
+5079:            <h3 className="t-body tracking-widest uppercase mb-8 font-medium relative z-10 font-primary" style={{ color: palette.primary }}>{SITE_SETTINGS?.methodPage?.pbhMethodTitle || "The PBH Method"}</h3>
+5080-            <ul className="space-y-6 relative z-10 font-secondary">
+5081:              <li className="flex gap-4 text-white/90 font-light t-body"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[0] || "Mapping the root business gap before designing anything."}</span></li>
+5082:              <li className="flex gap-4 text-white/90 font-light t-body"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[1] || "Modular scoping based on exact strategic requirements."}</span></li>
+5083:              <li className="flex gap-4 text-white/90 font-light t-body"><Check className="w-5 h-5 shrink-0 mt-0.5" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[2] || "Building connected systems where strategy dictates execution."}</span></li>
+5084-            </ul>
+5085-          </div>
+--
+5087-
+5088-        {/* Section 3: The 4 Steps */}
+5089:        <FadeUp><h3 className="t-display font-light mb-16 text-center">{SITE_SETTINGS?.frameworkHeader || "Our 4-Step Framework"}</h3></FadeUp>
+5090-        <StaggerGroup className="space-y-24 mb-32 w-full">
+5091-          {FRAMEWORK.map((s, i) => (
+--
+5111-        {/* Section 4: The SciArt Application */}
+5112-        <FadeUp className="border border-white/10 rounded-[24px] p-12 mb-32 text-center w-full" style={{ backgroundColor: palette.panel }}>
+5113:          <h3 className="t-display font-light mb-6">{SITE_SETTINGS?.methodPage?.appliedSciArtTitle || "Applied SciArt"}</h3>
+5114-          <p className="t-body text-white/60">
+5115:            {SITE_SETTINGS?.methodPage?.appliedSciArtText || "Throughout every step of this method, we apply the SciArt filter. Does the strategy hold up to logical scrutiny (Science)? Does the execution evoke the right human emotion (Art)? If an output fails either test, it does not leave the House."}
+5116-          </p>
+5117-        </FadeUp>
+5118-
+5119-        {/* Section 5: Timeline Overview */}
+5120:        <FadeUp><h3 className="t-display font-light mb-12 text-center">{SITE_SETTINGS?.timelineHeader || "Typical Engagement Timeline"}</h3></FadeUp>
+5121-        <StaggerGroup className="grid md:grid-cols-4 gap-4 mb-32 w-full">
+5122-          {[
+--
+5137-        {/* Section 6: Final CTA */}
+5138-        <FadeUp className="pt-16 border-t border-white/10 text-center w-full">
+5139:          <h2 className="t-display font-light mb-8">{SITE_SETTINGS?.methodPage?.finalCTA || "Experience the method yourself."}</h2>
+5140-          <PremiumButton onClick={() => navigate('assessment')}>Build My Brand Blueprint</PremiumButton>
+5141-        </FadeUp>
+--
+5146-
+5147-const ServicesPage = ({ navigate }) => {
+5148:  const { SITE_SETTINGS, ROUTES_INFO, CASE_STUDIES } = useContext(GlobalContext);
+5149-  return (
+5150-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+5151-      <div className="w-full text-left">
+5152:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+5153:        <RevealText><h1 className="t-display font-light mb-6 tracking-tight max-w-4xl whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.servicesHeader || "Three strategic routes.\n*One connected brand system.*")}</h1></RevealText>
+5154:        <FadeUp><p className="t-body text-white/50 mb-24 max-w-3xl">{SITE_SETTINGS?.servicesSubtext || "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution."}</p></FadeUp>
+5155-
+5156-        <StaggerGroup className="grid gap-12 mb-32 w-full">
+--
+5167-
+5168-                      <div className="mt-auto pt-4 border-t border-black/10 lg:border-none lg:pt-0">
+5169:                        <PremiumButton variant="ghost" onClick={() => navigate(`service-modal/${route.id.toLowerCase()}`)} className="px-0 py-0 hover:bg-transparent group font-secondary t-body" style={{ color: palette.bgDeep }}>{SITE_SETTINGS?.servicesExploreButton || "Explore Route Details"} <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" /></PremiumButton>
+5170-                      </div>
+5171-                    </div>
+--
+5198-        {/* FAQ for Services */}
+5199-        <div className="w-full border-t border-white/10 pt-16 mb-24">
+5200:          <FadeUp><h3 className="t-display font-light mb-8 text-center">{SITE_SETTINGS?.serviceFaqs?.title || "Service FAQs"}</h3></FadeUp>
+5201-          <StaggerGroup className="space-y-4 font-secondary max-w-4xl mx-auto">
+5202-            <StaggerItem>
+5203-              <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
+5204:                <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[0]?.question || "Can we choose just one deliverable?"}</h4>
+5205:                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[0]?.answer || "We strongly recommend going through our assessment first. If a single deliverable solves the root problem, yes. If not, we will recommend a connected system."}</p>
+5206-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+5207-              </div>
+--
+5209-            <StaggerItem>
+5210-              <div className="p-8 rounded-[24px] border border-white/5 relative group overflow-hidden" style={{ backgroundColor: palette.panel }}>
+5211:                <h4 className="font-medium text-white mb-2">{SITE_SETTINGS?.serviceFaqs?.[1]?.question || "How do we know which route is right for us?"}</h4>
+5212:                <p className="t-body text-white/50">{SITE_SETTINGS?.serviceFaqs?.[1]?.answer || 'You don\'t need to guess. Use our "Build My Brand Blueprint" tool, and our strategic engine will diagnose your gaps and assign the perfect route automatically.'}</p>
+5213-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+5214-              </div>
+--
+5377-
+5378-const WorkPage = ({ navigate }) => {
+5379:  const { SITE_SETTINGS, CASE_STUDIES } = useContext(GlobalContext);
+5380-  const [activeWorkFilter, setActiveWorkFilter] = useState('all');
+5381-  const caseStudies = [
+--
+5392-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+5393-      <div className="w-full text-left">
+5394:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+5395:        <RevealText><h1 className="t-display mb-6 whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.workPageHeader || "Our Work.")}</h1></RevealText>
+5396:        <FadeUp><p className="t-body text-white/60 mb-16 max-w-3xl">{SITE_SETTINGS?.workPageSubtext || "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns."}</p></FadeUp>
+5397-
+5398-        {/* Featured Case Study Hero */}
+--
+5438-            const isActive = activeWorkFilter === filter.id;
+5439-            const label = filter.id === 'all'
+5440:              ? SITE_SETTINGS?.allProjectsButton || filter.label
+5441-              : filter.label;
+5442-
+--
+5527-
+5528-const JournalPage = ({ navigate }) => {
+5529:  const { JOURNAL_ARTICLES, SITE_SETTINGS } = useContext(GlobalContext);
+5530-  const [activeTab, setActiveTab] = useState('All Perspectives');
+5531-
+--
+5543-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+5544-      <div className="w-full text-left">
+5545:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+5546:        <RevealText><h1 className="t-display font-light mb-6 tracking-tight whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalHeader || "The Journal.")}</h1></RevealText>
+5547:        <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalSubtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
+5548-
+5549-        {/* Featured Article */}
+--
+5714-
+5715-const ContactPage = ({ navigate }) => {
+5716:  const { SITE_SETTINGS, FAQS } = useContext(GlobalContext);
+5717:  const finalSettings = SITE_SETTINGS || {};
+5718-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+5719-  const [isSubmitting, setIsSubmitting] = useState(false);
+--
+5845-    <div className="min-h-screen text-[#F4F4F5] pt-40 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
+5846-      <div className="w-full text-left">
+5847:        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+5848-
+5849-        {/* Section 1: Hero */}
+--
+5890-                <div>
+5891-                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Email</p>
+5892:                  <p className="t-body text-white">{SITE_SETTINGS?.contactEmail || 'hello@purplebluehouse.com'}</p>
+5893-                </div>
+5894-              </div>
+--
+5897-                <div>
+5898-                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Phone</p>
+5899:                  <p className="t-body text-white">{SITE_SETTINGS?.contactPhone || '+91 (123) 456-7890'}</p>
+5900-                </div>
+5901-              </div>
+--
+5904-                <div>
+5905-                  <p className="t-body text-white/40 uppercase tracking-widest mb-1">Global HQ</p>
+5906:                  <p className="t-body text-white">{SITE_SETTINGS?.contactAddress || 'Nehru Place, Delhi, IN'}</p>
+5907-                </div>
+5908-              </div>
+--
+6054-
+6055-const Footer = ({ navigate }) => {
+6056:  const { SITE_SETTINGS } = useContext(GlobalContext);
+6057-  return (
+6058-    <footer className="border-t border-white/5 pt-20 pb-12 px-[3%] relative z-10 w-full text-left overflow-hidden" style={{ backgroundColor: palette.bgDeep }}>
+--
+6068-            <div className="font-primary flex items-center gap-3 t-body font-medium tracking-wide mb-6 cursor-pointer" onClick={() => navigate('home')}>
+6069-              <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className="h-8 w-auto object-contain shrink-0" />
+6070:              {SITE_SETTINGS?.title || "PurpleBlue House"}
+6071-            </div>
+6072:            <p className="t-body text-white/40 mb-6 max-w-sm">{SITE_SETTINGS?.footerTagline || SITE_SETTINGS?.description || "A premium brand, storytelling, and communication studio that understands your brand problem before you even speak to them."}</p>
+6073-            <div className="flex gap-4 mb-6">
+6074:              {SITE_SETTINGS?.contactEmail && (
+6075:                <a href={`mailto:${SITE_SETTINGS.contactEmail}`} className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 cursor-pointer transition-all"><Mail className="w-3 h-3" /></a>
+6076-              )}
+6077:              {SITE_SETTINGS?.contactPhone && (
+6078:                <a href={`tel:${SITE_SETTINGS.contactPhone}`} className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 cursor-pointer transition-all"><Globe className="w-3 h-3" /></a>
+6079-              )}
+6080-            </div>
+6081-          </div>
+6082-          <div className="flex flex-col items-start font-secondary md:col-span-1">
+6083:            <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerStudioLabel || 'Studio'}</h4>
+6084-            <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
+6085:              <button onClick={() => navigate('home')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navHome || 'Home'}</button>
+6086:              <button onClick={() => navigate('about')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navAbout || 'About Us'}</button>
+6087-              <button onClick={() => navigate('method')} className="hover:text-white transition-colors text-left">The PBH Method</button>
+6088-              <button onClick={() => navigate('story')} className="hover:text-white transition-colors text-left">Our Story</button>
+6089-              <button onClick={() => navigate('team')} className="hover:text-white transition-colors text-left">The Team</button>
+6090:              <button onClick={() => navigate('journal')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navJournal || 'The Journal'}</button>
+6091-            </div>
+6092-          </div>
+6093-          <div className="flex flex-col items-start font-secondary md:col-span-1">
+6094:            <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerServicesLabel || 'Services'}</h4>
+6095-            <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
+6096-              <button onClick={() => navigate('services')} className="hover:text-white transition-colors text-left">Overview</button>
+--
+6101-          </div>
+6102-          <div className="flex flex-col items-start font-secondary md:col-span-1">
+6103:            <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerConnectLabel || 'Connect'}</h4>
+6104-            <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
+6105:              <button onClick={() => navigate('contact')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</button>
+6106:              <button onClick={() => navigate('assessment')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navCtaDesktop || 'Build Brand Scope'}</button>
+6107-            </div>
+6108-          </div>
+6109-        </div>
+6110-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 t-body sm:t-body font-medium text-white/30 uppercase tracking-widest gap-4 font-secondary w-full">
+6111:          <p>{SITE_SETTINGS?.footerCopyright || `© ${new Date().getFullYear()} PurpleBlue House. All rights reserved.`}</p>
+6112:          <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</span></div>
+6113-        </div>
+6114-      </div>
+--
+6287-  }) : PROBLEM_DATA;
+6288-
+6289:  const { data: sanitySettings } = useSanity(GET_SITE_SETTINGS);
+6290-  const finalSettings = sanitySettings || {
+6291-    homeHeroTitle: "Breakthroughs happen when strategy and execution move as one.",
+--
+6411-
+6412-  // Get Timeline directly from the new Site Settings fields
+6413:  const finalTimeline = SITE_SETTINGS?.storyPage?.timeline?.length > 0 
+6414:    ? SITE_SETTINGS.storyPage.timeline 
+6415-    : TIMELINE_MASTER;
+6416-
+--
+6424-  // Brand Scope Builder copy — a dedicated Sanity section covering the
+6425-  // assessment tool's interface text not already covered by
+6426:  // SITE_SETTINGS.assessmentPage. No local master list needed since every
+6427-  // reference below already carries its own hardcoded fallback text.
+6428-  const { data: sanityScopeBuilder } = useSanity(GET_SCOPE_BUILDER_CONTENT);
+--
+6432-    JOURNAL_ARTICLES: finalJournal,
+6433-    PROBLEM_DATA: finalProblems,
+6434:    SITE_SETTINGS: finalSettings,
+6435-    ROUTES_INFO: finalRoutes,
+6436-    DELIVERABLES_MASTER: finalDeliverables,

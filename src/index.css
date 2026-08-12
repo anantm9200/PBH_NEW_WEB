@@ -1,0 +1,545 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   PBH ILLUSTRATION GUIDELINES — Aesthetic Layer
+   ─────────────────────────────────────────────────────────────
+   Stylized > Realistic | Flat + Dimensional Hybrid
+   Rounded Geometric Forms | 2–4 Colors Per Composition
+   Subtle Gradients & Hatching | Organic, Slightly Imperfect
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer base {
+  body {
+    font-family: 'Karla', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Space Grotesk for headings — geometric yet organic */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Subtle selection color using brand palette */
+  ::selection {
+    background: rgba(104, 101, 250, 0.3);
+    color: #ffffff;
+  }
+}
+
+
+
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════
+     TYPE SCALE — exactly three sizes (brand system)
+     Display (hero titles) · Body (copy) · Label (tags)
+     ═══════════════════════════════════════════════════════════════ */
+  .t-display {
+    @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
+  }
+  /* Smaller laptops (1024–1279px): scale display headings down slightly
+     so content doesn't overflow on 1366×768 / 1280×800 screens. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .t-display {
+      font-size: clamp(2.25rem, 4vw, 2.8rem);
+    }
+  }
+  /* Workflow variant: same family/weight/tracking as .t-display, ~6% smaller
+     clamp, desktop only (xl:, 1280px+). For repeated-step application screens
+     (e.g. the Brand Scope Builder question titles) where oversized marketing
+     display type adds friction across repeated views rather than one-time
+     impact. Mobile/tablet render identically to .t-display below 1280px. */
+  .t-display-workflow {
+    @apply font-primary text-4xl md:text-5xl font-medium tracking-tight;
+  }
+  @media (min-width: 1280px) {
+    .t-display-workflow {
+      font-size: clamp(2.35rem, 4.7vw, 4.23rem);
+    }
+  }
+  .t-body {
+    @apply font-secondary text-[17px] md:text-[22px] leading-relaxed font-light;
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .t-body {
+      font-size: 19px;
+    }
+  }
+  .t-label {
+    @apply font-secondary text-[12px] md:text-[13px] tracking-[0.2em] uppercase font-bold;
+  }
+
+  /* ── Auto-center orphaned grid items (Brick Alignment) ──
+     Transforms standard grids into 6-column / 4-column setups to perfectly center the last row */
+  .grid-brick-center {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .grid-brick-center > * {
+    grid-column: span 2;
+  }
+  /* Desktop (3 items per row). If 1 left: start at col 3. If 2 left: start at col 2 */
+  @media (min-width: 1024px) {
+    .grid-brick-center > *:nth-child(3n + 1):nth-last-child(1) {
+      grid-column-start: 3;
+    }
+    .grid-brick-center > *:nth-child(3n + 1):nth-last-child(2) {
+      grid-column-start: 2;
+    }
+  }
+  /* Tablet (2 items per row). 4 columns total. Normal span 2. If 1 left: start at col 2 */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .grid-brick-center {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .grid-brick-center > *:nth-child(2n + 1):nth-last-child(1) {
+      grid-column-start: 2;
+    }
+  }
+  /* Mobile (1 item per row) */
+  @media (max-width: 767px) {
+    .grid-brick-center {
+      grid-template-columns: repeat(1, 1fr);
+    }
+    .grid-brick-center > * {
+      grid-column: span 1;
+    }
+  }
+
+  /* ── Hatching Texture Overlay (Selective Use) ──
+     A sketch-like texture panel that can be applied to specific sections.
+     This is NOT global — it must be explicitly used with .hatching-texture */
+  .hatching-texture {
+    position: relative;
+  }
+  .hatching-texture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: repeating-linear-gradient(
+      45deg,
+      currentColor 0px,
+      currentColor 1px,
+      transparent 1px,
+      transparent 8px
+    );
+    mix-blend-mode: overlay;
+    border-radius: inherit;
+  }
+
+  /* ── Scribble / Sketch Underline ──
+     Organic, slightly imperfect underline using SVG-like wavy border.
+     Not mathematically clean — gives human feel. */
+  .sketch-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .sketch-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='8' viewBox='0 0 100 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4 C10 1, 20 7, 30 4 S50 1, 60 4 S80 7, 90 4 L100 4' stroke='%236865fa' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+    background-size: 100px 8px;
+  }
+
+  /* ── Flat + Dimensional Card ──
+     Bold, graphic card with a hard offset shadow.
+     Rounded geometric forms. Clean, intentional. */
+  .card-graphic {
+    border-radius: 24px;
+    border: 3px solid #010d54;
+    background: #ffffff;
+    box-shadow: 6px 6px 0px 0px #010d54;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-graphic:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px 0px #010d54;
+  }
+
+  /* Dark variant for existing navy panels */
+  .card-graphic-dark {
+    border-radius: 24px;
+    border: 2px solid rgba(104, 101, 250, 0.3);
+    background: rgba(12, 24, 92, 0.6);
+    box-shadow: 6px 6px 0px 0px rgba(104, 101, 250, 0.15);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-graphic-dark:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px 0px rgba(104, 101, 250, 0.15);
+    border-color: rgba(104, 101, 250, 0.5);
+  }
+
+  /* ── Graphic Button (Flat + Dimensional Hybrid) ──
+     Pill shape, hard shadow, uppercase, organic hover with bounce. */
+  .btn-graphic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    border: 3px solid #010d54;
+    background: #ffcd00;
+    color: #010d54;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    @media (min-width: 768px) { font-size: 13px; }
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0px 0px #010d54;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-graphic:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #010d54;
+  }
+  .btn-graphic:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px 0px #010d54;
+  }
+
+  /* ── Decorative Geometric Shapes ──
+     Rounded geometric accent shapes for section decoration. */
+  .geo-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #6865fa;
+    opacity: 0.12;
+    position: absolute;
+    pointer-events: none;
+  }
+  .geo-diamond {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    border: 3px solid #ffcd00;
+    opacity: 0.10;
+    position: absolute;
+    pointer-events: none;
+    transform: rotate(45deg);
+  }
+
+  /* ── Subtle Depth Gradients (Large Surfaces Only) ──
+     As per guidelines: avoid gradients EXCEPT very subtle depth on large surfaces. */
+  .gradient-depth-purple {
+    background: linear-gradient(180deg, #010d54 0%, #0C185C 50%, #010836 100%);
+  }
+  .gradient-depth-warm {
+    background: linear-gradient(135deg, rgba(255, 205, 0, 0.05) 0%, transparent 60%);
+  }
+
+  /* ── Organic Divider ──
+     A wavy, hand-drawn-feel section divider. Not mathematically clean. */
+  .divider-organic {
+    width: 100%;
+    height: 32px;
+    background: url("data:image/svg+xml,%3Csvg width='1440' height='32' viewBox='0 0 1440 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16 C120 8, 240 24, 360 16 S600 8, 720 16 S960 24, 1080 16 S1320 8, 1440 16' stroke='%236865fa' stroke-width='1.5' fill='none' stroke-linecap='round' opacity='0.15'/%3E%3C/svg%3E") no-repeat center;
+    background-size: 100% 100%;
+  }
+
+  /* ── Bold Outline Image Frame ──
+     For images that should feel intentional, reduced, graphic. */
+  .frame-graphic {
+    border-radius: 20px;
+    border: 3px solid #010d54;
+    box-shadow: 5px 5px 0px 0px #010d54;
+    overflow: hidden;
+  }
+
+  /* ── Accent Tag / Badge ──
+     Small label/badge in the flat illustration style. */
+  .tag-graphic {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    border: 2px solid #010d54;
+    background: #d4cefc;
+    color: #010d54;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    @media (min-width: 768px) { font-size: 13px; }
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL RUNTIME STYLES — moved out of inline <style> tags in App.jsx
+   so they're parsed once instead of re-injected on every render.
+   ═══════════════════════════════════════════════════════════════ */
+html, body { overflow-x: clip; }
+
+.font-primary { font-family: 'Space Grotesk', sans-serif !important; }
+.font-secondary { font-family: 'Karla', sans-serif !important; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+html { scroll-behavior: smooth; }
+::selection { background-color: var(--tw-selection-color); color: white; }
+
+/* Leaflet custom map tweaks */
+.leaflet-container { background: #05050A !important; font-family: 'Karla', sans-serif !important; }
+.leaflet-popup-content-wrapper { background: #0C185C !important; color: white !important; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px !important; }
+.leaflet-popup-tip { background: #0C185C !important; }
+
+html.mega-menu-open #site-blur-layer {
+  filter: blur(10px) brightness(0.55) saturate(0.85);
+  transform: scale(1.015);
+  pointer-events: none;
+  user-select: none;
+}
+
+html.mega-menu-open body {
+  overflow-x: hidden;
+}
+
+@keyframes auraFloat1 {
+  0%, 100% { transform: translate(-4%, -3%); }
+  50% { transform: translate(4%, 3%); }
+}
+@keyframes auraFloat2 {
+  0%, 100% { transform: translate(4%, 3%); }
+  50% { transform: translate(-4%, -3%); }
+}
+@keyframes auraFloat3 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.aura-blob-1 { animation: auraFloat1 26s infinite ease-in-out; }
+.aura-blob-2 { animation: auraFloat2 32s infinite ease-in-out 3s; }
+.aura-blob-3 { animation: auraFloat3 22s infinite ease-in-out 1.5s; }
+
+@keyframes collab-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-collab-marquee {
+  animation: collab-marquee 18s linear infinite;
+}
+.logo-item img, .logo-item div {
+  filter: drop-shadow(0 0 0px transparent);
+  transition: filter 0.5s ease;
+}
+.logo-item:hover img, .logo-item:hover div {
+  filter: drop-shadow(0 0 18px rgba(255,255,255,0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-blob-1, .aura-blob-2, .aura-blob-3, .animate-collab-marquee {
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE OVERRIDES — component-specific mobile fixes
+   ═══════════════════════════════════════════════════════════════ */
+
+/* MediaRibbon3D: reduce height on mobile so it doesn't dominate the viewport */
+.media-ribbon-3d {
+  height: clamp(300px, 50vh, 480px);
+}
+@media (min-width: 768px) {
+  .media-ribbon-3d {
+    height: clamp(360px, 55vh, 600px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT STYLES — PBH Brand White Theme
+   ═══════════════════════════════════════════════════════════════ */
+@media print {
+  /* 1. Force browsers to render background colors & images */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* 2. Hide UI chrome */
+  button, nav, header, footer, .no-print {
+    display: none !important;
+  }
+
+  /* 3. White page, dark navy text */
+  html, body {
+    background-color: #ffffff !important;
+    color: #010d54 !important;
+  }
+
+  /* 4. Page margins */
+  @page {
+    margin: 1.5cm;
+  }
+
+  /* 5. Prevent layout breaks inside cards */
+  .break-inside-avoid,
+  .print\:break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* 5b. Prevent orphaned headings from being stranded at page bottom */
+  .print\:break-after-avoid {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* 5c. Snapshot print: keep section containers together; each li is already guarded */
+  .print-snapshot .deliverable-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* 5d. Give text blocks breathing room so widows/orphans don't appear */
+  .print-snapshot p,
+  .print-snapshot li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* 6. Expand scroll containers for print */
+  .overflow-y-auto {
+    overflow-y: visible !important;
+    max-height: none !important;
+  }
+
+  /* 7. Blueprint container — white, no shadow */
+  .print-blueprint-container {
+    background-color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 8. Clear inline background on the inner card (palette.bgDeep inline style) */
+  .print-blueprint-container > div[style],
+  .print-snapshot > * > div[style] {
+    background-color: transparent !important;
+  }
+
+  /* 9. Strip helper class */
+  .print-transparent-bg {
+    background-color: transparent !important;
+  }
+
+  /* ── SNAPSHOT WHITE BRAND THEME ─────────────────────────────────── */
+
+  /* All text → dark navy */
+  .print-snapshot * {
+    color: #010d54 !important;
+  }
+
+  /* All borders → light purple */
+  .print-snapshot [class*="border-"] {
+    border-color: #d4cefc !important;
+  }
+
+  /* Semi-transparent white backgrounds → very light purple tint */
+  .print-snapshot [class*="bg-white"] {
+    background-color: rgba(104, 101, 250, 0.05) !important;
+  }
+
+  /* Section label headers (h4) → brand purple */
+  .print-snapshot h4 {
+    color: #6865fa !important;
+  }
+
+  /* Company name → dark navy */
+  .print-snapshot h2 {
+    color: #010d54 !important;
+  }
+
+  /* Inline style accent labels (palette.primary) → brand purple */
+  .print-snapshot [style*="color: rgb(104"] {
+    color: #6865fa !important;
+  }
+
+  /* Suggested Starting Point value */
+  .print-snapshot .starting-point {
+    color: #6865fa !important;
+  }
+
+  /* Ecosystem pills → light purple */
+  .print-snapshot .ecosystem-pill {
+    background-color: rgba(104, 101, 250, 0.08) !important;
+    border-color: rgba(104, 101, 250, 0.25) !important;
+    color: #6865fa !important;
+  }
+
+  /* Deliverable list items → very light purple card */
+  .print-snapshot .deliverable-item {
+    background-color: rgba(104, 101, 250, 0.04) !important;
+    border-color: #d4cefc !important;
+  }
+
+  /* Footer disclaimer → muted navy */
+  .print-snapshot .print-footer-note {
+    color: rgba(1, 13, 84, 0.45) !important;
+  }
+
+  /* ── RADAR CHART PRINT OVERRIDES ──────────────────────────────── */
+
+  /* Hide ambient glow blob (looks awful on white) */
+  .print-snapshot .radar-glow {
+    display: none !important;
+  }
+
+  /* Remove screen blend mode — won't work on white */
+  .print-snapshot svg * {
+    mix-blend-mode: normal !important;
+  }
+
+  /* Grid polygons + axis lines → light purple */
+  .print-snapshot svg polygon,
+  .print-snapshot svg line {
+    stroke: rgba(104, 101, 250, 0.15) !important;
+  }
+
+  /* Data polygon → purple fill + stroke */
+  .print-snapshot .radar-data-poly {
+    fill: rgba(104, 101, 250, 0.12) !important;
+    stroke: #6865fa !important;
+    stroke-width: 2 !important;
+  }
+
+  /* Axis labels → muted navy */
+  .print-snapshot svg text {
+    fill: rgba(1, 13, 84, 0.55) !important;
+  }
+
+  /* Data dots → solid brand purple */
+  .print-snapshot svg circle {
+    fill: #6865fa !important;
+  }
+
+  /* Score circle (center) */
+  .print-snapshot .score-circle {
+    background-color: rgba(104, 101, 250, 0.08) !important;
+    border-color: rgba(104, 101, 250, 0.3) !important;
+  }
+
+  .print-snapshot .score-circle .score-value {
+    color: #010d54 !important;
+  }
+
+  .print-snapshot .score-circle .score-label {
+    color: #6865fa !important;
+  }
+}
