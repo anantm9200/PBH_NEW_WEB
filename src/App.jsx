@@ -6066,16 +6066,7 @@ const WorkPage = ({ navigate }) => {
             return (
               <StaggerItem key={i} className="w-full">
                 <div data-pbh-copy-ignore onClick={(e) => {
-                  if (window.innerWidth < 1024) {
-                    if (activeMobileCard !== cs.id) {
-                      e.preventDefault();
-                      setActiveMobileCard(cs.id);
-                    } else {
-                      navigate('work/' + cs.id);
-                    }
-                  } else {
-                    navigate('work/' + cs.id);
-                  }
+                  navigate('work/' + cs.id);
                 }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30">
 
                   {/* Background Image */}
@@ -6095,8 +6086,8 @@ const WorkPage = ({ navigate }) => {
                   </div>
 
                   {/* Hover panel — clipping wrapper ensures nothing exceeds the card */}
-                  <div className={`absolute inset-0 z-10 overflow-hidden pointer-events-none ${activeMobileCard === cs.id ? 'pointer-events-auto' : ''} lg:group-hover:pointer-events-auto`}>
-                    <div className={`absolute inset-x-0 bottom-0 transition-transform duration-500 ease-[0.16,1,0.3,1] ${activeMobileCard === cs.id ? 'translate-y-0' : 'translate-y-full'} lg:translate-y-full lg:group-hover:translate-y-0`}>
+                  <div className="absolute inset-0 z-10 overflow-hidden pointer-events-auto lg:pointer-events-none lg:group-hover:pointer-events-auto">
+                    <div className="absolute inset-x-0 bottom-0 transition-transform duration-500 ease-[0.16,1,0.3,1] translate-y-0 lg:translate-y-full lg:group-hover:translate-y-0">
                       <div className="bg-gradient-to-t from-black/90 via-black/70 to-transparent backdrop-blur-xl px-5 py-4 text-left">
                         <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
                         {(cs.preview || cs.challenge) && (
