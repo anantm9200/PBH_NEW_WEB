@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
 import { getEmbedThumbnailUrl, getSafeEmbedUrl } from '../../lib/videoUtils';
@@ -70,6 +70,140 @@ export const toComparableVideoUrl = (url) => {
   }
 };
 
+/** Refokus-style scroll-driven zoom reveal for video. */
+const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
+  const containerRef = useRef(null);
+  const videoRef = useRef(null);
+  const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
+  const [isFullyZoomed, setIsFullyZoomed] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end']
+  });
+
+  // Scale from 0.45 to 1.0 over scroll
+  const scale = useTransform(scrollYProgress, [0, 0.7], [0.45, 1]);
+  const borderRadiusPx = useTransform(scrollYProgress, [0, 0.7], [28, 0]);
+  const videoOpacity = useTransform(scrollYProgress, [0, 0.15], [0.6, 1]);
+  const overlayOpacity = useTransform(scrollYProgress, [0.4, 0.65], [1, 0]);
+
+  // Auto-play video when zoom is nearly complete
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    if (v >= 0.6 && !hasStartedPlaying && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+      setHasStartedPlaying(true);
+      setIsFullyZoomed(true);
+    }
+    if (v < 0.4 && hasStartedPlaying && videoRef.current) {
+      videoRef.current.pause();
+      setHasStartedPlaying(false);
+      setIsFullyZoomed(false);
+    }
+  });
+
+  if (!video) return null;
+
+  const thumbnailUrl = video.thumbnailUrl;
+  const rawSrc = video.uploadedVideoUrl || video.videoFileUrl || video.embedUrl || video.videoUrl || '';
+  const isDirectFile = DIRECT_VIDEO_RE.test(rawSrc);
+  const canAutoplay = !!(video.uploadedVideoUrl || video.videoFileUrl || isDirectFile);
+  const directSrc = canAutoplay ? (video.uploadedVideoUrl || video.videoFileUrl || rawSrc) : null;
+
+  const bgColor = theme?.bgDeep || backgroundColor || '#1a0a2e';
+
+  return (
+    <section
+      ref={containerRef}
+      className="relative w-full"
+      style={{ height: '250vh' }}
+    >
+      <div
+        className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden"
+        style={{ background: bgColor }}
+      >
+        {/* Subtle background text */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+          <motion.div
+            className="font-primary font-black uppercase whitespace-nowrap leading-none text-white/[0.04]"
+            style={{ fontSize: 'clamp(6rem, 28vw, 24rem)' }}
+            animate={{ x: ['1%', '-1%', '1%'] }}
+            transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            {Array(4).fill(backdropText).join('\u00A0\u00A0\u00A0')}
+          </motion.div>
+        </div>
+
+        {/* Zooming video container */}
+        <motion.div
+          className="relative z-10 overflow-hidden"
+          style={{
+            scale,
+            borderRadius: borderRadiusPx,
+            opacity: videoOpacity,
+            width: '100%',
+            height: '100%',
+          }}
+        >
+          {/* Direct video (autoplay-capable) */}
+          {canAutoplay ? (
+            <video
+              ref={videoRef}
+              src={directSrc}
+              poster={thumbnailUrl || undefined}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-cover"
+            />
+          ) : thumbnailUrl ? (
+            <CaseStudyMedia
+              src={thumbnailUrl}
+              alt={video.videoTitle || 'Video thumbnail'}
+              className="w-full h-full object-cover"
+              sizes="100vw"
+            />
+          ) : (
+            <div
+              className="w-full h-full"
+              style={{ background: `radial-gradient(ellipse at 40% 40%, ${theme?.ambientGlow || '#5f5da2'}40, ${bgColor})` }}
+            />
+          )}
+
+          {/* Dark overlay that fades as zoom progresses */}
+          <motion.div
+            className="absolute inset-0 bg-black/30"
+            style={{ opacity: overlayOpacity }}
+          />
+
+          {/* Play icon + title — fades out as zoom completes */}
+          <motion.div
+            className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none"
+            style={{ opacity: overlayOpacity }}
+          >
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/12 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-[0_0_60px_rgba(255,255,255,0.12)] mb-6">
+              <Play className="w-8 h-8 md:w-10 md:h-10 text-white translate-x-0.5" fill="currentColor" />
+            </div>
+            <h3 className="text-white text-lg md:text-2xl font-primary font-semibold tracking-tight">
+              {video.videoTitle || 'Watch Video'}
+            </h3>
+            {video.videoSubtitle && (
+              <p className="text-white/50 text-sm md:text-base mt-2 max-w-md text-center">
+                {video.videoSubtitle}
+              </p>
+            )}
+          </motion.div>
+        </motion.div>
+
+        {/* Ambient corner glows */}
+        <div className="absolute top-0 left-0 w-[40vw] h-[40vh] rounded-full pointer-events-none" style={{ background: `radial-gradient(circle, ${theme?.ambientGlow || '#8a70d6'}18, transparent 70%)` }} />
+        <div className="absolute bottom-0 right-0 w-[50vw] h-[50vh] rounded-full pointer-events-none" style={{ background: `radial-gradient(circle, ${theme?.primary || '#5f5da2'}12, transparent 70%)` }} />
+      </div>
+    </section>
+  );
+};
+
 /** Kanti Sweets-style technical preface backdrop. */
 const KantiPrefaceBackdrop = ({ backgroundColor, reduced, theme }) => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -109,7 +243,7 @@ const KantiPrefaceBackdrop = ({ backgroundColor, reduced, theme }) => (
   </div>
 );
 
-const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos = [], theme }) => {
+const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos = [], theme, isCreatorsConnect = false }) => {
   const {
     backgroundColor = '#010836',
     backgroundText,
@@ -202,333 +336,20 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
     ? normalizedBackdropText.split(' ').filter(Boolean).slice(-1)[0]
     : normalizedBackdropText;
   
-  // Create a continuous marquee effect by repeating the text
-  const repeatedBackdropText = Array(5).fill(backdropText).join('\u00A0\u00A0\u00A0');
-
-  const [activeVideoIndex, setActiveVideoIndex] = useState(null);
-  const isOpen = activeVideoIndex !== null;
-  const activeVideo = isOpen ? heroVideos[activeVideoIndex] : null;
-
-  const prefersReduced = useReducedMotion();
-
-  const closeRef = useRef(null);
-  const videoRef = useRef(null);
-
-  const layoutTransition = prefersReduced
-    ? { duration: 0 }
-    : { duration: 0.6, ease: [0.16, 1, 0.3, 1] };
-
-  const closeVideo = () => {
-    if (videoRef.current) {
-      try { videoRef.current.pause(); } catch { /* noop */ }
-    }
-    setActiveVideoIndex(null);
-  };
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e) => { if (e.key === 'Escape') closeVideo(); };
-    window.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const focusTimer = setTimeout(() => closeRef.current?.focus(), 80);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      clearTimeout(focusTimer);
-    };
-  }, [isOpen]);
-
   if (!enabled) return null;
 
-  const carla = { fontFamily: '"Karla", sans-serif' };
-
-  const renderPlayer = (video) => {
-    if (!video) return null;
-    
-    const embedOrUrl = video.embedUrl || video.videoUrl || '';
-    const isDirectFile = DIRECT_VIDEO_RE.test(embedOrUrl);
-    const isDirectImage = DIRECT_IMAGE_RE.test(embedOrUrl);
-    
-    if (video.uploadedVideoUrl || video.videoFileUrl || isDirectFile) {
-      const srcToUse = video.uploadedVideoUrl || video.videoFileUrl || embedOrUrl;
-      return (
-        <video
-          ref={videoRef}
-          className="absolute inset-0 w-full h-full object-contain bg-black"
-          src={srcToUse}
-          poster={video.thumbnailUrl}
-          controls
-          autoPlay
-          playsInline
-          preload="metadata"
-        />
-      );
-    }
-
-    if (isDirectImage) {
-      return (
-        <CaseStudyMedia
-          src={embedOrUrl}
-          alt={video.videoTitle || 'Case study media'}
-          className="absolute inset-0 w-full h-full object-contain bg-black"
-          sizes="100vw"
-        />
-      );
-    }
-    
-    if (embedOrUrl) {
-      const safeUrl = getSafeEmbedUrl(embedOrUrl);
-      const isInstagram = /instagram\.com/i.test(safeUrl);
-      
-      if (isInstagram) {
-        // Use the /embed URL (no /captioned) so the internal caption area is minimal.
-        // We give the iframe extra height and clip the bottom overlay with overflow:hidden,
-        // then provide our own clean "View on Instagram" link below the video.
-        const embedUrl = safeUrl.replace(/\/embed(\/captioned)?\/?$/, '/embed');
-        const permalink = safeUrl.replace(/\/embed(\/captioned)?\/?$/, '/');
-        
-        return (
-          <div className="absolute inset-0 w-full h-full flex flex-col justify-center items-center bg-black/95">
-            {/* Video container — clips the Instagram overlay */}
-            <div
-              className="relative w-full max-w-[420px] overflow-hidden rounded-t-[1rem] bg-black"
-              style={{ aspectRatio: '9 / 16' }}
-            >
-              <iframe
-                src={embedUrl}
-                title={video.videoTitle || 'Instagram video'}
-                className="absolute border-0"
-                style={{
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: 'calc(100% + 120px)',
-                }}
-                allow="encrypted-media"
-                allowFullScreen
-                scrolling="no"
-              />
-            </div>
-            {/* Clean link below the video — never overlapping */}
-            <a
-              href={permalink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full max-w-[420px] flex items-center justify-center gap-2 py-3 bg-white rounded-b-[1rem] text-[12px] md:text-[13px] text-[#00376b] font-medium hover:underline"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              View on Instagram
-            </a>
-          </div>
-        );
-      }
-
-      return (
-        <div className="absolute inset-0 w-full h-full bg-black">
-          <iframe
-            className="absolute inset-0 w-full h-full"
-            src={withAutoplay(safeUrl)}
-            title={video.videoTitle || 'Case study video'}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-            allowFullScreen
-            scrolling="no"
-            style={{ border: 'none' }}
-          />
-        </div>
-      );
-    }
-    
-    return (
-      <div className="absolute inset-0 grid place-items-center bg-black text-white/40 text-[17px] md:text-[22px] tracking-widest uppercase">
-        No video source
-      </div>
-    );
-  };
-
   return (
-    <section
-      className="relative w-full overflow-hidden flex flex-col items-center justify-center min-h-[430px] md:min-h-[520px] lg:min-h-[560px] py-20 md:py-28"
-      style={{ backgroundColor }}
-      aria-label={heroVideos[0]?.videoTitle || `${fallbackName} video`}
-    >
-      <KantiPrefaceBackdrop backgroundColor={backgroundColor} reduced={prefersReduced} theme={theme} />
-
-      {/* Oversized Kanti-style background text */}
-      <div className="absolute inset-0 z-[1] flex items-center justify-center pointer-events-none select-none overflow-hidden">
-        <motion.div
-          aria-hidden="true"
-          className="font-primary font-black uppercase whitespace-nowrap leading-none text-white/[0.075]"
-          style={{ fontSize: 'clamp(8rem, 32vw, 30rem)' }}
-          animate={prefersReduced ? undefined : { x: ['2%', '-2%', '2%'] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          {repeatedBackdropText}
-        </motion.div>
-      </div>
-
-      {/* Circular video triggers (mapped horizontally) */}
-      <div className="relative z-10 flex flex-wrap items-center justify-center gap-8 md:gap-16 px-4 w-full">
-        {heroVideos.map((video, idx) => {
-          const vTitle = video.videoTitle || 'Watch Video';
-          const vThumb = video.thumbnailUrl;
-          const rawUrl = video.embedUrl || video.videoUrl;
-          const vEmbed = rawUrl;
-          const vEmbedThumb = getEmbedThumbnailUrl(vEmbed);
-          const vUpload = video.uploadedVideoUrl || video.videoFileUrl;
-          
-          const isDirectFile = rawUrl && DIRECT_VIDEO_RE.test(rawUrl);
-          const activeUploadSrc = vUpload || (isDirectFile ? rawUrl : null);
-          const fallbackLabel = (backdropText || vTitle || fallbackName || 'Play').slice(0, 12);
-
-          return (
-            <div key={idx} className="relative flex flex-col items-center">
-              <div className={`relative shrink-0 ${heroVideos.length > 1 ? 'w-[150px] h-[150px] sm:w-[220px] sm:h-[220px] lg:w-[280px] lg:h-[280px]' : 'w-[190px] h-[190px] sm:w-[260px] sm:h-[260px] lg:w-[330px] lg:h-[330px]'}`}>
-                {!isOpen && (
-                  <motion.button
-                    layoutId={`${SHARED_ID}-${idx}`}
-                    onClick={() => setActiveVideoIndex(idx)}
-                    transition={layoutTransition}
-                    style={{ borderRadius: '50%' }}
-                    className="group absolute inset-0 overflow-hidden cursor-pointer border border-white/20 bg-white/[0.03] focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
-                    aria-label={`Play video${vTitle ? `: ${vTitle}` : ''}`}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <motion.div
-                      className="absolute inset-0"
-                      initial={false}
-                      whileHover={prefersReduced ? undefined : { scale: 1.06 }}
-                      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      {activeUploadSrc ? (
-                        <HeroThumbVideo
-                          src={activeUploadSrc}
-                          poster={vThumb || vEmbedThumb || undefined}
-                          loop
-                          muted
-                          playsInline
-                          preload="metadata"
-                          className="w-full h-full object-cover scale-[1.08]"
-                        />
-                      ) : vThumb || vEmbedThumb ? (
-                        <CaseStudyMedia
-                          src={vThumb || vEmbedThumb}
-                          alt=""
-                          className="w-full h-full object-cover"
-                          sizes="(min-width: 1024px) 320px, 240px"
-                        />
-                      ) : (
-                        <div className="w-full h-full grid place-items-center" style={{ background: `radial-gradient(circle at 50% 35%, rgba(255,255,255,0.16), rgba(255,255,255,0.035) 58%, ${theme?.bgDeep || '#010836'}3d)` }}>
-                          <span className="text-white/18 t-display font-black uppercase tracking-tight font-primary">
-                            {fallbackLabel}
-                          </span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-black/25 transition-colors duration-500 group-hover:bg-black/10" />
-                    </motion.div>
-
-                    {!prefersReduced && (
-                      <motion.span
-                        className="absolute inset-0 rounded-full border border-white/45"
-                        animate={{ scale: [1, 1.08], opacity: [0.45, 0] }}
-                        transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut', delay: idx * 0.5 }}
-                      />
-                    )}
-
-                    <span className="absolute inset-0 grid place-items-center">
-                      <span className="grid place-items-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-white/16 backdrop-blur-md border border-white/35 transition-transform duration-500 group-hover:scale-110 shadow-[0_0_44px_rgba(255,255,255,0.18)]">
-                        <Play className="w-5 h-5 md:w-6 md:h-6 text-white translate-x-0.5" fill="currentColor" aria-hidden="true" />
-                      </span>
-                    </span>
-                  </motion.button>
-                )}
-              </div>
-
-            </div>
-          );
-        })}
-      </div>
-
-      {/* CMS-driven preface copy */}
-      <motion.div
-        className="absolute z-10 bottom-6 left-5 right-5 md:bottom-12 md:left-12 md:right-auto lg:left-16 flex flex-col items-start pointer-events-none"
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        {/* Hand-drawn SVG Arrow pointing right */}
-        <div className="mb-4 text-white/70">
-          <svg width="48" height="16" viewBox="0 0 64 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-            <path d="M1 12C15.5 8 32 16 48 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M42 6L48 12L42 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-        
-        <h2 className="text-[17px] md:text-[22px] text-white font-primary font-medium tracking-tight mb-2">
-          {heroVideos[0]?.videoTitle || 'Watch Video'}
-        </h2>
-        <p className="t-body text-white/60 max-w-[300px]">
-          {heroVideos[0]?.videoSubtitle || 'Experience the story in motion.'}
-        </p>
-      </motion.div>
-
-      {/* Fullscreen player (portal → escapes overflow/transform ancestors) */}
-      {createPortal(
-        <AnimatePresence>
-          {isOpen && (
-            <>
-              {/* Dim backdrop — click outside to close */}
-              <motion.div
-                className="fixed inset-0 z-[99998] bg-black/85 backdrop-blur-sm"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: prefersReduced ? 0 : 0.4 }}
-                onClick={closeVideo}
-              />
-
-              {/* Expanding frame: circle → near-fullscreen, radius 50% → 0% */}
-              <motion.div
-                layoutId={`${SHARED_ID}-${activeVideoIndex}`}
-                transition={layoutTransition}
-                style={{ borderRadius: (activeVideo?.embedUrl || activeVideo?.uploadedVideoUrl || activeVideo?.videoUrl || activeVideo?.videoFileUrl) ? 0 : '0%' }}
-                className="fixed z-[99999] inset-3 sm:inset-8 lg:inset-12 overflow-hidden bg-black shadow-[0_40px_120px_rgba(0,0,0,0.7)]"
-                role="dialog"
-                aria-modal="true"
-                aria-label={activeVideo?.videoTitle || 'Case study video'}
-              >
-                {renderPlayer(activeVideo)}
-
-                {/* Back Button (Top Left) */}
-                <button
-                  onClick={closeVideo}
-                  className="absolute top-6 left-6 z-10 flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 hover:bg-black/80 border border-white/20 text-white transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
-                  aria-label="Go back"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                  </svg>
-                  <span className="t-body font-medium tracking-wide uppercase">Back</span>
-                </button>
-
-                {/* X Button (Top Right) */}
-                <button
-                  ref={closeRef}
-                  onClick={closeVideo}
-                  className="absolute top-6 right-6 z-10 grid place-items-center w-11 h-11 rounded-full bg-black/50 hover:bg-black/80 border border-white/20 text-white transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
-                  aria-label="Close video"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>,
-        document.body
-      )}
-    </section>
+    <div id="video-section" className="w-full flex flex-col relative z-20">
+      {heroVideos.map((video, idx) => (
+        <ZoomRevealVideo
+          key={idx}
+          video={video}
+          theme={theme}
+          backdropText={backdropText}
+          backgroundColor={backgroundColor}
+        />
+      ))}
+    </div>
   );
 };
 

@@ -6,7 +6,7 @@ import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 // case study's video section. Shared across the case-study experiences —
 // previously copy-pasted per file with a plain `autoPlay` video (which kept
 // playing even when scrolled far out of view).
-const PreVideoMedia = ({ project, mediaClassName = 'w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10', sizes }) => {
+const PreVideoMedia = ({ project, mediaClassName = 'w-full h-auto object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10', containerClassName = 'max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center', sizes }) => {
   const videoRef = useRef(null);
   const media = project?.preVideoMedia;
   const legacyImage = project?.preVideoImage;
@@ -22,7 +22,7 @@ const PreVideoMedia = ({ project, mediaClassName = 'w-full h-auto object-cover r
 
   return (
     <section className="relative w-full z-10 pb-16 pt-8">
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center">
+      <div className={containerClassName}>
         {isVideo ? (
           <video
             ref={videoRef}

@@ -5969,6 +5969,86 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
   );
 };
 
+const WorkCaseStudyCard = ({ cs, thumbnailMediaProps, navigate, i }) => {
+  const [isMobileHovered, setIsMobileHovered] = useState(false);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { margin: "-20% 0px -20% 0px", once: false });
+
+  useEffect(() => {
+    let timer;
+    if (window.innerWidth < 1024) {
+      if (isInView) {
+        setIsMobileHovered(true);
+        timer = setTimeout(() => {
+          setIsMobileHovered(false);
+        }, 2500);
+      } else {
+        setIsMobileHovered(false);
+      }
+    }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [isInView]);
+
+  const visibleTags = getVisibleCaseStudyTags(cs);
+
+  return (
+    <StaggerItem className="w-full">
+      <div ref={ref} data-pbh-copy-ignore onClick={(e) => {
+        navigate('work/' + cs.id);
+      }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30">
+
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          {(cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl) ? (
+            <CaseStudyMedia
+              src={cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl}
+              alt={cs.client}
+              className={thumbnailMediaProps.className}
+              style={thumbnailMediaProps.style}
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="font-primary italic text-white/10 t-display">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Hover panel — clipping wrapper ensures nothing exceeds the card */}
+        <div className="absolute inset-0 z-10 overflow-hidden pointer-events-auto lg:pointer-events-none lg:group-hover:pointer-events-auto">
+          <div className={`absolute inset-x-0 bottom-0 transition-transform duration-500 ease-[0.16,1,0.3,1] ${isMobileHovered ? 'translate-y-0' : 'translate-y-full'} lg:translate-y-full lg:group-hover:translate-y-0`}>
+            <div className="bg-gradient-to-t from-black/90 via-black/70 to-transparent backdrop-blur-xl px-5 py-4 text-left">
+              <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
+              {(cs.preview || cs.challenge) && (
+                <p className="t-body font-secondary text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
+              )}
+              {visibleTags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {visibleTags.slice(0, 2).map(t => (
+                    <span key={t} className="px-2.5 py-0.5 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <span onClick={(e) => {
+                if (window.innerWidth < 1024) {
+                  e.stopPropagation();
+                  navigate('work/' + cs.id);
+                }
+              }} className="inline-block px-4 py-1.5 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)] cursor-pointer">
+                View Case Study
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </StaggerItem>
+  );
+};
+
 const WorkPage = ({ navigate }) => {
   const { SITE_SETTINGS, CASE_STUDIES, CASE_STUDIES_LOADING } = useContext(GlobalContext);
   const [activeMobileCard, setActiveMobileCard] = useState(null);
@@ -6059,63 +6139,9 @@ const WorkPage = ({ navigate }) => {
         {filteredCaseStudies.length > 0 ? (
           <StaggerGroup key={activeWorkFilter} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
           {gridCaseStudies.map((cs, i) => {
-            const secondaryColors = [palette.lavender, palette.medBlue, palette.lightBlue, palette.primary];
-            const hexColor = secondaryColors[i % secondaryColors.length];
-            const visibleTags = getVisibleCaseStudyTags(cs);
             const thumbnailMediaProps = getCaseStudyThumbnailMediaProps(cs);
             return (
-              <StaggerItem key={i} className="w-full">
-                <div data-pbh-copy-ignore onClick={(e) => {
-                  navigate('work/' + cs.id);
-                }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30">
-
-                  {/* Background Image */}
-                  <div className="absolute inset-0 z-0">
-                    {(cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl) ? (
-                      <CaseStudyMedia
-                        src={cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl}
-                        alt={cs.client}
-                        className={thumbnailMediaProps.className}
-                        style={thumbnailMediaProps.style}
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-primary italic text-white/10 t-display">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Hover panel — clipping wrapper ensures nothing exceeds the card */}
-                  <div className="absolute inset-0 z-10 overflow-hidden pointer-events-auto lg:pointer-events-none lg:group-hover:pointer-events-auto">
-                    <div className="absolute inset-x-0 bottom-0 transition-transform duration-500 ease-[0.16,1,0.3,1] translate-y-0 lg:translate-y-full lg:group-hover:translate-y-0">
-                      <div className="bg-gradient-to-t from-black/90 via-black/70 to-transparent backdrop-blur-xl px-5 py-4 text-left">
-                        <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
-                        {(cs.preview || cs.challenge) && (
-                          <p className="t-body font-secondary text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
-                        )}
-                        {visibleTags.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 mb-3">
-                            {visibleTags.slice(0, 2).map(t => (
-                              <span key={t} className="px-2.5 py-0.5 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                        <span onClick={(e) => {
-                          if (window.innerWidth < 1024) {
-                            e.stopPropagation();
-                            navigate('work/' + cs.id);
-                          }
-                        }} className="inline-block px-4 py-1.5 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)] cursor-pointer">
-                          View Case Study
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </StaggerItem>
+              <WorkCaseStudyCard key={i} cs={cs} i={i} navigate={navigate} thumbnailMediaProps={thumbnailMediaProps} />
             )
           })}
         </StaggerGroup>
