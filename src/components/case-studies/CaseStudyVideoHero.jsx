@@ -156,6 +156,8 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
               playsInline
               preload="metadata"
               className="w-full h-full object-cover"
+              onPlay={() => setHasStartedPlaying(true)}
+              onPause={() => setHasStartedPlaying(false)}
             />
           ) : thumbnailUrl ? (
             <CaseStudyMedia
@@ -174,13 +176,13 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
           {/* Dark overlay that fades as zoom progresses */}
           <motion.div
             className="absolute inset-0 bg-black/30"
-            style={{ opacity: overlayOpacity }}
+            style={{ opacity: hasStartedPlaying ? 0 : overlayOpacity }}
           />
 
-          {/* Play icon + title — fades out as zoom completes */}
+          {/* Play icon + title — fades out as zoom completes or immediately when video starts */}
           <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none"
-            style={{ opacity: overlayOpacity }}
+            className={`absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none transition-opacity duration-500 ${hasStartedPlaying ? 'opacity-0' : ''}`}
+            style={{ opacity: hasStartedPlaying ? 0 : overlayOpacity }}
           >
             <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/12 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-[0_0_60px_rgba(255,255,255,0.12)] mb-6">
               <Play className="w-8 h-8 md:w-10 md:h-10 text-white translate-x-0.5" fill="currentColor" />

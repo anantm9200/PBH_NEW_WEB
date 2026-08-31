@@ -10,6 +10,17 @@ import PreVideoMedia from './PreVideoMedia';
 import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
 import { GlobalContext } from '../../App';
 
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = React.useState(false);
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile(); // Check immediately on mount
+    window.addEventListener('resize', checkMobile, { passive: true });
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+  return isMobile;
+};
+
 // --- PLANETARY SWARM COMPONENT (World Map Background, Full Screen, Tap to cycle) ---
 const DynamicBgSetter = ({ bg, btnBg }) => { React.useEffect(() => { document.documentElement.style.setProperty('--dynamic-bg', bg); if(btnBg) document.documentElement.style.setProperty('--dynamic-btn-bg', btnBg); return () => { document.documentElement.style.removeProperty('--dynamic-bg'); document.documentElement.style.removeProperty('--dynamic-btn-bg'); } }, [bg, btnBg]); return null; };
 
@@ -264,7 +275,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
         <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '80px 80px' }} />
 
         {/* VOLUMETRIC LIGHT & PARTICLES — PERF: only animate while in/near view */}
-        {isSectionInView && (
+        {!isMobile && isSectionInView && (
           <div className="hidden md:block absolute inset-0 z-0 overflow-hidden pointer-events-none">
             {/* Star particles */}
             <motion.div
@@ -323,7 +334,7 @@ const StickyScrollytellingGrid = ({ content, isCreatorsConnect, isObserverResear
                 onMouseEnter={() => setIsOrbHovered(true)}
                 onMouseLeave={() => setIsOrbHovered(false)}
               >
-                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border ${isCreatorsConnect ? 'border-transparent bg-[#2a1b41]/40' : isObserverResearch ? 'border-transparent bg-[#4A143C]/40' : isAmericanChemical ? 'border-transparent bg-[#070d17]/80' : 'border-white/5 bg-[#050a15]/40'} ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`}>
+                <div className={`relative z-10 py-8 sm:py-12 w-full rounded-[2rem] backdrop-blur-md shadow-2xl border border-white/5 ${isSolutionSection ? 'pl-4 pr-3 sm:pl-8 sm:pr-5 lg:pl-10 lg:pr-6' : 'px-4 sm:px-8'}`} style={{ backgroundColor: `${dynamicBgColor}CC` }}>
                   {/* PERF: same in-view gating as the ambient particle layers above — this component drives several infinite Framer Motion loops (rotating ring, orbit progress) that shouldn't keep running once the sticky section is scrolled out of view */}
                   {isSectionInView && <SpatialOrbitalText activeData={activeData} isHovered={isOrbHovered} />}
                 </div>
@@ -522,19 +533,20 @@ const ParallaxRevealImage = ({ children }) => {
 // for a chic, magazine-spread feel inspired by greyspacestudios.
 
 // ═══════════════════════════════════════════════════════════
-// ORF STAGGERED COLLAGE — independent, only for Observer Research Foundation
-// Staggered brick layout: images alternate left/right with editorial text interleaved
+// UNIVERSAL CASE STUDY LAYOUT
+// Staggered brick layout: images alternate left/right with editorial text interleaved.
+// No images are cropped; uses flexible aspect-ratio aware containers.
 // ═══════════════════════════════════════════════════════════
-const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
+const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
   const hasIntro = title || subtext;
 
   const textBlocks = [
-    { label: "The Challenge", text: content?.problem },
-    { label: "Strategy", text: content?.solution1 },
-    { label: "Execution", text: content?.solution2 }
+    { label: "The Challenge", text: content?.problem || content?.challenge },
+    { label: "Strategy", text: content?.solution1 || content?.solution },
+    { label: "Execution", text: content?.solution2 || content?.impact }
   ].filter(b => b.text && b.text.length > 10);
 
-  // Layout pattern: 2, 3, 4, 4 — staggered bricks, 3-col strips, 2x2 grids
+  // Layout pattern: 2, 3, 4, 4 — staggered bricks, flexible strips
   const imgPattern = [2, 3, 4, 4];
   const slots = [];
   let imgIdx = 0;
@@ -585,7 +597,7 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
           <div className="absolute bottom-[10%] right-[5%] w-[50vw] h-[50vw] bg-[#9d174d]/8 blur-[120px] rounded-full" />
         </div>
 
-        <div className="relative z-10 w-full flex flex-col gap-0 pb-0">
+        <div className="relative z-10 w-full flex flex-col gap-8 md:gap-16 pb-0">
           {slots.map((slot, sIdx) => {
 
             if (slot.type === 'text') {
@@ -618,7 +630,7 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
                   <CaseStudyMedia
                     item={slot.images[0]}
                     alt={slot.images[0]?.alt || 'Gallery'}
-                    className="w-full h-auto block"
+                    className="w-full h-auto object-contain block"
                     sizes="100vw"
                   />
                 </ParallaxRevealImage>
@@ -628,7 +640,7 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
             // 2-COLUMN — staggered brick (one from left, one from right)
             if (slot.type === 2) {
               return (
-                <div key={`col2-orf-${sIdx}`} className="w-full flex flex-col gap-4 md:gap-8 py-8 overflow-hidden">
+                <div key={`col2-${sIdx}`} className="w-full flex flex-col gap-4 md:gap-12 overflow-hidden">
                   {slot.images.map((img, i) => {
                     const isLeft = i === 0;
                     return (
@@ -643,7 +655,7 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="w-full block shadow-2xl h-auto object-contain"
+                          className="w-full h-auto object-contain block shadow-2xl rounded-2xl"
                           sizes="90vw"
                         />
                       </motion.div>
@@ -653,18 +665,18 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
               );
             }
 
-            // 3-COLUMN STRIP
+            // 3-COLUMN STRIP (Flex scaling, no crop)
             if (slot.type === 3) {
               return (
                 <ParallaxRevealImage key={`col3-${sIdx}`}>
-                  <div className="grid grid-cols-3 gap-0 w-full items-stretch">
+                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
                     {slot.images.map((img, i) => (
-                      <div key={`${sIdx}-${i}`} className="overflow-hidden">
+                      <div key={`${sIdx}-${i}`} className="flex-1 min-w-0 overflow-hidden shadow-2xl rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="w-full h-full object-cover block"
-                          sizes="33vw"
+                          className="w-full h-auto object-contain block"
+                          sizes="(min-width: 768px) 33vw, 100vw"
                         />
                       </div>
                     ))}
@@ -673,18 +685,18 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
               );
             }
 
-            // 4-IMAGE 2x2 GRID
+            // 4-IMAGE (Flex 2x2 or 4-row)
             if (slot.type === 4) {
               return (
                 <ParallaxRevealImage key={`col4-${sIdx}`}>
-                  <div className="grid grid-cols-2 gap-0 w-full items-stretch">
+                  <div className="flex flex-col md:flex-row flex-wrap gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
                     {slot.images.map((img, i) => (
-                      <div key={`${sIdx}-${i}`} className="overflow-hidden">
+                      <div key={`${sIdx}-${i}`} className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)] flex-auto min-w-0 overflow-hidden shadow-2xl rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="w-full h-full object-cover block"
-                          sizes="50vw"
+                          className="w-full h-auto object-contain block"
+                          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                         />
                       </div>
                     ))}
@@ -701,145 +713,15 @@ const ORFStaggeredCollage = ({ images, title, subtext, content }) => {
   );
 };
 
-// ═══════════════════════════════════════════════════════════
-// CREATORS CONNECT COLLAGE — independent, only for Creators Connect
-// 1 full-width image, then 4-image flexbox collage, repeating
-// ═══════════════════════════════════════════════════════════
-const CreatorsConnectCollage = ({ images, title, subtext, content }) => {
-  const hasIntro = title || subtext;
-
-  const textBlocks = [
-    { label: 'CHALLENGE', text: content?.problem || content?.challenge },
-    { label: 'SOLUTION', text: content?.solution || content?.solution1 },
-    { label: 'IMPACT', text: content?.impact || content?.solution2 }
-  ].filter(b => b.text && b.text.length > 10);
-
-  const slots = [];
-  const pattern = [1, 4];
-  let imgIndex = 0;
-  let patIndex = 0;
-
-  // Swap first two images so the NSE bell ringing photo is the big anchor
-  let galleryImages = [...images];
-  if (galleryImages.length >= 2) {
-    const temp = galleryImages[0];
-    galleryImages[0] = galleryImages[1];
-    galleryImages[1] = temp;
-  }
-
-  while (imgIndex < galleryImages.length) {
-    const take = pattern[patIndex % pattern.length];
-    const chunk = galleryImages.slice(imgIndex, imgIndex + take);
-    if (chunk.length > 0) {
-      slots.push({ type: take, images: chunk });
-    }
-    imgIndex += take;
-    patIndex++;
-  }
-
-  return (
-    <div className="relative w-full flex flex-col gap-12 md:gap-20 py-24 z-20">
-      {hasIntro && (
-        <div className="w-full text-center px-4 max-w-4xl mx-auto mb-4 md:mb-8">
-          {title && <h2 className="text-[28px] md:text-[40px] font-primary font-bold text-white mb-6 leading-tight drop-shadow-lg">{title}</h2>}
-          {subtext && <p className="text-white/70 t-body">{subtext}</p>}
-        </div>
-      )}
-
-      {slots.map((slot, sIdx) => (
-        <React.Fragment key={`slot-${sIdx}`}>
-          {sIdx > 0 && sIdx <= textBlocks.length && textBlocks[sIdx - 1] && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.8 }}
-              className="w-full max-w-4xl mx-auto px-6 py-8 md:py-16 text-center"
-            >
-              <h3 className="text-xs md:text-sm tracking-[0.25em] uppercase text-white/40 mb-6 font-primary">{textBlocks[sIdx - 1].label}</h3>
-              <p className="text-lg md:text-2xl font-primary text-white/90 leading-relaxed md:leading-[1.6]">{textBlocks[sIdx - 1].text}</p>
-            </motion.div>
-          )}
-
-          {/* 1-IMAGE FULL-WIDTH BANNER */}
-          {slot.type === 1 && (
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-5%" }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="w-full max-w-[1400px] mx-auto px-4 md:px-8"
-            >
-              <div className="rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl bg-white/5 border border-white/10 w-full">
-                <CaseStudyMedia
-                  item={slot.images[0]}
-                  alt={slot.images[0]?.alt || 'Full width gallery image'}
-                  className="w-full h-auto object-cover block"
-                  sizes="100vw"
-                />
-              </div>
-            </motion.div>
-          )}
-
-          {/* MULTI-IMAGE COLLAGE — flexbox, no cropping */}
-          {slot.type === 4 && (
-            <div className="w-full max-w-[1400px] mx-auto px-4 md:px-8">
-              <div className="flex gap-4 md:gap-6 mb-4 md:mb-6">
-                {slot.images.slice(0, Math.min(2, slot.images.length)).map((img, i) => (
-                  <motion.div 
-                    key={i} 
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-5%" }}
-                    transition={{ duration: 0.7, ease: "easeOut", delay: i * 0.1 }}
-                    className="flex-1 min-w-0 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-2xl bg-white/5 border border-white/10"
-                  >
-                    <CaseStudyMedia
-                      item={img}
-                      alt={img?.alt || 'Gallery image'}
-                      className="w-full h-auto object-contain block"
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                    />
-                  </motion.div>
-                ))}
-              </div>
-              {slot.images.length > 2 && (
-                <div className="flex gap-4 md:gap-6">
-                  {slot.images.slice(2).map((img, i) => (
-                    <motion.div 
-                      key={i + 2} 
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-5%" }}
-                      transition={{ duration: 0.7, ease: "easeOut", delay: (i + 2) * 0.1 }}
-                      className="flex-1 min-w-0 rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-2xl bg-white/5 border border-white/10"
-                    >
-                      <CaseStudyMedia
-                        item={img}
-                        alt={img?.alt || 'Gallery image'}
-                        className="w-full h-auto object-contain block"
-                        sizes={`(min-width: 768px) ${Math.floor(100 / (slot.images.length - 2))}vw, 100vw`}
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </React.Fragment>
-      ))}
-    </div>
-  );
-};
 
 
 
 // --- BENTO DASHBOARD LAYOUT ---
-const SnowLeopardExperience = ({ navigate, project }) => {
+const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
   const { SITE_SETTINGS } = React.useContext(GlobalContext) || {};
   const isCreatorsConnect = (project?.client || '').toLowerCase().includes('creators connect');
   const isObserverResearch = (project?.client || '').toLowerCase().includes('observer research') || (project?.client || '').toLowerCase().includes('orf');
-  const useOrfLayout = isObserverResearch; // ORF only — Creators Connect is independent
+  const useOrfLayout = isObserverResearch;
   const isAmericanChemical = (project?.client || '').toLowerCase().includes('american chemical');
   const isIndiaGlobalForum = (project?.client || '').toLowerCase().includes('india global forum');
   let images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
@@ -848,18 +730,46 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   const bannerStyle = heroImageDimensions ? { aspectRatio: heroImageDimensions.aspectRatio } : {};
 
   const [currentAssetIndex, setCurrentAssetIndex] = useState(0);
+  const isMobile = useIsMobile();
 
-  useEffect(() => {
-    if (images.length === 0) return;
-    const interval = setInterval(() => {
-      setCurrentAssetIndex((prev) => (prev + 1) % images.length);
-    }, 3000); // Cycles every 3 seconds, interval resets on manual click
-    return () => clearInterval(interval);
-  }, [images.length, currentAssetIndex]);
+  const getTheme = () => {
+    const name = (project?.client || '').toLowerCase();
+    
+    // Arise Ventures Legacy Themes
+    if (name.includes('param')) return { bg: '#130d09', btn: '#c0906e' };
+    if (name.includes('bellavita')) return { bg: '#1a110a', btn: '#d4af37' };
+    if (name.includes('chien')) return { bg: '#0a1a1f', btn: '#d4af37' };
+    if (name.includes('earthy')) return { bg: '#1f0c0f', btn: '#fcbcb8' };
+    if (name.includes('hero')) return { bg: '#1a1f35', btn: '#60a5fa' };
+    if (name.includes('leverage')) return { bg: '#240410', btn: '#b62841' };
+    if (name.includes('sayre')) return { bg: '#081c22', btn: '#4bc0c0' };
+    if (name.includes('veauli')) return { bg: '#1f1313', btn: '#ffb6b9' };
+    if (name.includes('world')) return { bg: '#011026', btn: '#c5a059' };
+    if (name.includes('best')) return { bg: '#c45a0b', btn: '#ffffff' };
+    if (name.includes('leading')) return { bg: '#010d54', btn: '#cbb9ef' };
+    if (name.includes('ega')) return { bg: '#1c0f0a', btn: '#d47b4a' };
+    if (name.includes('piston')) return { bg: '#0f1c14', btn: '#93c572' };
+    if (name.includes('arise')) return { bg: '#010d54', btn: '#6865fa' };
+    if (name.includes('firefox')) return { bg: '#0d0600', btn: '#e8800a' };
 
-  const dynamicBgColor = isCreatorsConnect ? '#2a1b41' : isObserverResearch ? '#4A143C' : isAmericanChemical ? '#4B7AB8' : '#001e2e';
-  const dynamicBtnBg = isCreatorsConnect ? '#8a70d6' : isObserverResearch ? '#be185d' : isAmericanChemical ? '#60A5FA' : '#0d9488';
+    // Back To Roots Legacy Themes
+    if (name.includes('fermentech')) return { bg: '#464c42', btn: '#B35D30' };
+    if (name.includes('kanti')) return { bg: '#3b2c4d', btn: '#B35D30' };
+    if (name.includes('kafe')) return { bg: '#124354', btn: '#B35D30' };
+    if (name.includes('navankur')) return { bg: '#5c4b37', btn: '#B35D30' };
+    if (name.includes('back to roots') || name.includes('sunburst')) return { bg: '#1E120D', btn: '#B35D30' };
 
+    // Snow Leopard Legacy Themes
+    if (name.includes('creators connect')) return { bg: '#2a1b41', btn: '#8a70d6' };
+    if (name.includes('observer research') || name.includes('orf')) return { bg: '#4A143C', btn: '#be185d' };
+    if (name.includes('american chemical')) return { bg: '#4B7AB8', btn: '#60A5FA' };
+    if (name.includes('snow leopard')) return { bg: '#001e2e', btn: '#0d9488' };
+
+    // Default Fallback to App.jsx palette logic
+    return { bg: hexColor || '#010d54', btn: '#6865fa' };
+  };
+
+  const { bg: dynamicBgColor, btn: dynamicBtnBg } = getTheme();
 
   const reachTitle = asOptionalText(project.reachHeading) || asOptionalText(project.carouselTitle);
   const reachSubtext = asOptionalText(project.reachSubtext) || asOptionalText(project.carouselSubtext);
@@ -875,40 +785,38 @@ const SnowLeopardExperience = ({ navigate, project }) => {
   };
 
   return (
-    <div className={`min-h-screen w-full relative ${isObserverResearch ? 'overflow-x-hidden' : 'overflow-clip'} ${isCreatorsConnect ? 'bg-[#2a1b41]' : isObserverResearch ? 'bg-[#4A143C]' : isAmericanChemical ? 'bg-[#070c14]' : 'bg-[#001e2e]'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`}>
+    <div className={`min-h-screen w-full relative ${isObserverResearch ? 'overflow-x-hidden' : 'overflow-clip'} text-[#F4F4F5] font-secondary selection:bg-teal-500/30`} style={{ backgroundColor: dynamicBgColor }}>
 
       {/* --- AMBIENT MESH GRADIENT BACKGROUND --- */}
-      {/* PERF: isolation:isolate scopes all three mix-blend-screen blobs within this container only,
-          eliminating per-scroll compositing of the entire page. contain:layout style further
-          restricts repaint scope. will-change:transform below promotes each blob to its own
-          compositor layer so the continuous scale/rotate animation doesn't force the browser to
-          re-blur a ~1500px circle from scratch every frame (measured 3x+ FPS recovery). */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-80 hidden md:block"
-        style={{ isolation: 'isolate', contain: 'layout style' }}
-      >
-        <div className="absolute inset-0 mix-blend-screen">
-          <motion.div
-            animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0], x: ['-10%', '10%', '-10%'] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            style={{ willChange: 'transform' }}
-            className={`absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full ${isCreatorsConnect ? 'bg-[#8a70d6]/35' : isObserverResearch ? 'bg-[#831843]/35' : 'bg-teal-500/40'} blur-[120px]`}
-          />
-          <motion.div
-            animate={{ scale: [1, 1.5, 1], rotate: [0, -90, 0], y: ['-10%', '20%', '-10%'] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            style={{ willChange: 'transform' }}
-            className={`absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full ${isCreatorsConnect ? 'bg-[#a891eb]/30' : isObserverResearch ? 'bg-[#9d174d]/30' : 'bg-cyan-500/35'} blur-[100px]`}
-          />
-          <motion.div
-            animate={{ scale: [1, 1.3, 1], x: ['20%', '-20%', '20%'] }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            style={{ willChange: 'transform' }}
-            className={`absolute top-[30%] left-[20%] w-[50vw] h-[50vw] rounded-full ${isCreatorsConnect ? 'bg-[#bca7f7]/25' : isObserverResearch ? 'bg-[#be185d]/25' : 'bg-violet-500/20'} blur-[100px]`}
-          />
+      {/* Mobile Optimization: Completely unmount heavy mix-blend filters on mobile */}
+      {!isMobile && (
+        <div
+          className="fixed inset-0 z-0 pointer-events-none opacity-80 hidden md:block"
+          style={{ isolation: 'isolate', contain: 'layout style' }}
+        >
+          <div className="absolute inset-0 mix-blend-screen">
+            <motion.div
+              animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0], x: ['-10%', '10%', '-10%'] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              style={{ willChange: 'transform', backgroundColor: `${dynamicBtnBg}66` }}
+              className={`absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full blur-[120px]`}
+            />
+            <motion.div
+              animate={{ scale: [1, 1.5, 1], rotate: [0, -90, 0], y: ['-10%', '20%', '-10%'] }}
+              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+              style={{ willChange: 'transform', backgroundColor: `${dynamicBtnBg}4D` }}
+              className={`absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full blur-[100px]`}
+            />
+            <motion.div
+              animate={{ scale: [1, 1.3, 1], x: ['20%', '-20%', '20%'] }}
+              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              style={{ willChange: 'transform', backgroundColor: `${dynamicBtnBg}33` }}
+              className={`absolute top-[30%] left-[20%] w-[50vw] h-[50vw] rounded-full blur-[100px]`}
+            />
+          </div>
+          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
         </div>
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
-      </div>
+      )}
 
       {/* --- NAVIGATION --- */}
       {/* top-36 gives clearance under the header when it wraps to two lines on narrow phones (<440px); min-[440px] restores the original offset once the header is single-line */}
@@ -921,11 +829,11 @@ const SnowLeopardExperience = ({ navigate, project }) => {
       {/* --- TIGHT BENTO DASHBOARD --- */}
       <div className={`relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6 ${isCreatorsConnect ? 'pt-52 min-[440px]:pt-40 lg:pt-48 pb-24' : 'pt-52 min-[440px]:pt-24 pb-24'}`}>
 
-        {/* Sector badge — normal flow above the banner so it can never overlap the image or the Back button */}
         <div className="pointer-events-none flex justify-center mb-2">
           <CaseStudySectorPill
             sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
-            className={`border border-white/15 ${isCreatorsConnect ? 'bg-[#56368b]/45' : isObserverResearch ? 'bg-[#6b215c]/45' : isAmericanChemical ? 'bg-[#3A5D8A]/45' : 'bg-[#001e2e]/45'} text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+            className={`border border-white/15 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
+            style={{ backgroundColor: `${dynamicBtnBg}73` }}
           />
         </div>
 
@@ -990,125 +898,26 @@ const SnowLeopardExperience = ({ navigate, project }) => {
           >
             {project?.client || project?.title || 'Case Study'}
           </motion.h1>
-
-          {(useOrfLayout || isCreatorsConnect) && content?.about && (
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-              className="mt-2 md:mt-4 max-w-4xl font-secondary text-lg md:text-xl lg:text-2xl text-white/70 leading-relaxed font-light"
-            >
-              {content.about}
-            </motion.p>
-          )}
+          {/* About text is now handled perfectly inside UniversalCaseStudyLayout! */}
         </div>
       </div>
 
-      {/* ── EXTREME SCI-ART SCROLLYTELLING SECTIONS (FULL WIDTH) ── */}
-      {!useOrfLayout && !isCreatorsConnect && (
-        <StickyScrollytellingGrid content={content} isCreatorsConnect={isCreatorsConnect} isObserverResearch={isObserverResearch} isAmericanChemical={isAmericanChemical} images={images} />
-      )}
+      {/* Universal Staggered Collage applies to EVERY case study */}
+      <UniversalCaseStudyLayout
+        images={images}
+        title={reachTitle}
+        subtext={reachSubtext}
+        content={content}
+      />
 
-      {/* Re-open container for stats and planetary swarm */}
-      <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6">
-
-        {/* ROW 3: SATELLITES (Editorial Grid) */}
-        {stats.length > 0 && (
-        <div className="w-full mt-40 mb-20 relative z-20">
-           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
-              
-              {stats.map((stat, index) => (
-                <React.Fragment key={`${stat.label || stat.value}-${index}`}>
-                  {index === 1 && (
-                    <div className="hidden lg:block col-span-1 lg:col-span-2 flex justify-center">
-                       <div className="w-[1px] h-64 bg-gradient-to-b from-transparent via-white/20 to-transparent" />
-                    </div>
-                  )}
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ margin: "-20%", once: true }}
-                    transition={{ duration: 1.5, delay: index * 0.2 }}
-                    className={`col-span-1 ${stats.length === 1 ? 'lg:col-span-12' : 'lg:col-span-5'} flex flex-col justify-center pt-12 ${index === 1 ? 'lg:mt-32' : ''}`}
-                  >
-                     <div className="flex items-baseline gap-6 mb-6">
-                        <span className={`t-body font-medium font-primary text-transparent bg-clip-text ${index === 0 ? 'bg-gradient-to-b from-cyan-400' : 'bg-gradient-to-b from-indigo-400'} to-transparent opacity-80 drop-shadow-2xl pb-[0.15em] -mb-[0.15em]`}>
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        {stat.label && <h4 className="text-[17px] md:text-[22px] font-bold uppercase tracking-[0.4em] text-white/80 font-primary">{stat.label}</h4>}
-                     </div>
-                     {stat.value && <p className="t-body text-white/60">{stat.value}</p>}
-                  </motion.div>
-                </React.Fragment>
-              ))}
-           </div>
-        </div>
-        )}
-
-        {/* ROW 4: INTERACTIVE 3D GLOBE ARCHIVE — for standard case studies only (not ORF, CC, or ACS) */}
-        {images.length > 0 && !isObserverResearch && !isCreatorsConnect && !isAmericanChemical && (
-            <PlanetarySwarm 
-              images={images} 
-              currentAssetIndex={currentAssetIndex} 
-              setCurrentAssetIndex={setCurrentAssetIndex} 
-              title={reachTitle}
-              subtext={reachSubtext}
-              worldMapImage={project?.worldMapImage}
-              isCreatorsConnect={isCreatorsConnect}
-              isObserverResearch={isObserverResearch}
-              isAmericanChemical={isAmericanChemical}
-            />
-        )}
+      {/* Pre-Video Media (Full Bleed) */}
+      <div className="w-full relative z-20 mt-12 md:mt-24">
+        <PreVideoMedia 
+          project={project} 
+          containerClassName="w-full flex justify-center"
+          mediaClassName="w-full h-auto block object-contain" 
+        />
       </div>
-
-      {/* ORF Staggered Collage — independent, only for Observer Research Foundation */}
-      {isObserverResearch && (
-        <ORFStaggeredCollage
-          images={images}
-          title={reachTitle}
-          subtext={reachSubtext}
-          content={content}
-        />
-      )}
-
-      {/* Creators Connect Collage — independent, only for CC */}
-      {isCreatorsConnect && (
-        <CreatorsConnectCollage
-          images={images}
-          title={reachTitle}
-          subtext={reachSubtext}
-          content={content}
-        />
-      )}
-
-      {/* American Chemical uses ORF staggered collage style */}
-      {isAmericanChemical && (
-        <ORFStaggeredCollage
-          images={images}
-          title={reachTitle}
-          subtext={reachSubtext}
-          content={content}
-        />
-      )}
-
-      {/* Re-open container for remaining content */}
-      {!useOrfLayout && !isCreatorsConnect && (
-        <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6">
-          {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
-          <PreVideoMedia project={project} />
-        </div>
-      )}
-
-      {/* For ORF/Creators, PreVideoMedia is full bleed */}
-      {(useOrfLayout || isCreatorsConnect) && (
-        <div className="w-full relative z-20">
-          <PreVideoMedia 
-            project={project} 
-            containerClassName="w-full flex justify-center"
-            mediaClassName="w-full h-auto block" 
-          />
-        </div>
-      )}
 
       <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-6">
         {/* ── CINEMATIC VIDEO HERO & ADDITIONAL VIDEOS ── */}
@@ -1203,6 +1012,7 @@ const SnowLeopardExperience = ({ navigate, project }) => {
 
 const SpatialOrbitalText = ({ activeData, isHovered }) => {
   const orbProgress = useMotionValue(0);
+  const isMobile = useIsMobile();
   
   useEffect(() => {
     // Orb descends, exits, pauses, and repeats seamlessly
@@ -1227,20 +1037,22 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
     <div className="relative w-full pl-8 md:pl-12">
 
       {/* Ring centered directly on this text block */}
-      {/* PERF: contain isolates this infinitely-rotating layer's layout/paint work from the rest of the page (no visual effect — nothing here overflows the box) */}
-      <div
-        className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-screen opacity-50"
-        style={{ width: '850px', height: '850px', contain: 'layout style' }}
-      >
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 200, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0 rounded-full border border-cyan-400/30"
+      {/* Mobile Optimization: completely unmount heavy rotational layout boundaries on mobile */}
+      {!isMobile && (
+        <div
+          className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-screen opacity-50"
+          style={{ width: '850px', height: '850px', contain: 'layout style' }}
         >
-          <div className="absolute top-[15%] left-[10%] w-[4px] h-[4px] bg-cyan-300 rounded-full shadow-[0_0_15px_#22d3ee]" />
-          <div className="absolute bottom-[20%] right-[5%] w-[3px] h-[3px] bg-indigo-300 rounded-full shadow-[0_0_10px_#818cf8]" />
-        </motion.div>
-      </div>
+          <motion.div
+            animate={{ rotate: -360 }}
+            transition={{ duration: 200, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-0 rounded-full border border-cyan-400/30"
+          >
+            <div className="absolute top-[15%] left-[10%] w-[4px] h-[4px] bg-cyan-300 rounded-full shadow-[0_0_15px_#22d3ee]" />
+            <div className="absolute bottom-[20%] right-[5%] w-[3px] h-[3px] bg-indigo-300 rounded-full shadow-[0_0_10px_#818cf8]" />
+          </motion.div>
+        </div>
+      )}
 
       {/* EYEBROW TITLE */}
       <div className="mb-10 flex items-center gap-4 overflow-hidden relative z-10">
@@ -1280,11 +1092,13 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
           <div className={`absolute inset-0 w-full h-full rounded-full blur-[2px] ${activeData.dotColor} ${activeData.dotShadow}`} />
         </motion.div>
         
-        {/* Local Background Reaction Glow */}
-        <motion.div
-          className={`hidden md:block absolute left-[-150px] w-[300px] h-[300px] rounded-full blur-[80px] pointer-events-none mix-blend-screen opacity-15 ${activeData.dotColor}`}
-          style={{ top: useTransform(orbProgress, [0, 1], ['0%', '100%']), y: '-50%' }}
-        />
+        {/* Local Background Reaction Glow - completely unmounted on mobile for performance */}
+        {!isMobile && (
+          <motion.div
+            className={`hidden md:block absolute left-[-150px] w-[300px] h-[300px] rounded-full blur-[80px] pointer-events-none mix-blend-screen opacity-15 ${activeData.dotColor}`}
+            style={{ top: useTransform(orbProgress, [0, 1], ['0%', '100%']), y: '-50%' }}
+          />
+        )}
       </div>
 
       {/* The Paragraphs */}
