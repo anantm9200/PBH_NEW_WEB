@@ -281,7 +281,12 @@ export default defineType({
       title: 'Solution',
       type: 'text',
     }),
-
+    defineField({
+      name: 'tags',
+      title: 'Tags',
+      type: 'array',
+      of: [{type: 'string'}],
+    }),
     defineField({
       name: 'type',
       title: 'Type',
