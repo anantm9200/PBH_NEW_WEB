@@ -6020,7 +6020,7 @@ const WorkPage = ({ navigate }) => {
             <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
               <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {featuredCaseStudy.sector}</span>
               <h3 className="t-display mb-6">{featuredCaseStudy.client}</h3>
-              <p className="t-body text-white/60 mb-10 max-w-lg leading-snug line-clamp-4">{featuredCaseStudy.challenge}</p>
+              <p className="t-body text-white/60 mb-10 pb-1 max-w-lg leading-relaxed line-clamp-4">{featuredCaseStudy.challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
                 {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
