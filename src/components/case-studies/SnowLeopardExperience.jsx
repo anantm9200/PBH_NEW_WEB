@@ -889,6 +889,24 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
       {/* Title + Overview section */}
       <div className="relative z-20 max-w-[1400px] mx-auto px-4 md:px-8">
         <div className="flex flex-col items-center px-4 py-8 text-center md:py-10">
+          {project?.roles?.length > 0 && (
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+              className="flex flex-wrap justify-center gap-2 md:gap-3 mb-6 max-w-[900px] pointer-events-none"
+            >
+              {project.roles.map((role, i) => (
+                <span 
+                  key={i} 
+                  className="px-4 py-2 rounded-full border border-white/15 text-white/85 text-[10px] md:text-[11px] font-medium tracking-[0.2em] uppercase font-primary backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.15)]" 
+                  style={{ backgroundColor: `${dynamicBtnBg}40` }}
+                >
+                  {role}
+                </span>
+              ))}
+            </motion.div>
+          )}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
