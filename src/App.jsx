@@ -731,6 +731,7 @@ const CASE_STUDIES = [
     sector: 'FMCG',
     route: 'Brand Boulevard',
     tags: ['Branding', 'Visual Identity', 'Packaging'],
+    roles: ['Brand Identity', 'Packaging Design', 'Visual System'],
     type: 'accent',
     overview: 'Loading Earthy Souls case study...',
     solution: 'A craft-forward identity rooted in earthy warmth, editorial restraint, and system-led packaging that travels across retail and digital touchpoints.',
