@@ -845,14 +845,14 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         {!useOrfLayout && !isCreatorsConnect && (
           <div
             style={bannerStyle}
-            className={`${shouldUsePosterLayout ? 'h-[75vh] md:h-[85vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !shouldUsePosterLayout ? 'max-h-[85vh] md:max-h-[75vh] lg:max-h-[85vh]' : 'min-h-[60vh] md:min-h-[70vh] max-h-[85vh] md:max-h-[80vh]')} relative overflow-hidden flex flex-col justify-between rounded-[32px] border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)]`}
+            className={`${shouldUsePosterLayout ? 'h-[75vh] md:h-[85vh] w-auto self-center mx-auto max-w-full aspect-[3/4]' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !shouldUsePosterLayout ? 'max-h-[85vh] md:max-h-[75vh] lg:max-h-[85vh]' : 'min-h-[60vh] md:min-h-[70vh] max-h-[85vh] md:max-h-[80vh]')} relative overflow-hidden flex flex-col justify-between rounded-[32px] border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)]`}
           >
             {heroImage && (
               <div className="absolute inset-0 z-0">
                 <CaseStudyMedia
                   src={heroImage}
                   alt={`${project.client || 'Case study'} hero`}
-                  className={`w-full h-full ${bannerStyle.aspectRatio ? 'object-cover' : 'object-contain md:object-cover'}`}
+                  className={`w-full h-full ${(shouldUsePosterLayout || !bannerStyle.aspectRatio) ? 'object-contain' : 'object-cover'}`}
                   priority
                   sizes="100vw"
                   motionProps={{
@@ -871,13 +871,13 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
       {(useOrfLayout || isCreatorsConnect) && heroImage && (
         <div
           style={bannerStyle}
-          className={`w-full ${bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]'} relative overflow-hidden flex flex-col justify-between z-20`}
+          className={`w-full ${shouldUsePosterLayout ? 'h-[75vh] md:h-[85vh]' : (bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative overflow-hidden flex flex-col justify-between z-20`}
         >
           <div className="absolute inset-0 z-0">
             <CaseStudyMedia
               src={heroImage}
               alt={`${project.client || 'Case study'} hero`}
-              className="w-full h-full object-cover"
+              className={`w-full h-full ${(shouldUsePosterLayout || !bannerStyle.aspectRatio) ? 'object-contain' : 'object-cover'}`}
               priority
               sizes="100vw"
               motionProps={{
