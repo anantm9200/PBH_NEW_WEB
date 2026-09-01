@@ -724,10 +724,14 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
   const useOrfLayout = isObserverResearch;
   const isAmericanChemical = (project?.client || '').toLowerCase().includes('american chemical');
   const isIndiaGlobalForum = (project?.client || '').toLowerCase().includes('india global forum');
-  let images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
-  const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
+  const isSLT = (project?.client || '').toLowerCase().includes('snow leopard');
   const heroImageDimensions = project.bannerImageDimensions || project.fullStory?.heroImgDimensions;
   const bannerStyle = heroImageDimensions ? { aspectRatio: heroImageDimensions.aspectRatio } : {};
+  const isPortraitHero = heroImageDimensions && heroImageDimensions.aspectRatio < 1.2;
+  const shouldUsePosterLayout = isIndiaGlobalForum || isSLT || isPortraitHero;
+
+  let images = normalizeMediaItems(project.fullStory?.media || project.fullStory?.images, project.client || 'Case study media');
+  const heroImage = project.bannerVideo || project.fullStory?.heroVideo || project.bannerImage || project.fullStory?.heroImg || project.imageUrl;
 
   const [currentAssetIndex, setCurrentAssetIndex] = useState(0);
   const isMobile = useIsMobile();
@@ -841,7 +845,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         {!useOrfLayout && !isCreatorsConnect && (
           <div
             style={bannerStyle}
-            className={`${isIndiaGlobalForum ? 'h-[75vh] md:h-[85vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !isIndiaGlobalForum ? 'max-h-[85vh] md:max-h-[75vh] lg:max-h-[85vh]' : 'min-h-[60vh] md:min-h-[70vh] max-h-[85vh] md:max-h-[80vh]')} relative overflow-hidden flex flex-col justify-between rounded-[32px] border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)]`}
+            className={`${shouldUsePosterLayout ? 'h-[75vh] md:h-[85vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !shouldUsePosterLayout ? 'max-h-[85vh] md:max-h-[75vh] lg:max-h-[85vh]' : 'min-h-[60vh] md:min-h-[70vh] max-h-[85vh] md:max-h-[80vh]')} relative overflow-hidden flex flex-col justify-between rounded-[32px] border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)]`}
           >
             {heroImage && (
               <div className="absolute inset-0 z-0">
