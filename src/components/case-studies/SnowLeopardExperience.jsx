@@ -630,7 +630,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                   <CaseStudyMedia
                     item={slot.images[0]}
                     alt={slot.images[0]?.alt || 'Gallery'}
-                    className="w-full h-auto object-contain block"
+                    className="w-full h-auto max-h-[85vh] md:max-h-[80vh] object-contain block mx-auto"
                     sizes="100vw"
                   />
                 </ParallaxRevealImage>
@@ -841,7 +841,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         {!useOrfLayout && !isCreatorsConnect && (
           <div
             style={bannerStyle}
-            className={`${isIndiaGlobalForum ? 'h-[75vh] md:h-[85vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !isIndiaGlobalForum ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative overflow-hidden flex flex-col justify-between rounded-[32px] border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)]`}
+            className={`${isIndiaGlobalForum ? 'h-[75vh] md:h-[85vh] w-auto mx-auto max-w-full' : 'w-full'} ${isCreatorsConnect ? 'aspect-[4/3] md:aspect-[16/10] min-h-0' : (bannerStyle.aspectRatio && !isIndiaGlobalForum ? 'max-h-[85vh] md:max-h-[75vh] lg:max-h-[85vh]' : 'min-h-[60vh] md:min-h-[70vh] max-h-[85vh] md:max-h-[80vh]')} relative overflow-hidden flex flex-col justify-between rounded-[32px] border border-white/10 shadow-[0_0_80px_rgba(129,140,248,0.2)]`}
           >
             {heroImage && (
               <div className="absolute inset-0 z-0">
