@@ -546,30 +546,66 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
     { label: "Execution", text: content?.solution2 || content?.impact }
   ].filter(b => b.text && b.text.length > 10);
 
-  // Layout pattern: 2, 3, 4, 4 — staggered bricks, flexible strips
-  const imgPattern = [2, 3, 4, 4];
+  // Enhance images with aspect ratio and orientation parsing
+  const enhancedImages = images.map(img => {
+    let aspect = 1; // Default
+    if (img.url) {
+      const match = img.url.match(/-(\d+)x(\d+)\./);
+      if (match) {
+        aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
+      }
+    }
+    return { ...img, aspect, isPortrait: aspect < 0.95 }; // Strict portrait check
+  });
+
   const slots = [];
-  let imgIdx = 0;
-  let patIdx = 0;
   let textIdx = 0;
-
-  const galleryImages = images;
-
-  while (imgIdx < galleryImages.length) {
-    const count = imgPattern[patIdx % imgPattern.length];
-    const available = galleryImages.slice(imgIdx, imgIdx + count);
-    if (available.length === 0) break;
+  
+  let i = 0;
+  while (i < enhancedImages.length) {
+    const current = enhancedImages[i];
     
-    slots.push({ type: count, images: available });
-    imgIdx += available.length;
-    patIdx++;
-
-    if (textIdx < textBlocks.length) {
-      slots.push({ type: 'text', block: textBlocks[textIdx] });
-      textIdx++;
+    // Group contiguous images of the same orientation
+    const group = [current];
+    i++;
+    while (i < enhancedImages.length && enhancedImages[i].isPortrait === current.isPortrait) {
+      group.push(enhancedImages[i]);
+      i++;
+    }
+    
+    // Chunk the homogenous group into slots
+    let gIdx = 0;
+    while (gIdx < group.length) {
+      let count = 1;
+      let type = 1;
+      const remaining = group.length - gIdx;
+      
+      if (current.isPortrait) {
+        // Portrait piling: 3, 2, or single (1) with cinematic blur
+        if (remaining >= 3) { count = 3; type = 3; }
+        else if (remaining === 2) { count = 2; type = 2; }
+        else { count = 1; type = 1; }
+      } else {
+        // Landscape piling: side-by-side (2) or full-bleed (single)
+        if (remaining >= 2) { 
+           count = 2; type = 2; 
+        } else { 
+           count = 1; type = 'full-bleed-landscape'; 
+        }
+      }
+      
+      slots.push({ type, images: group.slice(gIdx, gIdx + count) });
+      gIdx += count;
+      
+      // Interleave text blocks after slots to maintain rhythm
+      if (textIdx < textBlocks.length) {
+        slots.push({ type: 'text', block: textBlocks[textIdx] });
+        textIdx++;
+      }
     }
   }
 
+  // Flush remaining text blocks
   while (textIdx < textBlocks.length) {
     slots.push({ type: 'text', block: textBlocks[textIdx] });
     textIdx++;
@@ -623,7 +659,23 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // SINGLE IMAGE — full width with cinematic ambient background
+            // SINGLE LANDSCAPE — Full bleed, edge to edge, no margin
+            if (slot.type === 'full-bleed-landscape') {
+              return (
+                <ParallaxRevealImage key={`img-${sIdx}`}>
+                  <div className="w-full relative">
+                    <CaseStudyMedia
+                      item={slot.images[0]}
+                      alt={slot.images[0]?.alt || 'Gallery'}
+                      className="w-full h-auto object-cover"
+                      sizes="100vw"
+                    />
+                  </div>
+                </ParallaxRevealImage>
+              );
+            }
+
+            // SINGLE IMAGE — cinematic ambient background (mostly for leftover single portraits)
             if (slot.type === 1 || slot.images.length === 1) {
               return (
                 <ParallaxRevealImage key={`img-${sIdx}`}>
@@ -654,31 +706,23 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // 2-COLUMN — staggered brick (one from left, one from right)
+            // 2-COLUMN — side-by-side (eliminates massive horizontal negative space for portraits)
             if (slot.type === 2) {
               return (
-                <div key={`col2-${sIdx}`} className="w-full flex flex-col gap-8 md:gap-16 overflow-hidden items-center">
-                  {slot.images.map((img, i) => {
-                    const isLeft = i === 0;
-                    return (
-                      <motion.div 
-                        key={`${sIdx}-${i}`}
-                        initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-10%' }}
-                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                        className={`w-full max-w-[95%] md:max-w-[85%] lg:max-w-[75%] flex justify-center ${isLeft ? 'md:self-start md:mr-auto' : 'md:self-end md:ml-auto'}`}
-                      >
+                <ParallaxRevealImage key={`col2-${sIdx}`}>
+                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-center md:items-stretch justify-center">
+                    {slot.images.map((img, i) => (
+                      <div key={`${sIdx}-${i}`} className="flex-1 w-full min-w-0 overflow-hidden shadow-2xl rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh]">
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block shadow-2xl rounded-[24px]"
-                          sizes="90vw"
+                          className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block"
+                          sizes="(min-width: 768px) 50vw, 100vw"
                         />
-                      </motion.div>
-                    );
-                  })}
-                </div>
+                      </div>
+                    ))}
+                  </div>
+                </ParallaxRevealImage>
               );
             }
 
