@@ -623,16 +623,33 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // SINGLE IMAGE — full width
+            // SINGLE IMAGE — full width with cinematic ambient background
             if (slot.type === 1 || slot.images.length === 1) {
               return (
                 <ParallaxRevealImage key={`img-${sIdx}`}>
-                  <CaseStudyMedia
-                    item={slot.images[0]}
-                    alt={slot.images[0]?.alt || 'Gallery'}
-                    className="w-full h-auto max-h-[85vh] md:max-h-[80vh] object-contain block mx-auto"
-                    sizes="100vw"
-                  />
+                  <div className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-[24px] shadow-2xl bg-black/40 border border-white/10 flex items-center justify-center group">
+                    {/* Blurred Ambient Background Layer */}
+                    <div className="absolute inset-0 w-full h-full z-0 opacity-50 blur-[40px] scale-125 saturate-150 transition-opacity duration-700 group-hover:opacity-70">
+                      <CaseStudyMedia
+                        item={slot.images[0]}
+                        alt=""
+                        className="w-full h-full object-cover"
+                        sizes="100vw"
+                      />
+                    </div>
+                    {/* Subtle Overlay to ensure foreground pops */}
+                    <div className="absolute inset-0 w-full h-full z-0 bg-black/20" />
+                    
+                    {/* Foreground Image */}
+                    <div className="relative z-10 w-full flex justify-center">
+                      <CaseStudyMedia
+                        item={slot.images[0]}
+                        alt={slot.images[0]?.alt || 'Gallery'}
+                        className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block drop-shadow-2xl"
+                        sizes="100vw"
+                      />
+                    </div>
+                  </div>
                 </ParallaxRevealImage>
               );
             }
@@ -640,7 +657,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             // 2-COLUMN — staggered brick (one from left, one from right)
             if (slot.type === 2) {
               return (
-                <div key={`col2-${sIdx}`} className="w-full flex flex-col gap-4 md:gap-12 overflow-hidden">
+                <div key={`col2-${sIdx}`} className="w-full flex flex-col gap-8 md:gap-16 overflow-hidden items-center">
                   {slot.images.map((img, i) => {
                     const isLeft = i === 0;
                     return (
@@ -650,12 +667,12 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                        className={`w-[95%] md:w-[90%] lg:w-[85%] ${isLeft ? 'self-start mr-auto' : 'self-end ml-auto'}`}
+                        className={`w-full max-w-[95%] md:max-w-[85%] lg:max-w-[75%] flex justify-center ${isLeft ? 'md:self-start md:mr-auto' : 'md:self-end md:ml-auto'}`}
                       >
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="w-full h-auto object-contain block shadow-2xl rounded-2xl"
+                          className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block shadow-2xl rounded-[24px]"
                           sizes="90vw"
                         />
                       </motion.div>
@@ -669,13 +686,13 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             if (slot.type === 3) {
               return (
                 <ParallaxRevealImage key={`col3-${sIdx}`}>
-                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
+                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-center md:items-stretch justify-center">
                     {slot.images.map((img, i) => (
-                      <div key={`${sIdx}-${i}`} className="flex-1 min-w-0 overflow-hidden shadow-2xl rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                      <div key={`${sIdx}-${i}`} className="flex-1 min-w-0 overflow-hidden shadow-2xl rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh]">
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="w-full h-auto object-contain block"
+                          className="w-auto max-w-full h-auto max-h-full object-contain block"
                           sizes="(min-width: 768px) 33vw, 100vw"
                         />
                       </div>
