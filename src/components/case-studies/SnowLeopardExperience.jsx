@@ -538,6 +538,14 @@ const ParallaxRevealImage = ({ children }) => {
 // No images are cropped; uses flexible aspect-ratio aware containers.
 // ═══════════════════════════════════════════════════════════
 const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+  const y1 = useTransform(scrollYProgress, [0, 1], [-200, 200]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [200, -200]);
+
   const hasIntro = title || subtext;
 
   const textBlocks = [
@@ -612,7 +620,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
   }
 
   return (
-    <div className="w-[100vw] relative left-1/2 -translate-x-1/2 mt-32 z-20 overflow-hidden">
+    <div ref={containerRef} className="w-[100vw] relative left-1/2 -translate-x-1/2 mt-32 z-20 overflow-hidden">
       {hasIntro && (
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -629,30 +637,43 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
 
       <div className="relative">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-[20%] left-[10%] w-[60vw] h-[60vw] bg-[#831843]/12 blur-[150px] rounded-full" />
-          <div className="absolute bottom-[10%] right-[5%] w-[50vw] h-[50vw] bg-[#9d174d]/8 blur-[120px] rounded-full" />
+          <motion.div style={{ y: y1 }} className="absolute top-[20%] left-[10%] w-[60vw] h-[60vw] bg-[#831843]/12 blur-[150px] rounded-full" />
+          <motion.div style={{ y: y2 }} className="absolute bottom-[10%] right-[5%] w-[50vw] h-[50vw] bg-[#9d174d]/8 blur-[120px] rounded-full" />
         </div>
 
         <div className="relative z-10 w-full flex flex-col gap-8 md:gap-16 pb-0">
           {slots.map((slot, sIdx) => {
 
             if (slot.type === 'text') {
+              const textContainer = {
+                hidden: { opacity: 0 },
+                show: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.15 }
+                }
+              };
+              const textItem = {
+                hidden: { opacity: 0, y: 30, rotateX: 10 },
+                show: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
+              };
+
               return (
                 <div key={`text-wrap-${sIdx}`} className="max-w-[1400px] mx-auto px-4 md:px-8 w-full">
                   <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-10%' }}
-                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                    variants={textContainer}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true, margin: '-20%' }}
+                    style={{ perspective: 1000 }}
                     className="w-full flex flex-col items-center justify-center py-12 md:py-24 px-4 text-center"
                   >
                     <div className="max-w-7xl mx-auto flex flex-col items-center">
-                      <h3 className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
+                      <motion.h3 variants={textItem} className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
                         {slot.block.label}
-                      </h3>
-                      <p className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16">
+                      </motion.h3>
+                      <motion.p variants={textItem} className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16">
                         {slot.block.text}
-                      </p>
+                      </motion.p>
                     </div>
                   </motion.div>
                 </div>
@@ -663,14 +684,18 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             if (slot.type === 'full-bleed-landscape') {
               return (
                 <ParallaxRevealImage key={`img-${sIdx}`}>
-                  <div className="w-full relative">
+                  <motion.div 
+                    whileHover={{ scale: 1.02 }} 
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    className="w-full relative origin-center"
+                  >
                     <CaseStudyMedia
                       item={slot.images[0]}
                       alt={slot.images[0]?.alt || 'Gallery'}
                       className="w-full h-auto object-cover"
                       sizes="100vw"
                     />
-                  </div>
+                  </motion.div>
                 </ParallaxRevealImage>
               );
             }
@@ -679,9 +704,13 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             if (slot.type === 1 || slot.images.length === 1) {
               return (
                 <ParallaxRevealImage key={`img-${sIdx}`}>
-                  <div className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-[24px] shadow-2xl bg-black/40 border border-white/10 flex items-center justify-center group">
+                  <motion.div 
+                    whileHover={{ scale: 1.02, y: -5 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.5)] bg-black/40 border border-white/10 flex items-center justify-center group cursor-pointer"
+                  >
                     {/* Blurred Ambient Background Layer */}
-                    <div className="absolute inset-0 w-full h-full z-0 opacity-50 blur-[40px] scale-125 saturate-150 transition-opacity duration-700 group-hover:opacity-70">
+                    <div className="absolute inset-0 w-full h-full z-0 opacity-50 blur-[40px] scale-125 saturate-150 transition-opacity duration-700 group-hover:opacity-80">
                       <CaseStudyMedia
                         item={slot.images[0]}
                         alt=""
@@ -693,15 +722,15 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                     <div className="absolute inset-0 w-full h-full z-0 bg-black/20" />
                     
                     {/* Foreground Image */}
-                    <div className="relative z-10 w-full flex justify-center">
+                    <div className="relative z-10 w-full flex justify-center p-4 md:p-8">
                       <CaseStudyMedia
                         item={slot.images[0]}
                         alt={slot.images[0]?.alt || 'Gallery'}
-                        className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block drop-shadow-2xl"
+                        className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                         sizes="100vw"
                       />
                     </div>
-                  </div>
+                  </motion.div>
                 </ParallaxRevealImage>
               );
             }
@@ -712,14 +741,19 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                 <ParallaxRevealImage key={`col2-${sIdx}`}>
                   <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-center md:items-stretch justify-center">
                     {slot.images.map((img, i) => (
-                      <div key={`${sIdx}-${i}`} className="flex-1 w-full min-w-0 overflow-hidden shadow-2xl rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh]">
+                      <motion.div 
+                        key={`${sIdx}-${i}`} 
+                        whileHover={{ scale: 1.02, y: -5 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                        className="flex-1 w-full min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh] cursor-pointer"
+                      >
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
                           className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block"
                           sizes="(min-width: 768px) 50vw, 100vw"
                         />
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </ParallaxRevealImage>
@@ -732,14 +766,19 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                 <ParallaxRevealImage key={`col3-${sIdx}`}>
                   <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-center md:items-stretch justify-center">
                     {slot.images.map((img, i) => (
-                      <div key={`${sIdx}-${i}`} className="flex-1 min-w-0 overflow-hidden shadow-2xl rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh]">
+                      <motion.div 
+                        key={`${sIdx}-${i}`} 
+                        whileHover={{ scale: 1.02, y: -5 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                        className="flex-1 min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh] cursor-pointer"
+                      >
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
                           className="w-auto max-w-full h-auto max-h-full object-contain block"
                           sizes="(min-width: 768px) 33vw, 100vw"
                         />
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </ParallaxRevealImage>
