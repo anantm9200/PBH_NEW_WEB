@@ -687,38 +687,24 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // SINGLE IMAGE FALLBACK — cinematic ambient background (mostly for leftover single portraits)
+            // SINGLE IMAGE FALLBACK — perfectly hug the original image dimensions
             if (slot.type === 'single-padded') {
               return (
-                <div key={`img-${sIdx}`} className="w-full relative z-20">
+                <div key={`img-${sIdx}`} className="w-full flex justify-center relative z-20 px-4">
                   <motion.div 
                     initial={{ opacity: 0, y: 60, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                     viewport={{ once: true, margin: '-10%' }}
                     transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.5)] bg-black/40 border border-white/10 flex items-center justify-center group cursor-pointer origin-center"
+                    className="relative overflow-hidden rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center"
                   >
-                    {/* Blurred Ambient Background Layer */}
-                    <div className="absolute inset-0 w-full h-full z-0 opacity-50 blur-[40px] scale-125 saturate-150 transition-opacity duration-700 group-hover:opacity-80">
-                      <CaseStudyMedia
-                        item={slot.images[0]}
-                        alt=""
-                        className="w-full h-full object-cover"
-                        sizes="100vw"
-                      />
-                    </div>
-                    <div className="absolute inset-0 w-full h-full z-0 bg-black/20" />
-                    
-                    {/* Foreground Image */}
-                    <div className="relative z-10 w-full flex justify-center p-4 md:p-8">
-                      <CaseStudyMedia
-                        item={slot.images[0]}
-                        alt={slot.images[0]?.alt || 'Gallery'}
-                        className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
-                        sizes="100vw"
-                      />
-                    </div>
+                    <CaseStudyMedia
+                      item={slot.images[0]}
+                      alt={slot.images[0]?.alt || 'Gallery'}
+                      className="w-auto h-auto max-w-full max-h-[75vh] md:max-h-[85vh] object-contain block"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
                   </motion.div>
                 </div>
               );
