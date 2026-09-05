@@ -508,22 +508,19 @@ const FlowConnection = ({ d }) => {
 // --- PARALLAX REVEAL IMAGE ---
 // Creates the invadecode.ai-style effect where the background stays static
 // and images slide upward over it as you scroll.
-const ParallaxRevealImage = ({ children }) => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-  // Image starts 100px below and translates to -50px above as you scroll through
-  const y = useTransform(scrollYProgress, [0, 1], [100, -50]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 1]);
-
+const ParallaxRevealImage = ({ children, index = 0 }) => {
+  // Creative asymmetric entry animation
+  const direction = index % 2 === 0 ? -40 : 40;
   return (
-    <div ref={ref} className="w-full overflow-hidden relative z-20">
-      <motion.div style={{ y, opacity }} className="w-full">
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, x: direction, y: 50, scale: 0.96 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-10%' }}
+      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full relative z-20"
+    >
+      {children}
+    </motion.div>
   );
 };
 
@@ -664,13 +661,17 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                     style={{ perspective: 1000 }}
                     className="w-full flex flex-col items-center justify-center py-12 md:py-24 px-4 text-center"
                   >
-                    <div className="max-w-7xl mx-auto flex flex-col items-center">
+                    <div className="max-w-4xl mx-auto flex flex-col items-center">
                       <motion.h3 variants={textItem} className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
                         {slot.block.label}
                       </motion.h3>
-                      <motion.p variants={textItem} className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16">
-                        {slot.block.text}
-                      </motion.p>
+                      <div className="flex flex-col gap-6 md:gap-8">
+                        {slot.block.text.split('\n').filter(p => p.trim() !== '').map((paragraph, pIdx) => (
+                          <motion.p key={pIdx} variants={textItem} className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-center">
+                            {paragraph.trim()}
+                          </motion.p>
+                        ))}
+                      </div>
                     </div>
                   </motion.div>
                 </div>
@@ -680,7 +681,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             // SINGLE LANDSCAPE — Full bleed, edge to edge, no margin
             if (slot.type === 'full-bleed-landscape') {
               return (
-                <ParallaxRevealImage key={`img-${sIdx}`}>
+                <ParallaxRevealImage key={`img-${sIdx}`} index={sIdx}>
                   <motion.div 
                     whileHover={{ scale: 1.02 }} 
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
@@ -700,7 +701,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             // SINGLE IMAGE FALLBACK — cinematic ambient background (mostly for leftover single portraits)
             if (slot.type === 'single-padded') {
               return (
-                <ParallaxRevealImage key={`img-${sIdx}`}>
+                <ParallaxRevealImage key={`img-${sIdx}`} index={sIdx}>
                   <motion.div 
                     whileHover={{ scale: 1.02, y: -5 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
@@ -734,7 +735,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             // NATIVE JUSTIFIED ROW — dimension-driven layout using flexbox math
             if (slot.type === 'justified-row') {
               return (
-                <ParallaxRevealImage key={`row-${sIdx}`}>
+                <ParallaxRevealImage key={`row-${sIdx}`} index={sIdx}>
                   <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
                     {slot.images.map((img, i) => {
                       // For leftover rows that don't reach the aspect threshold, we artificially constrain them 
