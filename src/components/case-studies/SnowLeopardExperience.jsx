@@ -559,8 +559,28 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
     const img = enhancedImages[i];
     
     // Very wide single landscape gets its own full-bleed row
-    if (img.aspect >= 2.0 && currentRow.length === 0) {
+    if (img.aspect >= 2.0) {
+      if (currentRow.length > 0) {
+        slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
+        currentRow = [];
+        currentRowAspectSum = 0;
+      }
       slots.push({ type: 'full-bleed-landscape', images: [img] });
+      if (textIdx < textBlocks.length) {
+        slots.push({ type: 'text', block: textBlocks[textIdx] });
+        textIdx++;
+      }
+      continue;
+    }
+
+    // Very tall portrait (like the Creators Connect infographic) gets its own centered row
+    if (img.aspect <= 0.6) {
+      if (currentRow.length > 0) {
+        slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
+        currentRow = [];
+        currentRowAspectSum = 0;
+      }
+      slots.push({ type: 'single-padded', images: [img] });
       if (textIdx < textBlocks.length) {
         slots.push({ type: 'text', block: textBlocks[textIdx] });
         textIdx++;
