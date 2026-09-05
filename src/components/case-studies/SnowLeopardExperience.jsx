@@ -702,7 +702,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // SINGLE IMAGE FALLBACK — perfectly hug the original image dimensions
+            // SINGLE IMAGE FALLBACK — perfectly hug the original image dimensions but scale it up fully
             if (slot.type === 'single-padded') {
               return (
                 <div key={`img-${sIdx}`} className="w-full flex justify-center relative z-20 px-4">
@@ -717,7 +717,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                     <CaseStudyMedia
                       item={slot.images[0]}
                       alt={slot.images[0]?.alt || 'Gallery'}
-                      className="w-auto h-auto max-w-full max-h-[75vh] md:max-h-[85vh] object-contain block"
+                      className="w-auto h-[75vh] md:h-[85vh] max-w-full object-contain block"
                       sizes="(min-width: 768px) 50vw, 100vw"
                     />
                   </motion.div>
