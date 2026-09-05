@@ -554,62 +554,59 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
     { label: "Execution", text: content?.solution2 || content?.impact }
   ].filter(b => b.text && b.text.length > 10);
 
-  // Enhance images with aspect ratio and orientation parsing
+  // Read original dimensions from Sanity URL to drive the layout geometry
   const enhancedImages = images.map(img => {
-    let aspect = 1; // Default
+    let aspect = 1; // Fallback
     if (img.url) {
       const match = img.url.match(/-(\d+)x(\d+)\./);
       if (match) {
         aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
       }
     }
-    return { ...img, aspect, isPortrait: aspect < 0.95 }; // Strict portrait check
+    return { ...img, aspect };
   });
 
   const slots = [];
   let textIdx = 0;
   
-  let i = 0;
-  while (i < enhancedImages.length) {
-    const current = enhancedImages[i];
+  let currentRow = [];
+  let currentRowAspectSum = 0;
+  const TARGET_ASPECT_SUM = 2.2; 
+  
+  for (let i = 0; i < enhancedImages.length; i++) {
+    const img = enhancedImages[i];
     
-    // Group contiguous images of the same orientation
-    const group = [current];
-    i++;
-    while (i < enhancedImages.length && enhancedImages[i].isPortrait === current.isPortrait) {
-      group.push(enhancedImages[i]);
-      i++;
-    }
-    
-    // Chunk the homogenous group into slots
-    let gIdx = 0;
-    while (gIdx < group.length) {
-      let count = 1;
-      let type = 1;
-      const remaining = group.length - gIdx;
-      
-      if (current.isPortrait) {
-        // Portrait piling: 3, 2, or single (1) with cinematic blur
-        if (remaining >= 3) { count = 3; type = 3; }
-        else if (remaining === 2) { count = 2; type = 2; }
-        else { count = 1; type = 1; }
-      } else {
-        // Landscape piling: side-by-side (2) or full-bleed (single)
-        if (remaining >= 2) { 
-           count = 2; type = 2; 
-        } else { 
-           count = 1; type = 'full-bleed-landscape'; 
-        }
-      }
-      
-      slots.push({ type, images: group.slice(gIdx, gIdx + count) });
-      gIdx += count;
-      
-      // Interleave text blocks after slots to maintain rhythm
+    // Very wide single landscape gets its own full-bleed row
+    if (img.aspect >= 2.0 && currentRow.length === 0) {
+      slots.push({ type: 'full-bleed-landscape', images: [img] });
       if (textIdx < textBlocks.length) {
         slots.push({ type: 'text', block: textBlocks[textIdx] });
         textIdx++;
       }
+      continue;
+    }
+    
+    currentRow.push(img);
+    currentRowAspectSum += img.aspect;
+    
+    // Once the row's total aspect ratio reaches the target threshold, lock the row and push it
+    if (currentRowAspectSum >= TARGET_ASPECT_SUM) {
+      slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
+      if (textIdx < textBlocks.length) {
+        slots.push({ type: 'text', block: textBlocks[textIdx] });
+        textIdx++;
+      }
+      currentRow = [];
+      currentRowAspectSum = 0;
+    }
+  }
+  
+  // Handle leftover images in the final row
+  if (currentRow.length > 0) {
+    if (currentRow.length === 1 && currentRow[0].aspect < 1.2) {
+      slots.push({ type: 'single-padded', images: currentRow });
+    } else {
+      slots.push({ type: 'justified-row', images: currentRow, aspectSum: currentRowAspectSum, isLast: true });
     }
   }
 
@@ -700,8 +697,8 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // SINGLE IMAGE — cinematic ambient background (mostly for leftover single portraits)
-            if (slot.type === 1 || slot.images.length === 1) {
+            // SINGLE IMAGE FALLBACK — cinematic ambient background (mostly for leftover single portraits)
+            if (slot.type === 'single-padded') {
               return (
                 <ParallaxRevealImage key={`img-${sIdx}`}>
                   <motion.div 
@@ -718,7 +715,6 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         sizes="100vw"
                       />
                     </div>
-                    {/* Subtle Overlay to ensure foreground pops */}
                     <div className="absolute inset-0 w-full h-full z-0 bg-black/20" />
                     
                     {/* Foreground Image */}
@@ -735,71 +731,38 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               );
             }
 
-            // 2-COLUMN — side-by-side (eliminates massive horizontal negative space for portraits)
-            if (slot.type === 2) {
+            // NATIVE JUSTIFIED ROW — dimension-driven layout using flexbox math
+            if (slot.type === 'justified-row') {
               return (
-                <ParallaxRevealImage key={`col2-${sIdx}`}>
-                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-center md:items-stretch justify-center">
-                    {slot.images.map((img, i) => (
-                      <motion.div 
-                        key={`${sIdx}-${i}`} 
-                        whileHover={{ scale: 1.02, y: -5 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        className="flex-1 w-full min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh] cursor-pointer"
-                      >
-                        <CaseStudyMedia
-                          item={img}
-                          alt={img?.alt || 'Gallery'}
-                          className="w-auto max-w-full h-auto max-h-[75vh] md:max-h-[85vh] object-contain block"
-                          sizes="(min-width: 768px) 50vw, 100vw"
-                        />
-                      </motion.div>
-                    ))}
-                  </div>
-                </ParallaxRevealImage>
-              );
-            }
+                <ParallaxRevealImage key={`row-${sIdx}`}>
+                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
+                    {slot.images.map((img, i) => {
+                      // For leftover rows that don't reach the aspect threshold, we artificially constrain them 
+                      // so they don't stretch vertically to massive sizes, while maintaining proportions.
+                      const flexBasis = slot.isLast && slot.aspectSum < 1.5 
+                        ? `0 1 ${img.aspect * 400}px` 
+                        : `${img.aspect} ${img.aspect} 0`;
 
-            // 3-COLUMN STRIP (Flex scaling, no crop)
-            if (slot.type === 3) {
-              return (
-                <ParallaxRevealImage key={`col3-${sIdx}`}>
-                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-center md:items-stretch justify-center">
-                    {slot.images.map((img, i) => (
-                      <motion.div 
-                        key={`${sIdx}-${i}`} 
-                        whileHover={{ scale: 1.02, y: -5 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        className="flex-1 min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center max-h-[75vh] md:max-h-[85vh] cursor-pointer"
-                      >
-                        <CaseStudyMedia
-                          item={img}
-                          alt={img?.alt || 'Gallery'}
-                          className="w-auto max-w-full h-auto max-h-full object-contain block"
-                          sizes="(min-width: 768px) 33vw, 100vw"
-                        />
-                      </motion.div>
-                    ))}
-                  </div>
-                </ParallaxRevealImage>
-              );
-            }
-
-            // 4-IMAGE (Flex 2x2 or 4-row)
-            if (slot.type === 4) {
-              return (
-                <ParallaxRevealImage key={`col4-${sIdx}`}>
-                  <div className="flex flex-col md:flex-row flex-wrap gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
-                    {slot.images.map((img, i) => (
-                      <div key={`${sIdx}-${i}`} className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)] flex-auto min-w-0 overflow-hidden shadow-2xl rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
-                        <CaseStudyMedia
-                          item={img}
-                          alt={img?.alt || 'Gallery'}
-                          className="w-full h-auto object-contain block"
-                          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                        />
-                      </div>
-                    ))}
+                      return (
+                        <motion.div 
+                          key={`${sIdx}-${i}`} 
+                          style={{ 
+                            flex: flexBasis,
+                            aspectRatio: img.aspect // This forces the container height to perfectly match the flex width!
+                          }}
+                          whileHover={{ scale: 1.02, y: -5 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                          className="relative min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer"
+                        >
+                          <CaseStudyMedia
+                            item={img}
+                            alt={img?.alt || 'Gallery'}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            sizes="(min-width: 768px) 50vw, 100vw"
+                          />
+                        </motion.div>
+                      );
+                    })}
                   </div>
                 </ParallaxRevealImage>
               );
