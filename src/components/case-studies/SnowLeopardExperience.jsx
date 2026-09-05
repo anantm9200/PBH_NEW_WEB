@@ -551,49 +551,44 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
   const slots = [];
   let textIdx = 0;
   
-  let i = 0;
-  while (i < enhancedImages.length) {
-    const current = enhancedImages[i];
+  let currentRow = [];
+  let currentRowAspectSum = 0;
+  const TARGET_ASPECT_SUM = 2.2; 
+  
+  for (let i = 0; i < enhancedImages.length; i++) {
+    const img = enhancedImages[i];
     
-    // Group contiguous images of the same orientation to perfectly preserve the author's intended sequence
-    const group = [current];
-    i++;
-    while (i < enhancedImages.length && enhancedImages[i].isPortrait === current.isPortrait) {
-      group.push(enhancedImages[i]);
-      i++;
-    }
-    
-    // Chunk the homogenous group into semantic slots
-    let gIdx = 0;
-    while (gIdx < group.length) {
-      let count = 1;
-      let type = 'single-padded';
-      const remaining = group.length - gIdx;
-      
-      if (current.isPortrait) {
-        // Portrait piling: 3, 2, or single (1)
-        if (remaining >= 3) { count = 3; type = 'justified-row'; }
-        else if (remaining === 2) { count = 2; type = 'justified-row'; }
-        else { count = 1; type = 'single-padded'; }
-      } else {
-        // Landscape piling: side-by-side (2) or full-bleed (single)
-        if (remaining >= 2) { 
-           count = 2; type = 'justified-row'; 
-        } else { 
-           count = 1; type = 'full-bleed-landscape'; 
-        }
-      }
-      
-      const chunkImages = group.slice(gIdx, gIdx + count);
-      const aspectSum = chunkImages.reduce((sum, img) => sum + img.aspect, 0);
-      slots.push({ type, images: chunkImages, aspectSum, isLast: false });
-      gIdx += count;
-      
-      // Interleave text blocks after slots to maintain rhythm
+    // Very wide single landscape gets its own full-bleed row
+    if (img.aspect >= 2.0 && currentRow.length === 0) {
+      slots.push({ type: 'full-bleed-landscape', images: [img] });
       if (textIdx < textBlocks.length) {
         slots.push({ type: 'text', block: textBlocks[textIdx] });
         textIdx++;
       }
+      continue;
+    }
+    
+    currentRow.push(img);
+    currentRowAspectSum += img.aspect;
+    
+    // Once the row's total aspect ratio reaches the target threshold, lock the row and push it
+    if (currentRowAspectSum >= TARGET_ASPECT_SUM) {
+      slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
+      if (textIdx < textBlocks.length) {
+        slots.push({ type: 'text', block: textBlocks[textIdx] });
+        textIdx++;
+      }
+      currentRow = [];
+      currentRowAspectSum = 0;
+    }
+  }
+  
+  // Handle leftover images in the final row
+  if (currentRow.length > 0) {
+    if (currentRow.length === 1 && currentRow[0].aspect < 1.2) {
+      slots.push({ type: 'single-padded', images: currentRow });
+    } else {
+      slots.push({ type: 'justified-row', images: currentRow, aspectSum: currentRowAspectSum, isLast: true });
     }
   }
 
