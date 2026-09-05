@@ -505,24 +505,7 @@ const FlowConnection = ({ d }) => {
   );
 };
 
-// --- PARALLAX REVEAL IMAGE ---
-// Creates the invadecode.ai-style effect where the background stays static
-// and images slide upward over it as you scroll.
-const ParallaxRevealImage = ({ children, index = 0 }) => {
-  // Creative asymmetric entry animation
-  const direction = index % 2 === 0 ? -40 : 40;
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: direction, y: 50, scale: 0.96 }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-10%' }}
-      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full relative z-20"
-    >
-      {children}
-    </motion.div>
-  );
-};
+// Removed ParallaxRevealImage in favor of per-item dynamic entry animations.
 
 // --- ORF ABSTRACT COLLAGE GALLERY ---
 // Editorial collage for ORF. No image cropping — every image shown in full.
@@ -661,17 +644,13 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                     style={{ perspective: 1000 }}
                     className="w-full flex flex-col items-center justify-center py-12 md:py-24 px-4 text-center"
                   >
-                    <div className="max-w-4xl mx-auto flex flex-col items-center">
+                    <div className="max-w-7xl mx-auto flex flex-col items-center">
                       <motion.h3 variants={textItem} className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
                         {slot.block.label}
                       </motion.h3>
-                      <div className="flex flex-col gap-6 md:gap-8">
-                        {slot.block.text.split('\n').filter(p => p.trim() !== '').map((paragraph, pIdx) => (
-                          <motion.p key={pIdx} variants={textItem} className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-center">
-                            {paragraph.trim()}
-                          </motion.p>
-                        ))}
-                      </div>
+                      <motion.p variants={textItem} className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16">
+                        {slot.block.text}
+                      </motion.p>
                     </div>
                   </motion.div>
                 </div>
@@ -681,10 +660,13 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
             // SINGLE LANDSCAPE — Full bleed, edge to edge, no margin
             if (slot.type === 'full-bleed-landscape') {
               return (
-                <ParallaxRevealImage key={`img-${sIdx}`} index={sIdx}>
+                <div key={`img-${sIdx}`} className="w-full relative origin-center relative z-20">
                   <motion.div 
-                    whileHover={{ scale: 1.02 }} 
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    initial={{ opacity: 0, y: 60, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={{ scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 30 } }} 
+                    viewport={{ once: true, margin: '-10%' }}
+                    transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full relative origin-center"
                   >
                     <CaseStudyMedia
@@ -694,18 +676,21 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                       sizes="100vw"
                     />
                   </motion.div>
-                </ParallaxRevealImage>
+                </div>
               );
             }
 
             // SINGLE IMAGE FALLBACK — cinematic ambient background (mostly for leftover single portraits)
             if (slot.type === 'single-padded') {
               return (
-                <ParallaxRevealImage key={`img-${sIdx}`} index={sIdx}>
+                <div key={`img-${sIdx}`} className="w-full relative z-20">
                   <motion.div 
-                    whileHover={{ scale: 1.02, y: -5 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.5)] bg-black/40 border border-white/10 flex items-center justify-center group cursor-pointer"
+                    initial={{ opacity: 0, y: 60, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                    viewport={{ once: true, margin: '-10%' }}
+                    transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-[24px] shadow-[0_10px_40px_rgba(0,0,0,0.5)] bg-black/40 border border-white/10 flex items-center justify-center group cursor-pointer origin-center"
                   >
                     {/* Blurred Ambient Background Layer */}
                     <div className="absolute inset-0 w-full h-full z-0 opacity-50 blur-[40px] scale-125 saturate-150 transition-opacity duration-700 group-hover:opacity-80">
@@ -728,44 +713,56 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                       />
                     </div>
                   </motion.div>
-                </ParallaxRevealImage>
+                </div>
               );
             }
 
             // NATIVE JUSTIFIED ROW — dimension-driven layout using flexbox math
             if (slot.type === 'justified-row') {
               return (
-                <ParallaxRevealImage key={`row-${sIdx}`} index={sIdx}>
-                  <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center">
-                    {slot.images.map((img, i) => {
-                      // For leftover rows that don't reach the aspect threshold, we artificially constrain them 
-                      // so they don't stretch vertically to massive sizes, while maintaining proportions.
-                      const flexBasis = slot.isLast && slot.aspectSum < 1.5 
-                        ? `0 1 ${img.aspect * 400}px` 
-                        : `${img.aspect} ${img.aspect} 0`;
+                <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center relative z-20">
+                  {slot.images.map((img, i) => {
+                    // Calculate individual entry animation directions (Left from left, Right from right, Middle from bottom)
+                    let initialX = 0;
+                    let initialY = 60;
+                    if (slot.images.length > 1) {
+                      if (i === 0) {
+                        initialX = -60; // Leftmost image slides in from left
+                        initialY = 40;
+                      } else if (i === slot.images.length - 1) {
+                        initialX = 60;  // Rightmost image slides in from right
+                        initialY = 40;
+                      }
+                    }
 
-                      return (
-                        <motion.div 
-                          key={`${sIdx}-${i}`} 
-                          style={{ 
-                            flex: flexBasis,
-                            aspectRatio: img.aspect // This forces the container height to perfectly match the flex width!
-                          }}
-                          whileHover={{ scale: 1.02, y: -5 }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                          className="relative min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer"
-                        >
-                          <CaseStudyMedia
-                            item={img}
-                            alt={img?.alt || 'Gallery'}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            sizes="(min-width: 768px) 50vw, 100vw"
-                          />
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </ParallaxRevealImage>
+                    const flexBasis = slot.isLast && slot.aspectSum < 1.5 
+                      ? `0 1 ${img.aspect * 400}px` 
+                      : `${img.aspect} ${img.aspect} 0`;
+
+                    return (
+                      <motion.div 
+                        key={`${sIdx}-${i}`} 
+                        initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.95 }}
+                        whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                        whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                        viewport={{ once: true, margin: '-10%' }}
+                        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ 
+                          flex: flexBasis,
+                          aspectRatio: img.aspect // This forces the container height to perfectly match the flex width!
+                        }}
+                        className="relative min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer origin-center"
+                      >
+                        <CaseStudyMedia
+                          item={img}
+                          alt={img?.alt || 'Gallery'}
+                          className="absolute inset-0 w-full h-full object-cover"
+                          sizes="(min-width: 768px) 50vw, 100vw"
+                        />
+                      </motion.div>
+                    );
+                  })}
+                </div>
               );
             }
 
