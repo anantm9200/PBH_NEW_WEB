@@ -530,9 +530,10 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
   const hasIntro = title || subtext;
 
   const textBlocks = [
-    { label: "The Challenge", text: content?.problem || content?.challenge },
-    { label: "Strategy", text: content?.solution1 || content?.solution },
-    { label: "Execution", text: content?.solution2 || content?.impact }
+    { label: content?.aboutLabel || "Overview", text: content?.about || content?.overview },
+    { label: content?.problemLabel || "The Challenge", text: content?.problem || content?.challenge },
+    { label: content?.solution1Label || "Strategy", text: content?.solution1 || content?.solution },
+    { label: content?.solution2Label || "Execution", text: content?.solution2 || content?.impact }
   ].filter(b => b.text && b.text.length > 10);
 
   // Read original dimensions from Sanity URL to drive the layout geometry
@@ -920,9 +921,13 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
   const stats = (project.fullStory?.stats || []).map(getStatContent).filter(Boolean).slice(0, 2);
 
   const content = {
-    about: asOptionalText(project.overview) || asOptionalText(project.challenge),
+    aboutLabel: asOptionalText(project.overviewHeading) || "Overview",
+    about: asOptionalText(project.overview),
+    problemLabel: asOptionalText(project.challengeHeading) || "The Challenge",
     problem: asOptionalText(project.fullStory?.challenge) || asOptionalText(project.challenge),
+    solution1Label: asOptionalText(project.strategyHeading) || "Strategy",
     solution1: asOptionalText(project.fullStory?.strategy) || asOptionalText(project.solution),
+    solution2Label: asOptionalText(project.executionHeading) || "Execution",
     solution2: asOptionalText(project.fullStory?.execution)
   };
 
