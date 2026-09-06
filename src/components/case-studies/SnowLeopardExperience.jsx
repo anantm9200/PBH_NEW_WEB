@@ -517,7 +517,7 @@ const FlowConnection = ({ d }) => {
 // Staggered brick layout: images alternate left/right with editorial text interleaved.
 // No images are cropped; uses flexible aspect-ratio aware containers.
 // ═══════════════════════════════════════════════════════════
-const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
+const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, containImages = false }) => {
   const isMobile = useIsMobile();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -779,9 +779,9 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                         style={{ flex: isMobile ? 'none' : `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
-                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center"
+                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
-                        <CaseStudyMedia item={pImg} alt={pImg?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+                        <CaseStudyMedia item={pImg} alt={pImg?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                       </motion.div>
                       
                       {/* Stacked Landscapes Column */}
@@ -789,24 +789,24 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         <motion.div 
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 20, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                          whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                          whileHover={{ scale: 1.02, x: isPLL ? 5 : -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                           viewport={{ once: true, margin: '-10%' }}
-                          transition={{ duration: 1.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                          style={{ flex: 1 }}
-                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] cursor-pointer origin-center"
+                          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                          style={{ flex: `${l1.aspect} ${l1.aspect} 0`, aspectRatio: l1.aspect }}
+                          className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                           <CaseStudyMedia item={l1} alt={l1?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
+                           <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                         </motion.div>
                         <motion.div 
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 40, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                          whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                          whileHover={{ scale: 1.02, x: isPLL ? 5 : -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                           viewport={{ once: true, margin: '-10%' }}
                           transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                          style={{ flex: 1 }}
-                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] cursor-pointer origin-center"
+                          style={{ flex: `${l2.aspect} ${l2.aspect} 0`, aspectRatio: l2.aspect }}
+                          className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                           <CaseStudyMedia item={l2} alt={l2?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
+                           <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                         </motion.div>
                       </div>
                     </div>
@@ -817,41 +817,21 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
               return (
                 <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center relative z-20">
                   {slot.images.map((img, i) => {
-                    // Calculate individual entry animation directions (Left from left, Right from right, Middle from bottom)
-                    let initialX = 0;
-                    let initialY = 60;
-                    if (slot.images.length > 1 && !isMobile) {
-                      if (i === 0) {
-                        initialX = -60; // Leftmost image slides in from left
-                        initialY = 40;
-                      } else if (i === slot.images.length - 1) {
-                        initialX = 60;  // Rightmost image slides in from right
-                        initialY = 40;
-                      }
-                    }
-
-                    const flexBasis = slot.isLast && slot.aspectSum < 1.5 
-                      ? `0 1 ${img.aspect * 400}px` 
-                      : `${img.aspect} ${img.aspect} 0`;
-
                     return (
                       <motion.div 
-                        key={`${sIdx}-${i}`} 
-                        initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.95 }}
-                        whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                        key={img?._key || i}
+                        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
                         whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                         viewport={{ once: true, margin: '-10%' }}
-                        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ 
-                          flex: isMobile ? 'none' : flexBasis,
-                          aspectRatio: img.aspect // This forces the container height to perfectly match the flex width!
-                        }}
-                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex items-center justify-center cursor-pointer origin-center"
+                        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
+                        style={{ flex: isMobile ? 'none' : `${img.aspect} ${img.aspect} 0`, aspectRatio: img.aspect }}
+                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex items-center justify-center cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className="absolute inset-0 w-full h-full object-cover"
+                          className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`}
                           sizes="(min-width: 768px) 50vw, 100vw"
                         />
                       </motion.div>
@@ -1088,6 +1068,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         title={reachTitle}
         subtext={reachSubtext}
         content={content}
+        containImages={isSLT}
       />
 
       {/* Pre-Video Media (Full Bleed) */}
