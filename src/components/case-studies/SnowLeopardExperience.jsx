@@ -604,6 +604,48 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
     textIdx++;
   }
 
+  // Fix consecutive text blocks: interleave images between them
+  // Find sequences of 2+ consecutive 'text' slots and pull the nearest image row between them
+  for (let s = 0; s < slots.length - 1; s++) {
+    if (slots[s].type === 'text' && slots[s + 1]?.type === 'text') {
+      // Find the nearest image slot BEFORE this text pair to split
+      let imgIdx = -1;
+      for (let j = s - 1; j >= 0; j--) {
+        if (slots[j].type === 'justified-row' && slots[j].images.length >= 2) {
+          imgIdx = j;
+          break;
+        }
+      }
+      if (imgIdx !== -1) {
+        // Split the image row: move half the images between the text blocks
+        const imgSlot = slots[imgIdx];
+        const half = Math.ceil(imgSlot.images.length / 2);
+        const firstHalf = imgSlot.images.slice(0, half);
+        const secondHalf = imgSlot.images.slice(half);
+        if (secondHalf.length > 0) {
+          // Replace original with first half, insert second half between the texts
+          slots[imgIdx] = { ...imgSlot, images: firstHalf, aspectSum: firstHalf.reduce((sum, im) => sum + im.aspect, 0) };
+          slots.splice(s + 1, 0, { type: 'justified-row', images: secondHalf, aspectSum: secondHalf.reduce((sum, im) => sum + im.aspect, 0) });
+        }
+      } else {
+        // No image row before — check AFTER the text pair
+        for (let j = s + 2; j < slots.length; j++) {
+          if (slots[j].type === 'justified-row' && slots[j].images.length >= 2) {
+            const imgSlot2 = slots[j];
+            const half2 = Math.ceil(imgSlot2.images.length / 2);
+            const firstHalf2 = imgSlot2.images.slice(0, half2);
+            const secondHalf2 = imgSlot2.images.slice(half2);
+            if (secondHalf2.length > 0) {
+              slots[j] = { ...imgSlot2, images: secondHalf2, aspectSum: secondHalf2.reduce((sum, im) => sum + im.aspect, 0) };
+              slots.splice(s + 1, 0, { type: 'justified-row', images: firstHalf2, aspectSum: firstHalf2.reduce((sum, im) => sum + im.aspect, 0) });
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
+
   return (
     <div ref={containerRef} className="w-[100vw] relative left-1/2 -translate-x-1/2 mt-32 z-20 overflow-hidden">
       {hasIntro && (
@@ -737,7 +779,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                         style={{ flex: isMobile ? 'none' : `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
-                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 flex cursor-pointer origin-center"
+                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center"
                       >
                         <CaseStudyMedia item={pImg} alt={pImg?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
                       </motion.div>
@@ -751,7 +793,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                           viewport={{ once: true, margin: '-10%' }}
                           transition={{ duration: 1.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                           style={{ flex: 1 }}
-                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 cursor-pointer origin-center"
+                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] cursor-pointer origin-center"
                         >
                            <CaseStudyMedia item={l1} alt={l1?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
                         </motion.div>
@@ -762,7 +804,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                           viewport={{ once: true, margin: '-10%' }}
                           transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                           style={{ flex: 1 }}
-                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 cursor-pointer origin-center"
+                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] cursor-pointer origin-center"
                         >
                            <CaseStudyMedia item={l2} alt={l2?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
                         </motion.div>
@@ -804,7 +846,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                           flex: isMobile ? 'none' : flexBasis,
                           aspectRatio: img.aspect // This forces the container height to perfectly match the flex width!
                         }}
-                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer origin-center"
+                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex items-center justify-center cursor-pointer origin-center"
                       >
                         <CaseStudyMedia
                           item={img}
@@ -883,6 +925,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
     if (name.includes('american chemical')) return { bg: '#4B7AB8', btn: '#60A5FA' };
     if (name.includes('snow leopard')) return { bg: '#001e2e', btn: '#0d9488' };
     if (name.includes('india global forum') || name.includes('igf')) return { bg: '#082624', btn: '#14b8a6' };
+    if (name.includes('albatross')) return { bg: '#0a1628', btn: '#60a5fa' };
 
     // Default Fallback to App.jsx palette logic
     return { bg: hexColor || '#010d54', btn: '#6865fa' };
