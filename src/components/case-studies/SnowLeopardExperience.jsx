@@ -782,7 +782,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         style={{ flex: isMobile ? 'none' : `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
                         className={`relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
-                        <CaseStudyMedia item={pImg} alt={pImg?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                        <CaseStudyMedia item={pImg} alt={pImg?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                       </motion.div>
                       
                       {/* Stacked Landscapes Column */}
@@ -796,7 +796,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           style={{ flex: `${l1.aspect} ${l1.aspect} 0`, aspectRatio: l1.aspect }}
                           className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                           <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                           <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                         </motion.div>
                         <motion.div 
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 40, scale: 0.95 }}
@@ -807,7 +807,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           style={{ flex: `${l2.aspect} ${l2.aspect} 0`, aspectRatio: l2.aspect }}
                           className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                           <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                           <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                         </motion.div>
                       </div>
                     </div>
@@ -832,7 +832,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain p-2' : 'object-cover'}`}
+                          className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`}
                           sizes="(min-width: 768px) 50vw, 100vw"
                         />
                       </motion.div>
