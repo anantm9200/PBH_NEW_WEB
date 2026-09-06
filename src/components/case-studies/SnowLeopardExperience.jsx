@@ -1167,7 +1167,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
           >
             <div className="w-[1px] h-24 bg-gradient-to-b from-transparent to-white/30 mx-auto mb-12" />
             {outcomeHeading && (
-              <h3 className="t-body font-primary text-white mb-6 leading-tight max-w-4xl mx-auto drop-shadow-2xl">
+              <h3 className="t-body font-secondary text-white mb-6 leading-tight max-w-4xl mx-auto drop-shadow-2xl">
                 {outcomeHeading}
               </h3>
             )}
@@ -1249,7 +1249,7 @@ const SpatialOrbitalText = ({ activeData, isHovered }) => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className={`t-body font-primary tracking-tight ${activeData.textColor}`}
+          className={`t-body font-secondary tracking-tight ${activeData.textColor}`}
         >
           {activeData.subtitle}
         </motion.h3>
