@@ -518,6 +518,7 @@ const FlowConnection = ({ d }) => {
 // No images are cropped; uses flexible aspect-ratio aware containers.
 // ═══════════════════════════════════════════════════════════
 const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
+  const isMobile = useIsMobile();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
