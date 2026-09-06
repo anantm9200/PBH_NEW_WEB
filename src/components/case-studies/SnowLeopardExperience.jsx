@@ -736,14 +736,14 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ flex: `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
-                        className="relative min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 flex cursor-pointer origin-center"
+                        style={{ flex: isMobile ? 'none' : `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
+                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 flex cursor-pointer origin-center"
                       >
                         <CaseStudyMedia item={pImg} alt={pImg?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
                       </motion.div>
                       
                       {/* Stacked Landscapes Column */}
-                      <div style={{ flex: `${stackedAspect} ${stackedAspect} 0`, order: isPLL ? 2 : 1, aspectRatio: stackedAspect }} className="flex flex-col gap-4 md:gap-8 min-w-0">
+                      <div style={{ flex: isMobile ? 'none' : `${stackedAspect} ${stackedAspect} 0`, order: isPLL ? 2 : 1, aspectRatio: stackedAspect }} className="flex flex-col gap-4 md:gap-8 min-w-0 w-full">
                         <motion.div 
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 20, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
@@ -801,10 +801,10 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                         style={{ 
-                          flex: flexBasis,
+                          flex: isMobile ? 'none' : flexBasis,
                           aspectRatio: img.aspect // This forces the container height to perfectly match the flex width!
                         }}
-                        className="relative min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer origin-center"
+                        className="relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer origin-center"
                       >
                         <CaseStudyMedia
                           item={img}
