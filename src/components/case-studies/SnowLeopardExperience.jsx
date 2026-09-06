@@ -572,21 +572,6 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
       }
       continue;
     }
-
-    // Very tall portrait (like the Creators Connect infographic) gets its own centered row
-    if (img.aspect <= 0.6) {
-      if (currentRow.length > 0) {
-        slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
-        currentRow = [];
-        currentRowAspectSum = 0;
-      }
-      slots.push({ type: 'single-padded', images: [img] });
-      if (textIdx < textBlocks.length) {
-        slots.push({ type: 'text', block: textBlocks[textIdx] });
-        textIdx++;
-      }
-      continue;
-    }
     
     currentRow.push(img);
     currentRowAspectSum += img.aspect;
@@ -670,7 +655,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                       <motion.h3 variants={textItem} className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
                         {slot.block.label}
                       </motion.h3>
-                      <motion.p variants={textItem} className="font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16">
+                      <motion.p variants={textItem} className={`font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light ${slot.block.text.length < 180 ? 'text-center max-w-4xl mx-auto' : 'text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16'}`}>
                         {slot.block.text}
                       </motion.p>
                     </div>
@@ -727,6 +712,65 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
 
             // NATIVE JUSTIFIED ROW — dimension-driven layout using flexbox math
             if (slot.type === 'justified-row') {
+              // SPECIAL BENTO BOX LAYOUT: 1 Portrait + 2 Landscapes (or vice-versa)
+              if (slot.images.length === 3) {
+                const [img1, img2, img3] = slot.images;
+                const isPLL = img1.isPortrait && !img2.isPortrait && !img3.isPortrait;
+                const isLLP = !img1.isPortrait && !img2.isPortrait && img3.isPortrait;
+                
+                if (isPLL || isLLP) {
+                  const pImg = isPLL ? img1 : img3;
+                  const l1 = isPLL ? img2 : img1;
+                  const l2 = isPLL ? img3 : img2;
+                  
+                  // Calculate combined aspect ratio of the two stacked landscapes
+                  const stackedAspect = 1 / ((1 / (l1.aspect || 1.5)) + (1 / (l2.aspect || 1.5)));
+                  
+                  return (
+                    <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center relative z-20">
+                      {/* Portrait Column */}
+                      <motion.div 
+                        initial={{ opacity: 0, x: isPLL ? -60 : 60, y: 40, scale: 0.95 }}
+                        whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                        whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                        viewport={{ once: true, margin: '-10%' }}
+                        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ flex: `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
+                        className="relative min-w-0 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 flex cursor-pointer origin-center"
+                      >
+                        <CaseStudyMedia item={pImg} alt={pImg?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+                      </motion.div>
+                      
+                      {/* Stacked Landscapes Column */}
+                      <div style={{ flex: `${stackedAspect} ${stackedAspect} 0`, order: isPLL ? 2 : 1, aspectRatio: stackedAspect }} className="flex flex-col gap-4 md:gap-8 min-w-0">
+                        <motion.div 
+                          initial={{ opacity: 0, x: isPLL ? 60 : -60, y: 20, scale: 0.95 }}
+                          whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                          whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                          viewport={{ once: true, margin: '-10%' }}
+                          transition={{ duration: 1.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                          style={{ flex: 1 }}
+                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 cursor-pointer origin-center"
+                        >
+                           <CaseStudyMedia item={l1} alt={l1?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
+                        </motion.div>
+                        <motion.div 
+                          initial={{ opacity: 0, x: isPLL ? 60 : -60, y: 40, scale: 0.95 }}
+                          whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                          whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                          viewport={{ once: true, margin: '-10%' }}
+                          transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                          style={{ flex: 1 }}
+                          className="relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] rounded-[24px] bg-white/5 cursor-pointer origin-center"
+                        >
+                           <CaseStudyMedia item={l2} alt={l2?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
+                        </motion.div>
+                      </div>
+                    </div>
+                  );
+                }
+              }
+
               return (
                 <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center relative z-20">
                   {slot.images.map((img, i) => {
@@ -837,6 +881,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
     if (name.includes('observer research') || name.includes('orf')) return { bg: '#4A143C', btn: '#be185d' };
     if (name.includes('american chemical')) return { bg: '#4B7AB8', btn: '#60A5FA' };
     if (name.includes('snow leopard')) return { bg: '#001e2e', btn: '#0d9488' };
+    if (name.includes('india global forum') || name.includes('igf')) return { bg: '#082624', btn: '#14b8a6' };
 
     // Default Fallback to App.jsx palette logic
     return { bg: hexColor || '#010d54', btn: '#6865fa' };
