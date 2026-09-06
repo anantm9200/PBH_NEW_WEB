@@ -730,7 +730,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                     <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-4 md:gap-8 w-full max-w-[1400px] mx-auto px-4 items-stretch justify-center relative z-20">
                       {/* Portrait Column */}
                       <motion.div 
-                        initial={{ opacity: 0, x: isPLL ? -60 : 60, y: 40, scale: 0.95 }}
+                        initial={{ opacity: 0, x: !isMobile ? (isPLL ? -60 : 60) : 0, y: 40, scale: 0.95 }}
                         whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                         whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                         viewport={{ once: true, margin: '-10%' }}
@@ -744,7 +744,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                       {/* Stacked Landscapes Column */}
                       <div style={{ flex: `${stackedAspect} ${stackedAspect} 0`, order: isPLL ? 2 : 1, aspectRatio: stackedAspect }} className="flex flex-col gap-4 md:gap-8 min-w-0">
                         <motion.div 
-                          initial={{ opacity: 0, x: isPLL ? 60 : -60, y: 20, scale: 0.95 }}
+                          initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 20, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                           whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                           viewport={{ once: true, margin: '-10%' }}
@@ -755,7 +755,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                            <CaseStudyMedia item={l1} alt={l1?.alt} className="absolute inset-0 w-full h-full object-cover" sizes="(min-width: 768px) 66vw, 100vw" />
                         </motion.div>
                         <motion.div 
-                          initial={{ opacity: 0, x: isPLL ? 60 : -60, y: 40, scale: 0.95 }}
+                          initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 40, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                           whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                           viewport={{ once: true, margin: '-10%' }}
@@ -777,7 +777,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                     // Calculate individual entry animation directions (Left from left, Right from right, Middle from bottom)
                     let initialX = 0;
                     let initialY = 60;
-                    if (slot.images.length > 1) {
+                    if (slot.images.length > 1 && !isMobile) {
                       if (i === 0) {
                         initialX = -60; // Leftmost image slides in from left
                         initialY = 40;
