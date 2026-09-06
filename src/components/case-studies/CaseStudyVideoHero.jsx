@@ -75,6 +75,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
+  const [isPlayingEmbed, setIsPlayingEmbed] = useState(false);
   const [isFullyZoomed, setIsFullyZoomed] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -136,7 +137,10 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
         {/* Zooming video container */}
         <motion.div
-          className="relative z-10 overflow-hidden"
+          className={`relative z-10 overflow-hidden ${!canAutoplay && !isPlayingEmbed ? 'cursor-pointer' : ''}`}
+          onClick={() => {
+            if (!canAutoplay && !isPlayingEmbed) setIsPlayingEmbed(true);
+          }}
           style={{
             scale,
             borderRadius: borderRadiusPx,
@@ -155,15 +159,22 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
               loop
               playsInline
               preload="metadata"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain md:object-cover"
               onPlay={() => setHasStartedPlaying(true)}
               onPause={() => setHasStartedPlaying(false)}
+            />
+          ) : isPlayingEmbed ? (
+            <iframe 
+              src={withAutoplay(getSafeEmbedUrl(rawSrc))} 
+              className="w-full h-full" 
+              allow="autoplay; fullscreen; picture-in-picture" 
+              allowFullScreen
             />
           ) : thumbnailUrl ? (
             <CaseStudyMedia
               src={thumbnailUrl}
               alt={video.videoTitle || 'Video thumbnail'}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain md:object-cover"
               sizes="100vw"
             />
           ) : (
@@ -175,14 +186,14 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
           {/* Dark overlay that fades as zoom progresses */}
           <motion.div
-            className="absolute inset-0 bg-black/30"
-            style={{ opacity: hasStartedPlaying ? 0 : overlayOpacity }}
+            className="absolute inset-0 bg-black/30 pointer-events-none"
+            style={{ opacity: (hasStartedPlaying || isPlayingEmbed) ? 0 : overlayOpacity }}
           />
 
           {/* Play icon + title — fades out as zoom completes or immediately when video starts */}
           <motion.div
-            className={`absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none transition-opacity duration-500 ${hasStartedPlaying ? 'opacity-0' : ''}`}
-            style={{ opacity: hasStartedPlaying ? 0 : overlayOpacity }}
+            className={`absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none transition-opacity duration-500 ${(hasStartedPlaying || isPlayingEmbed) ? 'opacity-0' : ''}`}
+            style={{ opacity: (hasStartedPlaying || isPlayingEmbed) ? 0 : overlayOpacity }}
           >
             <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/12 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-[0_0_60px_rgba(255,255,255,0.12)] mb-6">
               <Play className="w-8 h-8 md:w-10 md:h-10 text-white translate-x-0.5" fill="currentColor" />
