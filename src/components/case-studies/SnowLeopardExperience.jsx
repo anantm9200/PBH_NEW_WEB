@@ -657,7 +657,7 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
           className="text-center mb-14 px-4"
         >
           {title && <h2 className="t-body font-medium font-primary text-white mb-4">{title}</h2>}
-          {subtext && <p className="t-body uppercase tracking-[0.3em] text-white/50">{subtext}</p>}
+          {subtext && <p className="t-body text-white/80 leading-relaxed font-secondary">{subtext}</p>}
           <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#be185d]/60 to-transparent mx-auto mt-6" />
         </motion.div>
       )}
@@ -1076,7 +1076,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
             data-case-study-title
             className="mb-6 max-w-[1200px] font-primary t-display font-medium leading-[0.9] tracking-tight text-white drop-shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
           >
-            {project?.client || project?.title || 'Case Study'}
+            {typeof project?.client === 'string' ? project.client.trim() : (project?.title || 'Case Study')}
           </motion.h1>
           {/* About text is now handled perfectly inside UniversalCaseStudyLayout! */}
         </div>
