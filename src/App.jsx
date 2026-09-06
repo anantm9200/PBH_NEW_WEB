@@ -7420,7 +7420,6 @@ export default function App() {
         const tags = normalizeCaseStudyTags(cs.tags);
 
         return {
-          ...fallbackCaseStudy,
           ...cs,
           id,
           sector: cs.sector === 'Other' && cs.customSector ? cs.customSector : (cs.sector || fallbackCaseStudy?.sector),
