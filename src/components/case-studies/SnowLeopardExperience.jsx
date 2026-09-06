@@ -655,8 +655,8 @@ const UniversalCaseStudyLayout = ({ images, title, subtext, content }) => {
                       <motion.h3 variants={textItem} className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
                         {slot.block.label}
                       </motion.h3>
-                      <motion.p variants={textItem} className={`font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light ${slot.block.text.length < 180 ? 'text-center max-w-4xl mx-auto' : 'text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16'}`}>
-                        {slot.block.text}
+                      <motion.p variants={textItem} className={`font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light ${(slot.block?.text?.length || 0) < 180 ? 'text-center max-w-4xl mx-auto' : 'text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16'}`}>
+                        {slot.block?.text}
                       </motion.p>
                     </div>
                   </motion.div>
