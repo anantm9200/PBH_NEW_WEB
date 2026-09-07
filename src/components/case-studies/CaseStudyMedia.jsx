@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
-const RESPONSIVE_WIDTHS = [480, 768, 1024, 1440, 1920];
+const RESPONSIVE_WIDTHS = [640, 960, 1280, 1600, 1920, 2560, 3840];
 
 export const getMediaUrl = (item) => {
   if (!item) return null;
@@ -70,7 +70,7 @@ const withImageWidth = (url, width) => {
     nextUrl.searchParams.set('w', String(width));
     nextUrl.searchParams.set('fit', 'max');
     nextUrl.searchParams.set('auto', 'format');
-    if (!nextUrl.searchParams.has('q')) nextUrl.searchParams.set('q', '82');
+    if (!nextUrl.searchParams.has('q')) nextUrl.searchParams.set('q', '92');
     return nextUrl.toString();
   } catch {
     return null;

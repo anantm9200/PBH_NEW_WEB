@@ -517,7 +517,81 @@ const FlowConnection = ({ d }) => {
 // Staggered brick layout: images alternate left/right with editorial text interleaved.
 // No images are cropped; uses flexible aspect-ratio aware containers.
 // ═══════════════════════════════════════════════════════════
-const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, containImages = false }) => {
+const renderCaseStudyTextBlock = (rawText, textItem, accentColor = '#be185d') => {
+  if (!rawText) return null;
+
+  const rawLines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
+  const hasPointers = rawLines.some(l => /^[•\-\*\u2022]\s*/.test(l));
+
+  if (!hasPointers) {
+    const isShort = rawText.length < 180;
+    return (
+      <motion.p
+        variants={textItem}
+        className={`font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light whitespace-pre-line ${
+          isShort ? 'text-center max-w-4xl mx-auto' : 'text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16'
+        }`}
+      >
+        {rawText}
+      </motion.p>
+    );
+  }
+
+  // Parse lines into paragraphs and pointer lists
+  const sections = [];
+  let currentPointers = [];
+
+  rawLines.forEach((line) => {
+    if (/^[•\-\*\u2022]\s*/.test(line)) {
+      currentPointers.push(line.replace(/^[•\-\*\u2022]\s*/, ''));
+    } else {
+      if (currentPointers.length > 0) {
+        sections.push({ type: 'pointers', items: [...currentPointers] });
+        currentPointers = [];
+      }
+      sections.push({ type: 'paragraph', text: line });
+    }
+  });
+
+  if (currentPointers.length > 0) {
+    sections.push({ type: 'pointers', items: [...currentPointers] });
+  }
+
+  return (
+    <motion.div
+      variants={textItem}
+      className="w-full max-w-4xl mx-auto flex flex-col items-center text-center font-secondary text-base md:text-lg lg:text-xl text-white/85 leading-relaxed md:leading-loose font-light"
+    >
+      {sections.map((sec, idx) => {
+        if (sec.type === 'pointers') {
+          return (
+            <ul
+              key={`pointers-${idx}`}
+              className="my-6 space-y-3.5 text-left w-full max-w-2xl mx-auto px-4 py-2"
+            >
+              {sec.items.map((item, pIdx) => (
+                <li key={pIdx} className="flex items-start gap-3.5 text-white/90 group">
+                  <span
+                    className="w-2 h-2 rounded-full mt-2.5 shrink-0 transition-transform duration-300 group-hover:scale-125"
+                    style={{ backgroundColor: accentColor || '#be185d' }}
+                  />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={`para-${idx}`} className="my-2 max-w-3xl leading-relaxed md:leading-loose">
+            {sec.text}
+          </p>
+        );
+      })}
+    </motion.div>
+  );
+};
+
+const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, containImages = false, accentColor = '#be185d' }) => {
   const isMobile = useIsMobile();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -697,12 +771,14 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                     className="w-full flex flex-col items-center justify-center py-12 md:py-24 px-4 text-center"
                   >
                     <div className="max-w-7xl mx-auto flex flex-col items-center">
-                      <motion.h3 variants={textItem} className="uppercase tracking-[0.3em] text-[#be185d] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary">
+                      <motion.h3
+                        variants={textItem}
+                        style={{ color: accentColor || '#be185d' }}
+                        className="uppercase tracking-[0.3em] mb-6 md:mb-10 font-semibold text-xs md:text-sm font-primary"
+                      >
                         {slot.block.label}
                       </motion.h3>
-                      <motion.p variants={textItem} className={`font-secondary text-base md:text-lg lg:text-xl text-white/80 leading-relaxed md:leading-loose font-light ${(slot.block?.text?.length || 0) < 180 ? 'text-center max-w-4xl mx-auto' : 'text-justify md:columns-2 lg:columns-2 md:gap-12 lg:gap-16'}`}>
-                        {slot.block?.text}
-                      </motion.p>
+                      {renderCaseStudyTextBlock(slot.block?.text, textItem, accentColor)}
                     </div>
                   </motion.div>
                 </div>
@@ -834,7 +910,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           item={img}
                           alt={img?.alt || 'Gallery'}
                           className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`}
-                          sizes="(min-width: 768px) 50vw, 100vw"
+                          sizes="(min-width: 1024px) 60vw, 100vw"
                         />
                       </motion.div>
                     );
@@ -1052,6 +1128,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         subtext={reachSubtext}
         content={content}
         containImages={isSLT || isAriseVentures}
+        accentColor={dynamicBtnBg}
       />
 
       {/* Pre-Video Media (Full Bleed) */}

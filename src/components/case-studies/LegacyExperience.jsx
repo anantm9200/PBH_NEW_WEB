@@ -81,7 +81,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
           <div className="lg:col-span-4 flex flex-col gap-12">
             <div className="p-8 rounded-2xl bg-black/20 border border-white/10 shadow-inner">
               <h3 className="t-body uppercase tracking-widest text-white/60 mb-4 font-primary">The Challenge</h3>
-              <p className="t-body leading-snug">{project.challenge}</p>
+              <p className="t-body leading-snug whitespace-pre-line">{project.challenge}</p>
             </div>
             {project.route && (
               <div>
