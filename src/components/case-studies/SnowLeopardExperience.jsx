@@ -863,6 +863,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
   const isAmericanChemical = (project?.client || '').toLowerCase().includes('american chemical');
   const isIndiaGlobalForum = (project?.client || '').toLowerCase().includes('india global forum');
   const isSLT = (project?.client || '').toLowerCase().includes('snow leopard');
+  const isAriseVentures = (project?.client || '').toLowerCase().includes('arise');
   const heroImageDimensions = project.bannerImageDimensions || project.fullStory?.heroImgDimensions;
   const bannerStyle = heroImageDimensions ? { aspectRatio: heroImageDimensions.aspectRatio } : {};
   const isPortraitHero = heroImageDimensions && heroImageDimensions.aspectRatio < 1.2;
@@ -1050,7 +1051,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         title={reachTitle}
         subtext={reachSubtext}
         content={content}
-        containImages={isSLT}
+        containImages={isSLT || isAriseVentures}
       />
 
       {/* Pre-Video Media (Full Bleed) */}
