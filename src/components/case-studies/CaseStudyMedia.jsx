@@ -70,7 +70,7 @@ const withImageWidth = (url, width) => {
     nextUrl.searchParams.set('w', String(width));
     nextUrl.searchParams.set('fit', 'max');
     nextUrl.searchParams.set('auto', 'format');
-    if (!nextUrl.searchParams.has('q')) nextUrl.searchParams.set('q', '92');
+    if (!nextUrl.searchParams.has('q')) nextUrl.searchParams.set('q', '95');
     return nextUrl.toString();
   } catch {
     return null;
