@@ -986,7 +986,6 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
         </div>
 
         </div>
-      </div>
 
       {/* HERO BANNER — rendered OUTSIDE all containers for true full-bleed on all case studies */}
       {heroImage && (
