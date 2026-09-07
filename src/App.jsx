@@ -4874,9 +4874,7 @@ const BrandBoulevardMarquee = React.memo(({ images, client, bgHex }) => {
 });
 
 const WorkDetailPage = ({ navigate, projectId }) => {
-  const { CASE_STUDIES, FAQS } = useContext(GlobalContext);
-
-
+  const { CASE_STUDIES, CASE_STUDIES_LOADING, FAQS } = useContext(GlobalContext);
 
   const caseStudies = CASE_STUDIES;
   let projectIndex = caseStudies.findIndex(p => p.id === projectId);
@@ -4884,6 +4882,17 @@ const WorkDetailPage = ({ navigate, projectId }) => {
   if (projectIndex === -1 && projectId) {
     const searchStr = projectId.replace(/-/g, ' ').toLowerCase();
     projectIndex = caseStudies.findIndex(p => (p.client || '').toLowerCase().includes(searchStr));
+  }
+
+  // If the project wasn't found and Sanity data is still loading, show a
+  // loading spinner instead of falling back to index 0 (which would flash
+  // the wrong case study name/content).
+  if (projectIndex === -1 && CASE_STUDIES_LOADING) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ background: palette.bgDeep }}>
+        <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+      </div>
+    );
   }
   
   const safeProjectIndex = projectIndex !== -1 ? projectIndex : 0;
