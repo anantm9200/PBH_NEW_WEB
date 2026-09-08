@@ -5044,6 +5044,7 @@ const StoryDynamicHighlights = ({ items, title }) => {
 
   if (enhancedImages.length === 0) return null;
 
+  // Desktop Justified Rows calculation
   const TARGET_ASPECT_SUM = 2.4;
   const slots = [];
   let currentRow = [];
@@ -5076,13 +5077,226 @@ const StoryDynamicHighlights = ({ items, title }) => {
     }
   }
 
+  // Mobile Abstract Collage Blocks
+  const mobileBlocks = [];
+  let mIdx = 0;
+  let pattern = 0;
+
+  while (mIdx < enhancedImages.length) {
+    const p = pattern % 4;
+    if (p === 0) {
+      mobileBlocks.push({ type: 'mobile-hero', images: [enhancedImages[mIdx]] });
+      mIdx += 1;
+    } else if (p === 1) {
+      if (mIdx + 1 < enhancedImages.length) {
+        mobileBlocks.push({ type: 'mobile-pair-staggered', images: [enhancedImages[mIdx], enhancedImages[mIdx + 1]] });
+        mIdx += 2;
+      } else {
+        mobileBlocks.push({ type: 'mobile-hero', images: [enhancedImages[mIdx]] });
+        mIdx += 1;
+      }
+    } else if (p === 2) {
+      if (mIdx + 2 < enhancedImages.length) {
+        mobileBlocks.push({ type: 'mobile-trio', images: [enhancedImages[mIdx], enhancedImages[mIdx + 1], enhancedImages[mIdx + 2]] });
+        mIdx += 3;
+      } else if (mIdx + 1 < enhancedImages.length) {
+        mobileBlocks.push({ type: 'mobile-pair-staggered', images: [enhancedImages[mIdx], enhancedImages[mIdx + 1]] });
+        mIdx += 2;
+      } else {
+        mobileBlocks.push({ type: 'mobile-hero', images: [enhancedImages[mIdx]] });
+        mIdx += 1;
+      }
+    } else if (p === 3) {
+      if (mIdx + 1 < enhancedImages.length) {
+        mobileBlocks.push({ type: 'mobile-offset-duo', images: [enhancedImages[mIdx], enhancedImages[mIdx + 1]] });
+        mIdx += 2;
+      } else {
+        mobileBlocks.push({ type: 'mobile-hero', images: [enhancedImages[mIdx]] });
+        mIdx += 1;
+      }
+    }
+    pattern++;
+  }
+
   return (
     <div className="w-full mb-32 relative z-20">
       <FadeUp>
-        <h3 className="t-display font-light mb-12 md:mb-16 text-center">{title || "Highlights"}</h3>
+        <h3 className="t-display font-light mb-10 md:mb-16 text-center">{title || "Highlights"}</h3>
       </FadeUp>
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col gap-6 md:gap-8">
+      {/* ── MOBILE ABSTRACT COLLAGE (Visible ONLY on Mobile < md) ── */}
+      <div className="block md:hidden w-full px-1 flex flex-col gap-5">
+        {mobileBlocks.map((block, bIdx) => {
+          if (block.type === 'mobile-hero') {
+            const img = block.images[0];
+            return (
+              <motion.div
+                key={`m-hero-${bIdx}`}
+                initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-5%' }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setLightboxIndex(img.originalIndex)}
+                style={{ aspectRatio: Math.max(img.aspect, 0.85) }}
+                className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.5)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25"
+              >
+                <CaseStudyMedia
+                  src={img.url}
+                  alt={img.alt}
+                  className="w-full h-full object-cover"
+                  sizes="100vw"
+                />
+              </motion.div>
+            );
+          }
+
+          if (block.type === 'mobile-pair-staggered') {
+            const [img1, img2] = block.images;
+            return (
+              <div key={`m-pair-${bIdx}`} className="grid grid-cols-2 gap-3.5 items-start w-full">
+                <motion.div
+                  initial={{ opacity: 0, y: 25, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-5%' }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(img1.originalIndex)}
+                  style={{ aspectRatio: img1.aspect }}
+                  className="relative w-full overflow-hidden rounded-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 -rotate-[0.6deg]"
+                >
+                  <CaseStudyMedia
+                    src={img1.url}
+                    alt={img1.alt}
+                    className="w-full h-full object-cover"
+                    sizes="50vw"
+                  />
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 35, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-5%' }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(img2.originalIndex)}
+                  style={{ aspectRatio: img2.aspect }}
+                  className="relative w-full overflow-hidden rounded-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mt-4 rotate-[1deg]"
+                >
+                  <CaseStudyMedia
+                    src={img2.url}
+                    alt={img2.alt}
+                    className="w-full h-full object-cover"
+                    sizes="50vw"
+                  />
+                </motion.div>
+              </div>
+            );
+          }
+
+          if (block.type === 'mobile-trio') {
+            const [tall, l1, l2] = block.images;
+            return (
+              <div key={`m-trio-${bIdx}`} className="grid grid-cols-12 gap-3 items-stretch w-full">
+                {/* Tall Column (Span 7) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 25, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-5%' }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(tall.originalIndex)}
+                  className="col-span-7 relative overflow-hidden rounded-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25"
+                  style={{ aspectRatio: tall.aspect }}
+                >
+                  <CaseStudyMedia
+                    src={tall.url}
+                    alt={tall.alt}
+                    className="w-full h-full object-cover"
+                    sizes="60vw"
+                  />
+                </motion.div>
+
+                {/* Stacked 2 Column (Span 5) */}
+                <div className="col-span-5 flex flex-col gap-2.5 justify-between">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, margin: '-5%' }}
+                    transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    onClick={() => setLightboxIndex(l1.originalIndex)}
+                    style={{ aspectRatio: l1.aspect }}
+                    className="relative w-full overflow-hidden rounded-[14px] shadow-[0_8px_24px_rgba(0,0,0,0.4)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 rotate-[0.6deg]"
+                  >
+                    <CaseStudyMedia
+                      src={l1.url}
+                      alt={l1.alt}
+                      className="w-full h-full object-cover"
+                      sizes="40vw"
+                    />
+                  </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 25, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, margin: '-5%' }}
+                    transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    onClick={() => setLightboxIndex(l2.originalIndex)}
+                    style={{ aspectRatio: l2.aspect }}
+                    className="relative w-full overflow-hidden rounded-[14px] shadow-[0_8px_24px_rgba(0,0,0,0.4)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 -rotate-[0.6deg]"
+                  >
+                    <CaseStudyMedia
+                      src={l2.url}
+                      alt={l2.alt}
+                      className="w-full h-full object-cover"
+                      sizes="40vw"
+                    />
+                  </motion.div>
+                </div>
+              </div>
+            );
+          }
+
+          if (block.type === 'mobile-offset-duo') {
+            const [img1, img2] = block.images;
+            return (
+              <div key={`m-offset-${bIdx}`} className="relative w-full my-1.5 flex items-center justify-between gap-2.5">
+                <motion.div
+                  initial={{ opacity: 0, x: -15, scale: 0.97 }}
+                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-5%' }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(img1.originalIndex)}
+                  style={{ width: '56%', aspectRatio: img1.aspect }}
+                  className="relative overflow-hidden rounded-[16px] shadow-[0_12px_32px_rgba(0,0,0,0.5)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 -rotate-[1deg] z-10"
+                >
+                  <CaseStudyMedia
+                    src={img1.url}
+                    alt={img1.alt}
+                    className="w-full h-full object-cover"
+                    sizes="55vw"
+                  />
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, x: 15, scale: 0.97 }}
+                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-5%' }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(img2.originalIndex)}
+                  style={{ width: '48%', aspectRatio: img2.aspect }}
+                  className="relative overflow-hidden rounded-[16px] shadow-[0_12px_32px_rgba(0,0,0,0.5)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 rotate-[1.5deg] -ml-5 mt-3"
+                >
+                  <CaseStudyMedia
+                    src={img2.url}
+                    alt={img2.alt}
+                    className="w-full h-full object-cover"
+                    sizes="50vw"
+                  />
+                </motion.div>
+              </div>
+            );
+          }
+
+          return null;
+        })}
+      </div>
+
+      {/* ── DESKTOP & TABLET JUSTIFIED GRID (Visible ONLY on md+) ── */}
+      <div className="hidden md:flex w-full max-w-[1600px] mx-auto px-4 md:px-8 flex-col gap-6 md:gap-8">
         {slots.map((slot, sIdx) => {
           if (slot.type === 'full-bleed-landscape') {
             const img = slot.images[0];
@@ -5150,7 +5364,7 @@ const StoryDynamicHighlights = ({ items, title }) => {
               const isPLL = slot.images[0].isPortrait;
 
               return (
-                <div key={`pll-${sIdx}`} className="flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative">
+                <div key={`pll-${sIdx}`} className="flex flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative">
                   {/* TALL PORTRAIT */}
                   <motion.div
                     initial={{ opacity: 0, y: 40, scale: 0.97 }}
@@ -5217,7 +5431,7 @@ const StoryDynamicHighlights = ({ items, title }) => {
 
           // GENERAL JUSTIFIED ROW (2 or 3 images)
           return (
-            <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative">
+            <div key={`row-${sIdx}`} className="flex flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative">
               {slot.images.map((img, i) => (
                 <motion.div
                   key={img.key || i}
