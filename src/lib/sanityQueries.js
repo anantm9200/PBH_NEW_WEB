@@ -204,7 +204,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
   contactEmail, contactPhone, contactAddress, localAddress, registeredAddress,
   homeExploreButton, servicesExploreButton, assessmentButton, allProjectsButton, homeSection3Subtitle, homePage, backToHomeLabel,
   workPageHeader, workPageSubtext, methodPageHeader, methodPageSubtext, teamPageHeader, teamPageSubtext,
-  coreValuesHeader, ourJourneyHeader, frameworkHeader, timelineHeader,
+  coreValuesHeader, ourJourneyHeader, frameworkHeader, timelineHeader, readFullCaseStudyLabel,
   aboutPage,
   "storyPage": storyPage {
     ...,

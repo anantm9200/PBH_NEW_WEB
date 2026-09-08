@@ -6359,7 +6359,7 @@ const WorkPage = ({ navigate }) => {
               <div className="flex gap-4 mb-12 flex-wrap">
                 {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
               </div>
-              <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 group-hover:text-white transition-colors">Read Full Study <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
+              <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 group-hover:text-white transition-colors">{SITE_SETTINGS?.readFullCaseStudyLabel || "Read Full Case Study"} <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
             </div>
           </div>
         </FadeUp>
