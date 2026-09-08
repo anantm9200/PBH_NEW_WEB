@@ -7,7 +7,11 @@ export const CASE_STUDIES_QUERY = `*[_type == "caseStudy" ] | order(orderRank, c
   workPageOrder,
   client,
   template,
-  sector,
+  "sector": select(
+    sector == "Other" && defined(customSector) && length(customSector) > 0 => customSector,
+    sector
+  ),
+  customSector,
   challenge,
   overview,
   solution,

@@ -1067,7 +1067,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
 
         <div className="pointer-events-none flex justify-center mb-2">
           <CaseStudySectorPill
-            sector={project?.sector || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
+            sector={(project?.sector && project.sector.trim().toLowerCase() !== 'other' ? project.sector.trim() : null) || (project?.customSector && project.customSector.trim().toLowerCase() !== 'other' ? project.customSector.trim() : null) || (project?.tags?.length > 0 ? project.tags[0] : null) || (project?.roles?.length > 0 ? project.roles[0] : null)}
             className={`border border-white/15 text-white/85 shadow-[0_14px_40px_rgba(0,0,0,0.24)] backdrop-blur-md`}
             style={{ backgroundColor: `${dynamicBtnBg}73` }}
           />

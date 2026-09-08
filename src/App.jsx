@@ -7428,10 +7428,22 @@ export default function App() {
         ));
         const tags = normalizeCaseStudyTags(cs.tags);
 
+        const rawSector = (cs.sector === 'Other' && cs.customSector) ? cs.customSector : (cs.sector || fallbackCaseStudy?.sector);
+        let resolvedSector = typeof rawSector === 'string' ? rawSector.trim() : '';
+        if (resolvedSector.toLowerCase() === 'other' && cs.customSector && typeof cs.customSector === 'string' && cs.customSector.trim()) {
+          resolvedSector = cs.customSector.trim();
+        }
+        if (resolvedSector.toLowerCase() === 'other') {
+          resolvedSector = (fallbackCaseStudy?.sector && fallbackCaseStudy.sector.toLowerCase() !== 'other')
+            ? fallbackCaseStudy.sector.trim()
+            : '';
+        }
+
         return {
           ...cs,
           id,
-          sector: cs.sector === 'Other' && cs.customSector ? cs.customSector : (cs.sector || fallbackCaseStudy?.sector),
+          sector: resolvedSector || fallbackCaseStudy?.sector,
+          customSector: (typeof cs.customSector === 'string' ? cs.customSector.trim() : '') || fallbackCaseStudy?.customSector,
           tags: tags.length > 0 ? tags : normalizeCaseStudyTags(fallbackCaseStudy?.tags),
         };
       });

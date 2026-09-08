@@ -2,7 +2,7 @@ import React from 'react';
 
 const CaseStudySectorPill = ({ sector, className = '', style }) => {
   const label = typeof sector === 'string' ? sector.trim() : '';
-  if (!label) return null;
+  if (!label || label.toLowerCase() === 'other') return null;
 
   return (
     <span

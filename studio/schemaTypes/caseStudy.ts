@@ -10,14 +10,16 @@ export default defineType({
     select: {
       title: 'client',
       sector: 'sector',
+      customSector: 'customSector',
       workPageOrder: 'workPageOrder',
       legacyOrder: 'order',
     },
-    prepare({title, sector, workPageOrder, legacyOrder}) {
+    prepare({title, sector, customSector, workPageOrder, legacyOrder}) {
+      const displaySector = (sector === 'Other' && customSector) ? customSector.trim() : sector
       const sequence = workPageOrder ?? legacyOrder
       return {
         title,
-        subtitle: sequence === undefined ? sector : `Work page #${sequence}${sector ? ` · ${sector}` : ''}`,
+        subtitle: sequence === undefined ? displaySector : `Work page #${sequence}${displaySector ? ` · ${displaySector}` : ''}`,
       }
     },
   },
