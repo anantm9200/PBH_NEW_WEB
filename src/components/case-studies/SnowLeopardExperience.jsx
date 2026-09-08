@@ -618,8 +618,8 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
     let url = img.url || img.asset?.url || img.image?.url || img.image?.asset?.url || img.imageUrl || img.src;
     let isBookmark = false;
     if (url && typeof url === 'string') {
-      if (url.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || url.toLowerCase().includes('bookmark front')) {
-        url = '/creators-connect-bookmark.png';
+      if (url.toLowerCase().includes('bookmark') || url.includes('4c13d59bce588790d4ad1d2685ed06881685e109')) {
+        url = '/creators-connect-bookmark-1450x4330.png';
         aspect = 1450 / 4330;
         isBookmark = true;
       } else {
@@ -629,7 +629,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
         }
       }
     } else if (img.asset?._ref && (img.asset._ref.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || img.asset._ref.toLowerCase().includes('bookmark'))) {
-      url = '/creators-connect-bookmark.png';
+      url = '/creators-connect-bookmark-1450x4330.png';
       aspect = 1450 / 4330;
       isBookmark = true;
     }
@@ -864,9 +864,9 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                         style={{ flex: `${portrait.aspect} ${portrait.aspect} 0`, aspectRatio: portrait.aspect }}
-                        className={`relative w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                        className={`relative w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${portrait.isBookmark ? 'bg-black/30 backdrop-blur-sm' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
-                        <CaseStudyMedia item={portrait} alt={portrait?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 45vw, 100vw" />
+                        <CaseStudyMedia item={portrait} alt={portrait?.alt} className={`absolute inset-0 w-full h-full ${(portrait.isBookmark || containImages) ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 45vw, 100vw" />
                       </motion.div>
 
                       {/* TWO STACKED LANDSCAPES */}

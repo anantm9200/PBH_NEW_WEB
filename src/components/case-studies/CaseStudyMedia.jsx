@@ -21,8 +21,8 @@ export const getMediaUrl = (item) => {
 
   if (rawUrl && typeof rawUrl === 'string') {
     // Substitute high-resolution 1450x4330 master asset for the low-res 145x433 bookmark
-    if (rawUrl.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || rawUrl.toLowerCase().includes('bookmark front')) {
-      return '/creators-connect-bookmark.png';
+    if (rawUrl.toLowerCase().includes('bookmark') || rawUrl.includes('4c13d59bce588790d4ad1d2685ed06881685e109')) {
+      return '/creators-connect-bookmark-1450x4330.png';
     }
   }
 
@@ -203,10 +203,18 @@ const CaseStudyMedia = ({
 
   const gif = isGifMedia(media);
   const Img = motionProps ? motion.img : 'img';
+  const isBookmarkAsset = Boolean(
+    media?.isBookmark ||
+    (typeof url === 'string' && url.toLowerCase().includes('bookmark'))
+  );
+  const finalClassName = isBookmarkAsset && className
+    ? className.replace(/\bobject-cover\b/, 'object-contain')
+    : className;
+
   const imageProps = {
     src: url,
     alt: alt ?? getMediaAlt(media, ''),
-    className,
+    className: finalClassName,
     loading: priority ? 'eager' : 'lazy',
     decoding: 'async',
     fetchpriority: priority ? 'high' : undefined,
