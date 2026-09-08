@@ -12,10 +12,14 @@ export const getMediaUrl = (item) => {
         item.url ||
         item.imageUrl ||
         item.src ||
+        item.videoUrl ||
+        item.video?.url ||
+        item.video?.asset?.url ||
         item.asset?.url ||
         item.image?.url ||
         item.image?.asset?.url ||
-        (item.asset?._ref ? `https://cdn.sanity.io/images/5nzj8z3i/production/${item.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png')}` : null) ||
+        (item.asset?._ref ? `https://cdn.sanity.io/images/5nzj8z3i/production/${item.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png').replace('-webp', '.webp')}` : null) ||
+        (item.image?.asset?._ref ? `https://cdn.sanity.io/images/5nzj8z3i/production/${item.image.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png').replace('-webp', '.webp')}` : null) ||
         null
       );
 

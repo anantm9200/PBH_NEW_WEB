@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, useInView, AnimatePresence, useSpring,
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import CaseStudyVideoHero, { hasVideoHeroSource } from './CaseStudyVideoHero';
 import { getSafeEmbedUrl } from '../../lib/videoUtils';
-import CaseStudyMedia, { normalizeMediaItems } from './CaseStudyMedia';
+import CaseStudyMedia, { normalizeMediaItems, getMediaUrl, isVideoMedia, isGifMedia } from './CaseStudyMedia';
 import CaseStudySectorPill from './CaseStudySectorPill';
 import PreVideoMedia from './PreVideoMedia';
 import CaseStudyPortfolioReturn from './CaseStudyPortfolioReturn';
@@ -638,50 +638,100 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
   const hasIntro = title || subtext;
 
   console.log("TEXT_BLOCKS_DEBUG", content);
-  const textBlocks = [
+  const rawTextBlocks = [
     { label: content?.aboutLabel || "Overview", text: content?.about || content?.overview },
     { label: content?.problemLabel || "The Challenge", text: content?.problem || content?.challenge },
     { label: content?.solution1Label || "Strategy", text: content?.solution1 || content?.solution },
     { label: content?.solution2Label || "Execution", text: content?.solution2 || content?.impact }
-  ].filter(b => b.text && b.text.length > 10);
+  ];
+
+  // If content has custom sections or chapters uploaded by client in Sanity
+  if (Array.isArray(content?.sections)) {
+    content.sections.forEach((s, idx) => {
+      if (s && (s.text || s.body)) {
+        rawTextBlocks.push({ label: s.label || s.title || `Chapter ${idx + 1}`, text: s.text || s.body });
+      }
+    });
+  } else if (Array.isArray(content?.chapters)) {
+    content.chapters.forEach((ch, idx) => {
+      if (ch && (ch.text || ch.l || ch.t)) {
+        rawTextBlocks.push({ label: ch.label || ch.title || `Chapter ${idx + 1}`, text: ch.text || ch.l || ch.t });
+      }
+    });
+  }
+
+  const textBlocks = rawTextBlocks.filter(b => b.text && b.text.length > 10);
 
   const enhancedImages = images
     .filter(img => {
       // Exclude low-res square icons (e.g. 324x324) that cause blurriness in high-res photo galleries
-      const url = img.url || img.asset?.url || img.image?.url || img.imageUrl || img.src || '';
+      const url = getMediaUrl(img) || '';
       if (typeof url === 'string' && (url.includes('324x324') || url.includes('c1f9abd9'))) {
         return false;
       }
-      return true;
+      return Boolean(url || img);
     })
     .map(img => {
-      let aspect = 1; // Fallback
-      // Ensure we correctly find the url, whether it's directly on img or deeply nested
-      let url = img.url || img.asset?.url || img.image?.url || img.image?.asset?.url || img.imageUrl || img.src;
+      let url = getMediaUrl(img) || '';
       let isBookmark = false;
       if (url && typeof url === 'string') {
         if (url.toLowerCase().includes('bookmark') || url.includes('4c13d59bce588790d4ad1d2685ed06881685e109')) {
           url = '/creators-connect-bookmark-1450x4330.png';
-          aspect = 1450 / 4330;
           isBookmark = true;
         } else if (url.includes('084defa32f33ae616dd0e7512ca14482a8d12abc')) {
           url = '/creators-connect-stage-enhanced-4240x2384.jpg';
-          aspect = 4240 / 2384;
-        } else {
+        }
+      }
+
+      const isVideo = isVideoMedia(img) || Boolean(img.videoUrl || img.video?.url || img.video?.asset?.url);
+      const isGif = isGifMedia(img);
+
+      // Adaptive Aspect Ratio extraction: respects Sanity metadata, native dimensions, URL markers, or video conventions
+      let aspect = 0;
+      if (isBookmark) {
+        aspect = 1450 / 4330;
+      } else if (url && url.includes('creators-connect-stage-enhanced')) {
+        aspect = 4240 / 2384;
+      } else {
+        const meta = img.metadata || img.image?.asset?.metadata || img.asset?.metadata;
+        if (meta?.dimensions?.aspectRatio) {
+          aspect = meta.dimensions.aspectRatio;
+        } else if (meta?.dimensions?.width && meta?.dimensions?.height) {
+          aspect = meta.dimensions.width / meta.dimensions.height;
+        } else if (img.dimensions?.aspectRatio) {
+          aspect = img.dimensions.aspectRatio;
+        } else if (img.dimensions?.width && img.dimensions?.height) {
+          aspect = img.dimensions.width / img.dimensions.height;
+        } else if (typeof url === 'string') {
           const match = url.match(/-(\d+)x(\d+)\./);
           if (match) {
             aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
           }
         }
-      } else if (img.asset?._ref && (img.asset._ref.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || img.asset._ref.toLowerCase().includes('bookmark'))) {
-        url = '/creators-connect-bookmark-1450x4330.png';
-        aspect = 1450 / 4330;
-        isBookmark = true;
-      } else if (img.asset?._ref && img.asset._ref.includes('084defa32f33ae616dd0e7512ca14482a8d12abc')) {
-        url = '/creators-connect-stage-enhanced-4240x2384.jpg';
-        aspect = 4240 / 2384;
       }
-      return { ...img, url, aspect, isPortrait: aspect < 0.95, isBookmark }; // Strict portrait check
+
+      // Universal fallbacks based on media format & orientation
+      if (!aspect || aspect <= 0) {
+        if (isVideo) {
+          aspect = (img.isPortrait || (typeof url === 'string' && (url.includes('reel') || url.includes('portrait') || url.includes('shorts')))) ? (9 / 16) : (16 / 9);
+        } else {
+          aspect = img.isPortrait ? 0.75 : 1.4;
+        }
+      }
+
+      aspect = parseFloat(aspect.toFixed(2));
+      const isPortrait = aspect < 0.95;
+      const isNarrowBookmark = aspect < 0.55 || isBookmark;
+
+      return {
+        ...img,
+        url,
+        aspect,
+        isPortrait,
+        isBookmark: isNarrowBookmark,
+        isVideo,
+        isGif
+      };
     });
 
   const slots = [];
@@ -712,8 +762,8 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
     currentRow.push(img);
     currentRowAspectSum += img.aspect;
     
-    // Once the row's total aspect ratio reaches the target threshold, lock the row and push it
-    if (currentRowAspectSum >= TARGET_ASPECT_SUM) {
+    // Once the row's total aspect ratio reaches the target threshold OR reaches 3 images, lock the row
+    if (currentRowAspectSum >= TARGET_ASPECT_SUM || currentRow.length >= 3) {
       slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
       if (textIdx < textBlocks.length) {
         slots.push({ type: 'text', block: textBlocks[textIdx] });
@@ -912,7 +962,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                         style={{ flex: `${portrait.aspect} ${portrait.aspect} 0`, aspectRatio: portrait.aspect }}
-                        className={`relative w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${portrait.isBookmark ? 'bg-black/30 backdrop-blur-sm' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                        className={`relative w-full max-h-[80vh] md:max-h-none overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${portrait.isBookmark ? 'bg-black/30 backdrop-blur-sm' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
                         <CaseStudyMedia item={portrait} alt={portrait?.alt} className={`absolute inset-0 w-full h-full ${(portrait.isBookmark || containImages || portrait.isPortrait) ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 50vw, 100vw" />
                       </motion.div>
@@ -963,7 +1013,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
                         style={{ flex: isMobile ? 'none' : `${img.aspect} ${img.aspect} 0`, aspectRatio: img.aspect }}
-                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isNarrowBookmark ? 'max-w-[320px] md:max-w-none mx-auto rounded-[20px] md:rounded-none' : ''} ${(containImages || img.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                        className={`relative min-w-0 w-full max-h-[80vh] md:max-h-none overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isNarrowBookmark ? 'max-w-[320px] md:max-w-none mx-auto rounded-[20px] md:rounded-none' : ''} ${(containImages || img.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
                         <CaseStudyMedia
                           item={img}
