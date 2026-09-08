@@ -219,6 +219,7 @@ export const GET_SITE_SETTINGS = `*[_type == "siteSettings" ][0] {
     },
     "ecosystemHighlights": ecosystemHighlights[] {
       ...,
+      "imageUrl": image.asset->url,
       "image": image.asset->url,
       "metadata": image.asset->metadata
     }

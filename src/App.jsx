@@ -5017,21 +5017,34 @@ const StoryDynamicHighlights = ({ items, title }) => {
 
   const enhancedImages = items
     .map((item, idx) => {
-      let url = item.image || item.imageUrl || item.url || '';
-      if (!url && item.asset?._ref) {
-        url = `https://cdn.sanity.io/images/5nzj8z3i/production/${item.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png')}`;
+      let url = '';
+      if (typeof item === 'string') {
+        url = item;
+      } else if (typeof item?.imageUrl === 'string' && item.imageUrl) {
+        url = item.imageUrl;
+      } else if (typeof item?.image === 'string' && item.image) {
+        url = item.image;
+      } else if (typeof item?.url === 'string' && item.url) {
+        url = item.url;
+      } else if (item?.image?.asset?.url) {
+        url = item.image.asset.url;
+      } else if (item?.image?.asset?._ref) {
+        url = `https://cdn.sanity.io/images/5nzj8z3i/production/${item.image.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png').replace('-webp', '.webp')}`;
+      } else if (item?.asset?._ref) {
+        url = `https://cdn.sanity.io/images/5nzj8z3i/production/${item.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png').replace('-webp', '.webp')}`;
       }
       if (!url) return null;
 
-      let aspect = item.metadata?.dimensions?.aspectRatio || (item.metadata?.dimensions?.width && item.metadata?.dimensions?.height ? item.metadata.dimensions.width / item.metadata.dimensions.height : 1);
-      if (!aspect || aspect === 1) {
+      let aspect = item?.metadata?.dimensions?.aspectRatio || (item?.metadata?.dimensions?.width && item?.metadata?.dimensions?.height ? item.metadata.dimensions.width / item.metadata.dimensions.height : 0);
+      if (!aspect && typeof url === 'string') {
         const match = url.match(/-(\d+)x(\d+)\./);
         if (match) aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
       }
+      if (!aspect || aspect <= 0) aspect = 1.4;
       const isPortrait = aspect < 0.92;
       return {
         url,
-        aspect: parseFloat(aspect.toFixed(2)) || 1.5,
+        aspect: parseFloat(aspect.toFixed(2)) || 1.4,
         isPortrait,
         title: item.title || 'Highlight',
         desc: item.desc || '',
