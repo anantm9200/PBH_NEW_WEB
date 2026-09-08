@@ -5002,32 +5002,280 @@ const AboutPage = ({ navigate }) => {
   )
 };
 
-const EcosystemCarousel = ({ items, title }) => {
+const StoryDynamicHighlights = ({ items, title }) => {
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   if (!items || items.length === 0) return null;
 
-  // MediaRibbon3D works best with 6+ items to form a full circle. 
-  // If the user only provided a few in Sanity, we tile them to ensure a beautiful ribbon.
-  let tileCount = 1;
-  if (items.length > 0 && items.length < 6) {
-    tileCount = Math.ceil(6 / items.length);
+  const enhancedImages = items
+    .map((item, idx) => {
+      let url = item.image || item.imageUrl || item.url || '';
+      if (!url && item.asset?._ref) {
+        url = `https://cdn.sanity.io/images/5nzj8z3i/production/${item.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png')}`;
+      }
+      if (!url) return null;
+
+      let aspect = item.metadata?.dimensions?.aspectRatio || (item.metadata?.dimensions?.width && item.metadata?.dimensions?.height ? item.metadata.dimensions.width / item.metadata.dimensions.height : 1);
+      if (!aspect || aspect === 1) {
+        const match = url.match(/-(\d+)x(\d+)\./);
+        if (match) aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
+      }
+      const isPortrait = aspect < 0.92;
+      return {
+        url,
+        aspect: parseFloat(aspect.toFixed(2)) || 1.5,
+        isPortrait,
+        title: item.title || 'Highlight',
+        desc: item.desc || '',
+        alt: item.title || 'Highlight',
+        key: item._key || `${url}-${idx}`,
+        originalIndex: idx
+      };
+    })
+    .filter(Boolean);
+
+  if (enhancedImages.length === 0) return null;
+
+  const TARGET_ASPECT_SUM = 2.4;
+  const slots = [];
+  let currentRow = [];
+  let currentRowAspectSum = 0;
+
+  for (let i = 0; i < enhancedImages.length; i++) {
+    const img = enhancedImages[i];
+    if (img.aspect >= 2.0) {
+      if (currentRow.length > 0) {
+        slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
+        currentRow = [];
+        currentRowAspectSum = 0;
+      }
+      slots.push({ type: 'full-bleed-landscape', images: [img] });
+      continue;
+    }
+    currentRow.push(img);
+    currentRowAspectSum += img.aspect;
+    if (currentRowAspectSum >= TARGET_ASPECT_SUM || currentRow.length >= 3) {
+      slots.push({ type: 'justified-row', images: [...currentRow], aspectSum: currentRowAspectSum });
+      currentRow = [];
+      currentRowAspectSum = 0;
+    }
+  }
+  if (currentRow.length > 0) {
+    if (currentRow.length === 1 && currentRow[0].aspect < 1.2) {
+      slots.push({ type: 'single-padded', images: currentRow });
+    } else {
+      slots.push({ type: 'justified-row', images: currentRow, aspectSum: currentRowAspectSum, isLast: true });
+    }
   }
 
-  const tiledItems = Array(tileCount).fill(items).flat();
-  
-  const ribbonMedia = tiledItems.map(item => ({
-    url: item.image,
-    alt: item.title || "Ecosystem Highlight",
-    isVideo: false,
-    metadata: item.metadata
-  }));
-
   return (
-    <div className="w-full mb-32 overflow-hidden relative">
-      <FadeUp><h3 className="t-display font-light mb-12 text-center">{title || "Highlights"}</h3></FadeUp>
-      
-      <div className="relative w-full" style={{ paddingBottom: '20px' }}>
-        <MediaRibbon3D media={ribbonMedia} isStory={true} />
+    <div className="w-full mb-32 relative z-20">
+      <FadeUp>
+        <h3 className="t-display font-light mb-12 md:mb-16 text-center">{title || "Highlights"}</h3>
+      </FadeUp>
+
+      <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col gap-6 md:gap-8">
+        {slots.map((slot, sIdx) => {
+          if (slot.type === 'full-bleed-landscape') {
+            const img = slot.images[0];
+            return (
+              <div key={`slot-${sIdx}`} className="w-full relative">
+                <motion.div
+                  initial={{ opacity: 0, y: 50, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ scale: 1.015, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
+                  viewport={{ once: true, margin: '-8%' }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(img.originalIndex)}
+                  style={{ aspectRatio: img.aspect }}
+                  className="relative w-full overflow-hidden rounded-[20px] md:rounded-[28px] shadow-[0_20px_60px_rgba(0,0,0,0.5)] hover:shadow-[0_28px_80px_rgba(0,0,0,0.7)] border border-white/10 cursor-pointer origin-center bg-black/25"
+                >
+                  <CaseStudyMedia
+                    src={img.url}
+                    alt={img.alt}
+                    className="w-full h-full object-cover"
+                    sizes="100vw"
+                  />
+                  {img.desc && (
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 text-white text-sm md:text-base">
+                      {img.desc}
+                    </div>
+                  )}
+                </motion.div>
+              </div>
+            );
+          }
+
+          if (slot.type === 'single-padded') {
+            const img = slot.images[0];
+            return (
+              <div key={`slot-${sIdx}`} className="w-full flex justify-center relative">
+                <motion.div
+                  initial={{ opacity: 0, y: 50, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ scale: 1.02, y: -4, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
+                  viewport={{ once: true, margin: '-8%' }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setLightboxIndex(img.originalIndex)}
+                  style={{ aspectRatio: img.aspect }}
+                  className="relative max-w-[800px] w-full overflow-hidden rounded-[20px] md:rounded-[28px] shadow-[0_20px_60px_rgba(0,0,0,0.5)] hover:shadow-[0_28px_80px_rgba(0,0,0,0.7)] border border-white/10 cursor-pointer origin-center bg-black/25"
+                >
+                  <CaseStudyMedia
+                    src={img.url}
+                    alt={img.alt}
+                    className="w-full h-full object-cover"
+                    sizes="(min-width: 1024px) 70vw, 100vw"
+                  />
+                </motion.div>
+              </div>
+            );
+          }
+
+          // 3-IMAGE ROW: 1 Tall Portrait + 2 Stacked Landscapes (PLL / LLP)
+          if (slot.images.length === 3) {
+            const portraits = slot.images.filter(img => img.isPortrait);
+            const landscapes = slot.images.filter(img => !img.isPortrait);
+
+            if (portraits.length === 1 && landscapes.length === 2) {
+              const portrait = portraits[0];
+              const [l1, l2] = landscapes;
+              const isPLL = slot.images[0].isPortrait;
+
+              return (
+                <div key={`pll-${sIdx}`} className="flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative">
+                  {/* TALL PORTRAIT */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={{ scale: 1.02, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
+                    viewport={{ once: true, margin: '-8%' }}
+                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    onClick={() => setLightboxIndex(portrait.originalIndex)}
+                    style={{ flex: `${portrait.aspect} ${portrait.aspect} 0`, aspectRatio: portrait.aspect }}
+                    className={`relative w-full overflow-hidden rounded-[20px] md:rounded-[24px] shadow-[0_16px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.7)] border border-white/10 flex items-center justify-center cursor-pointer origin-center bg-black/25 ${isPLL ? 'order-1' : 'order-2'}`}
+                  >
+                    <CaseStudyMedia
+                      src={portrait.url}
+                      alt={portrait.alt}
+                      className="w-full h-full object-cover"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  </motion.div>
+
+                  {/* TWO STACKED LANDSCAPES */}
+                  <div
+                    style={{ flex: `${(l1.aspect * l2.aspect) / (l1.aspect + l2.aspect)} 1 0` }}
+                    className={`flex flex-col gap-5 md:gap-8 w-full ${isPLL ? 'order-2' : 'order-1'}`}
+                  >
+                    <motion.div
+                      initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      whileHover={{ scale: 1.02, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
+                      viewport={{ once: true, margin: '-8%' }}
+                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                      onClick={() => setLightboxIndex(l1.originalIndex)}
+                      style={{ flex: `${l1.aspect} ${l1.aspect} 0`, aspectRatio: l1.aspect }}
+                      className="relative w-full overflow-hidden rounded-[20px] md:rounded-[24px] shadow-[0_16px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.7)] border border-white/10 flex cursor-pointer origin-center bg-black/25"
+                    >
+                      <CaseStudyMedia
+                        src={l1.url}
+                        alt={l1.alt}
+                        className="w-full h-full object-cover"
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                      />
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      whileHover={{ scale: 1.02, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
+                      viewport={{ once: true, margin: '-8%' }}
+                      transition={{ duration: 1.2, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                      onClick={() => setLightboxIndex(l2.originalIndex)}
+                      style={{ flex: `${l2.aspect} ${l2.aspect} 0`, aspectRatio: l2.aspect }}
+                      className="relative w-full overflow-hidden rounded-[20px] md:rounded-[24px] shadow-[0_16px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.7)] border border-white/10 flex cursor-pointer origin-center bg-black/25"
+                    >
+                      <CaseStudyMedia
+                        src={l2.url}
+                        alt={l2.alt}
+                        className="w-full h-full object-cover"
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                      />
+                    </motion.div>
+                  </div>
+                </div>
+              );
+            }
+          }
+
+          // GENERAL JUSTIFIED ROW (2 or 3 images)
+          return (
+            <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative">
+              {slot.images.map((img, i) => (
+                <motion.div
+                  key={img.key || i}
+                  initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ scale: 1.02, y: -4, transition: { type: 'spring', stiffness: 350, damping: 25 } }}
+                  viewport={{ once: true, margin: '-8%' }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+                  onClick={() => setLightboxIndex(img.originalIndex)}
+                  style={{ flex: `${img.aspect} ${img.aspect} 0`, aspectRatio: img.aspect }}
+                  className="relative min-w-0 w-full overflow-hidden rounded-[20px] md:rounded-[24px] shadow-[0_16px_50px_rgba(0,0,0,0.45)] hover:shadow-[0_24px_70px_rgba(0,0,0,0.7)] border border-white/10 flex items-center justify-center cursor-pointer origin-center bg-black/25"
+                >
+                  <CaseStudyMedia
+                    src={img.url}
+                    alt={img.alt}
+                    className="w-full h-full object-cover"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                  />
+                </motion.div>
+              ))}
+            </div>
+          );
+        })}
       </div>
+
+      {/* LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-12 cursor-pointer"
+            onClick={() => setLightboxIndex(null)}
+          >
+            <button
+              onClick={() => setLightboxIndex(null)}
+              className="absolute top-6 right-6 z-10 w-12 h-12 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+              className="relative max-w-[92vw] max-h-[90vh] flex items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={enhancedImages[lightboxIndex]?.url}
+                alt={enhancedImages[lightboxIndex]?.alt}
+                className="max-w-full max-h-[88vh] object-contain rounded-[16px] shadow-[0_24px_80px_rgba(0,0,0,0.8)] border border-white/15"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -5163,8 +5411,8 @@ const OurStoryPage = ({ navigate }) => {
           </div>
         </FadeUp>
 
-        {/* Section 3.5: Ecosystem Highlights Carousel */}
-        <EcosystemCarousel items={ecosystemHighlights} title={SITE_SETTINGS?.storyPage?.ecosystemHighlightsTitle} />
+        {/* Section 3.5: Dynamic Adaptable Story Highlights */}
+        <StoryDynamicHighlights items={ecosystemHighlights} title={SITE_SETTINGS?.storyPage?.ecosystemHighlightsTitle} />
 
         {/* Section 4: The Timeline */}
         <div className="mb-32 w-full">
