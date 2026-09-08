@@ -615,14 +615,25 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
   const enhancedImages = images.map(img => {
     let aspect = 1; // Fallback
     // Ensure we correctly find the url, whether it's directly on img or deeply nested
-    const url = img.url || img.asset?.url || img.image?.url || img.image?.asset?.url || img.imageUrl || img.src;
-    if (url) {
-      const match = url.match(/-(\d+)x(\d+)\./);
-      if (match) {
-        aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
+    let url = img.url || img.asset?.url || img.image?.url || img.image?.asset?.url || img.imageUrl || img.src;
+    let isBookmark = false;
+    if (url && typeof url === 'string') {
+      if (url.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || url.toLowerCase().includes('bookmark front')) {
+        url = '/creators-connect-bookmark.png';
+        aspect = 1450 / 4330;
+        isBookmark = true;
+      } else {
+        const match = url.match(/-(\d+)x(\d+)\./);
+        if (match) {
+          aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
+        }
       }
+    } else if (img.asset?._ref && (img.asset._ref.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || img.asset._ref.toLowerCase().includes('bookmark'))) {
+      url = '/creators-connect-bookmark.png';
+      aspect = 1450 / 4330;
+      isBookmark = true;
     }
-    return { ...img, url, aspect, isPortrait: aspect < 0.95 }; // Strict portrait check
+    return { ...img, url, aspect, isPortrait: aspect < 0.95, isBookmark }; // Strict portrait check
   });
 
   const slots = [];
@@ -788,20 +799,20 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
             // SINGLE LANDSCAPE — Full bleed, edge to edge, no margin
             if (slot.type === 'full-bleed-landscape') {
               return (
-                <div key={`img-${sIdx}`} className={`w-full relative origin-center relative z-20 ${isCreatorsConnect ? 'max-w-[1120px] mx-auto px-4 md:px-8' : ''}`}>
+                <div key={`img-${sIdx}`} className="w-full relative origin-center relative z-20">
                   <motion.div 
                     initial={{ opacity: 0, y: 60, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     whileHover={{ scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 30 } }} 
                     viewport={{ once: true, margin: '-10%' }}
                     transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                    className={`w-full relative origin-center ${isCreatorsConnect ? 'rounded-[24px] md:rounded-[32px] overflow-hidden border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)]' : ''}`}
+                    className="w-full relative origin-center"
                   >
                     <CaseStudyMedia
                       item={slot.images[0]}
                       alt={slot.images[0]?.alt || 'Gallery'}
                       className="w-full h-auto object-cover"
-                      sizes={isCreatorsConnect ? "(min-width: 1200px) 1120px, 100vw" : "100vw"}
+                      sizes="100vw"
                     />
                   </motion.div>
                 </div>
@@ -811,20 +822,20 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
             // SINGLE IMAGE FALLBACK — perfectly hug the original image dimensions but scale it up fully
             if (slot.type === 'single-padded') {
               return (
-                <div key={`img-${sIdx}`} className={`w-full flex justify-center relative z-20 ${isCreatorsConnect ? 'max-w-[1120px] mx-auto px-4 md:px-8' : ''}`}>
+                <div key={`img-${sIdx}`} className="w-full flex justify-center relative z-20">
                   <motion.div 
                     initial={{ opacity: 0, y: 60, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                     viewport={{ once: true, margin: '-10%' }}
                     transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                    className={`relative overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${isCreatorsConnect ? 'rounded-[24px] md:rounded-[32px] border border-white/15' : ''}`}
+                    className="relative overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.55)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center"
                   >
                     <CaseStudyMedia
                       item={slot.images[0]}
                       alt={slot.images[0]?.alt || 'Gallery'}
-                      className={isCreatorsConnect ? "w-full h-auto max-h-[70vh] object-contain block" : "w-auto h-[75vh] md:h-[85vh] max-w-full object-contain block"}
-                      sizes={isCreatorsConnect ? "(min-width: 1200px) 1120px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+                      className="w-auto h-[75vh] md:h-[85vh] max-w-full object-contain block"
+                      sizes="(min-width: 768px) 50vw, 100vw"
                     />
                   </motion.div>
                 </div>
@@ -833,38 +844,37 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
 
             // NATIVE JUSTIFIED ROW — dimension-driven layout using flexbox math
             if (slot.type === 'justified-row') {
-              // SPECIAL BENTO BOX LAYOUT: 1 Portrait + 2 Landscapes (or vice-versa)
+              // 3-IMAGE ROW: Check for the special "1 Tall Portrait + 2 Stacked Landscapes" pattern (PLL or LLP)
               if (slot.images.length === 3) {
-                const [img1, img2, img3] = slot.images;
-                const isPLL = img1.isPortrait && !img2.isPortrait && !img3.isPortrait;
-                const isLLP = !img1.isPortrait && !img2.isPortrait && img3.isPortrait;
-                
-                if (isPLL || isLLP) {
-                  const pImg = isPLL ? img1 : img3;
-                  const l1 = isPLL ? img2 : img1;
-                  const l2 = isPLL ? img3 : img2;
-                  
-                  // Calculate combined aspect ratio of the two stacked landscapes
-                  const stackedAspect = 1 / ((1 / (l1.aspect || 1.5)) + (1 / (l2.aspect || 1.5)));
-                  
+                const portraits = slot.images.filter(img => img.isPortrait);
+                const landscapes = slot.images.filter(img => !img.isPortrait);
+
+                if (portraits.length === 1 && landscapes.length === 2) {
+                  const portrait = portraits[0];
+                  const [l1, l2] = landscapes;
+                  const isPLL = slot.images[0].isPortrait;
+
                   return (
-                    <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-4 md:gap-8 w-full items-stretch justify-center relative z-20">
-                      {/* Portrait Column */}
-                      <motion.div 
+                    <div key={`pll-${sIdx}`} className="flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative z-20">
+                      {/* TALL PORTRAIT — Takes its natural share */}
+                      <motion.div
                         initial={{ opacity: 0, x: !isMobile ? (isPLL ? -60 : 60) : 0, y: 40, scale: 0.95 }}
                         whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                        whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
+                        whileHover={{ scale: 1.02, x: isPLL ? -5 : 5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ flex: isMobile ? 'none' : `${pImg.aspect} ${pImg.aspect} 0`, order: isPLL ? 1 : 2, aspectRatio: pImg.aspect }}
-                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                        style={{ flex: `${portrait.aspect} ${portrait.aspect} 0`, aspectRatio: portrait.aspect }}
+                        className={`relative w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
-                        <CaseStudyMedia item={pImg} alt={pImg?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                        <CaseStudyMedia item={portrait} alt={portrait?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 45vw, 100vw" />
                       </motion.div>
-                      
-                      {/* Stacked Landscapes Column */}
-                      <div style={{ flex: isMobile ? 'none' : `${stackedAspect} ${stackedAspect} 0`, order: isPLL ? 2 : 1, aspectRatio: stackedAspect }} className="flex flex-col gap-4 md:gap-8 min-w-0 w-full">
-                        <motion.div 
+
+                      {/* TWO STACKED LANDSCAPES */}
+                      <div
+                        style={{ flex: `${(l1.aspect * l2.aspect) / (l1.aspect + l2.aspect)} 1 0` }}
+                        className={`flex flex-col gap-5 md:gap-8 w-full ${isPLL ? 'order-2' : 'order-1'}`}
+                      >
+                        <motion.div
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 20, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                           whileHover={{ scale: 1.02, x: isPLL ? 5 : -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
@@ -873,7 +883,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           style={{ flex: `${l1.aspect} ${l1.aspect} 0`, aspectRatio: l1.aspect }}
                           className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                           <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                          <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                         </motion.div>
                         <motion.div 
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 40, scale: 0.95 }}
@@ -884,7 +894,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           style={{ flex: `${l2.aspect} ${l2.aspect} 0`, aspectRatio: l2.aspect }}
                           className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                           <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                          <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
                         </motion.div>
                       </div>
                     </div>
@@ -893,8 +903,9 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
               }
 
               return (
-                <div key={`row-${sIdx}`} className={`flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative z-20 ${isCreatorsConnect ? 'max-w-[1120px] mx-auto px-4 md:px-8' : ''}`}>
+                <div key={`row-${sIdx}`} className="flex flex-col md:flex-row gap-5 md:gap-8 w-full items-stretch justify-center relative z-20">
                   {slot.images.map((img, i) => {
+                    const isNarrowBookmark = img.aspect < 0.5 || img.isBookmark;
                     return (
                       <motion.div 
                         key={img?._key || i}
@@ -904,13 +915,13 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
                         style={{ flex: isMobile ? 'none' : `${img.aspect} ${img.aspect} 0`, aspectRatio: img.aspect }}
-                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isCreatorsConnect ? 'rounded-[20px] md:rounded-[28px] border border-white/15 bg-black/40' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isNarrowBookmark ? 'max-w-[320px] md:max-w-none mx-auto rounded-[20px] md:rounded-none' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
                           className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`}
-                          sizes={isCreatorsConnect ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 60vw, 100vw"}
+                          sizes="(min-width: 1024px) 60vw, 100vw"
                         />
                       </motion.div>
                     );
@@ -1066,44 +1077,25 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
 
       {/* HERO BANNER — rendered OUTSIDE all containers for true full-bleed on all case studies */}
       {heroImage && (
-        isCreatorsConnect ? (
-          <div className="w-full max-w-[1120px] mx-auto px-4 md:px-8 relative z-20 mb-8 md:mb-14">
-            <div className="relative w-full aspect-[16/9] md:aspect-[21/10] rounded-[24px] md:rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.7)] border border-white/15 bg-black/40">
-              <CaseStudyMedia
-                src={heroImage}
-                alt={`${project.client || 'Case study'} hero`}
-                className="w-full h-full object-cover"
-                priority
-                sizes="(min-width: 1200px) 1120px, 100vw"
-                motionProps={{
-                  initial: { scale: 1.05 },
-                  animate: { scale: 1.01 },
-                  transition: { duration: 10, ease: "easeOut" },
-                }}
-              />
-            </div>
+        <div
+          style={bannerStyle}
+          className={`w-full ${shouldUsePosterLayout ? 'h-[75vh] md:h-[85vh]' : (bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative overflow-hidden flex flex-col justify-between z-20`}
+        >
+          <div className="absolute inset-0 z-0">
+            <CaseStudyMedia
+              src={heroImage}
+              alt={`${project.client || 'Case study'} hero`}
+              className={`w-full h-full ${(shouldUsePosterLayout || !bannerStyle.aspectRatio) ? 'object-contain' : 'object-cover'}`}
+              priority
+              sizes="100vw"
+              motionProps={{
+                initial: { scale: 1.05 },
+                animate: { scale: 1.01 },
+                transition: { duration: 10, ease: "easeOut" },
+              }}
+            />
           </div>
-        ) : (
-          <div
-            style={bannerStyle}
-            className={`w-full ${shouldUsePosterLayout ? 'h-[75vh] md:h-[85vh]' : (bannerStyle.aspectRatio ? '' : 'min-h-[60vh] md:min-h-[70vh]')} relative overflow-hidden flex flex-col justify-between z-20`}
-          >
-            <div className="absolute inset-0 z-0">
-              <CaseStudyMedia
-                src={heroImage}
-                alt={`${project.client || 'Case study'} hero`}
-                className={`w-full h-full ${(shouldUsePosterLayout || !bannerStyle.aspectRatio) ? 'object-contain' : 'object-cover'}`}
-                priority
-                sizes="100vw"
-                motionProps={{
-                  initial: { scale: 1.05 },
-                  animate: { scale: 1.01 },
-                  transition: { duration: 10, ease: "easeOut" },
-                }}
-              />
-            </div>
-          </div>
-        )
+        </div>
       )}
 
       {/* Title + Overview section */}

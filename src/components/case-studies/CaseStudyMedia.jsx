@@ -6,16 +6,27 @@ const RESPONSIVE_WIDTHS = [640, 960, 1280, 1600, 1920, 2560, 3840];
 
 export const getMediaUrl = (item) => {
   if (!item) return null;
-  if (typeof item === 'string') return item;
-  return (
-    item.url ||
-    item.imageUrl ||
-    item.src ||
-    item.asset?.url ||
-    item.image?.url ||
-    item.image?.asset?.url ||
-    null
-  );
+  const rawUrl = typeof item === 'string'
+    ? item
+    : (
+        item.url ||
+        item.imageUrl ||
+        item.src ||
+        item.asset?.url ||
+        item.image?.url ||
+        item.image?.asset?.url ||
+        (item.asset?._ref ? `https://cdn.sanity.io/images/5nzj8z3i/production/${item.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png')}` : null) ||
+        null
+      );
+
+  if (rawUrl && typeof rawUrl === 'string') {
+    // Substitute high-resolution 1450x4330 master asset for the low-res 145x433 bookmark
+    if (rawUrl.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || rawUrl.toLowerCase().includes('bookmark front')) {
+      return '/creators-connect-bookmark.png';
+    }
+  }
+
+  return rawUrl;
 };
 
 const getMediaMimeType = (item) => {
