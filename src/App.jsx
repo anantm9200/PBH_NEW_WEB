@@ -5716,21 +5716,39 @@ const TeamPage = ({ navigate }) => {
 
                 return rows.map((row, rowIndex) => {
                   const isLastRow = rowIndex === rows.length - 1;
+                  const isPartialRow = row.items.length < (row.isRowOf4 ? 4 : 3);
+                  
                   return (
                     <div 
                       key={rowIndex} 
-                      className={`w-full ${!row.isRowOf4 ? 'mb-6 md:px-[12.5%]' : (isLastRow ? 'mb-0' : 'mb-6')}`}
+                      className={`w-full ${!row.isRowOf4 && !isPartialRow ? 'mb-6 md:px-[12.5%]' : (isLastRow ? 'mb-0' : 'mb-6')}`}
                     >
-                      <div className={`grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start ${row.isRowOf4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
-                        {row.items.map((member, idx) => {
-                          globalCounter++;
-                          return (
-                            <div key={member.id || idx} className={colOffsets4[idx] ? 'md:mt-[60px]' : ''}>
-                              <JollyCard member={member} colIndex={idx} globalIndex={globalCounter} />
-                            </div>
-                          );
-                        })}
-                      </div>
+                      {isPartialRow ? (
+                        <div className="flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-12 items-start w-full">
+                          {row.items.map((member, idx) => {
+                            globalCounter++;
+                            return (
+                              <div 
+                                key={member.id || idx} 
+                                className={`w-[calc(50%-0.5rem)] md:w-[calc(25%-1.125rem)] ${colOffsets4[idx] ? 'md:mt-[60px]' : ''}`}
+                              >
+                                <JollyCard member={member} colIndex={idx} globalIndex={globalCounter} />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className={`grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start ${row.isRowOf4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+                          {row.items.map((member, idx) => {
+                            globalCounter++;
+                            return (
+                              <div key={member.id || idx} className={colOffsets4[idx] ? 'md:mt-[60px]' : ''}>
+                                <JollyCard member={member} colIndex={idx} globalIndex={globalCounter} />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   );
                 });
