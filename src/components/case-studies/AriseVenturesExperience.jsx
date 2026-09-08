@@ -648,7 +648,7 @@ const AriseVenturesExperience = ({ navigate, project }) => {
       {/* ── 5.4 OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
       <PreVideoMedia
         project={project}
-        mediaClassName="w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
+        mediaClassName="w-full max-h-[85vh] object-contain rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
         sizes="100vw"
       />
 

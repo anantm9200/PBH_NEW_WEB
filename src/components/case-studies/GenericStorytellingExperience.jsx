@@ -463,7 +463,7 @@ const GenericStorytellingExperience = ({ navigate, project }) => {
       {/* ── OPTIONAL HUGE PRE-VIDEO MEDIA (Image / GIF / Video) ── */}
       <PreVideoMedia
         project={project}
-        mediaClassName="w-full h-auto rounded-[2rem] shadow-[0_40px_80px_rgba(0,0,0,0.8)] border border-white/5"
+        mediaClassName="w-full max-h-[85vh] object-contain rounded-[2rem] shadow-[0_40px_80px_rgba(0,0,0,0.8)] border border-white/5"
         sizes="100vw"
       />
 

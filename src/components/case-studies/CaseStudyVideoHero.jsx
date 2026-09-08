@@ -85,23 +85,42 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
   // Scale from 0.45 to 1.0 over scroll
   const scale = useTransform(scrollYProgress, [0, 0.7], [0.45, 1]);
-  const borderRadiusPx = useTransform(scrollYProgress, [0, 0.7], [28, 0]);
   const videoOpacity = useTransform(scrollYProgress, [0, 0.15], [0.6, 1]);
   const overlayOpacity = useTransform(scrollYProgress, [0.4, 0.65], [1, 0]);
 
-  // Auto-play video when zoom is nearly complete
+  // Auto-play video when zoom is nearly complete; pause when scrolled back up or past section
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    if (v >= 0.6 && !hasStartedPlaying && videoRef.current) {
-      videoRef.current.play().catch(() => {});
-      setHasStartedPlaying(true);
-      setIsFullyZoomed(true);
-    }
-    if (v < 0.4 && hasStartedPlaying && videoRef.current) {
-      videoRef.current.pause();
-      setHasStartedPlaying(false);
-      setIsFullyZoomed(false);
+    if (v >= 0.55 && v <= 1.02) {
+      if (!hasStartedPlaying && videoRef.current) {
+        videoRef.current.play().catch(() => {});
+        setHasStartedPlaying(true);
+        setIsFullyZoomed(true);
+      }
+    } else {
+      if (hasStartedPlaying && videoRef.current) {
+        videoRef.current.pause();
+        setHasStartedPlaying(false);
+        setIsFullyZoomed(false);
+      }
     }
   });
+
+  // IntersectionObserver to pause video playback whenever the container is out of the viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && videoRef.current) {
+          videoRef.current.pause();
+          setHasStartedPlaying(false);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   if (!video) return null;
 
@@ -137,16 +156,19 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
         {/* Zooming video container */}
         <motion.div
-          className={`relative z-10 overflow-hidden ${!canAutoplay && !isPlayingEmbed ? 'cursor-pointer' : ''}`}
+          className={`relative z-10 overflow-hidden flex items-center justify-center transition-[border-radius] duration-300 ${
+            isFullyZoomed ? 'rounded-none' : 'rounded-2xl md:rounded-3xl'
+          } ${!canAutoplay && !isPlayingEmbed ? 'cursor-pointer' : ''}`}
           onClick={() => {
             if (!canAutoplay && !isPlayingEmbed) setIsPlayingEmbed(true);
           }}
           style={{
             scale,
-            borderRadius: borderRadiusPx,
             opacity: videoOpacity,
             width: '100%',
             height: '100%',
+            willChange: 'transform',
+            transform: 'translate3d(0,0,0)',
           }}
         >
           {/* Direct video (autoplay-capable) */}
@@ -159,14 +181,18 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
               loop
               playsInline
               preload="metadata"
-              className="w-full h-full object-contain md:object-cover"
+              className="w-full h-full max-h-screen object-contain"
+              style={{
+                willChange: 'transform',
+                transform: 'translate3d(0,0,0)',
+              }}
               onPlay={() => setHasStartedPlaying(true)}
               onPause={() => setHasStartedPlaying(false)}
             />
           ) : isPlayingEmbed ? (
             <iframe 
               src={withAutoplay(getSafeEmbedUrl(rawSrc))} 
-              className="w-full h-full" 
+              className="w-full h-full object-contain" 
               allow="autoplay; fullscreen; picture-in-picture" 
               allowFullScreen
             />
@@ -174,7 +200,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
             <CaseStudyMedia
               src={thumbnailUrl}
               alt={video.videoTitle || 'Video thumbnail'}
-              className="w-full h-full object-contain md:object-cover"
+              className="w-full h-full object-contain"
               sizes="100vw"
             />
           ) : (

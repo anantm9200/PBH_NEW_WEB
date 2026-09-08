@@ -517,11 +517,65 @@ const FlowConnection = ({ d }) => {
 // Staggered brick layout: images alternate left/right with editorial text interleaved.
 // No images are cropped; uses flexible aspect-ratio aware containers.
 // ═══════════════════════════════════════════════════════════
+const parseCaseStudyContent = (rawText) => {
+  if (!rawText) return [];
+
+  // Step 1: Normalize inline bullet markers (e.g. " • " or "•" embedded within running text)
+  // so each bullet starts on its own line
+  let normalized = rawText.replace(/\s*([•\u2022\u25cf\u25aa])\s*/g, '\n• ');
+
+  // Split into trimmed lines
+  const lines = normalized.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const hasPointers = lines.some(l => /^[•\-\*\u2022\u25cf\u25aa]\s*/.test(l));
+
+  if (!hasPointers) {
+    return [{ type: 'paragraph', text: rawText }];
+  }
+
+  const sections = [];
+  let currentPointers = [];
+
+  lines.forEach((line) => {
+    if (/^[•\-\*\u2022\u25cf\u25aa]\s*/.test(line)) {
+      let itemText = line.replace(/^[•\-\*\u2022\u25cf\u25aa]\s*/, '').trim();
+
+      // Check if a trailing full sentence was attached to the last bullet without a line break
+      // e.g. "Aspirational without losing authenticity The communication also needed to evolve..."
+      const trailingSentenceMatch = itemText.match(
+        /^(.*?[a-z0-9])([.!?]?)\s+((?:The|This|Our|These|Such|In|With|Across|Over|We|It|As|To|By)\s+[a-z]+(?:\s+[a-z]+){2,}.*)$/i
+      );
+
+      if (trailingSentenceMatch && trailingSentenceMatch[1].length > 3) {
+        currentPointers.push(trailingSentenceMatch[1].trim() + (trailingSentenceMatch[2] || ''));
+        if (currentPointers.length > 0) {
+          sections.push({ type: 'pointers', items: [...currentPointers] });
+          currentPointers = [];
+        }
+        sections.push({ type: 'paragraph', text: trailingSentenceMatch[3].trim() });
+      } else {
+        currentPointers.push(itemText);
+      }
+    } else {
+      if (currentPointers.length > 0) {
+        sections.push({ type: 'pointers', items: [...currentPointers] });
+        currentPointers = [];
+      }
+      sections.push({ type: 'paragraph', text: line });
+    }
+  });
+
+  if (currentPointers.length > 0) {
+    sections.push({ type: 'pointers', items: [...currentPointers] });
+  }
+
+  return sections;
+};
+
 const renderCaseStudyTextBlock = (rawText, textItem, accentColor = '#be185d') => {
   if (!rawText) return null;
 
-  const rawLines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-  const hasPointers = rawLines.some(l => /^[•\-\*\u2022]\s*/.test(l));
+  const sections = parseCaseStudyContent(rawText);
+  const hasPointers = sections.some(s => s.type === 'pointers');
 
   if (!hasPointers) {
     const isShort = rawText.length < 180;
@@ -537,30 +591,10 @@ const renderCaseStudyTextBlock = (rawText, textItem, accentColor = '#be185d') =>
     );
   }
 
-  // Parse lines into paragraphs and pointer lists
-  const sections = [];
-  let currentPointers = [];
-
-  rawLines.forEach((line) => {
-    if (/^[•\-\*\u2022]\s*/.test(line)) {
-      currentPointers.push(line.replace(/^[•\-\*\u2022]\s*/, ''));
-    } else {
-      if (currentPointers.length > 0) {
-        sections.push({ type: 'pointers', items: [...currentPointers] });
-        currentPointers = [];
-      }
-      sections.push({ type: 'paragraph', text: line });
-    }
-  });
-
-  if (currentPointers.length > 0) {
-    sections.push({ type: 'pointers', items: [...currentPointers] });
-  }
-
   return (
     <motion.div
       variants={textItem}
-      className="w-full max-w-4xl mx-auto flex flex-col items-center text-center font-secondary text-base md:text-lg lg:text-xl text-white/85 leading-relaxed md:leading-loose font-light"
+      className="w-full max-w-4xl mx-auto flex flex-col items-center font-secondary text-base md:text-lg lg:text-xl text-white/85 leading-relaxed md:leading-loose font-light"
     >
       {sections.map((sec, idx) => {
         if (sec.type === 'pointers') {
@@ -572,7 +606,7 @@ const renderCaseStudyTextBlock = (rawText, textItem, accentColor = '#be185d') =>
               {sec.items.map((item, pIdx) => (
                 <li key={pIdx} className="flex items-start gap-3.5 text-white/90 group">
                   <span
-                    className="w-2 h-2 rounded-full mt-2.5 shrink-0 transition-transform duration-300 group-hover:scale-125"
+                    className="w-2.5 h-2.5 rounded-full mt-2.5 shrink-0 transition-transform duration-300 group-hover:scale-125"
                     style={{ backgroundColor: accentColor || '#be185d' }}
                   />
                   <span className="leading-relaxed">{item}</span>
@@ -582,7 +616,7 @@ const renderCaseStudyTextBlock = (rawText, textItem, accentColor = '#be185d') =>
           );
         }
         return (
-          <p key={`para-${idx}`} className="my-2 max-w-3xl leading-relaxed md:leading-loose">
+          <p key={`para-${idx}`} className="my-2 max-w-3xl leading-relaxed md:leading-loose text-white/80 text-center md:text-left w-full">
             {sec.text}
           </p>
         );
@@ -611,30 +645,38 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
     { label: content?.solution2Label || "Execution", text: content?.solution2 || content?.impact }
   ].filter(b => b.text && b.text.length > 10);
 
-  // Read original dimensions from Sanity URL to drive the layout geometry
-  const enhancedImages = images.map(img => {
-    let aspect = 1; // Fallback
-    // Ensure we correctly find the url, whether it's directly on img or deeply nested
-    let url = img.url || img.asset?.url || img.image?.url || img.image?.asset?.url || img.imageUrl || img.src;
-    let isBookmark = false;
-    if (url && typeof url === 'string') {
-      if (url.toLowerCase().includes('bookmark') || url.includes('4c13d59bce588790d4ad1d2685ed06881685e109')) {
+  const enhancedImages = images
+    .filter(img => {
+      // Exclude low-res square icons (e.g. 324x324) that cause blurriness in high-res photo galleries
+      const url = img.url || img.asset?.url || img.image?.url || img.imageUrl || img.src || '';
+      if (typeof url === 'string' && (url.includes('324x324') || url.includes('c1f9abd9'))) {
+        return false;
+      }
+      return true;
+    })
+    .map(img => {
+      let aspect = 1; // Fallback
+      // Ensure we correctly find the url, whether it's directly on img or deeply nested
+      let url = img.url || img.asset?.url || img.image?.url || img.image?.asset?.url || img.imageUrl || img.src;
+      let isBookmark = false;
+      if (url && typeof url === 'string') {
+        if (url.toLowerCase().includes('bookmark') || url.includes('4c13d59bce588790d4ad1d2685ed06881685e109')) {
+          url = '/creators-connect-bookmark-1450x4330.png';
+          aspect = 1450 / 4330;
+          isBookmark = true;
+        } else {
+          const match = url.match(/-(\d+)x(\d+)\./);
+          if (match) {
+            aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
+          }
+        }
+      } else if (img.asset?._ref && (img.asset._ref.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || img.asset._ref.toLowerCase().includes('bookmark'))) {
         url = '/creators-connect-bookmark-1450x4330.png';
         aspect = 1450 / 4330;
         isBookmark = true;
-      } else {
-        const match = url.match(/-(\d+)x(\d+)\./);
-        if (match) {
-          aspect = parseInt(match[1], 10) / parseInt(match[2], 10);
-        }
       }
-    } else if (img.asset?._ref && (img.asset._ref.includes('4c13d59bce588790d4ad1d2685ed06881685e109') || img.asset._ref.toLowerCase().includes('bookmark'))) {
-      url = '/creators-connect-bookmark-1450x4330.png';
-      aspect = 1450 / 4330;
-      isBookmark = true;
-    }
-    return { ...img, url, aspect, isPortrait: aspect < 0.95, isBookmark }; // Strict portrait check
-  });
+      return { ...img, url, aspect, isPortrait: aspect < 0.95, isBookmark }; // Strict portrait check
+    });
 
   const slots = [];
   let textIdx = 0;
@@ -866,7 +908,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         style={{ flex: `${portrait.aspect} ${portrait.aspect} 0`, aspectRatio: portrait.aspect }}
                         className={`relative w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${portrait.isBookmark ? 'bg-black/30 backdrop-blur-sm' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
-                        <CaseStudyMedia item={portrait} alt={portrait?.alt} className={`absolute inset-0 w-full h-full ${(portrait.isBookmark || containImages) ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 45vw, 100vw" />
+                        <CaseStudyMedia item={portrait} alt={portrait?.alt} className={`absolute inset-0 w-full h-full ${(portrait.isBookmark || containImages || portrait.isPortrait) ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 50vw, 100vw" />
                       </motion.div>
 
                       {/* TWO STACKED LANDSCAPES */}
@@ -881,9 +923,9 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           viewport={{ once: true, margin: '-10%' }}
                           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                           style={{ flex: `${l1.aspect} ${l1.aspect} 0`, aspectRatio: l1.aspect }}
-                          className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                          className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${(containImages || l1.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                          <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                          <CaseStudyMedia item={l1} alt={l1?.alt} className={`absolute inset-0 w-full h-full ${(containImages || l1.isPortrait) ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 50vw, 100vw" />
                         </motion.div>
                         <motion.div 
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 40, scale: 0.95 }}
@@ -892,9 +934,9 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           viewport={{ once: true, margin: '-10%' }}
                           transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                           style={{ flex: `${l2.aspect} ${l2.aspect} 0`, aspectRatio: l2.aspect }}
-                          className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                          className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${(containImages || l2.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
                         >
-                          <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 33vw, 100vw" />
+                          <CaseStudyMedia item={l2} alt={l2?.alt} className={`absolute inset-0 w-full h-full ${(containImages || l2.isPortrait) ? 'object-contain' : 'object-cover'}`} sizes="(min-width: 768px) 50vw, 100vw" />
                         </motion.div>
                       </div>
                     </div>
@@ -915,13 +957,13 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         viewport={{ once: true, margin: '-10%' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
                         style={{ flex: isMobile ? 'none' : `${img.aspect} ${img.aspect} 0`, aspectRatio: img.aspect }}
-                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isNarrowBookmark ? 'max-w-[320px] md:max-w-none mx-auto rounded-[20px] md:rounded-none' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
+                        className={`relative min-w-0 w-full overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isNarrowBookmark ? 'max-w-[320px] md:max-w-none mx-auto rounded-[20px] md:rounded-none' : ''} ${(containImages || img.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
                       >
                         <CaseStudyMedia
                           item={img}
                           alt={img?.alt || 'Gallery'}
-                          className={`absolute inset-0 w-full h-full ${containImages ? 'object-contain' : 'object-cover'}`}
-                          sizes="(min-width: 1024px) 60vw, 100vw"
+                          className={`absolute inset-0 w-full h-full ${(containImages || img.isPortrait || isNarrowBookmark) ? 'object-contain' : 'object-cover'}`}
+                          sizes="(min-width: 1024px) 100vw, 100vw"
                         />
                       </motion.div>
                     );
