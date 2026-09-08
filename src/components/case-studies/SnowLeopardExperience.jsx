@@ -664,6 +664,9 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
           url = '/creators-connect-bookmark-1450x4330.png';
           aspect = 1450 / 4330;
           isBookmark = true;
+        } else if (url.includes('084defa32f33ae616dd0e7512ca14482a8d12abc')) {
+          url = '/creators-connect-stage-enhanced-4240x2384.jpg';
+          aspect = 4240 / 2384;
         } else {
           const match = url.match(/-(\d+)x(\d+)\./);
           if (match) {
@@ -674,6 +677,9 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
         url = '/creators-connect-bookmark-1450x4330.png';
         aspect = 1450 / 4330;
         isBookmark = true;
+      } else if (img.asset?._ref && img.asset._ref.includes('084defa32f33ae616dd0e7512ca14482a8d12abc')) {
+        url = '/creators-connect-stage-enhanced-4240x2384.jpg';
+        aspect = 4240 / 2384;
       }
       return { ...img, url, aspect, isPortrait: aspect < 0.95, isBookmark }; // Strict portrait check
     });

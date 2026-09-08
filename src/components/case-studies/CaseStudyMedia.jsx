@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
-const RESPONSIVE_WIDTHS = [960, 1280, 1600, 1920, 2560, 3840];
+const RESPONSIVE_WIDTHS = [1600, 2048, 2560, 3840, 5120, 7008];
 
 export const getMediaUrl = (item) => {
   if (!item) return null;
@@ -23,6 +23,10 @@ export const getMediaUrl = (item) => {
     // Substitute high-resolution 1450x4330 master asset for the low-res 145x433 bookmark
     if (rawUrl.toLowerCase().includes('bookmark') || rawUrl.includes('4c13d59bce588790d4ad1d2685ed06881685e109')) {
       return '/creators-connect-bookmark-1450x4330.png';
+    }
+    // Substitute sharpened high-res master asset for the stage photo
+    if (rawUrl.includes('084defa32f33ae616dd0e7512ca14482a8d12abc')) {
+      return '/creators-connect-stage-enhanced-4240x2384.jpg';
     }
   }
 
@@ -81,7 +85,7 @@ const withImageWidth = (url, width) => {
     nextUrl.searchParams.set('w', String(width));
     nextUrl.searchParams.set('fit', 'max');
     nextUrl.searchParams.set('auto', 'format');
-    if (!nextUrl.searchParams.has('q')) nextUrl.searchParams.set('q', '98');
+    if (!nextUrl.searchParams.has('q')) nextUrl.searchParams.set('q', '100');
     return nextUrl.toString();
   } catch {
     return null;
