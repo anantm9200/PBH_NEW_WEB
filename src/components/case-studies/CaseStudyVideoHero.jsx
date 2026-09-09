@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { Play, X } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, X } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
 import { getEmbedThumbnailUrl, getSafeEmbedUrl } from '../../lib/videoUtils';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
@@ -70,13 +70,51 @@ export const toComparableVideoUrl = (url) => {
   }
 };
 
-/** Refokus-style scroll-driven zoom reveal for video. */
+const GLOBAL_SOUND_EVENT = 'pbh-video-sound-toggle';
+const getInitialMuted = () => {
+  try {
+    return window.__pbh_video_sound_enabled !== true;
+  } catch {
+    return true;
+  }
+};
+const setGlobalMuted = (muted) => {
+  try {
+    window.__pbh_video_sound_enabled = !muted;
+    window.dispatchEvent(new CustomEvent(GLOBAL_SOUND_EVENT, { detail: { muted } }));
+  } catch {}
+};
+
+/** Refokus-style scroll-driven zoom reveal for video with sound support. */
 const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
   const [isPlayingEmbed, setIsPlayingEmbed] = useState(false);
   const [isFullyZoomed, setIsFullyZoomed] = useState(false);
+  const [isMuted, setIsMuted] = useState(getInitialMuted);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [showControls, setShowControls] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const controlsTimeoutRef = useRef(null);
+
+  // Sync sound setting across multiple videos in the session
+  useEffect(() => {
+    const handleSoundChange = (e) => {
+      const newMuted = e.detail?.muted;
+      if (typeof newMuted === 'boolean') {
+        setIsMuted(newMuted);
+        if (videoRef.current) {
+          videoRef.current.muted = newMuted;
+          if (!newMuted) videoRef.current.volume = 1;
+        }
+      }
+    };
+    window.addEventListener(GLOBAL_SOUND_EVENT, handleSoundChange);
+    return () => window.removeEventListener(GLOBAL_SOUND_EVENT, handleSoundChange);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -88,17 +126,105 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
   const videoOpacity = useTransform(scrollYProgress, [0, 0.15], [0.6, 1]);
   const overlayOpacity = useTransform(scrollYProgress, [0.4, 0.65], [1, 0]);
 
+  const triggerControlsActivity = () => {
+    setShowControls(true);
+    if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
+    controlsTimeoutRef.current = setTimeout(() => {
+      setShowControls(false);
+    }, 2800);
+  };
+
+  const toggleSound = (e) => {
+    if (e) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    if (!videoRef.current) return;
+    const nextMuted = !isMuted;
+    videoRef.current.muted = nextMuted;
+    if (!nextMuted) {
+      videoRef.current.volume = 1;
+      if (videoRef.current.paused) {
+        videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+      }
+    }
+    setIsMuted(nextMuted);
+    setGlobalMuted(nextMuted);
+    triggerControlsActivity();
+  };
+
+  const togglePlay = (e) => {
+    if (e) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+    triggerControlsActivity();
+  };
+
+  const handleSeek = (e) => {
+    e.stopPropagation();
+    const val = parseFloat(e.target.value);
+    if (videoRef.current && !isNaN(val)) {
+      videoRef.current.currentTime = val;
+      setCurrentTime(val);
+    }
+    triggerControlsActivity();
+  };
+
+  const toggleFullscreen = (e) => {
+    if (e) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    const container = containerRef.current;
+    if (!container) return;
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().catch(() => {});
+      setIsFullscreen(true);
+    } else {
+      document.exitFullscreen().catch(() => {});
+      setIsFullscreen(false);
+    }
+    triggerControlsActivity();
+  };
+
+  const formatTime = (secs) => {
+    if (isNaN(secs) || secs === Infinity) return '0:00';
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
   // Auto-play video when zoom is nearly complete; pause when scrolled back up or past section
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     if (v >= 0.55 && v <= 1.02) {
       if (!hasStartedPlaying && videoRef.current) {
-        videoRef.current.play().catch(() => {});
+        const wantsSound = window.__pbh_video_sound_enabled === true;
+        videoRef.current.muted = !wantsSound;
+        setIsMuted(!wantsSound);
+        videoRef.current.play().then(() => {
+          setIsPlaying(true);
+        }).catch(() => {
+          if (wantsSound && videoRef.current) {
+            videoRef.current.muted = true;
+            setIsMuted(true);
+            videoRef.current.play().catch(() => {});
+          }
+        });
         setHasStartedPlaying(true);
         setIsFullyZoomed(true);
       }
     } else {
       if (hasStartedPlaying && videoRef.current) {
         videoRef.current.pause();
+        setIsPlaying(false);
         setHasStartedPlaying(false);
         setIsFullyZoomed(false);
       }
@@ -113,6 +239,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
       ([entry]) => {
         if (!entry.isIntersecting && videoRef.current) {
           videoRef.current.pause();
+          setIsPlaying(false);
           setHasStartedPlaying(false);
         }
       },
@@ -131,6 +258,38 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
   const directSrc = canAutoplay ? (video.uploadedVideoUrl || video.videoFileUrl || rawSrc) : null;
 
   const bgColor = theme?.bgDeep || backgroundColor || '#1a0a2e';
+
+  const handleContainerClick = () => {
+    if (!canAutoplay) {
+      if (!isPlayingEmbed) setIsPlayingEmbed(true);
+      return;
+    }
+    if (!hasStartedPlaying && videoRef.current) {
+      const wantsSound = window.__pbh_video_sound_enabled === true;
+      videoRef.current.muted = !wantsSound;
+      setIsMuted(!wantsSound);
+      videoRef.current.play().then(() => {
+        setIsPlaying(true);
+        setHasStartedPlaying(true);
+      }).catch(() => {
+        if (videoRef.current) {
+          videoRef.current.muted = true;
+          setIsMuted(true);
+          videoRef.current.play().catch(() => {});
+        }
+        setHasStartedPlaying(true);
+      });
+      triggerControlsActivity();
+      return;
+    }
+    // If playing and muted: single-click immediately unmutes with sound!
+    if (isMuted) {
+      toggleSound();
+    } else {
+      togglePlay();
+    }
+    triggerControlsActivity();
+  };
 
   return (
     <section
@@ -156,12 +315,11 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
         {/* Zooming video container */}
         <motion.div
-          className={`relative z-10 overflow-hidden flex items-center justify-center transition-[border-radius] duration-300 ${
+          className={`relative z-10 overflow-hidden flex items-center justify-center transition-[border-radius] duration-300 cursor-pointer ${
             isFullyZoomed ? 'rounded-none' : 'rounded-2xl md:rounded-3xl'
-          } ${!canAutoplay && !isPlayingEmbed ? 'cursor-pointer' : ''}`}
-          onClick={() => {
-            if (!canAutoplay && !isPlayingEmbed) setIsPlayingEmbed(true);
-          }}
+          }`}
+          onClick={handleContainerClick}
+          onMouseMove={triggerControlsActivity}
           style={{
             scale,
             opacity: videoOpacity,
@@ -177,7 +335,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
               ref={videoRef}
               src={directSrc}
               poster={thumbnailUrl || undefined}
-              muted
+              muted={isMuted}
               loop
               playsInline
               preload="metadata"
@@ -186,8 +344,23 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
                 willChange: 'transform',
                 transform: 'translate3d(0,0,0)',
               }}
-              onPlay={() => setHasStartedPlaying(true)}
-              onPause={() => setHasStartedPlaying(false)}
+              onPlay={() => {
+                setHasStartedPlaying(true);
+                setIsPlaying(true);
+              }}
+              onPause={() => {
+                setIsPlaying(false);
+              }}
+              onTimeUpdate={() => {
+                if (videoRef.current) {
+                  setCurrentTime(videoRef.current.currentTime);
+                }
+              }}
+              onLoadedMetadata={() => {
+                if (videoRef.current) {
+                  setDuration(videoRef.current.duration);
+                }
+              }}
             />
           ) : isPlayingEmbed ? (
             <iframe 
@@ -209,6 +382,106 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
               style={{ background: `radial-gradient(ellipse at 40% 40%, ${theme?.ambientGlow || '#5f5da2'}40, ${bgColor})` }}
             />
           )}
+
+          {/* Floating Sound Toggle Pill (Top-Right: high visibility, never blocks subtitles) */}
+          {canAutoplay && hasStartedPlaying && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3 }}
+              onClick={toggleSound}
+              className="absolute top-6 right-6 md:top-8 md:right-8 z-30 pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-xl border border-white/25 text-white font-secondary text-xs md:text-sm font-medium shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-all hover:scale-105 active:scale-95 group cursor-pointer"
+              title={isMuted ? 'Click to turn sound on' : 'Click to mute sound'}
+            >
+              {isMuted ? (
+                <>
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+                  </span>
+                  <VolumeX className="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-colors" />
+                  <span className="text-white/95 group-hover:text-white font-medium">Click for Sound</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-4 h-4 text-teal-400 group-hover:text-teal-300 transition-colors animate-pulse" />
+                  <span className="text-white/95 group-hover:text-white font-medium">Sound On</span>
+                </>
+              )}
+            </motion.button>
+          )}
+
+          {/* Floating Modern Hover Controls (Bottom: seekbar, play/pause, volume, fullscreen) */}
+          <AnimatePresence>
+            {canAutoplay && hasStartedPlaying && (showControls || !isPlaying) && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: 0.2 }}
+                className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-12 md:right-12 z-30 pointer-events-auto flex flex-col gap-2 p-3 md:p-3.5 rounded-2xl bg-black/65 backdrop-blur-xl border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Progress Track */}
+                <div className="w-full flex items-center">
+                  <input
+                    type="range"
+                    min={0}
+                    max={duration || 100}
+                    step={0.1}
+                    value={currentTime}
+                    onChange={handleSeek}
+                    className="w-full h-1.5 bg-white/20 hover:bg-white/30 rounded-lg appearance-none cursor-pointer accent-teal-400 hover:accent-teal-300 transition-all"
+                  />
+                </div>
+                {/* Control Buttons */}
+                <div className="flex items-center justify-between pt-0.5">
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                      title={isPlaying ? 'Pause' : 'Play'}
+                    >
+                      {isPlaying ? (
+                        <Pause className="w-4 h-4 fill-white" />
+                      ) : (
+                        <Play className="w-4 h-4 fill-white translate-x-0.5" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleSound}
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors cursor-pointer"
+                      title={isMuted ? 'Unmute' : 'Mute'}
+                    >
+                      {isMuted ? <VolumeX className="w-3.5 h-3.5 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
+                      <span>{isMuted ? 'Muted' : 'Sound On'}</span>
+                    </button>
+                    <span className="text-xs text-white/70 font-mono select-none">
+                      {formatTime(currentTime)} / {formatTime(duration)}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {video.videoTitle && (
+                      <span className="hidden sm:inline text-xs text-white/50 tracking-wider uppercase font-medium">
+                        {video.videoTitle}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={toggleFullscreen}
+                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                      title="Fullscreen"
+                    >
+                      {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Dark overlay that fades as zoom progresses */}
           <motion.div
