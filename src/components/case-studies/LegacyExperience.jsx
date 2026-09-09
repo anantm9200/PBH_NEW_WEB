@@ -156,6 +156,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
             videoSubtitle: project.videoSection.videoSubtitle,
             thumbnailUrl: project.videoSection.thumbnailUrl,
             videoUrl: getSafeEmbedUrl(project.videoSection.videoUrl),
+            rawVideoUrl: project.videoSection.videoUrl,
             videoFileUrl: project.videoSection.videoFileUrl,
             orientation: project.videoSection.orientation
           });
@@ -167,6 +168,7 @@ const LegacyExperience = ({ project, navigate, palette }) => {
               videoSubtitle: v.videoSubtitle,
               thumbnailUrl: v.thumbnailUrl,
               videoUrl: getSafeEmbedUrl(v.videoUrl),
+              rawVideoUrl: v.videoUrl,
               videoFileUrl: v.videoFileUrl,
               orientation: project.videoSection.orientation
             });

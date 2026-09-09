@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, X } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, X, ExternalLink } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
 import { getEmbedThumbnailUrl, getSafeEmbedUrl } from '../../lib/videoUtils';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
@@ -68,6 +68,54 @@ export const toComparableVideoUrl = (url) => {
   } catch {
     return String(url).replace(/\/+$/, '').toLowerCase();
   }
+};
+
+export const getExternalVideoInfo = (video) => {
+  const raw = video?.rawVideoUrl || video?.videoUrl || video?.embedUrl || '';
+  if (!raw) return null;
+  const isInstagram = /instagram\.com/i.test(raw);
+  const isYouTube = /youtu\.?be/i.test(raw);
+  const isVimeo = /vimeo\.com/i.test(raw);
+
+  let cleanUrl = raw;
+  if (isInstagram) {
+    const match = raw.match(/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+    if (match && match[1]) {
+      cleanUrl = `https://www.instagram.com/reel/${match[1]}/`;
+    }
+  } else if (isYouTube) {
+    const match = raw.match(/(?:watch\?v=|embed\/|shorts\/|youtu\.be\/)([A-Za-z0-9_-]+)/i);
+    if (match && match[1]) {
+      cleanUrl = `https://www.youtube.com/watch?v=${match[1]}`;
+    }
+  } else if (isVimeo) {
+    const match = raw.match(/(?:video\/|vimeo\.com\/)(\d+)/i);
+    if (match && match[1]) {
+      cleanUrl = `https://vimeo.com/${match[1]}`;
+    }
+  }
+
+  let label = 'Watch Video';
+  let platform = 'External Link';
+  if (isInstagram) {
+    label = 'Watch Reel on Instagram';
+    platform = 'Instagram';
+  } else if (isYouTube) {
+    label = 'Watch on YouTube';
+    platform = 'YouTube';
+  } else if (isVimeo) {
+    label = 'Watch on Vimeo';
+    platform = 'Vimeo';
+  }
+
+  return {
+    url: cleanUrl,
+    label,
+    platform,
+    isInstagram,
+    isYouTube,
+    isVimeo
+  };
 };
 
 const GLOBAL_SOUND_EVENT = 'pbh-video-sound-toggle';
@@ -304,12 +352,16 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
   const isDirectFile = DIRECT_VIDEO_RE.test(rawSrc);
   const canAutoplay = !!(video.uploadedVideoUrl || video.videoFileUrl || isDirectFile);
   const directSrc = canAutoplay ? (video.uploadedVideoUrl || video.videoFileUrl || rawSrc) : null;
+  const externalInfo = !canAutoplay ? getExternalVideoInfo(video) : null;
 
   const bgColor = theme?.bgDeep || backgroundColor || '#1a0a2e';
 
   const handleContainerClick = () => {
     if (!canAutoplay) {
-      if (!isPlayingEmbed) setIsPlayingEmbed(true);
+      const targetUrl = externalInfo?.url || rawSrc;
+      if (targetUrl) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
       return;
     }
     if (!hasStartedPlaying && videoRef.current) {
@@ -364,7 +416,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
         {/* Zooming video container */}
         <motion.div
-          className={`relative z-10 overflow-hidden flex items-center justify-center transition-[border-radius] duration-300 cursor-pointer ${
+          className={`relative z-10 overflow-hidden flex items-center justify-center transition-[border-radius] duration-300 group cursor-pointer ${
             isFullyZoomed ? 'rounded-none' : 'rounded-2xl md:rounded-3xl'
           }`}
           onClick={handleContainerClick}
@@ -411,7 +463,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
                 }
               }}
             />
-          ) : isPlayingEmbed ? (
+          ) : isPlayingEmbed && !externalInfo?.isInstagram ? (
             <iframe 
               src={withAutoplay(getSafeEmbedUrl(rawSrc))} 
               className="w-full h-full object-contain" 
@@ -459,6 +511,21 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
                 </>
               )}
             </motion.button>
+          )}
+
+          {/* Floating External Platform Pill (Top-Right: for external videos like Instagram) */}
+          {!canAutoplay && externalInfo && (
+            <a
+              href={externalInfo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="absolute top-6 right-6 md:top-8 md:right-8 z-30 pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-xl border border-white/25 text-white font-secondary text-xs md:text-sm font-medium shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-all hover:scale-105 active:scale-95 group cursor-pointer"
+              title={`Open on ${externalInfo.platform}`}
+            >
+              <span className="text-white/95 group-hover:text-white font-medium">{externalInfo.platform}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-white/70 group-hover:text-white transition-colors" />
+            </a>
           )}
 
           {/* Floating Modern Hover Controls (Bottom: seekbar, play/pause, volume, fullscreen) */}
@@ -532,27 +599,43 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
             )}
           </AnimatePresence>
 
-          {/* Dark overlay that fades as zoom progresses */}
+          {/* Dark overlay that fades as zoom progresses for direct video, or stays at high contrast for external videos */}
           <motion.div
-            className="absolute inset-0 bg-black/30 pointer-events-none"
-            style={{ opacity: (hasStartedPlaying || isPlayingEmbed) ? 0 : overlayOpacity }}
+            className="absolute inset-0 bg-black/40 pointer-events-none"
+            style={{ opacity: canAutoplay ? (hasStartedPlaying ? 0 : overlayOpacity) : 0.45 }}
           />
 
-          {/* Play icon + title — fades out as zoom completes or immediately when video starts */}
+          {/* Center Play icon + title — fades out for direct video when playing; stays cleanly visible with link CTA for external videos */}
           <motion.div
-            className={`absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none transition-opacity duration-500 ${(hasStartedPlaying || isPlayingEmbed) ? 'opacity-0' : ''}`}
-            style={{ opacity: (hasStartedPlaying || isPlayingEmbed) ? 0 : overlayOpacity }}
+            className={`absolute inset-0 flex flex-col items-center justify-center z-20 transition-opacity duration-500 ${
+              canAutoplay
+                ? `pointer-events-none ${hasStartedPlaying ? 'opacity-0' : ''}`
+                : 'pointer-events-auto'
+            }`}
+            style={{ opacity: canAutoplay ? (hasStartedPlaying ? 0 : overlayOpacity) : 1 }}
           >
-            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/12 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-[0_0_60px_rgba(255,255,255,0.12)] mb-6">
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/12 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-[0_0_60px_rgba(255,255,255,0.12)] mb-6 group-hover:scale-105 transition-transform">
               <Play className="w-8 h-8 md:w-10 md:h-10 text-white translate-x-0.5" fill="currentColor" />
             </div>
-            <h3 className="text-white text-lg md:text-2xl font-primary font-semibold tracking-tight">
+            <h3 className="text-white text-xl md:text-3xl font-primary font-semibold tracking-tight text-center px-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
               {video.videoTitle || 'Watch Video'}
             </h3>
             {video.videoSubtitle && (
-              <p className="text-white/50 text-sm md:text-base mt-2 max-w-md text-center">
+              <p className="text-white/70 text-sm md:text-base mt-2 max-w-md text-center px-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                 {video.videoSubtitle}
               </p>
+            )}
+            {!canAutoplay && externalInfo && (
+              <a
+                href={externalInfo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="mt-6 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/20 hover:bg-white/30 text-white font-secondary text-sm md:text-base font-semibold backdrop-blur-xl border border-white/35 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all hover:scale-105 active:scale-95 group cursor-pointer pointer-events-auto"
+              >
+                <span>{externalInfo.label}</span>
+                <ExternalLink className="w-4 h-4 text-white/80 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
             )}
           </motion.div>
         </motion.div>
@@ -628,6 +711,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
         videoTitle: v.videoTitle || (idx === 0 ? directVideoTitle : undefined),
         videoSubtitle: v.videoSubtitle || (idx === 0 ? directVideoSubtitle : undefined),
         embedUrl: v.embedUrl,
+        rawVideoUrl: v.rawVideoUrl || v.videoUrl || v.embedUrl,
         uploadedVideoUrl: v.uploadedVideoUrl,
         thumbnailUrl: v.thumbnailUrl || (idx === 0 ? directThumbnailUrl : undefined),
       });
@@ -639,6 +723,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
       videoTitle: directVideoTitle,
       videoSubtitle: directVideoSubtitle,
       embedUrl: directEmbedUrl,
+      rawVideoUrl: heroVideoItem.rawVideoUrl || heroVideoItem.videoUrl || directEmbedUrl,
       uploadedVideoUrl: directUploadedVideoUrl,
       thumbnailUrl: directThumbnailUrl,
     });
@@ -670,6 +755,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
           videoTitle: hasDefaultTitle ? (v.videoTitle || existing.videoTitle) : existing.videoTitle,
           videoSubtitle: hasDefaultSubtitle ? (v.videoSubtitle || existing.videoSubtitle) : existing.videoSubtitle,
           thumbnailUrl: existing.thumbnailUrl || v.thumbnailUrl,
+          rawVideoUrl: v.rawVideoUrl || existing.rawVideoUrl || v.videoUrl,
           orientation: existing.orientation || v.orientation,
         };
         return;
@@ -680,6 +766,7 @@ const CaseStudyVideoHero = ({ videoHero, fallbackName = 'Case Study', allVideos 
         videoTitle: v.videoTitle || (idx === 0 ? directVideoTitle : undefined),
         videoSubtitle: v.videoSubtitle || (idx === 0 ? directVideoSubtitle : undefined),
         embedUrl: vEmbed,
+        rawVideoUrl: v.rawVideoUrl || v.videoUrl || vEmbed,
         uploadedVideoUrl: vUpload,
         thumbnailUrl: v.thumbnailUrl || (idx === 0 ? directThumbnailUrl : undefined),
       });
