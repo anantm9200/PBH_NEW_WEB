@@ -16,9 +16,9 @@ const PreVideoMedia = ({ project, mediaClassName = 'w-full max-h-[85vh] object-c
 
   const [isMuted, setIsMuted] = useState(() => {
     try {
-      return window.__pbh_video_sound_enabled !== true;
+      return window.__pbh_video_sound_enabled === false;
     } catch {
-      return true;
+      return false;
     }
   });
 

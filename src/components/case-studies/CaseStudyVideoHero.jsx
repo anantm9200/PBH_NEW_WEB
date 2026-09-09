@@ -73,9 +73,10 @@ export const toComparableVideoUrl = (url) => {
 const GLOBAL_SOUND_EVENT = 'pbh-video-sound-toggle';
 const getInitialMuted = () => {
   try {
-    return window.__pbh_video_sound_enabled !== true;
+    // Default to unmuted (sound on) unless the user explicitly muted it
+    return window.__pbh_video_sound_enabled === false;
   } catch {
-    return true;
+    return false;
   }
 };
 const setGlobalMuted = (muted) => {
@@ -114,6 +115,30 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
     };
     window.addEventListener(GLOBAL_SOUND_EVENT, handleSoundChange);
     return () => window.removeEventListener(GLOBAL_SOUND_EVENT, handleSoundChange);
+  }, []);
+
+  // Prime audio on any user scroll or gesture so when the full video preview
+  // is reached, sound starts automatically without requiring any clicking
+  useEffect(() => {
+    const handleUserGesture = () => {
+      if (window.__pbh_video_sound_enabled !== false && videoRef.current) {
+        videoRef.current.muted = false;
+        videoRef.current.volume = 1;
+        setIsMuted(false);
+      }
+    };
+    window.addEventListener('pointerdown', handleUserGesture, { passive: true });
+    window.addEventListener('touchstart', handleUserGesture, { passive: true });
+    window.addEventListener('scroll', handleUserGesture, { passive: true });
+    window.addEventListener('wheel', handleUserGesture, { passive: true });
+    window.addEventListener('keydown', handleUserGesture, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleUserGesture);
+      window.removeEventListener('touchstart', handleUserGesture);
+      window.removeEventListener('scroll', handleUserGesture);
+      window.removeEventListener('wheel', handleUserGesture);
+      window.removeEventListener('keydown', handleUserGesture);
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -202,22 +227,45 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   };
 
-  // Auto-play video when zoom is nearly complete; pause when scrolled back up or past section
+  // Auto-play video with SOUND as soon as zoom reaches the full video preview
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     if (v >= 0.55 && v <= 1.02) {
       if (!hasStartedPlaying && videoRef.current) {
-        const wantsSound = window.__pbh_video_sound_enabled === true;
+        const wantsSound = window.__pbh_video_sound_enabled !== false;
         videoRef.current.muted = !wantsSound;
+        if (wantsSound) videoRef.current.volume = 1;
         setIsMuted(!wantsSound);
-        videoRef.current.play().then(() => {
-          setIsPlaying(true);
-        }).catch(() => {
-          if (wantsSound && videoRef.current) {
-            videoRef.current.muted = true;
-            setIsMuted(true);
-            videoRef.current.play().catch(() => {});
-          }
-        });
+
+        const playPromise = videoRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            setIsPlaying(true);
+            if (wantsSound && videoRef.current) {
+              videoRef.current.muted = false;
+              videoRef.current.volume = 1;
+              setIsMuted(false);
+            }
+          }).catch(() => {
+            // If browser autoplay policy temporarily blocks unmuted on cold reload,
+            // play muted first so playback isn't halted, and immediately unmute on the next scroll/gesture
+            if (wantsSound && videoRef.current) {
+              videoRef.current.muted = true;
+              setIsMuted(true);
+              videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+            }
+            const unlockAudio = () => {
+              if (videoRef.current && window.__pbh_video_sound_enabled !== false) {
+                videoRef.current.muted = false;
+                videoRef.current.volume = 1;
+                setIsMuted(false);
+              }
+            };
+            window.addEventListener('scroll', unlockAudio, { once: true, passive: true });
+            window.addEventListener('wheel', unlockAudio, { once: true, passive: true });
+            window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+            window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+          });
+        }
         setHasStartedPlaying(true);
         setIsFullyZoomed(true);
       }
@@ -265,8 +313,9 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
       return;
     }
     if (!hasStartedPlaying && videoRef.current) {
-      const wantsSound = window.__pbh_video_sound_enabled === true;
+      const wantsSound = window.__pbh_video_sound_enabled !== false;
       videoRef.current.muted = !wantsSound;
+      if (wantsSound) videoRef.current.volume = 1;
       setIsMuted(!wantsSound);
       videoRef.current.play().then(() => {
         setIsPlaying(true);
