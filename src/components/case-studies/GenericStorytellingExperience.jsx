@@ -337,7 +337,7 @@ const StoryChapterCarousel = ({ images, project, SITE_SETTINGS, c }) => {
         style={{ width: 'min(85vw, 420px)' }}
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-8%" }}
+        viewport={{ once: true, margin: "400px" }}
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         {/* Adaptive Image Container */}

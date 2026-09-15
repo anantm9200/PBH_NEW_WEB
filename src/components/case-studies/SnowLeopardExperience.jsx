@@ -1314,7 +1314,7 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ margin: "-20%", once: true }}
+            viewport={{ margin: "400px", once: true }}
             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
             className="w-full text-center mt-40 mb-32 relative z-20"
           >
