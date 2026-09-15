@@ -124,12 +124,34 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
     
   const subtext = credits?.subtext;
 
-  // High-contrast, high-opacity text colors (deep indigo-purple, NOT black):
-  // For light/mid-tone case studies (HALE, ACS): deep indigo tones at 100% opacity
-  // For dark case studies (Creators Connect, Snow Leopard, etc.): 100% opaque vivid tone for titles, bold pure white for names
-  const titleColor = isLightBg ? '#312e81' : (finalBrandColor || '#c4b5fd');
-  const dotColor = isLightBg ? '#312e81' : (finalBrandColor || '#c4b5fd');
-  const nameColor = isLightBg ? '#262262' : '#ffffff';
+  // Per-case-study high-contrast text colors:
+  // HALE: dark blue (not black) on vibrant purple bg
+  // Navankur: deep rich amber-brown on warm brown bg
+  // ACS / other light bgs: deep indigo at 100% opacity
+  // Dark bgs: 100% opaque vivid brand tone for titles, bold white for names
+  let titleColor, dotColor, nameColor, tagColor, headingColor, accentGrad;
+
+  if (clientStr.includes('hale')) {
+    // Dark blue — clearly blue, not black
+    titleColor = '#1e40af'; dotColor = '#1e40af'; nameColor = '#1e3a8a';
+    tagColor = '#1e40af'; headingColor = '#1e3a8a';
+    accentGrad = 'linear-gradient(to right, #1e40af, #3b82f6)';
+  } else if (clientStr.includes('navankur')) {
+    // Deep rich amber-brown — much darker/saturated than the faded default
+    titleColor = '#c07d20'; dotColor = '#c07d20'; nameColor = '#ffffff';
+    tagColor = '#c07d20'; headingColor = null;
+    accentGrad = 'linear-gradient(to right, #c07d20, #d4a030)';
+  } else if (isLightBg) {
+    titleColor = '#312e81'; dotColor = '#312e81'; nameColor = '#262262';
+    tagColor = '#312e81'; headingColor = '#262262';
+    accentGrad = 'linear-gradient(to right, #312e81, #4338ca)';
+  } else {
+    titleColor = finalBrandColor || '#c4b5fd';
+    dotColor = finalBrandColor || '#c4b5fd';
+    nameColor = '#ffffff';
+    tagColor = null; headingColor = null;
+    accentGrad = `linear-gradient(to right, var(--brand-color), #8b5cf6, #d946ef)`;
+  }
 
   return (
     <section
@@ -164,25 +186,25 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
             className="lg:w-1/3 flex flex-col lg:sticky lg:top-32"
           >
             <div className="inline-flex items-center gap-4 mb-8">
-              <span className="h-[1px] w-12" style={{ backgroundColor: isLightBg ? '#312e81' : 'var(--brand-color)' }} />
+              <span className="h-[1px] w-12" style={{ backgroundColor: tagColor || 'var(--brand-color)' }} />
               <span 
                 className="t-body font-bold uppercase tracking-[0.4em]"
-                style={{ color: isLightBg ? '#312e81' : 'var(--brand-color)' }}
+                style={{ color: tagColor || 'var(--brand-color)' }}
               >
                 Credits & Architecture
               </span>
             </div>
             <h2 className={`t-display font-primary font-bold tracking-tighter leading-[0.9] pb-[0.15em] -mb-[0.15em] ${
-              isLightBg 
-                ? 'text-[#262262]' 
+              headingColor 
+                ? '' 
                 : 'text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/30 drop-shadow-2xl'
-            }`}>
+            }`} style={headingColor ? { color: headingColor } : undefined}>
               {heading.split(' ').map((word, i) => (
                  <span key={i} className="block">{word}</span>
               ))}
             </h2>
             {subtext && (
-              <p className={`t-body mt-8 max-w-sm ${isLightBg ? 'text-[#312e81]/80 font-medium' : 'text-white/50'}`}>
+              <p className={`t-body mt-8 max-w-sm ${tagColor ? 'font-medium' : 'text-white/50'}`} style={tagColor ? { color: tagColor, opacity: 0.8 } : undefined}>
                 {subtext}
               </p>
             )}
@@ -220,7 +242,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
                 {m.name && (
                   <p 
                     className={`t-body font-bold leading-tight mt-auto transition-colors duration-300 ${
-                      isLightBg ? 'text-[#262262]' : 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
+                      nameColor !== '#ffffff' ? '' : 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
                     }`}
                     style={{ color: nameColor }}
                   >
@@ -231,7 +253,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
                 {/* Animated Bottom Accent Line */}
                 <div 
                   className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-700 ease-out opacity-70"
-                  style={{ background: isLightBg ? 'linear-gradient(to right, #312e81, #4338ca)' : `linear-gradient(to right, var(--brand-color), #8b5cf6, #d946ef)` }}
+                  style={{ background: accentGrad }}
                 />
               </motion.div>
             ))}
