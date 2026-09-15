@@ -137,10 +137,10 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
     tagColor = '#1e40af'; headingColor = '#1e3a8a';
     accentGrad = 'linear-gradient(to right, #1e40af, #3b82f6)';
   } else if (clientStr.includes('navankur')) {
-    // Deep rich amber-brown — much darker/saturated than the faded default
-    titleColor = '#c07d20'; dotColor = '#c07d20'; nameColor = '#ffffff';
-    tagColor = '#c07d20'; headingColor = null;
-    accentGrad = 'linear-gradient(to right, #c07d20, #d4a030)';
+    // Deep dark roast brown (clearly dark brown, high contrast title tone)
+    titleColor = '#6c2405'; dotColor = '#6c2405'; nameColor = '#ffffff';
+    tagColor = '#6c2405'; headingColor = null;
+    accentGrad = 'linear-gradient(to right, #6c2405, #9a3412)';
   } else if (isLightBg) {
     titleColor = '#312e81'; dotColor = '#312e81'; nameColor = '#262262';
     tagColor = '#312e81'; headingColor = '#262262';
