@@ -124,12 +124,12 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
     
   const subtext = credits?.subtext;
 
-  // Darkened, high-contrast, high-opacity text colors:
-  // For light/mid-tone case studies (HALE, ACS): deep midnight tones with 100% opacity
+  // High-contrast, high-opacity text colors (deep indigo-purple, NOT black):
+  // For light/mid-tone case studies (HALE, ACS): deep indigo tones at 100% opacity
   // For dark case studies (Creators Connect, Snow Leopard, etc.): 100% opaque vivid tone for titles, bold pure white for names
-  const titleColor = isLightBg ? '#060b24' : (finalBrandColor || '#c4b5fd');
-  const dotColor = isLightBg ? '#060b24' : (finalBrandColor || '#c4b5fd');
-  const nameColor = isLightBg ? '#020514' : '#ffffff';
+  const titleColor = isLightBg ? '#312e81' : (finalBrandColor || '#c4b5fd');
+  const dotColor = isLightBg ? '#312e81' : (finalBrandColor || '#c4b5fd');
+  const nameColor = isLightBg ? '#262262' : '#ffffff';
 
   return (
     <section
@@ -164,17 +164,17 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
             className="lg:w-1/3 flex flex-col lg:sticky lg:top-32"
           >
             <div className="inline-flex items-center gap-4 mb-8">
-              <span className="h-[1px] w-12" style={{ backgroundColor: isLightBg ? '#060b24' : 'var(--brand-color)' }} />
+              <span className="h-[1px] w-12" style={{ backgroundColor: isLightBg ? '#312e81' : 'var(--brand-color)' }} />
               <span 
                 className="t-body font-bold uppercase tracking-[0.4em]"
-                style={{ color: isLightBg ? '#060b24' : 'var(--brand-color)' }}
+                style={{ color: isLightBg ? '#312e81' : 'var(--brand-color)' }}
               >
                 Credits & Architecture
               </span>
             </div>
             <h2 className={`t-display font-primary font-bold tracking-tighter leading-[0.9] pb-[0.15em] -mb-[0.15em] ${
               isLightBg 
-                ? 'text-[#020514]' 
+                ? 'text-[#262262]' 
                 : 'text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/30 drop-shadow-2xl'
             }`}>
               {heading.split(' ').map((word, i) => (
@@ -182,7 +182,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
               ))}
             </h2>
             {subtext && (
-              <p className={`t-body mt-8 max-w-sm ${isLightBg ? 'text-[#060b24]/80 font-medium' : 'text-white/50'}`}>
+              <p className={`t-body mt-8 max-w-sm ${isLightBg ? 'text-[#312e81]/80 font-medium' : 'text-white/50'}`}>
                 {subtext}
               </p>
             )}
@@ -220,7 +220,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
                 {m.name && (
                   <p 
                     className={`t-body font-bold leading-tight mt-auto transition-colors duration-300 ${
-                      isLightBg ? 'text-[#020514]' : 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
+                      isLightBg ? 'text-[#262262]' : 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
                     }`}
                     style={{ color: nameColor }}
                   >
@@ -231,7 +231,7 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
                 {/* Animated Bottom Accent Line */}
                 <div 
                   className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-700 ease-out opacity-70"
-                  style={{ background: isLightBg ? 'linear-gradient(to right, #060b24, #1e1b4b)' : `linear-gradient(to right, var(--brand-color), #8b5cf6, #d946ef)` }}
+                  style={{ background: isLightBg ? 'linear-gradient(to right, #312e81, #4338ca)' : `linear-gradient(to right, var(--brand-color), #8b5cf6, #d946ef)` }}
                 />
               </motion.div>
             ))}
