@@ -202,7 +202,7 @@ const CaseStudyMedia = ({
       loop: true,
       muted: true,
       playsInline: true,
-      preload: 'none',
+      preload: 'auto',
       ...props,
       ...(motionProps || {}),
     };

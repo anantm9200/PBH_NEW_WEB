@@ -146,7 +146,7 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             draggable="false"
             className="absolute inset-0 h-full w-full object-contain select-none pointer-events-none"
           />
@@ -526,7 +526,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="max-h-[85vh] max-w-[92vw] object-contain rounded-[20px]"
               />
             ) : (

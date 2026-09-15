@@ -76,7 +76,7 @@ const PreVideoMedia = ({ project, mediaClassName = 'w-full max-h-[85vh] object-c
               muted={isMuted}
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               className={mediaClassName}
               aria-label={altText}
             />

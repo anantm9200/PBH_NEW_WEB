@@ -439,7 +439,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
               muted={isMuted}
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               className="w-full h-full max-h-screen object-contain"
               style={{
                 willChange: 'transform',
