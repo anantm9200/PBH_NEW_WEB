@@ -133,10 +133,10 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
   let titleColor, dotColor, nameColor, tagColor, headingColor, accentGrad;
 
   if (clientStr.includes('hale')) {
-    // Dark blue — clearly blue, not black
-    titleColor = '#1e40af'; dotColor = '#1e40af'; nameColor = '#1e3a8a';
-    tagColor = '#1e40af'; headingColor = '#1e3a8a';
-    accentGrad = 'linear-gradient(to right, #1e40af, #3b82f6)';
+    // Soft lavender titles + white names — clear hierarchy on vibrant purple bg
+    titleColor = '#c4b5fd'; dotColor = '#c4b5fd'; nameColor = '#ffffff';
+    tagColor = '#c4b5fd'; headingColor = '#ffffff';
+    accentGrad = 'linear-gradient(to right, #c4b5fd, #ffffff)';
   } else if (clientStr.includes('fermentech')) {
     // Bright vivid orange — high visibility against olive-green #464c42 bg
     titleColor = '#FF8C33'; dotColor = '#FF8C33'; nameColor = '#ffffff';
