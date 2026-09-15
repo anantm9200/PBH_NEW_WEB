@@ -28,8 +28,7 @@ export function useSanity(query, fallbackData = null, params = {}) {
 
     async function fetchData() {
       try {
-        const cacheBustedQuery = `${query} // cb=${Date.now()}`;
-        const result = await fetchCached(cacheBustedQuery, params);
+        const result = await fetchCached(query, params);
         if (isMounted) {
           if (result && (Array.isArray(result) ? result.length > 0 : Object.keys(result).length > 0)) {
             let finalResult = result;
