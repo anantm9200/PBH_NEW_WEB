@@ -225,7 +225,7 @@ const Narrative = ({ project }) => {
           <div className={`grid ${topBeats.length === 2 ? 'md:grid-cols-2' : 'grid-cols-1'} gap-x-16 gap-y-14 md:gap-y-20 w-full mb-16 md:mb-24`}>
             {topBeats.map((b, i) => (
               <motion.div key={b.k}
-                initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-12%' }}
+                initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '400px' }}
                 transition={{ duration: 1, delay: i * 0.08, ease: C.ease }}>
                 <div className="flex items-center gap-3 mb-5">
                   <span className="font-primary text-[17px] md:text-[22px]" style={{ color: C.terra }}>{String(i + 1).padStart(2, '0')}</span>
@@ -243,7 +243,7 @@ const Narrative = ({ project }) => {
         {/* Centered Solution in Box */}
         {solution && (
           <motion.div 
-            initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-12%' }}
+            initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '400px' }}
             transition={{ duration: 1, delay: 0.2, ease: C.ease }}
             className="w-full max-w-4xl border p-10 md:p-14 relative overflow-hidden shadow-2xl" 
             style={{ borderColor: `${C.terra}30`, backgroundColor: `${C.soilDeep}99` }}
@@ -266,7 +266,7 @@ const Narrative = ({ project }) => {
 
         {project.fullStory?.execution && (
           <motion.blockquote className="mt-24 md:mt-32 text-center"
-            initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-12%' }} transition={{ duration: 1.1, ease: C.ease }}>
+            initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '400px' }} transition={{ duration: 1.1, ease: C.ease }}>
             <span className="block font-primary mb-4 t-body" style={{ color: C.terra, lineHeight: 1 }}>“</span>
             <p className="font-light leading-snug mx-auto max-w-3xl t-body" style={{ color: C.cream }}>
               {project.fullStory.execution}

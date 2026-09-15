@@ -82,7 +82,7 @@ const NarrativeBlock = ({ index, label, paragraphs, accent = 'cyan', align = 'le
     <motion.section
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12%' }}
+      viewport={{ once: true, margin: '400px' }}
       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       className="relative w-full max-w-5xl mx-auto"
     >
@@ -902,7 +902,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                     initial={{ opacity: 0, y: 60, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     whileHover={{ scale: 1.02, transition: { type: 'spring', stiffness: 400, damping: 30 } }} 
-                    viewport={{ once: true, margin: '-10%' }}
+                    viewport={{ once: true, margin: '400px' }}
                     transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full relative origin-center"
                   >
@@ -925,7 +925,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                     initial={{ opacity: 0, y: 60, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
-                    viewport={{ once: true, margin: '-10%' }}
+                    viewport={{ once: true, margin: '400px' }}
                     transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                     className="relative overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.55)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center"
                   >
@@ -959,7 +959,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         initial={{ opacity: 0, x: !isMobile ? (isPLL ? -60 : 60) : 0, y: 40, scale: 0.95 }}
                         whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                         whileHover={{ scale: 1.02, x: isPLL ? -5 : 5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
-                        viewport={{ once: true, margin: '-10%' }}
+                        viewport={{ once: true, margin: '400px' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                         style={{ flex: `${portrait.aspect} ${portrait.aspect} 0`, aspectRatio: portrait.aspect }}
                         className={`relative w-full max-h-[80vh] md:max-h-none overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isPLL ? 'order-1' : 'order-2'} ${portrait.isBookmark ? 'bg-black/30 backdrop-blur-sm' : ''} ${containImages ? 'bg-black/40 backdrop-blur-md' : ''}`}
@@ -976,7 +976,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 20, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                           whileHover={{ scale: 1.02, x: isPLL ? 5 : -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
-                          viewport={{ once: true, margin: '-10%' }}
+                          viewport={{ once: true, margin: '400px' }}
                           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                           style={{ flex: `${l1.aspect} ${l1.aspect} 0`, aspectRatio: l1.aspect }}
                           className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${(containImages || l1.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
@@ -987,7 +987,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                           initial={{ opacity: 0, x: !isMobile ? (isPLL ? 60 : -60) : 0, y: 40, scale: 0.95 }}
                           whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                           whileHover={{ scale: 1.02, x: isPLL ? 5 : -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
-                          viewport={{ once: true, margin: '-10%' }}
+                          viewport={{ once: true, margin: '400px' }}
                           transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                           style={{ flex: `${l2.aspect} ${l2.aspect} 0`, aspectRatio: l2.aspect }}
                           className={`relative w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] flex cursor-pointer origin-center ${(containImages || l2.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}
@@ -1010,7 +1010,7 @@ const UniversalCaseStudyLayout = ({ images = [], title, subtext, content, contai
                         initial={{ opacity: 0, y: 40, scale: 0.95 }}
                         whileInView={{ opacity: 1, y: 0, scale: 1 }}
                         whileHover={{ scale: 1.02, y: -5, transition: { type: 'spring', stiffness: 400, damping: 30 } }}
-                        viewport={{ once: true, margin: '-10%' }}
+                        viewport={{ once: true, margin: '400px' }}
                         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
                         style={{ flex: isMobile ? 'none' : `${img.aspect} ${img.aspect} 0`, aspectRatio: img.aspect }}
                         className={`relative min-w-0 w-full max-h-[80vh] md:max-h-none overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] hover:shadow-[0_24px_64px_rgba(0,0,0,0.75)] flex items-center justify-center cursor-pointer origin-center ${isNarrowBookmark ? 'max-w-[320px] md:max-w-none mx-auto rounded-[20px] md:rounded-none' : ''} ${(containImages || img.isPortrait) ? 'bg-black/40 backdrop-blur-md' : ''}`}

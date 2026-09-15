@@ -68,7 +68,7 @@ const ElegantFade = ({ children, delay = 0, className = '' }) => (
   <motion.div
     initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-8%' }}
+    viewport={{ once: true, margin: '400px' }}
     transition={{ duration: 1.2, delay, ease: [0.25, 1, 0.5, 1] }}
     className={className}
   >
@@ -89,7 +89,7 @@ const ParallaxImage = ({ src, alt, item, delay = 0, yOffset = 20, className = ''
       ref={ref}
       initial={{ clipPath: 'inset(100% 0 0 0)', scale: 0.98 }}
       whileInView={{ clipPath: 'inset(0% 0 0 0)', scale: 1 }}
-      viewport={{ once: true, margin: '-5%' }}
+      viewport={{ once: true, margin: '400px' }}
       transition={{ duration: 1.2, delay, ease: [0.25, 1, 0.5, 1] }}
       className={`w-full relative group overflow-hidden bg-[#1e0e00]/40 flex items-center justify-center rounded-[2rem] shadow-xl ring-1 ring-white/10 ${className}`}
     >
