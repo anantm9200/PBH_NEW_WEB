@@ -51,6 +51,7 @@ const getBrandColor = (cs, fallback) => {
   if (clientStr.includes('arise')) return '#6865fa';
   if (clientStr.includes('firefox')) return '#e25114';
   if (clientStr.includes('back to roots')) return '#e6a456';
+  if (clientStr.includes('fermentech')) return '#E8721A';
   
   if (cs?.type === 'purple') return '#AF73DD';
   if (cs?.type === 'blue') return '#2A97D9';
@@ -136,6 +137,11 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
     titleColor = '#1e40af'; dotColor = '#1e40af'; nameColor = '#1e3a8a';
     tagColor = '#1e40af'; headingColor = '#1e3a8a';
     accentGrad = 'linear-gradient(to right, #1e40af, #3b82f6)';
+  } else if (clientStr.includes('fermentech')) {
+    // Vivid burnt orange — high contrast against olive-green #464c42 bg
+    titleColor = '#E8721A'; dotColor = '#E8721A'; nameColor = '#ffffff';
+    tagColor = '#E8721A'; headingColor = '#F5F0EB';
+    accentGrad = 'linear-gradient(to right, #E8721A, #F5A623)';
   } else if (clientStr.includes('navankur')) {
     // Deep dark roast brown (clearly dark brown, high contrast title tone)
     titleColor = '#6c2405'; dotColor = '#6c2405'; nameColor = '#ffffff';
