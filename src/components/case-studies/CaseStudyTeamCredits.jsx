@@ -133,10 +133,10 @@ const CaseStudyTeamCredits = ({ project, bgDeep = 'transparent', brandColor }) =
   let titleColor, dotColor, nameColor, tagColor, headingColor, accentGrad;
 
   if (clientStr.includes('hale')) {
-    // Bright yellow titles + white names — maximum visibility and variation on vibrant purple bg
-    titleColor = '#FFCD00'; dotColor = '#FFCD00'; nameColor = '#ffffff';
-    tagColor = '#FFCD00'; headingColor = '#ffffff';
-    accentGrad = 'linear-gradient(to right, #FFCD00, #F5A623)';
+    // Bright mint/cyan titles + white names — matching the HALE jellyfish logo theme
+    titleColor = '#4DEEEA'; dotColor = '#4DEEEA'; nameColor = '#ffffff';
+    tagColor = '#4DEEEA'; headingColor = '#ffffff';
+    accentGrad = 'linear-gradient(to right, #4DEEEA, #2DD4BF)';
   } else if (clientStr.includes('fermentech')) {
     // Bright vivid orange — high visibility against olive-green #464c42 bg
     titleColor = '#FF8C33'; dotColor = '#FF8C33'; nameColor = '#ffffff';
