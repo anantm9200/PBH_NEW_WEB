@@ -3880,17 +3880,18 @@ const MenuHoverCard = ({ children, color, onClick }) => {
   );
 };
 
-const NavLink = ({ children, onClick, active, onMouseEnter, onMouseLeave }) => {
+const NavLink = ({ children, onClick, active, onMouseEnter, onMouseLeave, href }) => {
   return (
-    <span
-      onClick={onClick}
+    <a
+      href={href || '#'}
+      onClick={(e) => { e.preventDefault(); onClick && onClick(); }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={`relative px-3 xl:px-5 py-2.5 cursor-pointer transition-colors capitalize rounded-full overflow-hidden font-secondary ${active ? 'text-white' : 'text-white/50 hover:text-white'}`}
     >
       {active && <motion.div layoutId="nav-indicator" className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/10 z-0" />}
       <span className="relative z-10">{children}</span>
-    </span>
+    </a>
   );
 };
 
@@ -4163,11 +4164,11 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <nav className="hidden lg:flex items-center gap-1 xl:gap-2 t-body font-medium tracking-wide bg-white/[0.04] border border-white/10 rounded-full px-3 xl:px-5 py-3 xl:py-2 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_50px_rgba(0,0,0,0.35)] font-secondary">
-          <NavLink onClick={() => { navigate('work'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('work')} active={current.startsWith('work') || activeMenu === 'work'}>{finalSettings.navigation?.navWork || 'Work'}</NavLink>
-          <NavLink onClick={() => { navigate('services'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('services')} active={current.startsWith('services') || activeMenu === 'services'}>{finalSettings.navigation?.navServices || 'Services'}</NavLink>
-          <NavLink onClick={() => { navigate('about'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('about')} active={['about', 'method', 'story', 'team'].includes(current) || activeMenu === 'about'}>{finalSettings.navigation?.navAbout || 'About Us'}</NavLink>
-          <NavLink onClick={() => { navigate('journal'); setActiveMenu(null); }} onMouseEnter={() => setActiveMenu(null)} active={current.startsWith('journal') || current.startsWith('article')}>{finalSettings.navigation?.navJournal || 'Journal'}</NavLink>
-          <NavLink onClick={() => { navigate('contact'); setActiveMenu(null); }} onMouseEnter={() => setActiveMenu(null)} active={current === 'contact'}>{finalSettings.navigation?.navContact || 'Contact Us'}</NavLink>
+          <NavLink href="/work" onClick={() => { navigate('work'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('work')} active={current.startsWith('work') || activeMenu === 'work'}>{finalSettings.navigation?.navWork || 'Work'}</NavLink>
+          <NavLink href="/services" onClick={() => { navigate('services'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('services')} active={current.startsWith('services') || activeMenu === 'services'}>{finalSettings.navigation?.navServices || 'Services'}</NavLink>
+          <NavLink href="/about" onClick={() => { navigate('about'); setActiveMenu(null); }} onMouseEnter={() => handleMouseEnter('about')} active={['about', 'method', 'story', 'team'].includes(current) || activeMenu === 'about'}>{finalSettings.navigation?.navAbout || 'About Us'}</NavLink>
+          <NavLink href="/journal" onClick={() => { navigate('journal'); setActiveMenu(null); }} onMouseEnter={() => setActiveMenu(null)} active={current.startsWith('journal') || current.startsWith('article')}>{finalSettings.navigation?.navJournal || 'Journal'}</NavLink>
+          <NavLink href="/contact" onClick={() => { navigate('contact'); setActiveMenu(null); }} onMouseEnter={() => setActiveMenu(null)} active={current === 'contact'}>{finalSettings.navigation?.navContact || 'Contact Us'}</NavLink>
         </nav>
 
         <div className="hidden lg:flex items-center">
