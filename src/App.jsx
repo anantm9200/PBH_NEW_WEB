@@ -870,6 +870,8 @@ const PROBLEM_DATA = [
   { title: "No repeatable brand system", icon: <Command className="w-5 h-5" />, type: 'primary' }
 ];
 
+// TODO: Fetch leads from Supabase instead of using in-memory array.
+// The in-memory array resets on page load and only shows leads for the current session.
 let GLOBAL_LEADS = [];
 
 // --- UTILITIES FOR DEPENDENCY PARSING (TEMPLATE 2/3/5) ---
@@ -7274,6 +7276,35 @@ const ContactPage = ({ navigate }) => {
 };
 
 const AdminDashboard = ({ navigate }) => {
+  const [leads, setLeads] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchLeads = async () => {
+      try {
+        const response = await fetch('/api/get-leads');
+        const data = await response.json();
+        if (data.success && data.leads) {
+          // Map DB snake_case back to camelCase expected by UI
+          const formattedLeads = data.leads.map(lead => ({
+            company: lead.company || 'Unknown',
+            name: lead.name,
+            stage: lead.brand_stage || 'Unknown',
+            clusters: lead.identified_gaps || [],
+            routes: lead.recommended_routes || [],
+            score: lead.score || 85, // Add fallback score if missing
+          }));
+          setLeads(formattedLeads);
+        }
+      } catch (error) {
+        console.error("Failed to fetch leads", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchLeads();
+  }, []);
+
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-32 pb-24 w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full px-[3%]">
@@ -7298,19 +7329,27 @@ const AdminDashboard = ({ navigate }) => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {GLOBAL_LEADS.length === 0 ? (
-                  <tr><td colSpan="6" className="p-12 text-center text-white/30 italic">No leads captured yet. Run the discovery flow to see data.</td></tr>
+                {loading ? (
+                  <tr><td colSpan="6" className="p-12 text-center text-white/30 italic">Loading leads...</td></tr>
+                ) : leads.length === 0 ? (
+                  <tr><td colSpan="6" className="p-12 text-center text-white/30 italic">No leads captured yet.</td></tr>
                 ) : (
-                  GLOBAL_LEADS.map((lead, i) => (
+                  leads.map((lead, i) => (
                     <tr key={i} className="hover:bg-white/[0.01] transition-colors group">
                       <td className="p-6"><div className="font-medium text-white mb-1">{lead.company}</div><div className="t-body text-white/50 flex items-center gap-2"><User className="w-3 h-3" /> {lead.name}</div></td>
                       <td className="p-6 text-white/70 font-light">{lead.stage}</td>
-                      <td className="p-6"><span className="px-3 py-1 rounded-full t-body border" style={{ backgroundColor: hexToRgba(palette.primary, 0.1), color: palette.primary, borderColor: hexToRgba(palette.primary, 0.2) }}>{lead.clusters[0]}</span></td>
-                      <td className="p-6 t-body text-white/60 font-light">{lead.routes.join(', ')}</td>
+                      <td className="p-6">
+                        {lead.clusters && lead.clusters.length > 0 && (
+                          <span className="px-3 py-1 rounded-full t-body border" style={{ backgroundColor: hexToRgba(palette.primary, 0.1), color: palette.primary, borderColor: hexToRgba(palette.primary, 0.2) }}>
+                            {lead.clusters[0]}
+                          </span>
+                        )}
+                      </td>
+                      <td className="p-6 t-body text-white/60 font-light">{lead.routes ? lead.routes.join(', ') : ''}</td>
                       <td className="p-6 text-center"><span className={`font-secondary ${lead.score > 80 ? 'text-green-400' : 'text-yellow-400'}`}>{lead.score}</span></td>
                       <td className="p-6"><span className="px-3 py-1 rounded-full bg-white/5 text-white/70 t-body uppercase tracking-widest border border-white/10">New</span></td>
                     </tr>
-                  )).reverse()
+                  ))
                 )}
               </tbody>
             </table>
@@ -7321,60 +7360,6 @@ const AdminDashboard = ({ navigate }) => {
   );
 };
 
-const LatestCredentialsPage = ({ navigate }) => {
-  const { CASE_STUDIES } = useContext(GlobalContext);
-  
-  return (
-    <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
-      <div className="w-full max-w-5xl mx-auto text-left">
-        <FadeUp>
-          <div className="w-16 h-16 border border-white/10 rounded-[16px] flex items-center justify-center mb-8 bg-white/5"><Fingerprint className="w-8 h-8 text-white" /></div>
-          <h1 className="t-display font-light tracking-tight mb-6 leading-tight">Credentials & Selected Work.</h1>
-          <p className="t-body text-white/50 mb-16 max-w-2xl">A curated selection of breakthroughs. How we partner with visionary teams to build clear, scalable brand systems.</p>
-        </FadeUp>
-
-        <StaggerGroup className="space-y-12">
-          {CASE_STUDIES.map((study, i) => (
-            <StaggerItem key={study.id}>
-              <div data-pbh-copy-ignore onClick={() => navigate('work/' + study.id)} className="group cursor-pointer border border-white/10 rounded-[24px] overflow-hidden flex flex-col md:flex-row bg-[#0A0A10] hover:border-white/20 transition-colors">
-                <div className="md:w-1/3 p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-center min-w-0">
-                  <div className="t-body tracking-widest uppercase mb-4 font-primary" style={{ color: palette[study.category] || palette.primary }}>{study.category}</div>
-                  <h3 className="font-primary text-3xl md:text-4xl font-light mb-4 tracking-tight text-white group-hover:text-white/80 transition-colors">{study.client}</h3>
-                  <p className="t-body text-white/50 line-clamp-3">{study.preview}</p>
-                  <div className="mt-8 flex items-center gap-2 t-body text-white/40 group-hover:text-white transition-colors font-secondary">View Case Study <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" /></div>
-                </div>
-                <div className="md:w-2/3 min-h-[250px] md:min-h-[350px] relative overflow-hidden bg-[#05050A]">
-                  {(study.bannerVideo || study.fullStory?.heroVideo || study.bannerImage || study.fullStory?.heroImg || study.imageUrl) ? (
-                    <CaseStudyMedia 
-                      src={study.bannerVideo || study.fullStory?.heroVideo || study.bannerImage || study.fullStory?.heroImg || study.imageUrl} 
-                      alt={study.client} 
-                      className={`opacity-60 ${getCaseStudyThumbnailMediaProps(study).className}`}
-                      style={getCaseStudyThumbnailMediaProps(study).style}
-                    />
-                  ) : (
-                    <>
-                      <div className="absolute inset-0 opacity-20 mix-blend-screen transition-transform duration-1000 ease-out group-hover:scale-105" style={{  }} />
-                      <div className="absolute inset-0 flex items-center justify-center"><Fingerprint className="w-24 h-24 text-white/5 transition-transform duration-700 group-hover:rotate-12" /></div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-
-        <FadeUp delay={0.2} className="mt-32 pt-16 border-t border-white/10 text-center flex flex-col items-center">
-          <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center mb-6 bg-white/5">
-            <Mail className="w-5 h-5 text-white/70" />
-          </div>
-          <h3 className="t-display font-light mb-4 text-white">Ready to start?</h3>
-          <p className="t-body text-white/50 mb-8">You can reach out <a href="mailto:namaste@purplebluehouse.com" className="text-white hover:underline transition-all">namaste@purplebluehouse.com</a></p>
-          <button onClick={() => navigate('build-my-brand-blueprint')} className="px-8 py-4 border border-white/20 rounded-full text-white/80 hover:bg-white hover:text-black transition-colors t-body font-medium font-secondary">{BRAND_DISCOVERY_CTA}</button>
-        </FadeUp>
-      </div>
-    </div>
-  );
-};
 
 const Footer = ({ navigate }) => {
   const { SITE_SETTINGS } = useContext(GlobalContext);
@@ -7596,7 +7581,7 @@ export default function App() {
     if (path.startsWith('work/') && path !== 'work') return { page: 'work-detail', data: path.split('/')[1] };
     if (path.startsWith('service-detail/')) return { page: 'service-detail', data: path.split('/')[1] };
     
-    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
+    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
     if (validPages.includes(path)) return { page: path, data: null };
     
     return { page: 'home', data: null };
@@ -7605,11 +7590,7 @@ export default function App() {
 
   const { data: sanityJournal } = useSanity(GET_JOURNAL_ARTICLES);
   const finalJournal = useMemo(() => {
-    const arr = sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES;
-    return arr.filter(a => {
-      const t = a.title.toLowerCase();
-      return !t.includes('iit') && !t.includes('net zero');
-    });
+    return sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES;
   }, [sanityJournal]);
 
   const { data: sanityProblems } = useSanity(GET_PROBLEM_DATA);
@@ -7875,7 +7856,7 @@ export default function App() {
         return;
       }
       
-      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin', 'latest'];
+      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
       if (validPages.includes(path)) {
         setRouteState({ page: path, data: null });
         return;
@@ -8036,7 +8017,7 @@ export default function App() {
               {routeState.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
               {routeState.page === 'terms' && <TermsPage key="terms" navigate={navigate} />}
               {(routeState.page === 'build-my-brand-blueprint' || routeState.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
-              {routeState.page === 'latest' && <LatestCredentialsPage key="latest" navigate={navigate} />}
+
               {routeState.page === 'admin' && <AdminDashboard key="admin" navigate={navigate} />}
             </AnimatePresence>
           </main>

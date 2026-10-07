@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/latest",
+      "destination": "/work",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

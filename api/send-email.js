@@ -13,10 +13,10 @@ export default async function handler(req, res) {
     return res.status(500).json({ success: false, error: 'Missing RESEND_API_KEY environment variable.' });
   }
 
-  const { subject, htmlContent, attachments, to } = req.body;
+  const { subject, htmlContent, attachments } = req.body;
   
-  // Use the email provided in the form, otherwise fallback to the admin email
-  const recipientEmail = to || EMAIL_TO;
+  // Always use the internal admin email to prevent open relay vulnerability
+  const recipientEmail = EMAIL_TO;
 
   try {
     const payload = {

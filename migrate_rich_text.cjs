@@ -5,7 +5,7 @@ const client = createClient({
   dataset: 'production',
   apiVersion: '2023-08-01',
   useCdn: false,
-  token: 'skTtBwcmB7sXFQsoY2tEp07jWUctCSJ9M563EYsMPODHNNSNbWBKJj8Q4amxT6RPD0BV5k4NgXo3ViVFp'
+  token: process.env.SANITY_TOKEN
 });
 
 const faqsBrandStudio = [
