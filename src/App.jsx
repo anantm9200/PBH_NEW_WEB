@@ -33,6 +33,7 @@ import storytellingArtworkSvg from '../Storytelling_Corner.svg?raw';
 
 import PremiumLogoMarquee from './components/PremiumLogoMarquee';
 import TermsPage from './components/TermsPage';
+import TurnstileWidget from './components/TurnstileWidget';
 
 const serviceArtworkByRoute = {
   BB: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(brandBoulevardArtworkSvg)}`,
@@ -179,12 +180,14 @@ const getCaseStudyWorkCategory = (caseStudy) => {
 // Configuration moved to Vercel environment variables securely.
 // See api/send-email.js
 
-const sendEmailViaResend = async (subject, htmlContent, attachments = [], toEmail = null) => {
+const sendEmailViaResend = async (subject, htmlContent, attachments = [], toEmail = null, security = {}) => {
   try {
     const payload = {
       subject: subject,
       htmlContent: htmlContent,
-      to: toEmail
+      to: toEmail,
+      turnstileToken: security?.turnstileToken || null,
+      hp_company_website: security?.hp_company_website || ''
     };
 
     if (attachments && attachments.length > 0) {
@@ -216,6 +219,8 @@ const CareersModal = ({ onClose, formDataSettings }) => {
   const [file, setFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [honeypot, setHoneypot] = useState('');
 
   // New state for form fields
   const [formData, setFormData] = useState({
@@ -272,7 +277,7 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         await fetch('/api/save-job-application', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
+          body: JSON.stringify({ ...formData, turnstileToken, hp_company_website: honeypot })
         });
       } catch (e) {
         console.error("Failed to save to db", e);
@@ -282,7 +287,8 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         `New Application: ${formData.name}`,
         htmlContent,
         [{ filename: file.name, content: base64Content }],
-        'namaste@purplebluehouse.com'
+        'namaste@purplebluehouse.com',
+        { turnstileToken, hp_company_website: honeypot }
       );
 
       setIsSubmitting(false);
@@ -313,6 +319,17 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Honeypot field for bot protection */}
+          <input
+            type="text"
+            name="hp_company_website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            style={{ display: 'none', position: 'absolute', left: '-9999px' }}
+          />
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input required name="name" value={formData.name} onChange={handleInputChange} type="text" placeholder={formDataSettings?.namePlaceholder || 'Full Name*'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body placeholder:text-[12px] md:placeholder:text-[13px] placeholder:tracking-[0.2em] placeholder:uppercase placeholder:font-bold focus:outline-none transition-colors focus:border-white/30 font-secondary" />
             <input required name="phone" value={formData.phone} onChange={handleInputChange} type="tel" placeholder={formDataSettings?.phonePlaceholder || 'Phone Number*'} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-4 py-3 text-white t-body placeholder:text-[12px] md:placeholder:text-[13px] placeholder:tracking-[0.2em] placeholder:uppercase placeholder:font-bold focus:outline-none transition-colors focus:border-white/30 font-secondary" />
@@ -335,7 +352,13 @@ const CareersModal = ({ onClose, formDataSettings }) => {
             />
           </div>
 
-          <div className="pt-4">
+          <TurnstileWidget
+            onVerify={setTurnstileToken}
+            onExpire={() => setTurnstileToken('')}
+            className="justify-center"
+          />
+
+          <div className="pt-2">
             {status === 'success' ? (
               <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-[12px] text-center font-secondary t-body">
                 Profile sent successfully!
@@ -1455,6 +1478,8 @@ const StrategicEngine = ({ navigate }) => {
   const [warnings, setWarnings] = useState([]);
   const [context, setContext] = useState({ commencement: 'Immediately' });
   const [leadForm, setLeadForm] = useState({ name: '', email: '', phone: '', company: '' });
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [isSectorDropdownOpen, setIsSectorDropdownOpen] = useState(false);
   const [sectorSearch, setSectorSearch] = useState('');
   const [isMobilePreviewOpen, setIsMobilePreviewOpen] = useState(false);
@@ -2790,11 +2815,13 @@ const StrategicEngine = ({ navigate }) => {
         routes,
         selectedRoutes,
         priorities,
-        context
+        context,
+        turnstileToken,
+        hp_company_website: honeypot
       })
     }).then(res => res.json()).catch(err => ({ success: false, error: err.message }));
 
-    const emailPromise = sendEmailViaResend(subject, htmlContent, attachments);
+    const emailPromise = sendEmailViaResend(subject, htmlContent, attachments, null, { turnstileToken, hp_company_website: honeypot });
 
     // Send a copy to the respondent as well
     // Send a highly professional, dedicated copy to the respondent
@@ -2839,7 +2866,7 @@ const StrategicEngine = ({ navigate }) => {
     `;
     // The client only gets the beautiful PDF, not the raw Excel
     const clientAttachments = attachments.filter(a => a.filename.endsWith('.pdf'));
-    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, clientAttachments, sanitizedLeadForm.email);
+    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, clientAttachments, sanitizedLeadForm.email, { turnstileToken, hp_company_website: honeypot });
 
     const [saveLeadResult, result, clientResult] = await Promise.all([saveLeadPromise, emailPromise, clientEmailPromise]);
     setIsSubmitting(false);
@@ -3553,7 +3580,24 @@ const StrategicEngine = ({ navigate }) => {
             />
             {leadFormErrors.phone && <p className="t-body mt-2 text-red-300">{leadFormErrors.phone}</p>}
           </div>
-          <div className="pt-6 flex gap-4 items-center">
+
+          {/* Honeypot field for bot protection */}
+          <input
+            type="text"
+            name="hp_company_website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            style={{ display: 'none', position: 'absolute', left: '-9999px' }}
+          />
+
+          <TurnstileWidget
+            onVerify={setTurnstileToken}
+            onExpire={() => setTurnstileToken('')}
+          />
+
+          <div className="pt-4 flex gap-4 items-center">
             <PremiumButton type="submit" disabled={isSubmitting} className="w-full sm:w-auto px-10">
               {isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {finalSettings.assessmentPage?.processingText || 'Processing...'}</> : (finalSettings.assessmentPage?.generateReportBtn || 'Generate Report & Send Brief')}
             </PremiumButton>
@@ -6421,6 +6465,7 @@ const JournalPage = ({ navigate }) => {
   const { JOURNAL_ARTICLES, SITE_SETTINGS } = useContext(GlobalContext);
   const [activeTab, setActiveTab] = useState('All Perspectives');
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -6438,14 +6483,15 @@ const JournalPage = ({ navigate }) => {
           htmlContent: `
             <h3>New Newsletter Subscriber</h3>
             <p><strong>Email:</strong> ${email}</p>
-          `
+          `,
+          hp_company_website: honeypot
         })
       }).then(res => res.json());
 
       const dbPromise = fetch('/api/save-newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ email, hp_company_website: honeypot })
       }).then(res => res.json());
 
       const [emailData, dbData] = await Promise.all([emailPromise, dbPromise]);
@@ -6537,6 +6583,16 @@ const JournalPage = ({ navigate }) => {
           </div>
           <div className="md:w-1/2 w-full">
             <form className="flex flex-col sm:flex-row gap-4 w-full" onSubmit={handleSubscribe}>
+              {/* Honeypot field for bot protection */}
+              <input
+                type="text"
+                name="hp_company_website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: 'none', position: 'absolute', left: '-9999px' }}
+              />
               <input 
                 required 
                 type="email" 
@@ -7036,6 +7092,8 @@ const ContactPage = ({ navigate }) => {
   const { SITE_SETTINGS, FAQS } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // 'success' or 'error'
 
@@ -7111,17 +7169,23 @@ const ContactPage = ({ navigate }) => {
       </div>
     `;
 
-    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, [], formData.email);
+    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, [], formData.email, { turnstileToken, hp_company_website: honeypot });
 
     // Fire email + Supabase save in parallel so no data is lost
     const saveInquiryPromise = fetch('/api/save-contact-inquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: formData.name, email: formData.email, message: formData.message })
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+        turnstileToken,
+        hp_company_website: honeypot
+      })
     }).then(r => r.json()).catch(err => ({ success: false, error: err.message }));
 
     const [result, saveResult, clientResult] = await Promise.all([
-      sendEmailViaResend(subject, htmlContent), // Internal notification
+      sendEmailViaResend(subject, htmlContent, [], null, { turnstileToken, hp_company_website: honeypot }), // Internal notification
       saveInquiryPromise,
       clientEmailPromise // Auto-responder to client
     ]);
@@ -7160,9 +7224,25 @@ const ContactPage = ({ navigate }) => {
               <p className="t-body text-white/50 mb-8 max-w-md">{finalSettings.forms?.directContactText || 'Skip the discovery flow and send us a direct message outlining your requirements.'}</p>
             </div>
             <form className="space-y-4 text-left w-full font-secondary" onSubmit={handleSubmit}>
+              {/* Honeypot field for bot protection */}
+              <input
+                type="text"
+                name="hp_company_website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: 'none', position: 'absolute', left: '-9999px' }}
+              />
+
               <input required value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} placeholder={finalSettings.forms?.namePlaceholder || "Your Name*"} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-white t-body placeholder:text-[12px] md:placeholder:text-[13px] placeholder:tracking-[0.2em] placeholder:uppercase placeholder:font-bold focus:outline-none transition-colors focus:border-white/30" />
               <input required type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} placeholder={finalSettings.forms?.emailPlaceholder || "Work Email*"} className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-white t-body placeholder:text-[12px] md:placeholder:text-[13px] placeholder:tracking-[0.2em] placeholder:uppercase placeholder:font-bold focus:outline-none transition-colors focus:border-white/30" />
               <textarea required value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })} placeholder={finalSettings.forms?.messagePlaceholder || "Tell us about your project...*"} rows="4" className="w-full bg-white/[0.02] border border-white/10 rounded-[12px] px-5 py-4 text-white t-body placeholder:text-[12px] md:placeholder:text-[13px] placeholder:tracking-[0.2em] placeholder:uppercase placeholder:font-bold focus:outline-none transition-colors focus:border-white/30 resize-none custom-scrollbar" />
+
+              <TurnstileWidget
+                onVerify={setTurnstileToken}
+                onExpire={() => setTurnstileToken('')}
+              />
 
               {status === 'success' && <div className="p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-[12px] t-body">{finalSettings.forms?.successMessage || "Message sent successfully! We'll be in touch soon."}</div>}
               {status === 'error' && <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-[12px] t-body">{finalSettings.forms?.errorMessage || "Failed to send message. Please try again."}</div>}

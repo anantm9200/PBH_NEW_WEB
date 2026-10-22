@@ -1,7 +1,36 @@
+import { verifyTurnstileToken, isHoneypotTriggered } from './_verify-turnstile.js';
+
+// Simple in-memory rate limiter per IP (max 5 requests per 10 min window)
+const rateLimitMap = new Map();
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Method Not Allowed' });
   }
+
+  // 1. Silent Honeypot Trap: if bot filled decoy field, pretend success but do nothing
+  if (isHoneypotTriggered(req.body)) {
+    console.warn('[Anti-Spam] Bot trapped by honeypot in send-email');
+    return res.status(200).json({ success: true, message: 'Message received.' });
+  }
+
+  // 2. Turnstile Verification
+  const verification = await verifyTurnstileToken(req.body.turnstileToken, req);
+  if (!verification.success) {
+    return res.status(403).json({ success: false, error: verification.error });
+  }
+
+  // 3. IP Rate Limiting
+  const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const history = rateLimitMap.get(ip) || [];
+  const recent = history.filter(ts => now - ts < windowMs);
+  if (recent.length >= 5) {
+    return res.status(429).json({ success: false, error: 'Too many requests. Please try again later.' });
+  }
+  recent.push(now);
+  rateLimitMap.set(ip, recent);
 
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
   const rawEmailFrom = process.env.EMAIL_FROM || 'PurpleBlue House <no-reply@emails.liaisonit.com>';

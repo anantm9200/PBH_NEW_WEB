@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { verifyTurnstileToken, isHoneypotTriggered } from "./_verify-turnstile.js";
 
 const isValidEmail = (email) => {
   const value = String(email || "").trim();
@@ -14,6 +15,17 @@ const isValidEmail = (email) => {
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method Not Allowed" });
+  }
+
+  // Honeypot check
+  if (isHoneypotTriggered(req.body)) {
+    return res.status(200).json({ success: true, data: [] });
+  }
+
+  // Turnstile check
+  const verification = await verifyTurnstileToken(req.body.turnstileToken, req);
+  if (!verification.success) {
+    return res.status(403).json({ success: false, error: verification.error });
   }
 
   const supabaseUrl = process.env.SUPABASE_URL;

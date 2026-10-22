@@ -1,8 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
+import { isHoneypotTriggered } from "./_verify-turnstile.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method Not Allowed" });
+  }
+
+  // Honeypot check
+  if (isHoneypotTriggered(req.body)) {
+    return res.status(200).json({ success: true, data: [] });
   }
 
   const supabaseUrl = process.env.SUPABASE_URL;
