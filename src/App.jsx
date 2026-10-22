@@ -7045,7 +7045,8 @@ const ArticlePage = ({ navigate, articleId }) => {
   );
 };
 
-// Custom Leaflet Map implementation to avoid missing dependencies in this environment
+// Custom Leaflet Map implementation — uses OpenStreetMap tiles (free, no API key)
+// with a CSS dark-mode filter so the map matches the site's dark aesthetic.
 const LeafletMap = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -7054,20 +7055,36 @@ const LeafletMap = () => {
       const mapEl = document.getElementById('pbh-hq-map');
       if (mapEl && window.L && !mapEl._leaflet_id) {
         const map = window.L.map('pbh-hq-map', { zoomControl: false });
-        window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap',
-          subdomains: 'abcd',
+
+        // OpenStreetMap tiles — always free, no API key required
+        window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
           maxZoom: 20
         }).addTo(map);
 
+        // Apply dark-mode filter to the tile layer pane so the map matches dark UI
+        // invert(93%) + hue-rotate(180deg) turns the light OSM map into a dark map
+        const tilePanes = mapEl.querySelectorAll('.leaflet-tile-pane');
+        tilePanes.forEach(pane => {
+          pane.style.filter = 'invert(93%) hue-rotate(180deg) brightness(0.85) contrast(1.05)';
+        });
+
         const markerHtml = `<div style="background-color:${palette.primary}; width:16px; height:16px; border-radius:50%; border:3px solid ${palette.bgDeep}; box-shadow: 0 0 15px ${palette.primary};"></div>`;
         const customIcon = window.L.divIcon({ className: 'custom-pin', html: markerHtml, iconSize: [16, 16], iconAnchor: [8, 8] });
-        
-        const localMarker = window.L.marker([28.5494, 77.2517], { icon: customIcon }).bindPopup('<b style="color:black">Global Address</b><br><span style="color:black">Chiranjiv Tower, Nehru Place</span>');
-        const regMarker = window.L.marker([23.0366, 72.5122], { icon: customIcon }).bindPopup('<b style="color:black">Registered Address</b><br><span style="color:black">Pushp Van Apartment, Ahmedabad</span>');
-        
+
+        const localMarker = window.L.marker([28.5494, 77.2517], { icon: customIcon }).bindPopup('<b>Global Address</b><br><span>Chiranjiv Tower, Nehru Place</span>');
+        const regMarker = window.L.marker([23.0366, 72.5122], { icon: customIcon }).bindPopup('<b>Registered Address</b><br><span>Pushp Van Apartment, Ahmedabad</span>');
+
         const group = window.L.featureGroup([localMarker, regMarker]).addTo(map);
         map.fitBounds(group.getBounds(), { padding: [50, 50], maxZoom: 6 });
+
+        // Reapply filter after tiles fully load (pane may be recreated)
+        map.on('load tileload', () => {
+          const panes = mapEl.querySelectorAll('.leaflet-tile-pane');
+          panes.forEach(pane => {
+            pane.style.filter = 'invert(93%) hue-rotate(180deg) brightness(0.85) contrast(1.05)';
+          });
+        });
       }
     };
 
