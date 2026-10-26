@@ -5802,33 +5802,31 @@ const TeamPage = ({ navigate }) => {
               <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3>
             </FadeUp>
 
-            {/* ── DYNAMIC CORE HOUSE GRID — Honeycomb layout (4, 3, 4, 3...) ── */}
+            {/* ── CORE HOUSE GRID (4-column on desktop, 2-column on mobile) ── */}
             <div className="w-full mb-32">
               {(() => {
                 const rows = [];
                 let i = 0;
-                let isRowOf4 = true;
                 
                 while (i < coreHouseMembers.length) {
-                  const rowSize = isRowOf4 ? 4 : 3;
+                  const rowSize = 4;
                   rows.push({
                     items: coreHouseMembers.slice(i, i + rowSize),
-                    isRowOf4
+                    isRowOf4: true
                   });
                   i += rowSize;
-                  isRowOf4 = !isRowOf4;
                 }
 
                 let globalCounter = 0;
 
                 return rows.map((row, rowIndex) => {
                   const isLastRow = rowIndex === rows.length - 1;
-                  const isPartialRow = row.items.length < (row.isRowOf4 ? 4 : 3);
+                  const isPartialRow = row.items.length < 4;
                   
                   return (
                     <div 
                       key={rowIndex} 
-                      className={`w-full ${!row.isRowOf4 && !isPartialRow ? 'mb-6 md:px-[12.5%]' : (isLastRow ? 'mb-0' : 'mb-6')}`}
+                      className={`w-full ${isLastRow ? 'mb-0' : 'mb-12'}`}
                     >
                       {isPartialRow ? (
                         <div className="flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-12 items-start w-full">
@@ -5845,7 +5843,7 @@ const TeamPage = ({ navigate }) => {
                           })}
                         </div>
                       ) : (
-                        <div className={`grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start ${row.isRowOf4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
+                        <div className="grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start md:grid-cols-4">
                           {row.items.map((member, idx) => {
                             globalCounter++;
                             return (
