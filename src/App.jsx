@@ -4202,7 +4202,7 @@ const Header = ({ navigate, current }) => {
           </button>
           
           <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
-            <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
+            <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" style={{ maxHeight: '32px', width: 'auto' }} className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
             <span className="leading-tight whitespace-nowrap">PurpleBlue House</span>
           </div>
         </div>
@@ -7607,7 +7607,7 @@ const Footer = ({ navigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-8 mb-16 w-full">
           <div className="md:col-span-2 flex flex-col items-start pr-8">
             <div className="font-primary flex items-center gap-3 t-body font-medium tracking-wide mb-6 cursor-pointer" onClick={() => navigate('home')}>
-              <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className="h-8 w-auto object-contain shrink-0" />
+              <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" style={{ maxHeight: '32px', width: 'auto' }} className="h-8 w-auto object-contain shrink-0" />
               {SITE_SETTINGS?.title || "PurpleBlue House"}
             </div>
             <p className="t-body text-white/40 mb-6 max-w-sm">{SITE_SETTINGS?.footerTagline || SITE_SETTINGS?.description || "A premium brand, storytelling, and communication studio that understands your brand problem before you even speak to them."}</p>
