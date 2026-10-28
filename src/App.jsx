@@ -5142,66 +5142,163 @@ const StoryDynamicHighlights = ({ items, title }) => {
     }
   }
 
+  // Mobile Intuitive Masonry Highlights:
+  // Preserves 100% of natural image aspect ratios (no cropping, no rigid boxes).
+  // Dynamically balances columns and uses full-width hero ends so neither column is left dangling.
+  const mobileHighlights = useMemo(() => {
+    if (!enhancedImages || enhancedImages.length === 0) {
+      return { heroTop: null, col1: [], col2: [], heroBottom: null };
+    }
+
+    let list = [...enhancedImages];
+    let heroTop = null;
+    let heroBottom = null;
+
+    // 1. Top Hero: If the first image is a landscape banner, feature it at the top
+    if (list[0].aspect >= 1.2) {
+      heroTop = list[0];
+      list = list.slice(1);
+    }
+
+    // Dynamic height-balancer for 2 columns
+    const balanceColumns = (items) => {
+      const c1 = [];
+      const c2 = [];
+      let h1 = 0;
+      let h2 = 0;
+      items.forEach((img) => {
+        const h = 1 / (img.aspect || 1.33);
+        if (h1 <= h2) {
+          c1.push(img);
+          h1 += h;
+        } else {
+          c2.push(img);
+          h2 += h;
+        }
+      });
+      return { c1, c2, h1, h2, diff: Math.abs(h1 - h2) };
+    };
+
+    const balanceAll = balanceColumns(list);
+
+    if (list.length >= 3) {
+      const lastItem = list[list.length - 1];
+      const balanceWithoutLast = balanceColumns(list.slice(0, -1));
+      // If the last item is landscape (>= 1.15) OR if pulling it out reduces column height disparity,
+      // feature it as a full-width closing hero banner!
+      if (lastItem.aspect >= 1.15 || balanceWithoutLast.diff < balanceAll.diff) {
+        heroBottom = lastItem;
+        return {
+          heroTop,
+          col1: balanceWithoutLast.c1,
+          col2: balanceWithoutLast.c2,
+          heroBottom
+        };
+      }
+    }
+
+    return {
+      heroTop,
+      col1: balanceAll.c1,
+      col2: balanceAll.c2,
+      heroBottom: null
+    };
+  }, [enhancedImages]);
+
   return (
     <div className="w-full mb-32 relative z-20">
       <FadeUp>
         <h3 className="t-display font-light mb-10 md:mb-16 text-center">{title || "Highlights"}</h3>
       </FadeUp>
 
-      {/* ── MOBILE EDITORIAL MASONRY COLLAGE (Visible ONLY on Mobile < md) ── */}
+      {/* ── MOBILE EDITORIAL MASONRY STREAM (Visible ONLY on Mobile < md) ── */}
       <div className="block md:hidden w-full px-1">
         {/* Top Hero Banner */}
-        {enhancedImages.length > 0 && enhancedImages[0].aspect >= 1.2 && (
+        {mobileHighlights.heroTop && (
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-5%' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            onClick={() => setLightboxIndex(enhancedImages[0].originalIndex)}
-            style={{ aspectRatio: enhancedImages[0].aspect }}
-            className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mb-3.5"
+            onClick={() => setLightboxIndex(mobileHighlights.heroTop.originalIndex)}
+            style={{ aspectRatio: `${mobileHighlights.heroTop.aspect}` }}
+            className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mb-3 sm:mb-3.5 cursor-pointer"
           >
             <CaseStudyMedia
-              src={enhancedImages[0].url}
-              alt={enhancedImages[0].alt}
+              src={mobileHighlights.heroTop.url}
+              alt={mobileHighlights.heroTop.alt}
               className="w-full h-full object-cover"
               sizes="100vw"
             />
           </motion.div>
         )}
 
-        {/* 2-Column Balanced Editorial Grid — Guaranteed 100% level at bottom with zero gaps */}
-        {(() => {
-          const streamImages = enhancedImages[0]?.aspect >= 1.2 ? enhancedImages.slice(1) : enhancedImages;
-          const isOdd = streamImages.length % 2 === 1;
+        {/* 2-Column Balanced Masonry Stream — 100% natural uncropped image dimensions */}
+        <div className="flex gap-3 sm:gap-3.5 w-full items-start">
+          <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-3.5">
+            {mobileHighlights.col1.map((img, i) => (
+              <motion.div
+                key={img.key || `m1-${i}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-5%' }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setLightboxIndex(img.originalIndex)}
+                style={{ aspectRatio: `${img.aspect}` }}
+                className="relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 cursor-pointer"
+              >
+                <CaseStudyMedia
+                  src={img.url}
+                  alt={img.alt}
+                  className="w-full h-full object-cover"
+                  sizes="50vw"
+                />
+              </motion.div>
+            ))}
+          </div>
 
-          return (
-            <div className="grid grid-cols-2 gap-3 sm:gap-3.5 w-full items-start">
-              {streamImages.map((img, i) => {
-                const isTrailingOdd = isOdd && i === streamImages.length - 1;
-                return (
-                  <motion.div
-                    key={img.key || `m-${i}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-5%' }}
-                    transition={{ duration: 0.6, delay: (i % 2) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                    onClick={() => setLightboxIndex(img.originalIndex)}
-                    style={{ aspectRatio: isTrailingOdd ? '16/9' : '4/5' }}
-                    className={`${isTrailingOdd ? 'col-span-2' : 'col-span-1'} relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 cursor-pointer`}
-                  >
-                    <CaseStudyMedia
-                      src={img.url}
-                      alt={img.alt}
-                      className="w-full h-full object-cover"
-                      sizes={isTrailingOdd ? "100vw" : "50vw"}
-                    />
-                  </motion.div>
-                );
-              })}
-            </div>
-          );
-        })()}
+          <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-3.5">
+            {mobileHighlights.col2.map((img, i) => (
+              <motion.div
+                key={img.key || `m2-${i}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-5%' }}
+                transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setLightboxIndex(img.originalIndex)}
+                style={{ aspectRatio: `${img.aspect}` }}
+                className="relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 cursor-pointer"
+              >
+                <CaseStudyMedia
+                  src={img.url}
+                  alt={img.alt}
+                  className="w-full h-full object-cover"
+                  sizes="50vw"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Hero Banner — perfectly finishes both columns flush with zero trailing gap */}
+        {mobileHighlights.heroBottom && (
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-5%' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            onClick={() => setLightboxIndex(mobileHighlights.heroBottom.originalIndex)}
+            style={{ aspectRatio: `${mobileHighlights.heroBottom.aspect}` }}
+            className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mt-3 sm:mt-3.5 cursor-pointer"
+          >
+            <CaseStudyMedia
+              src={mobileHighlights.heroBottom.url}
+              alt={mobileHighlights.heroBottom.alt}
+              className="w-full h-full object-cover"
+              sizes="100vw"
+            />
+          </motion.div>
+        )}
       </div>
 
       {/* ── DESKTOP & TABLET JUSTIFIED GRID (Visible ONLY on md+) ── */}
