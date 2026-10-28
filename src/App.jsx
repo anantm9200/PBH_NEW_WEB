@@ -5170,69 +5170,35 @@ const StoryDynamicHighlights = ({ items, title }) => {
           </motion.div>
         )}
 
-        {/* 2-Column Balanced Masonry Stream — Greedy height balancing prevents uneven columns and empty gaps */}
+        {/* 2-Column Balanced Editorial Grid — Guaranteed 100% level at bottom with zero gaps */}
         {(() => {
           const streamImages = enhancedImages[0]?.aspect >= 1.2 ? enhancedImages.slice(1) : enhancedImages;
-          const col1 = [];
-          const col2 = [];
-          let h1 = 0;
-          let h2 = 0;
-
-          streamImages.forEach((img) => {
-            const h = 1 / (img.aspect || 1.33);
-            if (h1 <= h2) {
-              col1.push(img);
-              h1 += h;
-            } else {
-              col2.push(img);
-              h2 += h;
-            }
-          });
+          const isOdd = streamImages.length % 2 === 1;
 
           return (
-            <div className="flex gap-3.5 w-full items-start">
-              <div className="flex-1 min-w-0 flex flex-col gap-3.5">
-                {col1.map((img, i) => (
+            <div className="grid grid-cols-2 gap-3 sm:gap-3.5 w-full items-start">
+              {streamImages.map((img, i) => {
+                const isTrailingOdd = isOdd && i === streamImages.length - 1;
+                return (
                   <motion.div
-                    key={img.key || `c1-${i}`}
+                    key={img.key || `m-${i}`}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-5%' }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.6, delay: (i % 2) * 0.05, ease: [0.16, 1, 0.3, 1] }}
                     onClick={() => setLightboxIndex(img.originalIndex)}
-                    style={{ aspectRatio: `${img.aspect}` }}
-                    className="relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25"
+                    style={{ aspectRatio: isTrailingOdd ? '16/9' : '4/5' }}
+                    className={`${isTrailingOdd ? 'col-span-2' : 'col-span-1'} relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 cursor-pointer`}
                   >
                     <CaseStudyMedia
                       src={img.url}
                       alt={img.alt}
                       className="w-full h-full object-cover"
-                      sizes="50vw"
+                      sizes={isTrailingOdd ? "100vw" : "50vw"}
                     />
                   </motion.div>
-                ))}
-              </div>
-              <div className="flex-1 min-w-0 flex flex-col gap-3.5">
-                {col2.map((img, i) => (
-                  <motion.div
-                    key={img.key || `c2-${i}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-5%' }}
-                    transition={{ duration: 0.6, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-                    onClick={() => setLightboxIndex(img.originalIndex)}
-                    style={{ aspectRatio: `${img.aspect}` }}
-                    className="relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25"
-                  >
-                    <CaseStudyMedia
-                      src={img.url}
-                      alt={img.alt}
-                      className="w-full h-full object-cover"
-                      sizes="50vw"
-                    />
-                  </motion.div>
-                ))}
-              </div>
+                );
+              })}
             </div>
           );
         })()}
