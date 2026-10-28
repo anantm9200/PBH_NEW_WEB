@@ -4202,7 +4202,7 @@ const Header = ({ navigate, current }) => {
           </button>
           
           <div className={`font-primary font-medium tracking-wide cursor-pointer flex items-center gap-3 hover:opacity-80 transition-all duration-300 text-white ${scrolled || activeMenu ? 't-body' : 't-body'}`} onClick={() => navigate('home')}>
-            <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" style={{ maxHeight: '32px', width: 'auto' }} className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
+            <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className={`w-auto object-contain shrink-0 transition-all duration-300 ${scrolled || activeMenu ? 'h-6 xl:h-[22px]' : 'h-8 xl:h-[29px]'}`} />
             <span className="leading-tight whitespace-nowrap">PurpleBlue House</span>
           </div>
         </div>
@@ -4607,14 +4607,9 @@ const HomePage = ({ navigate }) => {
         <RevealText><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></RevealText>
         <FadeUp><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></FadeUp>
         <StaggerGroup className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
-          {PROBLEM_DATA.map((prob, i) => {
-            const isLastOdd = i === PROBLEM_DATA.length - 1 && PROBLEM_DATA.length % 2 === 1;
-            return (
-              <StaggerItem key={i} className={isLastOdd ? "col-span-2 md:col-span-1" : ""}>
-                <ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} />
-              </StaggerItem>
-            );
-          })}
+          {PROBLEM_DATA.map((prob, i) => (
+            <StaggerItem key={i}><ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} /></StaggerItem>
+          ))}
         </StaggerGroup>
         </div>
       </section>
@@ -5142,163 +5137,55 @@ const StoryDynamicHighlights = ({ items, title }) => {
     }
   }
 
-  // Mobile Intuitive Masonry Highlights:
-  // Preserves 100% of natural image aspect ratios (no cropping, no rigid boxes).
-  // Dynamically balances columns and uses full-width hero ends so neither column is left dangling.
-  const mobileHighlights = useMemo(() => {
-    if (!enhancedImages || enhancedImages.length === 0) {
-      return { heroTop: null, col1: [], col2: [], heroBottom: null };
-    }
-
-    let list = [...enhancedImages];
-    let heroTop = null;
-    let heroBottom = null;
-
-    // 1. Top Hero: If the first image is a landscape banner, feature it at the top
-    if (list[0].aspect >= 1.2) {
-      heroTop = list[0];
-      list = list.slice(1);
-    }
-
-    // Dynamic height-balancer for 2 columns
-    const balanceColumns = (items) => {
-      const c1 = [];
-      const c2 = [];
-      let h1 = 0;
-      let h2 = 0;
-      items.forEach((img) => {
-        const h = 1 / (img.aspect || 1.33);
-        if (h1 <= h2) {
-          c1.push(img);
-          h1 += h;
-        } else {
-          c2.push(img);
-          h2 += h;
-        }
-      });
-      return { c1, c2, h1, h2, diff: Math.abs(h1 - h2) };
-    };
-
-    const balanceAll = balanceColumns(list);
-
-    if (list.length >= 3) {
-      const lastItem = list[list.length - 1];
-      const balanceWithoutLast = balanceColumns(list.slice(0, -1));
-      // If the last item is landscape (>= 1.15) OR if pulling it out reduces column height disparity,
-      // feature it as a full-width closing hero banner!
-      if (lastItem.aspect >= 1.15 || balanceWithoutLast.diff < balanceAll.diff) {
-        heroBottom = lastItem;
-        return {
-          heroTop,
-          col1: balanceWithoutLast.c1,
-          col2: balanceWithoutLast.c2,
-          heroBottom
-        };
-      }
-    }
-
-    return {
-      heroTop,
-      col1: balanceAll.c1,
-      col2: balanceAll.c2,
-      heroBottom: null
-    };
-  }, [enhancedImages]);
-
   return (
     <div className="w-full mb-32 relative z-20">
       <FadeUp>
         <h3 className="t-display font-light mb-10 md:mb-16 text-center">{title || "Highlights"}</h3>
       </FadeUp>
 
-      {/* ── MOBILE EDITORIAL MASONRY STREAM (Visible ONLY on Mobile < md) ── */}
+      {/* ── MOBILE EDITORIAL MASONRY COLLAGE (Visible ONLY on Mobile < md) ── */}
       <div className="block md:hidden w-full px-1">
         {/* Top Hero Banner */}
-        {mobileHighlights.heroTop && (
+        {enhancedImages.length > 0 && enhancedImages[0].aspect >= 1.2 && (
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-5%' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            onClick={() => setLightboxIndex(mobileHighlights.heroTop.originalIndex)}
-            style={{ aspectRatio: `${mobileHighlights.heroTop.aspect}` }}
-            className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mb-3 sm:mb-3.5 cursor-pointer"
+            onClick={() => setLightboxIndex(enhancedImages[0].originalIndex)}
+            style={{ aspectRatio: enhancedImages[0].aspect }}
+            className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mb-3.5"
           >
             <CaseStudyMedia
-              src={mobileHighlights.heroTop.url}
-              alt={mobileHighlights.heroTop.alt}
+              src={enhancedImages[0].url}
+              alt={enhancedImages[0].alt}
               className="w-full h-full object-cover"
               sizes="100vw"
             />
           </motion.div>
         )}
 
-        {/* 2-Column Balanced Masonry Stream — 100% natural uncropped image dimensions */}
-        <div className="flex gap-3 sm:gap-3.5 w-full items-start">
-          <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-3.5">
-            {mobileHighlights.col1.map((img, i) => (
-              <motion.div
-                key={img.key || `m1-${i}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-5%' }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                onClick={() => setLightboxIndex(img.originalIndex)}
-                style={{ aspectRatio: `${img.aspect}` }}
-                className="relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 cursor-pointer"
-              >
-                <CaseStudyMedia
-                  src={img.url}
-                  alt={img.alt}
-                  className="w-full h-full object-cover"
-                  sizes="50vw"
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-3.5">
-            {mobileHighlights.col2.map((img, i) => (
-              <motion.div
-                key={img.key || `m2-${i}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-5%' }}
-                transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                onClick={() => setLightboxIndex(img.originalIndex)}
-                style={{ aspectRatio: `${img.aspect}` }}
-                className="relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 cursor-pointer"
-              >
-                <CaseStudyMedia
-                  src={img.url}
-                  alt={img.alt}
-                  className="w-full h-full object-cover"
-                  sizes="50vw"
-                />
-              </motion.div>
-            ))}
-          </div>
+        {/* 2-Column Balanced Masonry Stream */}
+        <div className="columns-2 gap-3.5">
+          {(enhancedImages[0].aspect >= 1.2 ? enhancedImages.slice(1) : enhancedImages).map((img, i) => (
+            <motion.div
+              key={img.key || i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-5%' }}
+              transition={{ duration: 0.7, delay: (i % 2) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => setLightboxIndex(img.originalIndex)}
+              className="break-inside-avoid mb-3.5 relative w-full overflow-hidden rounded-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25"
+            >
+              <CaseStudyMedia
+                src={img.url}
+                alt={img.alt}
+                className="w-full h-auto block object-cover"
+                sizes="50vw"
+              />
+            </motion.div>
+          ))}
         </div>
-
-        {/* Bottom Hero Banner — perfectly finishes both columns flush with zero trailing gap */}
-        {mobileHighlights.heroBottom && (
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-5%' }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            onClick={() => setLightboxIndex(mobileHighlights.heroBottom.originalIndex)}
-            style={{ aspectRatio: `${mobileHighlights.heroBottom.aspect}` }}
-            className="relative w-full overflow-hidden rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-white/10 active:scale-[0.98] transition-transform bg-black/25 mt-3 sm:mt-3.5 cursor-pointer"
-          >
-            <CaseStudyMedia
-              src={mobileHighlights.heroBottom.url}
-              alt={mobileHighlights.heroBottom.alt}
-              className="w-full h-full object-cover"
-              sizes="100vw"
-            />
-          </motion.div>
-        )}
       </div>
 
       {/* ── DESKTOP & TABLET JUSTIFIED GRID (Visible ONLY on md+) ── */}
@@ -5797,6 +5684,7 @@ const TeamPage = ({ navigate }) => {
                         className="w-full h-full object-cover origin-top scale-[1.28]"
                         style={{ objectPosition: '50% 8%' }}
                       />
+                      <img src={founderImage} alt={readMoreFounder.name} className="w-full h-full object-cover grayscale" />
                     </div>
                     <h3 className="text-3xl font-primary font-medium tracking-tight mb-2 text-white">{readMoreFounder.name}</h3>
                     <div className="font-secondary text-sm tracking-wider uppercase block mb-6 text-white/50">{readMoreFounder.role || "Founder"}</div>
@@ -5914,71 +5802,61 @@ const TeamPage = ({ navigate }) => {
               <h3 className="t-display font-light mb-12">{SITE_SETTINGS?.teamPage?.coreHouseLabel || "The Core House"}</h3>
             </FadeUp>
 
-            {/* ── CORE HOUSE GRID (Resilient layout: uniform 2-column on mobile, 4-column on desktop, centered remainder) ── */}
+            {/* ── CORE HOUSE GRID (4-column on desktop, 2-column on mobile) ── */}
             <div className="w-full mb-32">
               {(() => {
-                const fullRowCount = Math.floor(coreHouseMembers.length / 4);
-                const fullRowItems = coreHouseMembers.slice(0, fullRowCount * 4);
-                const remainderItems = coreHouseMembers.slice(fullRowCount * 4);
+                const rows = [];
+                let i = 0;
+                
+                while (i < coreHouseMembers.length) {
+                  const rowSize = 4;
+                  rows.push({
+                    items: coreHouseMembers.slice(i, i + rowSize),
+                    isRowOf4: true
+                  });
+                  i += rowSize;
+                }
 
                 let globalCounter = 0;
 
-                return (
-                  <div className="w-full flex flex-col gap-12">
-                    {/* Full 4-item blocks (2x2 on mobile, 1x4 on desktop) */}
-                    {fullRowItems.length > 0 && (
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 items-start w-full">
-                        {fullRowItems.map((member, idx) => {
-                          globalCounter++;
-                          return (
-                            <div 
-                              key={member.id || member._id || idx} 
-                              className={colOffsets4[idx % 4] ? 'md:mt-[60px]' : ''}
-                            >
-                              <JollyCard member={member} colIndex={idx % 4} globalIndex={globalCounter} />
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {/* Intuitively adjusted remainder for any dynamic team count from Sanity */}
-                    {remainderItems.length > 0 && (
-                      <div className="w-full">
-                        {/* Mobile: clean 2-column flow with solitary last item centered */}
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-12 items-start md:hidden w-full">
-                          {remainderItems.map((member, idx) => {
+                return rows.map((row, rowIndex) => {
+                  const isLastRow = rowIndex === rows.length - 1;
+                  const isPartialRow = row.items.length < 4;
+                  
+                  return (
+                    <div 
+                      key={rowIndex} 
+                      className={`w-full ${isLastRow ? 'mb-0' : 'mb-12'}`}
+                    >
+                      {isPartialRow ? (
+                        <div className="flex flex-wrap justify-center gap-x-4 md:gap-x-6 gap-y-12 items-start w-full">
+                          {row.items.map((member, idx) => {
                             globalCounter++;
-                            const isSolitaryLast = remainderItems.length % 2 === 1 && idx === remainderItems.length - 1;
                             return (
                               <div 
-                                key={member.id || member._id || `rem-${idx}`}
-                                className={isSolitaryLast ? 'col-span-2 max-w-[calc(50%-0.5rem)] mx-auto w-full' : ''}
+                                key={member.id || idx} 
+                                className={`w-[calc(50%-0.5rem)] md:w-[calc(25%-1.125rem)] ${colOffsets4[idx] ? 'md:mt-[60px]' : ''}`}
                               >
-                                <JollyCard member={member} colIndex={idx % 2} globalIndex={globalCounter} />
+                                <JollyCard member={member} colIndex={idx} globalIndex={globalCounter} />
                               </div>
                             );
                           })}
                         </div>
-
-                        {/* Desktop: centered flex so 1, 2, or 3 remainder members never look orphaned */}
-                        <div className="hidden md:flex justify-center gap-x-6 gap-y-12 items-start w-full flex-wrap">
-                          {remainderItems.map((member, idx) => {
-                            const dCounter = fullRowItems.length + idx + 1;
+                      ) : (
+                        <div className="grid grid-cols-2 gap-x-4 md:gap-x-6 gap-y-12 items-start md:grid-cols-4">
+                          {row.items.map((member, idx) => {
+                            globalCounter++;
                             return (
-                              <div 
-                                key={member.id || member._id || `rem-desk-${idx}`}
-                                className={`w-[calc(25%-1.125rem)] ${colOffsets4[idx % 4] ? 'md:mt-[60px]' : ''}`}
-                              >
-                                <JollyCard member={member} colIndex={idx % 4} globalIndex={dCounter} />
+                              <div key={member.id || idx} className={colOffsets4[idx] ? 'md:mt-[60px]' : ''}>
+                                <JollyCard member={member} colIndex={idx} globalIndex={globalCounter} />
                               </div>
                             );
                           })}
                         </div>
-                      </div>
-                    )}
-                  </div>
-                );
+                      )}
+                    </div>
+                  );
+                });
               })()}
             </div>
           </>
@@ -6334,53 +6212,39 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[100000] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-8">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="absolute inset-0 bg-black/70 backdrop-blur-md" />
+    <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 md:p-8">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.98 }}
+        initial={{ opacity: 0, y: 50, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 40, scale: 0.98 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-5xl h-[92vh] sm:h-auto sm:max-h-[90vh] rounded-t-[28px] sm:rounded-[32px] border border-white/10 relative text-left shadow-[0_50px_100px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden bg-gradient-to-b"
+        exit={{ opacity: 0, y: 50, scale: 0.95 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-white/10 relative custom-scrollbar text-left shadow-[0_50px_100px_rgba(0,0,0,0.8)] bg-gradient-to-b"
         style={{ backgroundColor: palette.bgDeep, backgroundImage: `linear-gradient(180deg, ${palette.panel}, ${palette.bgDeep})` }}
       >
-        {/* Sticky Header with Backdrop Blur — content scrolls cleanly underneath */}
-        <div className="sticky top-0 left-0 right-0 w-full z-50 flex items-center justify-between px-5 py-4 sm:px-8 sm:py-5 border-b border-white/10 bg-[#070b28]/95 backdrop-blur-xl shrink-0">
-          <div className="flex items-center gap-3 min-w-0 pr-4">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-[12px] flex items-center justify-center shrink-0 shadow-md" style={{ backgroundColor: rColor, color: palette.bgDeep }}>
-              {React.isValidElement(route.icon) ? React.cloneElement(route.icon, { className: 'w-5 h-5' }) : route.icon}
-            </div>
-            <div className="min-w-0">
-              <h3 className="font-primary font-medium text-white text-base sm:text-lg truncate leading-tight">{route.title}</h3>
-              <p className="text-[11px] sm:text-xs text-white/50 truncate uppercase tracking-wider font-secondary">Scope & Deliverables</p>
-            </div>
-          </div>
-          <button 
-            onClick={onClose} 
-            aria-label="Close modal" 
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all shrink-0 border border-white/10 shadow-lg"
-          >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
+        <div className="sticky top-0 right-0 w-full flex justify-end p-6 z-50 pointer-events-none">
+          <button onClick={onClose} className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all pointer-events-auto border border-white/10 shadow-lg">
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Scrollable Content Body */}
-        <div className="overflow-y-auto custom-scrollbar flex-1 px-5 sm:px-8 md:px-16 pt-6 sm:pt-10 pb-16 relative">
-          <h2 className="t-display font-light mb-4 sm:mb-6 tracking-tight text-white">{route.title}</h2>
-          <p className="t-body text-white/60 mb-8 sm:mb-12 max-w-3xl leading-relaxed">{route.desc}</p>
+        <div className="px-8 md:px-16 pb-16 -mt-10 relative z-10">
+          <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
+          <h2 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h2>
+          <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
 
-          <div className="bg-white/[0.03] border border-white/10 rounded-[20px] sm:rounded-[24px] p-6 sm:p-8 mb-12 sm:mb-16 max-w-4xl relative overflow-hidden shadow-inner">
+          <div className="bg-white/[0.03] border border-white/10 rounded-[24px] p-8 mb-16 max-w-4xl relative overflow-hidden shadow-inner">
             <div className="absolute top-0 right-0 w-64 h-64 blur-[80px] opacity-10 pointer-events-none" style={{ backgroundColor: rColor }} />
-            <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-3 sm:mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
-            <p className="t-body text-white/90 relative z-10 leading-relaxed">{route.bestFor}</p>
+            <h4 className="t-body font-medium text-white/40 uppercase tracking-widest mb-4 font-primary flex items-center gap-3 relative z-10"><Target className="w-5 h-5" /> Best For</h4>
+            <p className="t-body text-white/90 relative z-10">{route.bestFor}</p>
           </div>
 
-          <h3 className="t-display font-light mb-8 sm:mb-10 border-b border-white/10 pb-4 sm:pb-6 text-white">What's Included</h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20 w-full">
+          <h3 className="t-display font-light mb-10 border-b border-white/10 pb-6 text-white">What's Included</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20 w-full">
             {route.lineItems.map((li, i) => (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.08 }} key={li.id} className="border border-white/5 rounded-[20px] sm:rounded-[24px] p-6 sm:p-8 h-full w-full bg-white/[0.02] hover:bg-white/[0.04] transition-colors shadow-lg">
-                <h4 className="t-body font-primary font-medium mb-6 sm:mb-8 text-white">{li.name}</h4>
-                <ul className="space-y-3.5 sm:space-y-4 font-secondary">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }} key={li.id} className="border border-white/5 rounded-[24px] p-8 h-full w-full bg-white/[0.02] hover:bg-white/[0.04] transition-colors shadow-lg">
+                <h4 className="t-body font-primary font-medium mb-8 text-white">{li.name}</h4>
+                <ul className="space-y-4 font-secondary">
                   {DELIVERABLES_MASTER.filter(d => d.lineItem === li.id).map(d => (
                     <li key={d.id} className="t-body font-light text-white/80 flex items-start gap-3"><Check className="w-5 h-5 shrink-0 mt-[2px]" style={{ color: rColor }} /> <span className="leading-snug">{d.name}</span></li>
                   ))}
@@ -6389,7 +6253,7 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
             ))}
           </div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="border border-white/10 rounded-[20px] sm:rounded-[24px] p-6 pb-8 sm:p-10 md:p-12 text-center w-full relative overflow-hidden" >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="border border-white/10 rounded-[24px] p-6 pb-8 sm:p-10 md:p-12 text-center w-full relative overflow-hidden" >
             <div className="absolute top-0 right-0 w-64 h-64 blur-[100px] opacity-20 pointer-events-none" style={{ backgroundColor: rColor }} />
             <h2 className="t-display font-light mb-6 relative z-10 text-white">Find the right scope for your breakthrough.</h2>
             <PremiumButton onClick={() => { onClose(); navigate('build-my-brand-blueprint'); }} className="relative z-10">{BRAND_BLUEPRINT_CTA}</PremiumButton>
@@ -7607,7 +7471,7 @@ const Footer = ({ navigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-8 mb-16 w-full">
           <div className="md:col-span-2 flex flex-col items-start pr-8">
             <div className="font-primary flex items-center gap-3 t-body font-medium tracking-wide mb-6 cursor-pointer" onClick={() => navigate('home')}>
-              <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" style={{ maxHeight: '32px', width: 'auto' }} className="h-8 w-auto object-contain shrink-0" />
+              <img src="https://static.wixstatic.com/media/32f09f_d2e483f6417246ba946ed54bbb518bb8~mv2.png" alt="PurpleBlue House" className="h-8 w-auto object-contain shrink-0" />
               {SITE_SETTINGS?.title || "PurpleBlue House"}
             </div>
             <p className="t-body text-white/40 mb-6 max-w-sm">{SITE_SETTINGS?.footerTagline || SITE_SETTINGS?.description || "A premium brand, storytelling, and communication studio that understands your brand problem before you even speak to them."}</p>
