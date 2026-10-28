@@ -6309,23 +6309,27 @@ const ServiceModal = ({ navigate, routeId, onClose }) => {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 md:p-8">
+    <div className="fixed inset-0 z-[100000] flex items-end md:items-center justify-center p-0 md:p-8">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <motion.div
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 50, scale: 0.95 }}
+        initial={{ opacity: 0, y: 60 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 60 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-white/10 relative custom-scrollbar text-left shadow-[0_50px_100px_rgba(0,0,0,0.8)] bg-gradient-to-b"
+        className="w-full md:max-w-5xl max-h-[92vh] md:max-h-[90vh] overflow-y-auto rounded-t-[28px] rounded-b-none md:rounded-[32px] border border-white/10 border-b-0 md:border-b relative custom-scrollbar text-left shadow-[0_-20px_60px_rgba(0,0,0,0.6)] md:shadow-[0_50px_100px_rgba(0,0,0,0.8)] bg-gradient-to-b"
         style={{ backgroundColor: palette.bgDeep, backgroundImage: `linear-gradient(180deg, ${palette.panel}, ${palette.bgDeep})` }}
       >
-        <div className="sticky top-0 right-0 w-full flex justify-end p-6 z-50 pointer-events-none">
-          <button onClick={onClose} className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all pointer-events-auto border border-white/10 shadow-lg">
-            <X className="w-5 h-5" />
+        {/* Mobile drag handle */}
+        <div className="md:hidden flex justify-center pt-3 pb-1">
+          <div className="w-10 h-1 rounded-full bg-white/20" />
+        </div>
+        <div className="sticky top-0 right-0 w-full flex justify-end px-4 py-3 md:p-6 z-50 pointer-events-none">
+          <button onClick={onClose} className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all pointer-events-auto border border-white/10 shadow-lg">
+            <X className="w-4 h-4 md:w-5 md:h-5" />
           </button>
         </div>
 
-        <div className="px-8 md:px-16 pb-16 -mt-10 relative z-10">
+        <div className="px-5 md:px-16 pb-16 -mt-6 md:-mt-8 relative z-10">
           <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mb-10 shadow-lg" style={{ backgroundColor: rColor, color: palette.bgDeep }}>{route.icon}</div>
           <h2 className="t-display font-light mb-6 tracking-tight text-white">{route.title}</h2>
           <p className="t-body text-white/50 mb-12 max-w-3xl">{route.desc}</p>
