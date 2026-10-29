@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:browser && vite build && node scripts/prerender.mjs",
+    "build": "vite build && node scripts/prerender.mjs",
     "build:client": "vite build",
     "prerender": "node scripts/prerender.mjs",
     "preview": "node scripts/preview-seo.mjs",
@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@sparticuz/chromium": "152.0.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^10.0.0",
     "eslint-plugin-react": "^7.37.5",

@@ -70,15 +70,24 @@ const server = createServer(async (request, response) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const managedChrome = await Promise.resolve(puppeteer.executablePath()).catch(() => null);
-const executableCandidates = [process.env.PUPPETEER_EXECUTABLE_PATH, managedChrome, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
-const executablePath = executableCandidates.find(filename => existsSync(filename));
-if (!executablePath) { server.close(); fail('Chrome is unavailable. Install Puppeteer Chrome with `npx puppeteer browsers install chrome` before building.'); }
+let launchOptions;
+if (process.platform === 'linux' && process.env.VERCEL) {
+  // Vercel's build image lacks desktop Chrome's shared libraries. This pinned
+  // serverless browser includes the Linux libraries needed by the build host.
+  const { default: chromium } = await import('@sparticuz/chromium');
+  launchOptions = { executablePath: await chromium.executablePath(), headless: 'shell', args: chromium.args };
+} else {
+  const managedChrome = await Promise.resolve(puppeteer.executablePath()).catch(() => null);
+  const executableCandidates = [process.env.PUPPETEER_EXECUTABLE_PATH, managedChrome, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
+  const executablePath = executableCandidates.find(filename => existsSync(filename));
+  if (!executablePath) { server.close(); fail('Chrome is unavailable. Run `npm run build:browser` before building.'); }
+  launchOptions = { executablePath, headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] };
+}
 
 let browser;
 const rendered = [];
 try {
-  browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] });
+  browser = await puppeteer.launch(launchOptions);
   for (const route of captureRoutes) {
     const page = await browser.newPage();
     const pageErrors = [];
