@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "npm run build:browser && vite build && node scripts/prerender.mjs",
     "build:client": "vite build",
     "prerender": "node scripts/prerender.mjs",
     "preview": "node scripts/preview-seo.mjs",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "build:browser": "puppeteer browsers install chrome"
   },
   "dependencies": {
     "@portabletext/react": "^6.2.0",

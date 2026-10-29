@@ -17,7 +17,7 @@ npm run preview
 
 ## What the production build does
 
-1. Vite builds the existing application and assets.
+1. The build explicitly installs or reuses Puppeteer’s pinned Chrome, then Vite builds the existing application and assets. This works when Vercel restores cached dependencies without restoring the browser cache.
 2. The prerender script fetches each exported content query from the public, published Sanity dataset. It does not use a CMS token, fetch drafts, or fetch leads.
 3. A shared content file is created under a content-based filename in `dist/assets`. It initializes `window.__PBH_SANITY__` before React starts. `useSanity` reads that snapshot synchronously, so pages begin with the correct published content rather than sample fallback data.
 4. The canonical route list is derived from the same published case, article, and service IDs that the application uses. The existing `cs4` URL is preserved. Arise Ventures uses `/work/arise-ventures`, as selected in the upstream SEO commit, with a permanent redirect from its former encoded-space URL. URL segments are encoded once and decoded safely.
@@ -33,7 +33,7 @@ A build fails when required published cases, articles, or site settings are unav
 
 This is deliberate: a CMS/network/browser failure must not silently replace the website with empty pages or sample projects.
 
-Puppeteer is already a project dependency and normally installs its managed Chrome during dependency installation. If Chrome is unavailable:
+Puppeteer is already a project dependency. The production build runs `build:browser` explicitly because dependency caches may not contain Chrome. To install it separately:
 
 ```sh
 npx puppeteer browsers install chrome
