@@ -3,7 +3,7 @@ import path from 'node:path';
 
 // Only public, published Sanity content belongs in the sitemap.
 const site = 'https://www.purplebluehouse.com';
-const basePaths = ['/', '/work', '/services', '/about', '/journal', '/contact', '/method', '/story', '/team', '/terms', '/service-detail/bb', '/service-detail/sas', '/service-detail/stc'];
+const basePaths = ['/', '/work', '/services', '/about', '/journal', '/contact', '/method', '/story', '/team', '/terms', '/cookie-policy', '/service-detail/bb', '/service-detail/sas', '/service-detail/stc'];
 const slug = s => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const escapeXml = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 async function query(groq) {

@@ -1,3 +1,4 @@
+import { followLink } from '../lib/navigation';
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -16,9 +17,9 @@ const TermsPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full flex justify-center" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full max-w-4xl text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group">
+        <a href="/" onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Home
-        </button>
+        </a>
         
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <h1 className="t-display font-light mb-6 tracking-tight">Website Terms and Conditions</h1>
@@ -120,7 +121,7 @@ const TermsPage = ({ navigate }) => {
           </div>
 
           {/* 9. PRIVACY AND DATA PROTECTION */}
-          <div className={cardClass}>
+          <div id="privacy-policy" className={cardClass}>
             <h2 className="text-xl font-bold text-white mb-5 tracking-wide font-primary">9. PRIVACY AND DATA PROTECTION</h2>
             <p className="mb-3"><span className="font-semibold text-white">9.1.</span> PurpleBlue House processes personal data in accordance with its Privacy Policy, which is incorporated into these Terms by reference. By using this Website and submitting information to us, you acknowledge our privacy policy.</p>
             <p className="mb-3"><span className="font-semibold text-white">9.2.</span> PurpleBlue House complies with applicable data protection laws and all applicable rules and notifications made thereunder as may be in force from time to time.</p>

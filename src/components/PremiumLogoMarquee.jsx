@@ -1,3 +1,4 @@
+import { navigationHref, followLink } from '../lib/navigation';
 import { useRef, useEffect, useMemo, memo } from 'react';
 import { motion, useMotionValue, useAnimationFrame, useReducedMotion } from 'framer-motion';
 
@@ -105,16 +106,10 @@ const findCaseStudyForLogo = (logo, caseStudies = []) => {
 
 const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   const canNavigate = Boolean(navigate && logo.caseStudy?.id);
+  const Slot = canNavigate ? motion.a : motion.div;
 
   const openCaseStudy = () => {
     if (canNavigate) navigate(`work/${logo.caseStudy.id}`);
-  };
-
-  const handleKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      openCaseStudy();
-    }
   };
 
   const getSizeClass = (name) => {
@@ -171,15 +166,14 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   return (
-    <motion.div
+    <Slot
       className={`pbh-slot group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
       animate={reduce ? undefined : { y: [0, i % 2 ? -3.5 : 3.5, 0] }}
       transition={{ duration: 5.5 + (i % 5) * 0.6, repeat: Infinity, ease: 'easeInOut', delay: (i % 6) * 0.4 }}
-      role={canNavigate ? 'link' : undefined}
-      tabIndex={canNavigate && !isClone ? 0 : undefined}
+      href={canNavigate ? navigationHref(`work/${logo.caseStudy.id}`) : undefined}
+      tabIndex={isClone ? -1 : undefined}
       aria-label={canNavigate ? `View ${logo.caseStudy?.client || logo.name} case study` : undefined}
-      onClick={canNavigate ? openCaseStudy : undefined}
-      onKeyDown={canNavigate && !isClone ? handleKeyDown : undefined}
+      onClick={canNavigate ? followLink(openCaseStudy) : undefined}
     >
       <div className="pbh-hover relative flex items-center justify-center h-full w-full">
         <span className="pbh-glow" aria-hidden="true" />
@@ -192,7 +186,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? 'object-cover w-[180px] h-[180px] rounded-full' : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} ${getFilterClass(logo.name)}`}
         />
       </div>
-    </motion.div>
+    </Slot>
   );
 });
 

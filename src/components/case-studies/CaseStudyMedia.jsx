@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
-const RESPONSIVE_WIDTHS = [640, 960, 1280, 1600, 2048, 2560];
+const RESPONSIVE_WIDTHS = [320, 480, 640, 960, 1280, 1600, 2048, 2560];
 
 export const getMediaUrl = (item) => {
   if (!item) return null;
@@ -202,7 +202,7 @@ const CaseStudyMedia = ({
       loop: true,
       muted: true,
       playsInline: true,
-      preload: 'auto',
+      preload: priority ? 'auto' : 'metadata',
       ...props,
       ...(motionProps || {}),
     };
@@ -223,7 +223,7 @@ const CaseStudyMedia = ({
     src: url,
     alt: alt ?? getMediaAlt(media, ''),
     className: finalClassName,
-    loading: 'eager',
+    loading: priority ? 'eager' : 'lazy',
     decoding: 'async',
     fetchpriority: priority ? 'high' : 'auto',
     srcSet: buildResponsiveSrcSet(url, gif),

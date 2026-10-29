@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/build-sitemap.mjs",
-    "preview": "vite preview"
+    "build": "vite build && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "prerender": "node scripts/prerender.mjs",
+    "preview": "node scripts/preview-seo.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^6.2.0",

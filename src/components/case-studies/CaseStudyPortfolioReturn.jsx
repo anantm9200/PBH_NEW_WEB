@@ -1,3 +1,4 @@
+import { navigationHref, followLink } from '../../lib/navigation';
 import { useContext, useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -77,9 +78,9 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, bra
 
         {/* ── LEFT: Previous Case Study ── */}
         {prevProject ? (
-          <motion.button
+          <motion.a
             type="button"
-            onClick={() => navigate('work/' + prevProject.id)}
+            href={navigationHref('work/' + prevProject.id)} onClick={followLink(() => navigate('work/' + prevProject.id))}
             whileHover={{ x: -8 }}
             className="group flex items-center gap-6 px-8 md:px-14 lg:px-20 py-8 text-left transition-all duration-500 hover:bg-white/[0.08]"
             aria-label={`Previous: ${prevProject.client}`}
@@ -113,13 +114,13 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, bra
                 {prevProject.client}
               </span>
             </span>
-          </motion.button>
+          </motion.a>
         ) : <div />}
 
         {/* ── CENTER: All Case Studies ── */}
-        <motion.button
+        <motion.a
           type="button"
-          onClick={() => navigate('work')}
+          href={navigationHref('work')} onClick={followLink(() => navigate('work'))}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.97 }}
           className="group flex flex-col items-center justify-center gap-6 px-14 py-10 transition-all duration-500 hover:bg-white/[0.08] bg-white/[0.02] hover:bg-white/[0.04] backdrop-blur-sm rounded-3xl mx-4 md:mx-0 shadow-[0_0_40px_rgba(0,0,0,0.2)]"
@@ -152,13 +153,13 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, bra
           <span className="t-label font-bold transition-colors duration-300 group-hover:text-white drop-shadow-md" style={{ color: centerColor }}>
             {SITE_SETTINGS?.csAllProjects || 'All Case Studies'}
           </span>
-        </motion.button>
+        </motion.a>
 
         {/* ── RIGHT: Next Case Study ── */}
         {nextProject ? (
-          <motion.button
+          <motion.a
             type="button"
-            onClick={() => navigate('work/' + nextProject.id)}
+            href={navigationHref('work/' + nextProject.id)} onClick={followLink(() => navigate('work/' + nextProject.id))}
             whileHover={{ x: 8 }}
             className="group flex items-center gap-6 px-8 md:px-14 lg:px-20 py-8 text-right justify-end transition-all duration-500 hover:bg-white/[0.08]"
             aria-label={`Next: ${nextProject.client}`}
@@ -192,7 +193,7 @@ const CaseStudyPortfolioReturn = ({ navigate, label, SITE_SETTINGS, project, bra
             >
               <ArrowRight className="h-6 w-6 transition-all duration-300 group-hover:translate-x-1" style={{ color: nextColor }} />
             </motion.span>
-          </motion.button>
+          </motion.a>
         ) : <div />}
 
       </div>

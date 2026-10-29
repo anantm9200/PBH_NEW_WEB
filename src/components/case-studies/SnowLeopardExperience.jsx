@@ -1,3 +1,4 @@
+import { navigationHref, followLink } from '../../lib/navigation';
 import React, { useRef, useState, useEffect } from 'react';
 import CaseStudyTeamCredits from './CaseStudyTeamCredits';
 import { motion, useScroll, useTransform, useInView, AnimatePresence, useSpring, useMotionValue, animate, useMotionValueEvent } from 'framer-motion';
@@ -1155,9 +1156,9 @@ const SnowLeopardExperience = ({ navigate, project, hexColor }) => {
       {/* --- NAVIGATION --- */}
       {/* top-36 gives clearance under the header when it wraps to two lines on narrow phones (<440px); min-[440px] restores the original offset once the header is single-line */}
       <div className="fixed top-36 min-[440px]:top-28 left-8 z-50 flex items-center gap-3">
-        <button onClick={() => navigate('work')} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
+        <a href={navigationHref('work')} onClick={followLink(() => navigate('work'))} className="pointer-events-auto flex items-center gap-2 text-[17px] md:text-[22px] backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> <span className="hidden md:inline">Back</span>
-        </button>
+        </a>
       </div>
 
       {/* --- TIGHT BENTO DASHBOARD --- */}
