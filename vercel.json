@@ -4,6 +4,41 @@
       "source": "/latest",
       "destination": "/work",
       "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/kanti-sweets",
+      "destination": "/work/kanti-sweets",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/firefox",
+      "destination": "/work/firefox-and-lilfox",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/best-innovation-university-and-world-forum-for-education",
+      "destination": "/work/best-iu-and-world-forum-for-education",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/arise-ventures",
+      "destination": "/work/arise-ventures",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/kafe-57",
+      "destination": "/work/kafe-57",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/earthy-souls",
+      "destination": "/work/earthy-souls",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -16,14 +51,23 @@
     {
       "source": "/index.html",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-        { "key": "Pragma", "value": "no-cache" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]

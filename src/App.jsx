@@ -3928,7 +3928,7 @@ const NavLink = ({ children, onClick, active, onMouseEnter, onMouseLeave, href }
   return (
     <a
       href={href || '#'}
-      onClick={(e) => { e.preventDefault(); onClick && onClick(); }}
+      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onClick && onClick(); }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={`relative px-3 xl:px-5 py-2.5 cursor-pointer transition-colors capitalize rounded-full overflow-hidden font-secondary ${active ? 'text-white' : 'text-white/50 hover:text-white'}`}
@@ -4924,16 +4924,14 @@ const WorkDetailPage = ({ navigate, projectId }) => {
   const { CASE_STUDIES, CASE_STUDIES_LOADING, FAQS } = useContext(GlobalContext);
 
   const caseStudies = CASE_STUDIES;
-  let projectIndex = caseStudies.findIndex(p => p.id === projectId);
-  
-  if (projectIndex === -1 && projectId) {
-    const searchStr = projectId.replace(/-/g, ' ').toLowerCase();
-    projectIndex = caseStudies.findIndex(p => (p.client || '').toLowerCase().includes(searchStr));
-  }
+  // Match exact IDs or normalized client slugs; never guess by substring.
+  const resolvedProject = findCaseStudyByRoute(projectId, caseStudies);
+  let projectIndex = resolvedProject ? caseStudies.indexOf(resolvedProject) : -1;
 
   // If the project wasn't found and Sanity data is still loading, show a
   // loading spinner instead of falling back to index 0 (which would flash
   // the wrong case study name/content).
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, [projectId]);
   if (projectIndex === -1 && CASE_STUDIES_LOADING) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: palette.bgDeep }}>
@@ -4947,10 +4945,6 @@ const WorkDetailPage = ({ navigate, projectId }) => {
   const nextProject = caseStudies[(safeProjectIndex + 1) % caseStudies.length];
   const prevProject = caseStudies[(safeProjectIndex - 1 + caseStudies.length) % caseStudies.length];
   const hexColor = palette[project.type] || palette.primary;
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [projectId]);
 
   const clientName = (project.client || project.title || projectId || '').toLowerCase();
   const projectString = JSON.stringify(project).toLowerCase();
@@ -6391,9 +6385,10 @@ const WorkCaseStudyCard = ({ cs, thumbnailMediaProps, navigate, i }) => {
 
   return (
     <StaggerItem className="w-full">
-      <div ref={ref} data-pbh-copy-ignore onClick={(e) => {
-        navigate('work/' + cs.id);
-      }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30">
+      <a ref={ref} href={getWorkHref(cs)} data-pbh-copy-ignore onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault(); navigate('work/' + cs.id);
+      }} className="group block relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30">
 
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
@@ -6440,7 +6435,7 @@ const WorkCaseStudyCard = ({ cs, thumbnailMediaProps, navigate, i }) => {
           </div>
         </div>
 
-      </div>
+      </a>
     </StaggerItem>
   );
 };
@@ -6476,7 +6471,7 @@ const WorkPage = ({ navigate }) => {
         {/* Featured Case Study Hero */}
         {featuredCaseStudy && (
         <FadeUp delay={0.1} className="mb-24 w-full">
-          <div data-pbh-copy-ignore onClick={() => navigate('work/' + featuredCaseStudy.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[500px] cursor-pointer w-full shadow-2xl transition-all duration-700 hover:border-white/30" style={{ backgroundColor: palette.panel }}>
+          <a href={getWorkHref(featuredCaseStudy)} data-pbh-copy-ignore onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('work/' + featuredCaseStudy.id); }} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[500px] cursor-pointer w-full shadow-2xl transition-all duration-700 hover:border-white/30" style={{ backgroundColor: palette.panel }}>
             <div className={`w-full lg:w-[55%] shrink-0 relative overflow-hidden ${featuredIsCreatorsConnect ? 'bg-[#f7f4ff]' : 'bg-[#0a0a0a]'}`}>
               {(featuredCaseStudy.bannerVideo || featuredCaseStudy.fullStory?.heroVideo || featuredCaseStudy.bannerImage || featuredCaseStudy.fullStory?.heroImg || featuredCaseStudy.imageUrl) ? (
                 <CaseStudyMedia 
@@ -6507,7 +6502,7 @@ const WorkPage = ({ navigate }) => {
               </div>
               <div className="mt-auto flex items-center gap-2 font-secondary t-body font-semibold text-white/70 group-hover:text-white transition-colors">{SITE_SETTINGS?.readFullCaseStudyLabel || "Read Full Case Study"} <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" /></div>
             </div>
-          </div>
+          </a>
         </FadeUp>
         )}
 
@@ -6635,7 +6630,7 @@ const JournalPage = ({ navigate }) => {
         {/* Featured Articles */}
         <FadeUp delay={0.1} className="mb-24 w-full flex flex-col gap-12">
           {featuredArticlesSource.map((featuredArticle, idx) => (
-            <div key={featuredArticle.id || idx} onClick={() => navigate('article/' + featuredArticle.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
+            <a key={featuredArticle.id || idx} href={`/article/${encodeURIComponent(featuredArticle.id)}`} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('article/' + featuredArticle.id); }} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
               <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
                 <span className="t-label tracking-widest block mb-6" style={{ color: palette.primary }}>Featured • {featuredArticle.tag}</span>
                 <h3 className="t-body font-primary font-medium mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{featuredArticle.title}</h3>
@@ -6646,7 +6641,7 @@ const JournalPage = ({ navigate }) => {
                 </div>
               </div>
               <JournalArticleMedia article={featuredArticle} className="md:w-1/2 h-[300px] md:h-full w-full" iconClassName="w-32 h-32 text-white/10 transition-transform duration-700 group-hover:rotate-12" />
-            </div>
+            </a>
           ))}
         </FadeUp>
 
@@ -6655,7 +6650,7 @@ const JournalPage = ({ navigate }) => {
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
           {filteredArticles.length > 0 ? filteredArticles.map((article, i) => (
             <StaggerItem key={i}>
-              <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
+              <a href={`/article/${encodeURIComponent(article.id)}`} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('article/' + article.id); }} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
                 <div className="t-label mb-6" style={{ color: '#000000' }}>{article.tag}</div>
                 <h4 className="t-body font-primary font-medium text-[#010d54] mb-5 pb-1 group-hover:text-[#6865fa] transition-colors leading-relaxed line-clamp-2">{article.title}</h4>
                 <p className="t-body text-[#010d54]/65 line-clamp-3 mb-7 pb-1">{article.excerpt}</p>
@@ -6665,7 +6660,7 @@ const JournalPage = ({ navigate }) => {
                     <ArrowRight className="w-3 h-3 group-hover:text-[#6865fa]" />
                   </div>
                 </div>
-              </div>
+              </a>
             </StaggerItem>
           )) : (
             <div className="col-span-full py-12 text-center text-white/40 font-secondary">
@@ -7597,34 +7592,34 @@ const Footer = ({ navigate }) => {
           <div className="flex flex-col items-start font-secondary md:col-span-1">
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerStudioLabel || 'Studio'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
-              <button onClick={() => navigate('home')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navHome || 'Home'}</button>
-              <button onClick={() => navigate('about')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navAbout || 'About Us'}</button>
-              <button onClick={() => navigate('method')} className="hover:text-white transition-colors text-left">The PBH Method</button>
-              <button onClick={() => navigate('story')} className="hover:text-white transition-colors text-left">Our Story</button>
-              <button onClick={() => navigate('team')} className="hover:text-white transition-colors text-left">The Team</button>
-              <button onClick={() => navigate('journal')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navJournal || 'The Journal'}</button>
+              <a href="/" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('home'); }} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navHome || 'Home'}</a>
+              <a href="/about" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('about'); }} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navAbout || 'About Us'}</a>
+              <a href="/method" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('method'); }} className="hover:text-white transition-colors text-left">The PBH Method</a>
+              <a href="/story" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('story'); }} className="hover:text-white transition-colors text-left">Our Story</a>
+              <a href="/team" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('team'); }} className="hover:text-white transition-colors text-left">The Team</a>
+              <a href="/journal" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('journal'); }} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navJournal || 'The Journal'}</a>
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerServicesLabel || 'Services'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
-              <button onClick={() => navigate('services')} className="hover:text-white transition-colors text-left">Overview</button>
-              <button onClick={() => navigate('service-detail/bb')} className="hover:text-white transition-colors text-left">Brand Boulevard</button>
-              <button onClick={() => navigate('service-detail/sas')} className="hover:text-white transition-colors text-left">SciArt Saga</button>
-              <button onClick={() => navigate('service-detail/stc')} className="hover:text-white transition-colors text-left">Storytelling Corner</button>
+              <a href="/services" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('services'); }} className="hover:text-white transition-colors text-left">Overview</a>
+              <a href="/service-detail/bb" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('service-detail/bb'); }} className="hover:text-white transition-colors text-left">Brand Boulevard</a>
+              <a href="/service-detail/sas" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('service-detail/sas'); }} className="hover:text-white transition-colors text-left">SciArt Saga</a>
+              <a href="/service-detail/stc" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('service-detail/stc'); }} className="hover:text-white transition-colors text-left">Storytelling Corner</a>
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerConnectLabel || 'Connect'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
-              <button onClick={() => navigate('contact')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</button>
-              <button onClick={() => navigate('build-my-brand-blueprint')} className="hover:text-white transition-colors text-left whitespace-nowrap">{BRAND_BLUEPRINT_CTA}</button>
+              <a href="/contact" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('contact'); }} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</a>
+              <a href="/build-my-brand-blueprint" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate('build-my-brand-blueprint'); }} className="hover:text-white transition-colors text-left whitespace-nowrap">{BRAND_BLUEPRINT_CTA}</a>
             </div>
           </div>
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 t-body sm:t-body font-medium text-white/30 uppercase tracking-widest gap-4 font-secondary w-full">
           <p>{SITE_SETTINGS?.footerCopyright || `© ${new Date().getFullYear()} PurpleBlue House. All rights reserved.`}</p>
-          <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><span className="cursor-pointer hover:text-white" onClick={() => navigate('terms')}>{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</span></div>
+          <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><a href="/terms" className="cursor-pointer hover:text-white" onClick={e => { e.preventDefault(); navigate('terms'); }}>{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</a></div>
         </div>
       </div>
     </footer>
@@ -7769,20 +7764,37 @@ const renderHeroHeading = (sanityText, defaultText, animatedRenderer, plainRende
 
 // Removed FloatingBackButton component
 
+const parsePublicRoute = (pathname) => {
+  const path = pathname.replace(/^\/|\/$/g, '');
+  if (!path || path === 'home') return { page: 'home', data: null };
+  const pages = ['about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
+  if (pages.includes(path)) return { page: path, data: null };
+  const parts = path.split('/');
+  if (parts.length !== 2 || !parts[1]) return { page: 'not-found', data: null };
+  let id;
+  try { id = decodeURIComponent(parts[1]); } catch { return { page: 'not-found', data: null }; }
+  if (parts[0] === 'work') return { page: 'work-detail', data: id };
+  if (parts[0] === 'article') return { page: 'article-detail', data: id };
+  if (parts[0] === 'service-detail') return { page: 'service-detail', data: id };
+  return { page: 'not-found', data: null };
+};
+
+const toCaseKey = value => String(value || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const findCaseStudyByRoute = (id, cases) => cases.find(c =>
+  String(c.id || '') === String(id || '') || toCaseKey(c.id) === toCaseKey(id) || toCaseKey(c.client) === toCaseKey(id)
+);
+const getWorkHref = cs => '/work/' + encodeURIComponent(toCaseKey(cs?.client) === 'arise-ventures' ? 'arise-ventures' : cs?.id);
+
+const NotFoundPage = ({ navigate }) => (
+  <div className="min-h-screen flex flex-col items-center justify-center text-center px-6" style={{ backgroundColor: palette.bgDeep }}>
+    <h1 className="t-display text-white mb-5">Page not found</h1>
+    <p className="t-body text-white/60 mb-8">This address does not point to a published page.</p>
+    <a href="/" onClick={e => { e.preventDefault(); navigate('home'); }} className="t-body text-white underline">Back to PurpleBlue House</a>
+  </div>
+);
+
 export default function App() {
-  const [routeState, setRouteState] = useState(() => {
-    const path = window.location.pathname.replace(/^\/|\/$/g, '');
-    if (!path) return { page: 'home', data: null };
-    
-    if (path.startsWith('article/')) return { page: 'article-detail', data: path.split('/')[1] };
-    if (path.startsWith('work/') && path !== 'work') return { page: 'work-detail', data: path.split('/')[1] };
-    if (path.startsWith('service-detail/')) return { page: 'service-detail', data: path.split('/')[1] };
-    
-    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
-    if (validPages.includes(path)) return { page: path, data: null };
-    
-    return { page: 'home', data: null };
-  });
+  const [routeState, setRouteState] = useState(() => parsePublicRoute(window.location.pathname));
   const [activeServiceModal, setActiveServiceModal] = useState(null);
 
   const { data: sanityJournal } = useSanity(GET_JOURNAL_ARTICLES);
@@ -8001,6 +8013,10 @@ export default function App() {
 
   const navigate = (path, data = null) => {
     let urlPath = path;
+    if (path.startsWith('work/')) {
+      const matched = findCaseStudyByRoute(path.slice(5), finalCaseStudies);
+      if (toCaseKey(matched?.client) === 'arise-ventures') urlPath = 'work/arise-ventures';
+    }
     if (path.startsWith('service-modal/')) {
       setActiveServiceModal(path.split('/')[1]);
       return; // Do not push state for modals
@@ -8032,34 +8048,8 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      setActiveServiceModal(null); // Ensure modals close on back navigation
-      
-      if (!path) {
-        setRouteState({ page: 'home', data: null });
-        return;
-      }
-      
-      if (path.startsWith('article/')) {
-        setRouteState({ page: 'article-detail', data: path.split('/')[1] });
-        return;
-      }
-      if (path.startsWith('work/') && path !== 'work') {
-        setRouteState({ page: 'work-detail', data: path.split('/')[1] });
-        return;
-      }
-      if (path.startsWith('service-detail/')) {
-        setRouteState({ page: 'service-detail', data: path.split('/')[1] });
-        return;
-      }
-      
-      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
-      if (validPages.includes(path)) {
-        setRouteState({ page: path, data: null });
-        return;
-      }
-      
-      setRouteState({ page: 'home', data: null });
+      setActiveServiceModal(null);
+      setRouteState(parsePublicRoute(window.location.pathname));
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -8098,11 +8088,21 @@ export default function App() {
         description = "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns.";
         break;
       case 'work-detail': {
-        const cStudy = finalCaseStudies.find(c => c.id === routeState.data);
+        const cStudy = findCaseStudyByRoute(routeState.data, finalCaseStudies);
         title = cStudy?.seoTitle || (cStudy?.client ? `${cStudy.client} | PurpleBlue House Work` : "Case Study | PurpleBlue House");
         description = cStudy?.metaDescription || description;
         break;
       }
+      case 'service-detail': {
+        const service = finalRoutes[String(routeState.data || '').toUpperCase()];
+        title = service ? `${service.title} | PurpleBlue House Services` : 'Page not found | PurpleBlue House';
+        description = service?.desc || 'This address does not point to a published page.';
+        break;
+      }
+      case 'not-found':
+        title = 'Page not found | PurpleBlue House';
+        description = 'This address does not point to a published page.';
+        break;
       case 'journal':
         title = "The Journal | PurpleBlue House";
         description = "Essays, frameworks, and perspectives on building breakthrough brands that matter.";
@@ -8140,13 +8140,36 @@ export default function App() {
     }
     metaDesc.content = description;
 
+    const matchedCase = routeState.page === 'work-detail' ? findCaseStudyByRoute(routeState.data, finalCaseStudies) : null;
+    const preferredPath = routeState.page === 'home' ? '/' :
+      (toCaseKey(matchedCase?.client) === 'arise-ventures' ? '/work/arise-ventures' : window.location.pathname);
+    const canonicalUrl = new URL(preferredPath, 'https://www.purplebluehouse.com').href;
+    const setHeadMeta = (attr, name, value) => {
+      let tag = document.head.querySelector(`meta[${attr}="${name}"]`);
+      if (!tag) { tag = document.createElement('meta'); tag.setAttribute(attr, name); document.head.appendChild(tag); }
+      tag.setAttribute('content', value);
+    };
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = canonicalUrl;
+    setHeadMeta('property', 'og:url', canonicalUrl);
+    setHeadMeta('property', 'og:title', title);
+    setHeadMeta('property', 'og:description', description);
+    setHeadMeta('name', 'twitter:title', title);
+    setHeadMeta('name', 'twitter:description', description);
+    const knownCase = routeState.page !== 'work-detail' || !!matchedCase;
+    const knownArticle = routeState.page !== 'article-detail' || finalJournal.some(a => a.id === routeState.data);
+    const knownService = routeState.page !== 'service-detail' || Object.keys(finalRoutes).includes(String(routeState.data || '').toUpperCase());
+    const indexable = !['admin', 'assessment', 'build-my-brand-blueprint', 'not-found'].includes(routeState.page) && knownCase && knownArticle && knownService;
+    setHeadMeta('name', 'robots', indexable ? 'index,follow' : 'noindex,follow');
+
     // Inject JSON-LD Schema for SEO/AIO/GEO
     let existingSchema = document.getElementById('pbh-schema-markup');
     if (existingSchema) existingSchema.remove();
 
     if (routeState.page === 'work-detail' || routeState.page === 'article-detail') {
       const dataObj = routeState.page === 'work-detail'
-        ? finalCaseStudies.find(c => c.id === routeState.data)
+        ? findCaseStudyByRoute(routeState.data, finalCaseStudies)
         : finalJournal.find(a => a.id === routeState.data);
 
       if (dataObj) {
@@ -8186,7 +8209,7 @@ export default function App() {
       }
     }
 
-  }, [routeState.page, routeState.data, finalCaseStudies, finalJournal]);
+  }, [routeState.page, routeState.data, finalCaseStudies, finalJournal, finalRoutes]);
 
   return (
     <GlobalContext.Provider value={globalData}>
@@ -8206,11 +8229,18 @@ export default function App() {
               {routeState.page === 'story' && <OurStoryPage key="story" navigate={navigate} />}
               {routeState.page === 'team' && <TeamPage key="team" navigate={navigate} />}
               {routeState.page === 'services' && <ServicesPage key="services" navigate={navigate} />}
-              {routeState.page === 'service-detail' && <ServiceDetailPage key={`service-detail-${routeState.data}`} navigate={navigate} routeId={routeState.data} />}
+              {routeState.page === 'service-detail' && (Object.keys(finalRoutes).includes(String(routeState.data || '').toUpperCase())
+                ? <ServiceDetailPage key={`service-detail-${routeState.data}`} navigate={navigate} routeId={routeState.data} />
+                : <NotFoundPage navigate={navigate} />)}
               {routeState.page === 'work' && <WorkPage key="work" navigate={navigate} />}
-              {routeState.page === 'work-detail' && <WorkDetailPage key={`work-detail-${routeState.data}`} navigate={navigate} projectId={routeState.data} />}
+              {routeState.page === 'work-detail' && (caseStudiesLoading || findCaseStudyByRoute(routeState.data, finalCaseStudies)
+                ? <WorkDetailPage key={`work-detail-${routeState.data}`} navigate={navigate} projectId={routeState.data} />
+                : <NotFoundPage navigate={navigate} />)}
               {routeState.page === 'journal' && <JournalPage key="journal" navigate={navigate} />}
-              {routeState.page === 'article-detail' && <ArticlePage key={`article-detail-${routeState.data}`} navigate={navigate} articleId={routeState.data} />}
+              {routeState.page === 'article-detail' && (finalJournal.some(a => a.id === routeState.data)
+                ? <ArticlePage key={`article-detail-${routeState.data}`} navigate={navigate} articleId={routeState.data} />
+                : <NotFoundPage navigate={navigate} />)}
+              {routeState.page === 'not-found' && <NotFoundPage navigate={navigate} />}
               {routeState.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
               {routeState.page === 'terms' && <TermsPage key="terms" navigate={navigate} />}
               {(routeState.page === 'build-my-brand-blueprint' || routeState.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
