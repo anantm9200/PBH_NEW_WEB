@@ -96,6 +96,30 @@ try {
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.evaluateOnNewDocument(() => {
       window.__PBH_PRERENDER__ = true;
+      // Reveal all already-rendered sections in the isolated capture browser.
+      // Native scrolling repaints every animated section and is very expensive
+      // on Vercel's software renderer. This override is never published to users.
+      window.IntersectionObserver = class {
+        constructor(callback, options = {}) {
+          this.callback = callback;
+          this.targets = new Set();
+          this.root = options.root || null;
+          this.rootMargin = options.rootMargin || '0px';
+          this.thresholds = [options.threshold || 0].flat();
+        }
+        observe(target) {
+          this.targets.add(target);
+          queueMicrotask(() => {
+            if (!this.targets.has(target)) return;
+            const rect = target.getBoundingClientRect();
+            this.callback([{ target, isIntersecting: true, isVisible: true, intersectionRatio: 1,
+              boundingClientRect: rect, intersectionRect: rect, rootBounds: null, time: performance.now() }], this);
+          });
+        }
+        unobserve(target) { this.targets.delete(target); }
+        disconnect() { this.targets.clear(); }
+        takeRecords() { return []; }
+      };
       localStorage.setItem('pbh_cookie_consent', JSON.stringify({ version: 1, analytics: false, updatedAt: new Date().toISOString() }));
     });
     await page.setRequestInterception(true);
@@ -113,19 +137,9 @@ try {
         && main.textContent.trim().length > minimumText
         && !main.querySelector('.animate-spin');
     }, { timeout: 30000 }, route.indexable ? 100 : 40);
-    // Trigger the existing once-only reveal effects so static/no-JS readers see
-    // the same full page copy. No components, hierarchy or visual styles change.
-    await page.evaluate(async () => {
-      const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
-      let position = 0;
-      while (position < document.documentElement.scrollHeight) {
-        window.scrollTo(0, position);
-        await pause(35);
-        position += Math.max(500, window.innerHeight * 0.8);
-      }
-      window.scrollTo(0, 0);
-      await pause(1800);
-    });
+    // Allow reveal effects and counters to settle without repainting the entire
+    // document through scrolling. Only this isolated browser sees every section.
+    await new Promise(resolve => setTimeout(resolve, 3000));
     // A build has no visitor consent or completed challenge. Keep the original
     // Turnstile loader for real visitors, but never serialize challenge frames.
     await page.evaluate(() => {
