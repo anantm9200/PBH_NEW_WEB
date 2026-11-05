@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, createContext, useContext, lazy, Suspense, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { PortableText } from '@portabletext/react';
+import { Analytics } from '@vercel/analytics/react';
 import { useSanity } from './lib/useSanity';
 import { useEditableUiCopy } from './lib/useEditableUiCopy';
 import { CASE_STUDIES_QUERY, GET_JOURNAL_ARTICLES, GET_PROBLEM_DATA, GET_QUIZ_QUESTIONS, GET_ROUTES_INFO, GET_DELIVERABLES, GET_SITE_SETTINGS, GET_TEAM_MEMBERS, GET_CORE_VALUES, GET_TIMELINE, GET_FRAMEWORK, GET_FAQS, GET_SCOPE_BUILDER_CONTENT } from './lib/sanityQueries';
@@ -8226,6 +8227,7 @@ export default function App() {
           {activeServiceModal && <ServiceModal routeId={activeServiceModal} onClose={() => setActiveServiceModal(null)} navigate={navigate} />}
         </AnimatePresence>
       </div>
+      <Analytics />
     </GlobalContext.Provider>
   );
 }
