@@ -1,6 +1,40 @@
 // Cloudflare Turnstile & Anti-Spam verification helper for Vercel serverless functions
 
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 const TEST_SECRET_KEY = "1x0000000000000000000000000000000AA"; // Cloudflare official always-pass test key
+
+// A Turnstile token can be verified with Cloudflare only ONCE. Each form submission
+// makes several API calls (save to database + emails), so the token is verified a
+// single time by /api/verify-human, which hands back a short-lived signed pass.
+// The other calls present that pass instead of re-verifying the same token.
+const PASS_TTL_MS = 3 * 60 * 1000;
+
+const signPass = (secret, token, expiresAt) =>
+  createHmac("sha256", secret).update(`${token}.${expiresAt}`).digest("hex");
+
+/**
+ * Creates a signed pass proving this exact token was already verified.
+ * @returns {string|null} pass, or null when Turnstile is not configured
+ */
+export function issueTurnstilePass(token) {
+  const secret = process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
+  if (!secret || !token) return null;
+  const expiresAt = Date.now() + PASS_TTL_MS;
+  return `${expiresAt}.${signPass(secret, token, expiresAt)}`;
+}
+
+function isValidTurnstilePass(pass, token, secret) {
+  if (typeof pass !== "string" || !token) return false;
+  const dot = pass.indexOf(".");
+  if (dot < 1) return false;
+  const expiresAt = Number(pass.slice(0, dot));
+  const signature = pass.slice(dot + 1);
+  if (!Number.isFinite(expiresAt) || expiresAt < Date.now()) return false;
+  const expected = signPass(secret, token, expiresAt);
+  if (signature.length !== expected.length) return false;
+  return timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+}
 
 /**
  * Checks if a honeypot field was filled by a bot.
@@ -38,6 +72,11 @@ export async function verifyTurnstileToken(token, req = null) {
   // 2. If live secret key is active, verify the client token
   if (!token) {
     return { success: false, error: "Security verification required. Please try submitting again." };
+  }
+
+  // 3. This token was already verified moments ago for the same submission
+  if (isValidTurnstilePass(req?.body?.turnstilePass, token, secret)) {
+    return { success: true, viaPass: true };
   }
 
   try {

@@ -180,6 +180,27 @@ const getCaseStudyWorkCategory = (caseStudy) => {
 // Configuration moved to Vercel environment variables securely.
 // See api/send-email.js
 
+// A Cloudflare Turnstile token can only be verified once, but each form submission
+// makes several API calls. Verify it a single time and reuse the signed pass.
+const turnstilePassCache = new Map();
+const getTurnstilePass = (turnstileToken) => {
+  if (!turnstileToken) return Promise.resolve(null);
+  if (!turnstilePassCache.has(turnstileToken)) {
+    turnstilePassCache.set(
+      turnstileToken,
+      fetch('/api/verify-human', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ turnstileToken })
+      })
+        .then(res => res.json())
+        .then(data => data?.pass || null)
+        .catch(() => null)
+    );
+  }
+  return turnstilePassCache.get(turnstileToken);
+};
+
 const sendEmailViaResend = async (subject, htmlContent, attachments = [], toEmail = null, security = {}) => {
   try {
     const payload = {
@@ -187,6 +208,7 @@ const sendEmailViaResend = async (subject, htmlContent, attachments = [], toEmai
       htmlContent: htmlContent,
       to: toEmail,
       turnstileToken: security?.turnstileToken || null,
+      turnstilePass: security?.turnstilePass || null,
       hp_company_website: security?.hp_company_website || ''
     };
 
@@ -273,11 +295,13 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         </div>
       `;
 
+      const turnstilePass = await getTurnstilePass(turnstileToken);
+
       try {
         await fetch('/api/save-job-application', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...formData, turnstileToken, hp_company_website: honeypot })
+          body: JSON.stringify({ ...formData, turnstileToken, turnstilePass, hp_company_website: honeypot })
         });
       } catch (e) {
         console.error("Failed to save to db", e);
@@ -288,7 +312,7 @@ const CareersModal = ({ onClose, formDataSettings }) => {
         htmlContent,
         [{ filename: file.name, content: base64Content }],
         'namaste@purplebluehouse.com',
-        { turnstileToken, hp_company_website: honeypot }
+        { turnstileToken, turnstilePass, hp_company_website: honeypot }
       );
 
       setIsSubmitting(false);
@@ -2802,6 +2826,8 @@ const StrategicEngine = ({ navigate }) => {
       };
     });
 
+    const turnstilePass = await getTurnstilePass(turnstileToken);
+
     const saveLeadPromise = fetch('/api/save-lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -2817,11 +2843,12 @@ const StrategicEngine = ({ navigate }) => {
         priorities,
         context,
         turnstileToken,
+        turnstilePass,
         hp_company_website: honeypot
       })
     }).then(res => res.json()).catch(err => ({ success: false, error: err.message }));
 
-    const emailPromise = sendEmailViaResend(subject, htmlContent, attachments, null, { turnstileToken, hp_company_website: honeypot });
+    const emailPromise = sendEmailViaResend(subject, htmlContent, attachments, null, { turnstileToken, turnstilePass, hp_company_website: honeypot });
 
     // Send a copy to the respondent as well
     // Send a highly professional, dedicated copy to the respondent
@@ -2866,7 +2893,7 @@ const StrategicEngine = ({ navigate }) => {
     `;
     // The client only gets the beautiful PDF, not the raw Excel
     const clientAttachments = attachments.filter(a => a.filename.endsWith('.pdf'));
-    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, clientAttachments, sanitizedLeadForm.email, { turnstileToken, hp_company_website: honeypot });
+    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, clientAttachments, sanitizedLeadForm.email, { turnstileToken, turnstilePass, hp_company_website: honeypot });
 
     const [saveLeadResult, result, clientResult] = await Promise.all([saveLeadPromise, emailPromise, clientEmailPromise]);
     setIsSubmitting(false);
@@ -7285,7 +7312,9 @@ const ContactPage = ({ navigate }) => {
       </div>
     `;
 
-    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, [], formData.email, { turnstileToken, hp_company_website: honeypot });
+    const turnstilePass = await getTurnstilePass(turnstileToken);
+
+    const clientEmailPromise = sendEmailViaResend(clientSubject, clientHtmlContent, [], formData.email, { turnstileToken, turnstilePass, hp_company_website: honeypot });
 
     // Fire email + Supabase save in parallel so no data is lost
     const saveInquiryPromise = fetch('/api/save-contact-inquiry', {
@@ -7296,12 +7325,13 @@ const ContactPage = ({ navigate }) => {
         email: formData.email,
         message: formData.message,
         turnstileToken,
+        turnstilePass,
         hp_company_website: honeypot
       })
     }).then(r => r.json()).catch(err => ({ success: false, error: err.message }));
 
     const [result, saveResult, clientResult] = await Promise.all([
-      sendEmailViaResend(subject, htmlContent, [], null, { turnstileToken, hp_company_website: honeypot }), // Internal notification
+      sendEmailViaResend(subject, htmlContent, [], null, { turnstileToken, turnstilePass, hp_company_website: honeypot }), // Internal notification
       saveInquiryPromise,
       clientEmailPromise // Auto-responder to client
     ]);
