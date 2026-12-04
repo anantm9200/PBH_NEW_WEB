@@ -4540,27 +4540,6 @@ const HomePage = ({ navigate }) => {
   const { SITE_SETTINGS, ROUTES_INFO, PROBLEM_DATA, CASE_STUDIES, JOURNAL_ARTICLES } = useContext(GlobalContext);
   const [activeMobileCard, setActiveMobileCard] = useState(null);
   const finalSettings = SITE_SETTINGS || {};
-  const heroRef = useRef(null);
-  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(heroProgress, [0, 1], ["0%", "40%"]);
-  const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
-  // PERF: InteractiveFlowingLines redraws SVG path geometry every frame (not a
-  // cheap compositor-only transform), so it's only mounted while the hero is
-  // in view rather than running continuously for the rest of the session.
-  const isHeroInView = useInView(heroRef, { margin: '0px' });
-
-  const [isHovered, setIsHovered] = useState(false);
-  const mouseX = useMotionValue(0); const mouseY = useMotionValue(0);
-  const mousePx = useMotionValue(0); const mousePy = useMotionValue(0);
-  const smoothMouseX = useSpring(mouseX, { stiffness: 30, damping: 20 });
-  const smoothMouseY = useSpring(mouseY, { stiffness: 30, damping: 20 });
-  const smoothMousePx = useSpring(mousePx, { stiffness: 100, damping: 25, mass: 0.5 });
-  const smoothMousePy = useSpring(mousePy, { stiffness: 100, damping: 25, mass: 0.5 });
-
-  const orbX = useTransform(smoothMouseX, v => v * -40); const orbY = useTransform(smoothMouseY, v => v * -40);
-  const gridX = useTransform(smoothMouseX, v => v * 20); const gridY = useTransform(smoothMouseY, v => v * 20);
-  const spotlightX = useTransform(smoothMousePx, v => v - 400); const spotlightY = useTransform(smoothMousePy, v => v - 400);
-
   // PERF: the three decorative ambient mesh-glow blobs below (blurred +
   // mix-blend-screen + infinite loop) are expensive to keep compositing while
   // scrolled far out of view, so each is only rendered while its section is
@@ -4575,52 +4554,95 @@ const HomePage = ({ navigate }) => {
 
   const rgbPrimary = hexToRgbStr(palette.primary);
 
-  const handleMouseMove = (e) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-    mousePx.set(e.clientX - rect.left);
-    mousePy.set(e.clientY - rect.top);
+  const renderBentoProject = (index, extraClass = '') => {
+    const cs = CASE_STUDIES[index];
+    if (!cs) return null;
+    const thumbnail = getCaseStudyThumbnailMediaProps(cs);
+    const media = cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl;
+    return (
+      <button key={cs.id} type="button" data-pbh-copy-ignore onClick={() => navigate('work/' + cs.id)}
+        aria-label={'View case study: ' + cs.client}
+        className={'pbh-hero-tile group text-left cursor-pointer ' + extraClass}
+        style={{backgroundColor:palette.panel}}>
+        <div className="absolute inset-0 pointer-events-none">
+          {media && <CaseStudyMedia src={media} alt={cs.client} className={thumbnail.className} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} />}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-4 py-4 lg:px-5 bg-gradient-to-t from-black/90 via-black/70 to-transparent">
+          <h2 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h2>
+          <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-white" />
+        </div>
+      </button>
+    );
   };
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen text-[#F4F4F5] w-full relative" style={{ backgroundColor: palette.bgDeep }}>
 
-      <section ref={heroRef} onMouseMove={handleMouseMove} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className="relative min-h-screen flex flex-col overflow-hidden w-full pt-28 pb-8 px-[3%]">
-        <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 overflow-hidden" style={{ backgroundColor: '#100e46' }}></div>
-          <motion.div style={{ x: gridX, y: gridY }} animate={{ rotate: 360 }} transition={{ duration: 150, repeat: Infinity, ease: "linear" }} className="absolute inset-0 opacity-[0.15] flex items-center justify-center origin-center">
-            <svg className="w-full max-w-[1000px] h-auto" viewBox="0 0 1000 1000" fill="none">
-              <circle cx="500" cy="500" r="300" stroke="url(#paint0_linear)" strokeWidth="0.5" strokeDasharray="4 8" /><circle cx="500" cy="500" r="450" stroke="url(#paint1_linear)" strokeWidth="0.5" /><circle cx="500" cy="500" r="200" stroke="url(#paint0_linear)" strokeWidth="1" strokeDasharray="1 16" />
-              <defs><linearGradient id="paint0_linear" x1="200" y1="200" x2="800" y2="800" gradientUnits="userSpaceOnUse"><stop stopColor="white" stopOpacity="0.5" /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient><linearGradient id="paint1_linear" x1="500" y1="50" x2="500" y2="950" gradientUnits="userSpaceOnUse"><stop stopColor={palette.primary} stopOpacity="0.4" /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient></defs>
-            </svg>
-          </motion.div>
-          {isHeroInView && <InteractiveFlowingLines />}
-        </motion.div>
-
-        {/* Brand geometric accents */}
-        <div className="geo-circle hidden md:block" style={{ top: '16%', right: '6%' }} />
-        <div className="geo-diamond hidden md:block" style={{ bottom: '26%', right: '20%' }} />
-
-        <div className="w-full relative z-10 text-left my-auto py-8">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.05 }}
-            className="mb-5 lg:mb-7 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 backdrop-blur-md"
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: '#ffcd00', boxShadow: '0 0 10px #ffcd00' }} />
-            <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
-          </motion.div>
-          <RevealText delay={0.1}>
-            <h1 className="text-[clamp(2.5rem,8vw,4rem)] md:text-[clamp(3.5rem,6vw,5.5rem)] lg:text-[clamp(3.2rem,5.2vw,5rem)] xl:text-[clamp(4.5rem,6vw,6rem)] font-light tracking-[-0.03em] leading-[1.05] lg:leading-[1] text-white drop-shadow-lg pb-2 font-primary whitespace-pre-wrap">
-              {renderWithItalics(SITE_SETTINGS?.homeHeroTitle || "Breakthroughs happen when strategy and execution *move as one.*", "text-white/60 mx-1 sm:mx-2 whitespace-normal sm:whitespace-nowrap")}
-            </h1>
-          </RevealText>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5 }} className="mt-6 lg:mt-8 t-body text-white/60 max-w-2xl xl:max-w-3xl">{SITE_SETTINGS?.homeHeroSubtitle || "PurpleBlue House partners with visionary teams to build clear, scalable brand systems that turn complex innovations into market breakthroughs."}</motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="mt-8 lg:mt-12 flex flex-col sm:flex-row gap-6">
-            <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="w-full sm:w-auto sm:min-w-[240px]" style={{ boxShadow: `0 0 40px rgba(255, 205, 0, 0.28)` }}>{BRAND_BLUEPRINT_CTA}</PremiumButton>
-            <PremiumButton variant="secondary" onClick={() => navigate('work')} className="w-full sm:w-auto sm:min-w-[240px]">{SITE_SETTINGS.homeExploreButton || 'Explore Our Work'}</PremiumButton>
-          </motion.div>
+      <section className="relative min-h-screen flex flex-col w-full pt-28 pb-8 px-[3%]" style={{ backgroundColor: '#100e46' }} aria-label="PurpleBlue House">
+        <style>{`
+          .pbh-hero-bento { display:flex; flex-direction:column; gap:12px; width:100%; margin:auto 0; }
+          .pbh-hero-row { display:flex; gap:12px; min-width:0; }
+          .pbh-hero-row-top { min-height:clamp(300px,38vh,420px); }
+          .pbh-hero-row-bottom { min-height:clamp(300px,38vh,420px); }
+          .pbh-hero-stack { display:flex; flex-direction:column; gap:12px; flex:1; min-width:0; }
+          .pbh-hero-stack > .pbh-hero-tile, .pbh-hero-stack > .pbh-hero-row { flex:1; min-height:0; }
+          .pbh-hero-tile { position:relative; min-width:0; flex:1; overflow:hidden; border-radius:24px; border:1px solid rgba(255,255,255,.1); transition:flex-grow .55s cubic-bezier(.16,1,.3,1),border-color .35s; }
+          .pbh-hero-lead { flex:1.05; }
+          .pbh-hero-feature { flex:1.2; }
+          .pbh-hero-project-wide { flex:1.05; }
+          .pbh-hero-tile:focus-visible { outline:2px solid #ffcd00; outline-offset:-4px; }
+          @media (hover:hover) and (min-width:1024px) {
+            .pbh-hero-row > .pbh-hero-tile:hover,.pbh-hero-row > .pbh-hero-tile:focus-visible { flex-grow:1.4; border-color:rgba(255,255,255,.3); }
+            .pbh-hero-row-bottom > .pbh-hero-stack { transition:flex-grow .55s cubic-bezier(.16,1,.3,1); }
+            .pbh-hero-row-bottom > .pbh-hero-stack:hover,.pbh-hero-row-bottom > .pbh-hero-stack:focus-within { flex-grow:1.3; }
+          }
+          @media (max-width:1023px) {
+            .pbh-hero-row-top { flex-direction:column; }
+            .pbh-hero-row-top > .pbh-hero-tile { min-height:300px; }
+            .pbh-hero-row-bottom { flex-wrap:wrap; }
+            .pbh-hero-row-bottom > .pbh-hero-tile { flex:1 1 100%; min-height:240px; }
+            .pbh-hero-row-bottom > .pbh-hero-stack { flex:1 1 calc(50% - 12px); min-height:340px; }
+          }
+          @media (max-width:600px) {
+            .pbh-hero-row-bottom > .pbh-hero-stack { flex:1 1 100%; min-height:380px; }
+            .pbh-hero-row-top > .pbh-hero-tile { min-height:260px; }
+          }
+          @media (prefers-reduced-motion:reduce) { .pbh-hero-bento * { transition:none !important; animation:none !important; } }
+        `}</style>
+        <div className="pbh-hero-bento">
+          <div className="pbh-hero-row pbh-hero-row-top">
+            <div className="pbh-hero-tile pbh-hero-lead flex flex-col justify-center p-6 lg:p-8" style={{background:`linear-gradient(135deg, ${palette.primary}, ${palette.bgDeep})`}}>
+              <div className="mb-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full" style={{backgroundColor:palette.accent}} />
+                <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
+              </div>
+              <h1 className="t-display font-light text-white font-primary">{renderWithItalics("Breakthroughs happen when we *move as one.*", "text-white/60")}</h1>
+            </div>
+            {renderBentoProject(0, 'pbh-hero-feature')}
+          </div>
+          <div className="pbh-hero-row pbh-hero-row-bottom">
+            {renderBentoProject(1, 'pbh-hero-project-wide')}
+            <div className="pbh-hero-stack">
+              {renderBentoProject(2)}
+              <button type="button" onClick={() => navigate('work')} className="pbh-hero-tile text-left flex items-center justify-between gap-3 p-5 md:p-6" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
+                <span className="t-body font-primary font-semibold text-white">{SITE_SETTINGS?.homeExploreButton || 'Explore Our Work'}</span>
+                <ArrowRight aria-hidden="true" className="w-6 h-6 shrink-0 text-white" />
+              </button>
+            </div>
+            <div className="pbh-hero-stack">
+              <div className="pbh-hero-row">
+                <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(145deg, ${palette.bgDeep}, ${palette.blue})`}}>
+                  <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
+                  <span className="t-label text-white/70">Brand routes</span>
+                </div>
+                <div className="pbh-hero-tile p-4 flex flex-col items-center justify-center gap-3" style={{backgroundColor:palette.secondary}}>
+                  <div aria-hidden="true" className="relative flex items-center justify-center w-full h-12"><span className="w-12 h-12 rounded-full" style={{backgroundColor:palette.primary}}/><span className="w-12 h-12 rounded-full -ml-4" style={{backgroundColor:palette.bgDeep}}/></div>
+                  <span className="t-body font-primary font-semibold" style={{color:palette.bgDeep}}>Sci + Art</span>
+                </div>
+              </div>
+              {renderBentoProject(3)}
+            </div>
+          </div>
         </div>
       </section>
 
