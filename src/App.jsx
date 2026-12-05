@@ -4575,7 +4575,10 @@ const HomePage = ({ navigate }) => {
   const storyFallbacks = [
     {src:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80',alt:'Brand Boulevard'},
     {src:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80',alt:'SciArt Saga'},
-    {src:'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80',alt:'Storytelling Corner'}
+    {src:'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80',alt:'Storytelling Corner'},
+    {src:'/creators-connect-stage-enhanced-4240x2384.jpg',alt:'PurpleBlue House at Creators Connect'},
+    {src:'/og-image.jpg',alt:'PurpleBlue House brand artwork'},
+    {src:'/creators-connect-bookmark-1450x4330.webp',alt:'PurpleBlue House event brand collateral'}
   ];
   const visibleStoryGallery = [...storyGallery, ...storyFallbacks.filter(item => !storyGallery.some(existing => existing.src === item.src))].slice(0,6);
   const heroProjects = [
