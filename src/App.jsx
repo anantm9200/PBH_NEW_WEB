@@ -4561,15 +4561,16 @@ const HomePage = ({ navigate }) => {
 
   const rgbPrimary = hexToRgbStr(palette.primary);
 
+  const storyMedia = SITE_SETTINGS?.storyPage?.nameSectionMedia;
   const storyGallery = [
-    ...(TEAM_MEMBERS || []).filter(member => typeof member.image === 'string' && member.image && member.image !== TRANSPARENT_PIXEL && !member.image.startsWith('data:')).map(member => ({src:member.image,alt:member.name})),
-    {src:'/creators-connect-stage-enhanced-4240x2384.jpg',alt:'Creators Connect stage'},
-    {src:'/og-image.jpg',alt:'PurpleBlue House'},
-    {src:'/creators-connect-bookmark-1450x4330.webp',alt:'Creators Connect brand collateral'},
-    {src:'/pbh-logo.png',alt:'PurpleBlue House brand mark'},
-    {src:'/combination-white.png',alt:'PurpleBlue House brand identity'},
-    {src:'/og-image.png',alt:'PurpleBlue House brand artwork'}
-  ].slice(0,6);
+    ...(SITE_SETTINGS?.storyPage?.ecosystemHighlights || []),
+    ...(Array.isArray(storyMedia) ? storyMedia : storyMedia ? [storyMedia] : [])
+  ].map(item => {
+    const asset = item?.image?.asset || item?.asset;
+    const ref = asset?._ref;
+    const src = typeof item === 'string' ? item : item?.imageUrl || (typeof item?.image === 'string' ? item.image : null) || item?.url || asset?.url || (ref?.startsWith('image-') ? 'https://cdn.sanity.io/images/5nzj8z3i/production/' + ref.slice(6).replace(/-([a-z0-9]+)$/i,'.$1') + '?fm=webp&w=1400' : null);
+    return {src,alt:item?.title || item?.alt || 'PurpleBlue House brand imagery'};
+  }).filter((item,index,items) => item.src && typeof item.src === 'string' && items.findIndex(other => other.src === item.src) === index).slice(0,6);
   const heroProjects = [
     { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600' },
     { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600' },
@@ -4745,7 +4746,11 @@ const HomePage = ({ navigate }) => {
           <PremiumButton variant="ghost" onClick={() => navigate('work')} className="!px-0 !py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
-          {[...[/snow[\s-]*leopard/i,/firefox/i,/creators[\s-]*connect/i,/arise/i].map(pattern => CASE_STUDIES.find(cs => pattern.test(cs.client || "") || pattern.test(cs.id || ""))).filter(Boolean), ...CASE_STUDIES.filter(cs => !/snow[\s-]*leopard|firefox|creators[\s-]*connect|arise/i.test(cs.client || "") && (cs.bannerImage || cs.bannerVideo || cs.fullStory?.heroImg))].slice(0,4).map((cs, i) => {
+          {[1,2,3,0].map(index => {
+            const project = heroProjects[index];
+            const cs = CASE_STUDIES.find(item => project.match.test(item.client || '') || project.match.test(item.id || ''));
+            return {...cs, id:cs?.id || null, client:project.name, thumbnailFallback:project.fallback};
+          }).map((cs, i) => {
             const hexColor = palette[cs.type] || palette.primary;
             const visibleTags = getVisibleCaseStudyTags(cs);
             const thumbnailMediaProps = getCaseStudyThumbnailMediaProps(cs);
@@ -4757,27 +4762,25 @@ const HomePage = ({ navigate }) => {
                       e.preventDefault();
                       setActiveMobileCard(cs.id);
                     } else {
-                      navigate('work/' + cs.id);
+                      navigate(cs.id ? 'work/' + cs.id : 'work');
                     }
                   } else {
-                    navigate('work/' + cs.id);
+                    navigate(cs.id ? 'work/' + cs.id : 'work');
                   }
                 }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30 hover:translate-y-[-4px]">
 
                   {/* Background Image */}
                   <div className="absolute inset-0 z-0">
+                    <img src={cs.thumbnailFallback} alt={cs.client} className="absolute inset-0 w-full h-full object-cover" />
                     {(cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl) ? (
                       <CaseStudyMedia
                         src={cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl}
                         alt={cs.client}
-                        className={thumbnailMediaProps.className}
+                        className={"absolute inset-0 " + thumbnailMediaProps.className}
+                        onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
                         style={thumbnailMediaProps.style}
                       />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-primary italic text-white/10 t-display">{cs.client ? cs.client.split(' ')[0] : 'Work'}</span>
-                      </div>
-                    )}
+                    ) : null}
                   </div>
 
                   {/* Hover panel — clipping wrapper ensures nothing exceeds the card */}
@@ -4800,7 +4803,7 @@ const HomePage = ({ navigate }) => {
                         <span onClick={(e) => {
                           if (window.innerWidth < 1024) {
                             e.stopPropagation();
-                            navigate('work/' + cs.id);
+                            navigate(cs.id ? 'work/' + cs.id : 'work');
                           }
                         }} className="inline-block px-4 py-1.5 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)] cursor-pointer">
                           View Case Study
