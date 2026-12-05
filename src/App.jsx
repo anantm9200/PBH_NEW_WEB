@@ -4562,26 +4562,28 @@ const HomePage = ({ navigate }) => {
 
   const rgbPrimary = hexToRgbStr(palette.primary);
 
-  const BentoNumber = ({ number }) => <span aria-hidden="true" className="pbh-bento-number t-label text-white">{String(number).padStart(2,'0')}</span>;
+  const heroProjects = [
+    { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600' },
+    { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600' },
+    { name:'Firefox Bicycles', match:/firefox/i, fallback:new URL('./assets/firefox/ecosystem.png',import.meta.url).href },
+    { name:'Creators Connect', match:/creators[\s-]*connect/i, fallback:'/creators-connect-stage-enhanced-4240x2384.jpg' }
+  ];
   const renderBentoProject = (index, extraClass = '') => {
-    const cs = CASE_STUDIES.slice(0, 4)[index];
-    if (!cs) return null;
-    const thumbnail = getCaseStudyThumbnailMediaProps(cs);
-    const media = cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl;
-    const fallback = cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl || cs.fullStory?.images?.[0];
-    const number = [2,3,4,8][index];
+    const project = heroProjects[index];
+    const cs = CASE_STUDIES.find(item => project.match.test(item.client || '') || project.match.test(item.id || ''));
+    const media = cs?.bannerVideo || cs?.fullStory?.heroVideo || cs?.bannerImage || cs?.fullStory?.heroImg || cs?.imageUrl || project.fallback;
+    const thumbnail = getCaseStudyThumbnailMediaProps(cs || {client:project.name});
     return (
-      <button key={cs.id} type="button" data-pbh-copy-ignore onClick={() => navigate('work/' + cs.id)}
-        aria-label={'View case study: ' + cs.client}
+      <button key={project.name} type="button" data-pbh-copy-ignore onClick={() => navigate(cs ? 'work/' + cs.id : 'work')}
+        aria-label={'View case study: ' + project.name}
         className={'pbh-hero-tile group text-left cursor-pointer ' + extraClass}
         style={{backgroundColor:palette.panel}}>
         <div className="absolute inset-0 pointer-events-none">
-          {(media || fallback) && <CaseStudyMedia src={media || fallback} alt={cs.client} className={thumbnail.className.replace('object-contain','object-cover').replace(/group-hover:scale-\S+/g,'')} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { const target = event.currentTarget; if (fallback && typeof fallback === 'string' && target.dataset.fallback !== '1') { target.dataset.fallback = '1'; target.removeAttribute('srcset'); target.src = fallback; } }} />}
-        
+          <img src={project.fallback} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+          <CaseStudyMedia key={typeof media === 'string' ? media : project.name} src={media} alt={project.name} className={'absolute inset-0 '+thumbnail.className.replace('object-contain','object-cover').replace(/group-hover:scale-\S+/g,'')} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { event.currentTarget.style.visibility='hidden'; }} />
         </div>
-        <BentoNumber number={number} />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-4 py-4 lg:px-5 bg-gradient-to-t from-black/90 via-black/70 to-transparent">
-          <h2 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h2>
+          <h2 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{project.name}</h2>
           <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-white" />
         </div>
       </button>
@@ -4604,6 +4606,7 @@ const HomePage = ({ navigate }) => {
           .pbh-hero-row-bottom > .pbh-hero-tile { min-height:302px; }
           .pbh-hero-tile { position:relative; min-width:0; flex:1; overflow:hidden; border-radius:24px; border:1px solid rgba(255,255,255,.1); transition:flex-grow .55s cubic-bezier(.16,1,.3,1),border-color .35s; }
           .pbh-hero-lead { flex:1.05; }
+          @media (min-width:1024px) { .pbh-hero-lead h1 > span { white-space:nowrap; } }
           .pbh-hero-feature { flex:1.2; }
           .pbh-hero-project-wide { flex:1.05; }
           .pbh-hero-tile:focus-visible { outline:2px solid #ffcd00; outline-offset:-4px; }
@@ -4645,12 +4648,11 @@ const HomePage = ({ navigate }) => {
         <div className="pbh-hero-bento">
           <div className="pbh-hero-row pbh-hero-row-top">
             <div className="pbh-hero-tile pbh-hero-lead flex flex-col justify-center p-6 lg:p-8" style={{background:`linear-gradient(135deg, ${palette.primary}, ${palette.bgDeep})`}}>
-              <BentoNumber number={1} />
               <div className="mb-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5">
                 <span className="h-1.5 w-1.5 rounded-full" style={{backgroundColor:palette.accent}} />
                 <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
               </div>
-              <h1 className="t-display font-light text-white font-primary">{renderWithItalics("Breakthroughs happen when we *move as one.*", "text-white/60")}</h1>
+              <h1 className="t-display font-light text-white font-primary"><span className="block">Breakthroughs</span><span className="block">happen when we</span><span className="block italic text-white/60">move as one.</span></h1>
             </div>
             {renderBentoProject(0, 'pbh-hero-feature')}
           </div>
@@ -4659,7 +4661,6 @@ const HomePage = ({ navigate }) => {
             <div className="pbh-hero-stack">
               {renderBentoProject(2)}
               <button type="button" onClick={() => navigate('work')} className="pbh-hero-tile text-left flex items-center justify-between gap-3 p-5 md:p-6" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
-                <BentoNumber number={5} />
                 <span className="t-body font-primary font-semibold text-white">{SITE_SETTINGS?.homeExploreButton || 'Explore Our Work'}</span>
                 <ArrowRight aria-hidden="true" className="w-6 h-6 shrink-0 text-white" />
               </button>
@@ -4667,12 +4668,10 @@ const HomePage = ({ navigate }) => {
             <div className="pbh-hero-stack">
               <div className="pbh-hero-row">
                 <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(145deg, ${palette.bgDeep}, ${palette.blue})`}}>
-                  <BentoNumber number={6} />
                   <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
                   <span className="t-label text-white/70">Brand routes</span>
                 </div>
                 <div className="pbh-hero-tile p-4 flex flex-col items-center justify-center gap-3" style={{backgroundColor:palette.secondary}}>
-                  <BentoNumber number={7} />
                   <div aria-hidden="true" className="relative flex items-center justify-center w-full h-12"><span className="w-12 h-12 rounded-full" style={{backgroundColor:palette.primary}}/><span className="w-12 h-12 rounded-full -ml-4" style={{backgroundColor:palette.bgDeep}}/></div>
                   <span className="t-body font-primary font-semibold" style={{color:palette.bgDeep}}>Sci + Art</span>
                 </div>
