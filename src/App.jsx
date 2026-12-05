@@ -4562,6 +4562,7 @@ const HomePage = ({ navigate }) => {
   const rgbPrimary = hexToRgbStr(palette.primary);
 
   const storyMedia = SITE_SETTINGS?.storyPage?.nameSectionMedia;
+  const [storyGalleryIndex, setStoryGalleryIndex] = useState(null);
   const storyGallery = [
     ...(SITE_SETTINGS?.storyPage?.ecosystemHighlights || []),
     ...(Array.isArray(storyMedia) ? storyMedia : storyMedia ? [storyMedia] : [])
@@ -4891,10 +4892,17 @@ const HomePage = ({ navigate }) => {
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
           {storyGallery.map((item,index) => <HomeHorizontalItem key={index}>
             <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-white/10" style={{backgroundColor:palette.panel}}>
-              <CaseStudyMedia src={item.src} alt={item.alt} className="w-full h-full object-cover" />
+              <button type="button" className="absolute inset-0 w-full h-full cursor-zoom-in" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" /></button>
             </div>
           </HomeHorizontalItem>)}
         </StaggerGroup>
+        {storyGalleryIndex !== null && storyGallery[storyGalleryIndex] && (
+          <div role="dialog" aria-modal="true" aria-label="Our Story image gallery" className="fixed inset-0 z-[1000] bg-black/90 flex items-center justify-center p-6" onClick={() => setStoryGalleryIndex(null)} onKeyDown={e => {if(e.key === 'Escape') setStoryGalleryIndex(null);}}>
+            <button autoFocus type="button" className="absolute top-6 right-6 t-body text-white" onClick={() => setStoryGalleryIndex(null)}>Close ×</button>
+            <img src={storyGallery[storyGalleryIndex].src} alt={storyGallery[storyGalleryIndex].alt} className="max-w-full max-h-[85vh] object-contain" onClick={e => e.stopPropagation()} />
+          </div>
+        )}
+
       </section>
 
       <section className="py-32 md:py-48 px-[3%] relative w-full flex flex-col items-center justify-center text-center overflow-hidden" style={{ backgroundColor: palette.bgDeep }}>
