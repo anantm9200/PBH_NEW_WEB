@@ -4572,6 +4572,12 @@ const HomePage = ({ navigate }) => {
     const src = typeof item === 'string' ? item : item?.imageUrl || (typeof item?.image === 'string' ? item.image : null) || item?.url || asset?.url || (ref?.startsWith('image-') ? 'https://cdn.sanity.io/images/5nzj8z3i/production/' + ref.slice(6).replace(/-([a-z0-9]+)$/i,'.$1') + '?fm=webp&w=1400' : null);
     return {src,alt:item?.title || item?.alt || 'PurpleBlue House brand imagery'};
   }).filter((item,index,items) => item.src && typeof item.src === 'string' && items.findIndex(other => other.src === item.src) === index).slice(0,6);
+  const storyFallbacks = [
+    {src:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80',alt:'Brand Boulevard'},
+    {src:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80',alt:'SciArt Saga'},
+    {src:'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80',alt:'Storytelling Corner'}
+  ];
+  const visibleStoryGallery = [...storyGallery, ...storyFallbacks.filter(item => !storyGallery.some(existing => existing.src === item.src))].slice(0,6);
   const heroProjects = [
     { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600' },
     { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600' },
@@ -4666,7 +4672,7 @@ const HomePage = ({ navigate }) => {
                 <span className="h-1.5 w-1.5 rounded-full" style={{backgroundColor:palette.accent}} />
                 <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
               </div>
-              <h1 className="t-display font-light text-white font-primary"><span className="block">Breakthroughs</span><span className="block">happen when we</span><span className="block italic text-white/60">move as one.</span></h1>
+              <h1 className="t-display font-medium text-white font-primary"><span className="block">Breakthroughs</span><span className="block">happen when we</span><span className="block italic text-white/60">move as one.</span></h1>
             </div>
             {renderBentoProject(0, 'pbh-hero-feature')}
           </div>
@@ -4890,16 +4896,16 @@ const HomePage = ({ navigate }) => {
           <PremiumButton variant="ghost" onClick={() => navigate('story')} className="!px-0 !py-0 group" style={{color:palette.primary}}>Our Story <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
-          {storyGallery.map((item,index) => <HomeHorizontalItem key={index}>
+          {visibleStoryGallery.map((item,index) => <HomeHorizontalItem key={index}>
             <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-white/10" style={{backgroundColor:palette.panel}}>
               <button type="button" className="absolute inset-0 w-full h-full cursor-zoom-in" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" /></button>
             </div>
           </HomeHorizontalItem>)}
         </StaggerGroup>
-        {storyGalleryIndex !== null && storyGallery[storyGalleryIndex] && (
+        {storyGalleryIndex !== null && visibleStoryGallery[storyGalleryIndex] && (
           <div role="dialog" aria-modal="true" aria-label="Our Story image gallery" className="fixed inset-0 z-[1000] bg-black/90 flex items-center justify-center p-6" onClick={() => setStoryGalleryIndex(null)} onKeyDown={e => {if(e.key === 'Escape') setStoryGalleryIndex(null);}}>
             <button autoFocus type="button" className="absolute top-6 right-6 t-body text-white" onClick={() => setStoryGalleryIndex(null)}>Close ×</button>
-            <img src={storyGallery[storyGalleryIndex].src} alt={storyGallery[storyGalleryIndex].alt} className="max-w-full max-h-[85vh] object-contain" onClick={e => e.stopPropagation()} />
+            <img src={visibleStoryGallery[storyGalleryIndex].src} alt={visibleStoryGallery[storyGalleryIndex].alt} className="max-w-full max-h-[85vh] object-contain" onClick={e => e.stopPropagation()} />
           </div>
         )}
 
