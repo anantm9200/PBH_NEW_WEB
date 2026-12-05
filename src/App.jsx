@@ -4545,7 +4545,7 @@ const HomeHorizontalReveal = ({children, delay=0, className="", style={}, direct
 const HomeHorizontalItem = ({children,className=""}) => <motion.div variants={{hidden:{opacity:0,x:-40},visible:{opacity:1,x:0,transition:{duration:0.8,ease:[0.16,1,0.3,1]}}}} className={className}>{children}</motion.div>;
 
 const HomePage = ({ navigate }) => {
-  const { SITE_SETTINGS, ROUTES_INFO, PROBLEM_DATA, CASE_STUDIES, JOURNAL_ARTICLES } = useContext(GlobalContext);
+  const { SITE_SETTINGS, ROUTES_INFO, PROBLEM_DATA, CASE_STUDIES, JOURNAL_ARTICLES, TEAM_MEMBERS } = useContext(GlobalContext);
   const [activeMobileCard, setActiveMobileCard] = useState(null);
   const finalSettings = SITE_SETTINGS || {};
   // PERF: the three decorative ambient mesh-glow blobs below (blurred +
@@ -4557,11 +4557,19 @@ const HomePage = ({ navigate }) => {
   const isMeshGlow1InView = useInView(meshGlowRef1, { margin: '200px' });
   const meshGlowRef2 = useRef(null);
   const isMeshGlow2InView = useInView(meshGlowRef2, { margin: '200px' });
-  const meshGlowRef3 = useRef(null);
-  const isMeshGlow3InView = useInView(meshGlowRef3, { margin: '200px' });
+
 
   const rgbPrimary = hexToRgbStr(palette.primary);
 
+  const storyGallery = [
+    ...(TEAM_MEMBERS || []).filter(member => typeof member.image === 'string' && member.image && member.image !== TRANSPARENT_PIXEL && !member.image.startsWith('data:')).map(member => ({src:member.image,alt:member.name})),
+    {src:'/creators-connect-stage-enhanced-4240x2384.jpg',alt:'Creators Connect stage'},
+    {src:'/og-image.jpg',alt:'PurpleBlue House'},
+    {src:'/creators-connect-bookmark-1450x4330.webp',alt:'Creators Connect brand collateral'},
+    {src:'/pbh-logo.png',alt:'PurpleBlue House brand mark'},
+    {src:'/combination-white.png',alt:'PurpleBlue House brand identity'},
+    {src:'/og-image.png',alt:'PurpleBlue House brand artwork'}
+  ].slice(0,6);
   const heroProjects = [
     { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600' },
     { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600' },
@@ -4663,7 +4671,7 @@ const HomePage = ({ navigate }) => {
           <div className="pbh-hero-row pbh-hero-row-bottom">
             {renderBentoProject(1, 'pbh-hero-project-wide')}
             <div className="pbh-hero-stack">
-              <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(145deg, ${palette.bgDeep}, ${palette.blue})`}}>
+              <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
                   <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
                   <span className="t-label text-white/70">Brand routes</span>
                 </div>
@@ -4677,55 +4685,6 @@ const HomePage = ({ navigate }) => {
         </div>
       </section>
 
-      <section ref={meshGlowRef1} className="py-24 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${SURFACE.purpleDeep})` }}>
-        {/* Ambient Mesh Glow (Primary Purple) */}
-        <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
-          {isMeshGlow1InView && <motion.div animate={{ x: ['-5%', '5%', '-5%'], y: ['-5%', '5%', '-5%'] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vh] rounded-full blur-[140px] opacity-40 mix-blend-screen" style={{ backgroundColor: palette.primary }} />}
-        </div>
-        <div className="relative z-10 w-full">
-        <div className="geo-diamond hidden md:block" style={{ top: '12%', right: '8%' }} />
-        <HomeHorizontalReveal><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></HomeHorizontalReveal>
-        <HomeHorizontalReveal><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></HomeHorizontalReveal>
-        <StaggerGroup className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
-          {PROBLEM_DATA.map((prob, i) => (
-            <HomeHorizontalItem key={i}><ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} /></HomeHorizontalItem>
-          ))}
-        </StaggerGroup>
-        </div>
-      </section>
-
-      <section className="py-32 px-[3%] w-full text-left" style={{ background: `linear-gradient(to bottom, ${SURFACE.purpleDeep}, ${palette.bgDeep})` }}>
-        <div className="max-w-4xl mb-24">
-          <HomeHorizontalReveal><h2 className="t-display mb-6">{SITE_SETTINGS?.homePage?.modelTitle || "Breakthrough innovation"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.modelTitleItalic || "demands a new model."}</AnimatedItalic></h2></HomeHorizontalReveal>
-          <HomeHorizontalReveal><p className="t-body text-white/50">{SITE_SETTINGS?.homeSection3Subtitle || "Traditional execution models struggle to translate complex ideas into scalable systems. We build a strategic foundation first, ensuring every asset accelerates your 5-year vision and market impact."}</p></HomeHorizontalReveal>
-        </div>
-        <StaggerGroup className="grid md:grid-cols-2 gap-8 w-full">
-          <HomeHorizontalItem>
-            <div className="border border-white/10 rounded-[24px] p-10 md:p-14 h-full w-full backdrop-blur-3xl" style={{ background: `linear-gradient(135deg, ${hexToRgba(palette.panel, 0.5)} 0%, ${hexToRgba(palette.bgDeep, 0.5)} 100%)`, boxShadow: `inset 0 1px 0 ${hexToRgba(palette.secondary, 0.1)}` }}>
-              <h3 className="t-label text-white/40 mb-10">{SITE_SETTINGS?.homePage?.oldWayLabel || "The Old Way"}</h3>
-              <ul className="space-y-8">
-                <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[0] || "Execution disconnected from core business objectives."}</span></li>
-                <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[1] || "Short-term aesthetic fixes over long-term strategic systems."}</span></li>
-                <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[2] || "Disjointed touchpoints that dilute the brand's potential."}</span></li>
-              </ul>
-            </div>
-          </HomeHorizontalItem>
-          <HomeHorizontalItem>
-            <div className="border rounded-[24px] p-10 md:p-14 relative overflow-hidden h-full w-full backdrop-blur-3xl" style={{ background: `linear-gradient(to bottom right, rgba(${rgbPrimary},0.2), rgba(${rgbPrimary},0.05))`, borderColor: `rgba(${rgbPrimary},0.4)`, boxShadow: `0 30px 60px ${hexToRgba(palette.primary, 0.1)}, inset 0 1px 0 ${hexToRgba(palette.secondary, 0.3)}` }}>
-              <div className="absolute bottom-[-10%] right-[-10%] w-80 h-80 opacity-[0.35] blur-[100px] pointer-events-none" style={{ backgroundColor: palette.primary }} />
-              <div className="absolute top-[-10%] left-[-10%] w-64 h-64 opacity-[0.25] blur-[80px] pointer-events-none" style={{ backgroundColor: palette.secondary }} />
-              <h3 className="t-label mb-10 relative z-10" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.pbhWayLabel || "The PBH Way"}</h3>
-              <ul className="space-y-8 relative z-10">
-                <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[0] || "Mapping the root business gap before designing anything."}</span></li>
-                <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[1] || "Modular scoping based on exact strategic requirements."}</span></li>
-                <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[2] || "Building connected systems where strategy dictates execution."}</span></li>
-              </ul>
-            </div>
-          </HomeHorizontalItem>
-        </StaggerGroup>
-      </section>
-
-      {/* SciArt Philosophy */}
       <section className="py-32 px-[3%] relative w-full text-left" style={{ background: `linear-gradient(to bottom, ${palette.bgDeep}, ${SURFACE.purpleDeep})` }}>
         <div className="grid md:grid-cols-2 gap-16 items-center w-full">
           <HomeHorizontalReveal>
@@ -4785,8 +4744,8 @@ const HomePage = ({ navigate }) => {
           <HomeHorizontalReveal delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.selectedWorkTitle || "Selected"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.selectedWorkTitleItalic || "Work."}</AnimatedItalic></h2></HomeHorizontalReveal>
           <PremiumButton variant="ghost" onClick={() => navigate('work')} className="!px-0 !py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
-          {CASE_STUDIES.slice(0, 4).map((cs, i) => {
+        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
+          {[...[/snow[\s-]*leopard/i,/firefox/i,/creators[\s-]*connect/i,/arise/i].map(pattern => CASE_STUDIES.find(cs => pattern.test(cs.client || "") || pattern.test(cs.id || ""))).filter(Boolean), ...CASE_STUDIES.filter(cs => !/snow[\s-]*leopard|firefox|creators[\s-]*connect|arise/i.test(cs.client || "") && (cs.bannerImage || cs.bannerVideo || cs.fullStory?.heroImg))].slice(0,4).map((cs, i) => {
             const hexColor = palette[cs.type] || palette.primary;
             const visibleTags = getVisibleCaseStudyTags(cs);
             const thumbnailMediaProps = getCaseStudyThumbnailMediaProps(cs);
@@ -4854,23 +4813,33 @@ const HomePage = ({ navigate }) => {
               </HomeHorizontalItem>
             )
           })}
+          {[0,1].map(index => <HomeHorizontalItem key={'placeholder-'+index}>
+            <div className="relative border border-white/10 rounded-[24px] overflow-hidden w-full aspect-[4/3] flex items-center justify-center" style={{backgroundColor:palette.panel}}>
+              <span className="t-body text-white/50">Project coming soon</span>
+            </div>
+          </HomeHorizontalItem>)}
         </StaggerGroup>
       </section>
 
-      <section ref={meshGlowRef3} className="py-32 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${palette.bgDeep})` }}>
-        {/* Ambient Mesh Glow (Light Purple) */}
+      <section ref={meshGlowRef1} className="py-24 px-[3%] relative w-full text-left overflow-hidden" style={{ background: `linear-gradient(to bottom, #100e46, ${SURFACE.purpleDeep})` }}>
+        {/* Ambient Mesh Glow (Primary Purple) */}
         <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none z-0">
-          {isMeshGlow3InView && <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary, willChange: 'transform' }} />}
+          {isMeshGlow1InView && <motion.div animate={{ x: ['-5%', '5%', '-5%'], y: ['-5%', '5%', '-5%'] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vh] rounded-full blur-[140px] opacity-40 mix-blend-screen" style={{ backgroundColor: palette.primary }} />}
         </div>
         <div className="relative z-10 w-full">
-          <HomeHorizontalReveal><h2 className="t-display mb-20">{SITE_SETTINGS?.homePage?.howItWorksTitle || "How It"} <AnimatedItalic>{SITE_SETTINGS?.homePage?.howItWorksTitleItalic || "Works."}</AnimatedItalic></h2></HomeHorizontalReveal>
-          <InteractiveHowItWorks />
+        <div className="geo-diamond hidden md:block" style={{ top: '12%', right: '8%' }} />
+        <HomeHorizontalReveal><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></HomeHorizontalReveal>
+        <HomeHorizontalReveal><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></HomeHorizontalReveal>
+        <StaggerGroup className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
+          {PROBLEM_DATA.map((prob, i) => (
+            <HomeHorizontalItem key={i}><ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} /></HomeHorizontalItem>
+          ))}
+        </StaggerGroup>
         </div>
       </section>
 
       <PremiumLogoMarquee navigate={navigate} caseStudies={CASE_STUDIES} clientLogos={finalSettings.clientLogos} />
 
-      {/* Global Mission */}
       <section className="py-32 px-[3%] text-center relative overflow-hidden w-full" style={{ backgroundColor: palette.bgDeep }}>
         <div className="absolute top-0 right-0 w-[500px] h-[500px] opacity-[0.05] blur-[100px] pointer-events-none rounded-full" style={{ backgroundColor: palette.blue }} />
         <HomeHorizontalReveal>
@@ -4880,7 +4849,6 @@ const HomePage = ({ navigate }) => {
         </HomeHorizontalReveal>
       </section>
 
-      {/* Latest Thinking (Journal) */}
       <section className="py-32 px-[3%] relative w-full text-left" style={{ background: `linear-gradient(to bottom, ${palette.bgDeep}, ${palette.panel})` }}>
         {/* Decorative geometric accent — intentional, reduced */}
         <div className="absolute top-12 left-[6%] w-[70px] h-[70px] rounded-full border-[3px] opacity-[0.05] pointer-events-none" style={{ borderColor: palette.accent }} />
@@ -4912,14 +4880,18 @@ const HomePage = ({ navigate }) => {
         </StaggerGroup>
       </section>
 
-      <section className="py-12 px-[3%] w-full text-center flex items-center justify-center overflow-hidden relative" style={{ background: `linear-gradient(to right, ${palette.primary}, ${SURFACE.purple})` }}>
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 mix-blend-overlay pointer-events-none" />
-        <div className="relative z-10 w-full overflow-hidden flex whitespace-nowrap">
-          <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ repeat: Infinity, ease: "linear", duration: 20 }} className="flex gap-16 opacity-90" style={{ color: palette.bgDeep }}>
-            <span className="t-display uppercase">{SITE_SETTINGS?.marqueeText || "3 Ecosystems. 1 Connected System. Infinite Breakthroughs."}</span>
-            <span className="t-display uppercase">{SITE_SETTINGS?.marqueeText || "3 Ecosystems. 1 Connected System. Infinite Breakthroughs."}</span>
-          </motion.div>
+      <section className="py-32 px-[3%] relative w-full text-left" style={{backgroundColor:palette.bgDeep}}>
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 gap-6 w-full text-left">
+          <HomeHorizontalReveal><h2 className="t-display">{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2></HomeHorizontalReveal>
+          <PremiumButton variant="ghost" onClick={() => navigate('story')} className="!px-0 !py-0 group" style={{color:palette.primary}}>Our Story <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
+        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
+          {storyGallery.map((item,index) => <HomeHorizontalItem key={index}>
+            <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-white/10" style={{backgroundColor:palette.panel}}>
+              <CaseStudyMedia src={item.src} alt={item.alt} className="w-full h-full object-cover" />
+            </div>
+          </HomeHorizontalItem>)}
+        </StaggerGroup>
       </section>
 
       <section className="py-32 md:py-48 px-[3%] relative w-full flex flex-col items-center justify-center text-center overflow-hidden" style={{ backgroundColor: palette.bgDeep }}>
