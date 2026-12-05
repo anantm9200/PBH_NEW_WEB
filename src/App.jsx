@@ -4564,11 +4564,11 @@ const HomePage = ({ navigate }) => {
 
   const BentoNumber = ({ number }) => <span aria-hidden="true" className="pbh-bento-number t-label text-white">{String(number).padStart(2,'0')}</span>;
   const renderBentoProject = (index, extraClass = '') => {
-    const cs = CASE_STUDIES[index];
+    const cs = CASE_STUDIES.slice(0, 4)[index];
     if (!cs) return null;
     const thumbnail = getCaseStudyThumbnailMediaProps(cs);
-    const media = cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl || cs.bannerVideo || cs.fullStory?.heroVideo;
-    const fallback = cs.fullStory?.images?.[0] || cs.imageUrl || cs.bannerImage;
+    const media = cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl;
+    const fallback = cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl || cs.fullStory?.images?.[0];
     const number = [2,3,4,8][index];
     return (
       <button key={cs.id} type="button" data-pbh-copy-ignore onClick={() => navigate('work/' + cs.id)}
@@ -4576,7 +4576,7 @@ const HomePage = ({ navigate }) => {
         className={'pbh-hero-tile group text-left cursor-pointer ' + extraClass}
         style={{backgroundColor:palette.panel}}>
         <div className="absolute inset-0 pointer-events-none">
-          {(media || fallback) && <CaseStudyMedia src={media || fallback} alt={cs.client} className={thumbnail.className.replace('object-contain','object-cover')} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { const target = event.currentTarget; if (fallback && typeof fallback === 'string' && target.dataset.fallback !== '1') { target.dataset.fallback = '1'; target.removeAttribute('srcset'); target.src = fallback; } }} />}
+          {(media || fallback) && <CaseStudyMedia src={media || fallback} alt={cs.client} className={thumbnail.className.replace('object-contain','object-cover').replace(/group-hover:scale-\S+/g,'')} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { const target = event.currentTarget; if (fallback && typeof fallback === 'string' && target.dataset.fallback !== '1') { target.dataset.fallback = '1'; target.removeAttribute('srcset'); target.src = fallback; } }} />}
         
         </div>
         <BentoNumber number={number} />
@@ -4607,10 +4607,27 @@ const HomePage = ({ navigate }) => {
           .pbh-hero-feature { flex:1.2; }
           .pbh-hero-project-wide { flex:1.05; }
           .pbh-hero-tile:focus-visible { outline:2px solid #ffcd00; outline-offset:-4px; }
+          @media (min-width:1024px) {
+            .pbh-hero-row-top { height:clamp(300px,38vh,420px); }
+            .pbh-hero-row-bottom { height:clamp(302px,38vh,420px); }
+            .pbh-hero-row > * { flex:0 0 calc((100% - var(--gaps,12px)) * var(--share,.5)); box-sizing:border-box; transition:flex-basis .55s cubic-bezier(.16,1,.3,1),border-color .35s; }
+            .pbh-hero-row-top > :first-child { --share:.4666666667; }
+            .pbh-hero-row-top > :last-child { --share:.5333333333; }
+            .pbh-hero-row-bottom { --gaps:24px; }
+            .pbh-hero-row-bottom > :first-child { --share:.3442622951; }
+            .pbh-hero-row-bottom > .pbh-hero-stack { --share:.32786885245; }
+            .pbh-hero-stack > .pbh-hero-row { --gaps:12px; }
+            .pbh-hero-stack > .pbh-hero-row > * { --share:.5; }
+          }
           @media (hover:hover) and (min-width:1024px) {
-            .pbh-hero-row > .pbh-hero-tile:hover,.pbh-hero-row > .pbh-hero-tile:focus-visible { flex-grow:1.4; border-color:rgba(255,255,255,.3); }
-            .pbh-hero-row-bottom > .pbh-hero-stack { transition:flex-grow .55s cubic-bezier(.16,1,.3,1); }
-            .pbh-hero-row-bottom > .pbh-hero-stack:hover,.pbh-hero-row-bottom > .pbh-hero-stack:focus-within { flex-grow:1.3; }
+            .pbh-hero-row:has(> .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-tile:is(:hover,:focus-visible) { flex-basis:calc((100% - var(--gaps,12px)) * var(--share,.5) * 1.1); border-color:rgba(255,255,255,.3); }
+            .pbh-hero-row-top:has(> :first-child:is(:hover,:focus-visible)) > :last-child { flex-basis:calc((100% - 12px) * .48666666663); }
+            .pbh-hero-row-top:has(> :last-child:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 12px) * .41333333337); }
+            .pbh-hero-row-bottom:has(> :first-child:is(:hover,:focus-visible)) > .pbh-hero-stack { flex-basis:calc((100% - 24px) * .310655737695); }
+            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-stack:has(> .pbh-hero-tile:is(:hover,:focus-visible)) { flex-basis:calc((100% - 24px) * .360655737695); }
+            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-stack:not(:has(> .pbh-hero-tile:is(:hover,:focus-visible))) { flex-basis:calc((100% - 24px) * .3114754098275); }
+            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 24px) * .3278688524775); }
+            .pbh-hero-stack > .pbh-hero-row:has(> .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-tile:not(:is(:hover,:focus-visible)) { flex-basis:calc((100% - 12px) * .45); }
           }
           @media (max-width:1023px) {
             .pbh-hero-row-top { flex-direction:column; }
