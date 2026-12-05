@@ -4536,6 +4536,14 @@ const SciArtAnimatedBalls = ({ isHome = false }) => {
   );
 };
 
+const HomeHorizontalReveal = ({children, delay=0, className="", style={}, direction=-1, ...props}) => {
+  const ref=useRef(null);
+  const visible=useInView(ref,{once:true,margin:"-10%"});
+  const reduced=useReducedMotion();
+  return <motion.div ref={ref} initial={{opacity:0,x:reduced?0:direction*40}} animate={visible?{opacity:1,x:0}:{opacity:0,x:reduced?0:direction*40}} transition={{duration:reduced?0:0.8,delay:reduced?0:delay,ease:[0.16,1,0.3,1]}} className={className} style={style} {...props}>{children}</motion.div>;
+};
+const HomeHorizontalItem = ({children,className=""}) => <motion.div variants={{hidden:{opacity:0,x:-40},visible:{opacity:1,x:0,transition:{duration:0.8,ease:[0.16,1,0.3,1]}}}} className={className}>{children}</motion.div>;
+
 const HomePage = ({ navigate }) => {
   const { SITE_SETTINGS, ROUTES_INFO, PROBLEM_DATA, CASE_STUDIES, JOURNAL_ARTICLES } = useContext(GlobalContext);
   const [activeMobileCard, setActiveMobileCard] = useState(null);
@@ -4554,19 +4562,24 @@ const HomePage = ({ navigate }) => {
 
   const rgbPrimary = hexToRgbStr(palette.primary);
 
+  const BentoNumber = ({ number }) => <span aria-hidden="true" className="pbh-bento-number t-label text-white">{String(number).padStart(2,'0')}</span>;
   const renderBentoProject = (index, extraClass = '') => {
     const cs = CASE_STUDIES[index];
     if (!cs) return null;
     const thumbnail = getCaseStudyThumbnailMediaProps(cs);
-    const media = cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl;
+    const media = cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl || cs.bannerVideo || cs.fullStory?.heroVideo;
+    const fallback = cs.fullStory?.images?.[0] || cs.imageUrl || cs.bannerImage;
+    const number = [2,3,4,8][index];
     return (
       <button key={cs.id} type="button" data-pbh-copy-ignore onClick={() => navigate('work/' + cs.id)}
         aria-label={'View case study: ' + cs.client}
         className={'pbh-hero-tile group text-left cursor-pointer ' + extraClass}
         style={{backgroundColor:palette.panel}}>
         <div className="absolute inset-0 pointer-events-none">
-          {media && <CaseStudyMedia src={media} alt={cs.client} className={thumbnail.className} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} />}
+          {(media || fallback) && <CaseStudyMedia src={media || fallback} alt={cs.client} className={thumbnail.className.replace('object-contain','object-cover')} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { const target = event.currentTarget; if (fallback && typeof fallback === 'string' && target.dataset.fallback !== '1') { target.dataset.fallback = '1'; target.removeAttribute('srcset'); target.src = fallback; } }} />}
+        
         </div>
+        <BentoNumber number={number} />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-4 py-4 lg:px-5 bg-gradient-to-t from-black/90 via-black/70 to-transparent">
           <h2 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h2>
           <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-white" />
@@ -4585,7 +4598,10 @@ const HomePage = ({ navigate }) => {
           .pbh-hero-row-top { min-height:clamp(300px,38vh,420px); }
           .pbh-hero-row-bottom { min-height:clamp(300px,38vh,420px); }
           .pbh-hero-stack { display:flex; flex-direction:column; gap:12px; flex:1; min-width:0; }
-          .pbh-hero-stack > .pbh-hero-tile, .pbh-hero-stack > .pbh-hero-row { flex:1; min-height:0; }
+          .pbh-hero-stack > .pbh-hero-tile, .pbh-hero-stack > .pbh-hero-row { flex:1; min-height:145px; }
+          .pbh-bento-number { position:absolute; top:12px; right:12px; z-index:20; border-radius:999px; padding:4px 9px; background:rgba(0,0,0,.65); pointer-events:none; }
+          .pbh-hero-row-bottom > .pbh-hero-stack { min-height:302px; }
+          .pbh-hero-row-bottom > .pbh-hero-tile { min-height:302px; }
           .pbh-hero-tile { position:relative; min-width:0; flex:1; overflow:hidden; border-radius:24px; border:1px solid rgba(255,255,255,.1); transition:flex-grow .55s cubic-bezier(.16,1,.3,1),border-color .35s; }
           .pbh-hero-lead { flex:1.05; }
           .pbh-hero-feature { flex:1.2; }
@@ -4612,6 +4628,7 @@ const HomePage = ({ navigate }) => {
         <div className="pbh-hero-bento">
           <div className="pbh-hero-row pbh-hero-row-top">
             <div className="pbh-hero-tile pbh-hero-lead flex flex-col justify-center p-6 lg:p-8" style={{background:`linear-gradient(135deg, ${palette.primary}, ${palette.bgDeep})`}}>
+              <BentoNumber number={1} />
               <div className="mb-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5">
                 <span className="h-1.5 w-1.5 rounded-full" style={{backgroundColor:palette.accent}} />
                 <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
@@ -4625,6 +4642,7 @@ const HomePage = ({ navigate }) => {
             <div className="pbh-hero-stack">
               {renderBentoProject(2)}
               <button type="button" onClick={() => navigate('work')} className="pbh-hero-tile text-left flex items-center justify-between gap-3 p-5 md:p-6" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
+                <BentoNumber number={5} />
                 <span className="t-body font-primary font-semibold text-white">{SITE_SETTINGS?.homeExploreButton || 'Explore Our Work'}</span>
                 <ArrowRight aria-hidden="true" className="w-6 h-6 shrink-0 text-white" />
               </button>
@@ -4632,10 +4650,12 @@ const HomePage = ({ navigate }) => {
             <div className="pbh-hero-stack">
               <div className="pbh-hero-row">
                 <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(145deg, ${palette.bgDeep}, ${palette.blue})`}}>
+                  <BentoNumber number={6} />
                   <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
                   <span className="t-label text-white/70">Brand routes</span>
                 </div>
                 <div className="pbh-hero-tile p-4 flex flex-col items-center justify-center gap-3" style={{backgroundColor:palette.secondary}}>
+                  <BentoNumber number={7} />
                   <div aria-hidden="true" className="relative flex items-center justify-center w-full h-12"><span className="w-12 h-12 rounded-full" style={{backgroundColor:palette.primary}}/><span className="w-12 h-12 rounded-full -ml-4" style={{backgroundColor:palette.bgDeep}}/></div>
                   <span className="t-body font-primary font-semibold" style={{color:palette.bgDeep}}>Sci + Art</span>
                 </div>
@@ -4653,11 +4673,11 @@ const HomePage = ({ navigate }) => {
         </div>
         <div className="relative z-10 w-full">
         <div className="geo-diamond hidden md:block" style={{ top: '12%', right: '8%' }} />
-        <RevealText><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></RevealText>
-        <FadeUp><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></FadeUp>
+        <HomeHorizontalReveal><h2 className="t-display mb-16">{SITE_SETTINGS?.homePage?.problemTitle || "Scaling a breakthrough"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.problemTitleItalic || "requires deep alignment."}</AnimatedItalic></h2></HomeHorizontalReveal>
+        <HomeHorizontalReveal><p className="t-body text-white/50 max-w-3xl mb-16">{SITE_SETTINGS?.homePage?.problemBody || "Low engagement, inconsistent visuals, and scattered teams aren't just creative issues they are strategic bottlenecks. We align your brand thinking with execution to drive sustainable, long-term growth."}</p></HomeHorizontalReveal>
         <StaggerGroup className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
           {PROBLEM_DATA.map((prob, i) => (
-            <StaggerItem key={i}><ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} /></StaggerItem>
+            <HomeHorizontalItem key={i}><ProblemHoverCard title={prob.title} icon={prob.icon} type={prob.type} /></HomeHorizontalItem>
           ))}
         </StaggerGroup>
         </div>
@@ -4665,11 +4685,11 @@ const HomePage = ({ navigate }) => {
 
       <section className="py-32 px-[3%] w-full text-left" style={{ background: `linear-gradient(to bottom, ${SURFACE.purpleDeep}, ${palette.bgDeep})` }}>
         <div className="max-w-4xl mb-24">
-          <RevealText><h2 className="t-display mb-6">{SITE_SETTINGS?.homePage?.modelTitle || "Breakthrough innovation"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.modelTitleItalic || "demands a new model."}</AnimatedItalic></h2></RevealText>
-          <FadeUp><p className="t-body text-white/50">{SITE_SETTINGS?.homeSection3Subtitle || "Traditional execution models struggle to translate complex ideas into scalable systems. We build a strategic foundation first, ensuring every asset accelerates your 5-year vision and market impact."}</p></FadeUp>
+          <HomeHorizontalReveal><h2 className="t-display mb-6">{SITE_SETTINGS?.homePage?.modelTitle || "Breakthrough innovation"} <br /><AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.modelTitleItalic || "demands a new model."}</AnimatedItalic></h2></HomeHorizontalReveal>
+          <HomeHorizontalReveal><p className="t-body text-white/50">{SITE_SETTINGS?.homeSection3Subtitle || "Traditional execution models struggle to translate complex ideas into scalable systems. We build a strategic foundation first, ensuring every asset accelerates your 5-year vision and market impact."}</p></HomeHorizontalReveal>
         </div>
         <StaggerGroup className="grid md:grid-cols-2 gap-8 w-full">
-          <StaggerItem>
+          <HomeHorizontalItem>
             <div className="border border-white/10 rounded-[24px] p-10 md:p-14 h-full w-full backdrop-blur-3xl" style={{ background: `linear-gradient(135deg, ${hexToRgba(palette.panel, 0.5)} 0%, ${hexToRgba(palette.bgDeep, 0.5)} 100%)`, boxShadow: `inset 0 1px 0 ${hexToRgba(palette.secondary, 0.1)}` }}>
               <h3 className="t-label text-white/40 mb-10">{SITE_SETTINGS?.homePage?.oldWayLabel || "The Old Way"}</h3>
               <ul className="space-y-8">
@@ -4678,8 +4698,8 @@ const HomePage = ({ navigate }) => {
                 <li className="flex gap-5 t-body text-white/50"><X className="w-6 h-6 shrink-0 text-red-500/50 mt-1" /> <span>{SITE_SETTINGS?.methodPage?.traditionalModel?.[2] || "Disjointed touchpoints that dilute the brand's potential."}</span></li>
               </ul>
             </div>
-          </StaggerItem>
-          <StaggerItem>
+          </HomeHorizontalItem>
+          <HomeHorizontalItem>
             <div className="border rounded-[24px] p-10 md:p-14 relative overflow-hidden h-full w-full backdrop-blur-3xl" style={{ background: `linear-gradient(to bottom right, rgba(${rgbPrimary},0.2), rgba(${rgbPrimary},0.05))`, borderColor: `rgba(${rgbPrimary},0.4)`, boxShadow: `0 30px 60px ${hexToRgba(palette.primary, 0.1)}, inset 0 1px 0 ${hexToRgba(palette.secondary, 0.3)}` }}>
               <div className="absolute bottom-[-10%] right-[-10%] w-80 h-80 opacity-[0.35] blur-[100px] pointer-events-none" style={{ backgroundColor: palette.primary }} />
               <div className="absolute top-[-10%] left-[-10%] w-64 h-64 opacity-[0.25] blur-[80px] pointer-events-none" style={{ backgroundColor: palette.secondary }} />
@@ -4690,23 +4710,23 @@ const HomePage = ({ navigate }) => {
                 <li className="flex gap-5 t-body text-white/90"><Check className="w-6 h-6 shrink-0 mt-1" style={{ color: palette.primary }} /> <span>{SITE_SETTINGS?.methodPage?.pbhMethod?.[2] || "Building connected systems where strategy dictates execution."}</span></li>
               </ul>
             </div>
-          </StaggerItem>
+          </HomeHorizontalItem>
         </StaggerGroup>
       </section>
 
       {/* SciArt Philosophy */}
       <section className="py-32 px-[3%] relative w-full text-left" style={{ background: `linear-gradient(to bottom, ${palette.bgDeep}, ${SURFACE.purpleDeep})` }}>
         <div className="grid md:grid-cols-2 gap-16 items-center w-full">
-          <FadeUp>
+          <HomeHorizontalReveal>
             <h3 className="t-label mb-6" style={{ color: palette.primary }}>{SITE_SETTINGS?.aboutPage?.philosophyLabel || "Our Philosophy"}</h3>
             <h2 className="t-display mb-6" style={{ color: 'white' }}>{SITE_SETTINGS?.aboutPage?.philosophyTitle || "Engineering breakthroughs with the SciArt framework."}</h2>
             <p className="t-body" style={{ color: 'rgba(255,255,255,0.7)' }}>{SITE_SETTINGS?.aboutPage?.philosophyText || "We bridge the divide between rigorous strategic logic and intense imagination. Science gives us the framework, the data, and the scalable systems. Art gives us the empathy, the visual impact, and the connection. Together, they create brands engineered for the future."}</p>
-          </FadeUp>
-          <FadeUp delay={0.2} className="relative h-[300px] md:h-[400px] flex items-center justify-center rounded-[32px] border border-black/5 overflow-hidden shadow-2xl w-full" style={{ backgroundColor: palette.secondary }}>
+          </HomeHorizontalReveal>
+          <HomeHorizontalReveal delay={0.2} className="relative h-[300px] md:h-[400px] flex items-center justify-center rounded-[32px] border border-black/5 overflow-hidden shadow-2xl w-full" style={{ backgroundColor: palette.secondary }}>
             <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" style={{ mixBlendMode: 'multiply' }} />
             <div className="absolute inset-0" style={{  }} />
             <SciArtAnimatedBalls isHome={true} />
-          </FadeUp>
+          </HomeHorizontalReveal>
         </div>
       </section>
 
@@ -4716,12 +4736,12 @@ const HomePage = ({ navigate }) => {
           {isMeshGlow2InView && <motion.div animate={{ x: ['5%', '-5%', '5%'], y: ['5%', '-5%', '5%'] }} transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vh] rounded-full blur-[140px] opacity-30 mix-blend-screen" style={{ backgroundColor: palette.secondary }} />}
         </div>
         <div className="relative z-10 w-full">
-          <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.servicesHeader || "We connect strategy, story, and execution."}</h2></RevealText>
+          <HomeHorizontalReveal><h2 className="t-display mb-20">{SITE_SETTINGS?.servicesHeader || "We connect strategy, story, and execution."}</h2></HomeHorizontalReveal>
         <StaggerGroup className="grid md:grid-cols-3 gap-6 w-full">
           {Object.values(ROUTES_INFO).map((route, i) => {
             const rColor = palette[route.type] || palette.primary;
             return (
-              <StaggerItem key={route.id}>
+              <HomeHorizontalItem key={route.id}>
                 <div className="rounded-[24px] h-full w-full">
                   <div className="border rounded-[24px] p-6 md:p-8 aspect-[4/3] flex flex-row items-center justify-between gap-4 md:gap-6 hover:border-black/10 transition-all duration-500 w-full text-left" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.primary, 0.15) }}>
                     <div className="self-center relative w-[35%] md:w-1/2 aspect-square flex-shrink-0 flex items-center justify-center">
@@ -4738,7 +4758,7 @@ const HomePage = ({ navigate }) => {
                     </div>
                   </div>
                 </div>
-              </StaggerItem>
+              </HomeHorizontalItem>
             )
           })}
         </StaggerGroup>
@@ -4751,7 +4771,7 @@ const HomePage = ({ navigate }) => {
         <div className="absolute bottom-24 left-[5%] w-[60px] h-[60px] rounded-[14px] border-[3px] opacity-[0.05] pointer-events-none rotate-45" style={{ borderColor: palette.accent }} />
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-24 gap-6 w-full text-left">
-          <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.selectedWorkTitle || "Selected"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.selectedWorkTitleItalic || "Work."}</AnimatedItalic></h2></RevealText>
+          <HomeHorizontalReveal delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.selectedWorkTitle || "Selected"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.selectedWorkTitleItalic || "Work."}</AnimatedItalic></h2></HomeHorizontalReveal>
           <PremiumButton variant="ghost" onClick={() => navigate('work')} className="!px-0 !py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
@@ -4760,7 +4780,7 @@ const HomePage = ({ navigate }) => {
             const visibleTags = getVisibleCaseStudyTags(cs);
             const thumbnailMediaProps = getCaseStudyThumbnailMediaProps(cs);
             return (
-              <StaggerItem key={i}>
+              <HomeHorizontalItem key={i}>
                 <div data-pbh-copy-ignore onClick={(e) => {
                   if (window.innerWidth < 1024) {
                     if (activeMobileCard !== cs.id) {
@@ -4820,7 +4840,7 @@ const HomePage = ({ navigate }) => {
                   </div>
 
                 </div>
-              </StaggerItem>
+              </HomeHorizontalItem>
             )
           })}
         </StaggerGroup>
@@ -4832,7 +4852,7 @@ const HomePage = ({ navigate }) => {
           {isMeshGlow3InView && <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }} className="absolute top-[20%] left-[30%] w-[40vw] h-[40vh] rounded-full blur-[140px] opacity-20 mix-blend-screen" style={{ backgroundColor: palette.secondary, willChange: 'transform' }} />}
         </div>
         <div className="relative z-10 w-full">
-          <RevealText><h2 className="t-display mb-20">{SITE_SETTINGS?.homePage?.howItWorksTitle || "How It"} <AnimatedItalic>{SITE_SETTINGS?.homePage?.howItWorksTitleItalic || "Works."}</AnimatedItalic></h2></RevealText>
+          <HomeHorizontalReveal><h2 className="t-display mb-20">{SITE_SETTINGS?.homePage?.howItWorksTitle || "How It"} <AnimatedItalic>{SITE_SETTINGS?.homePage?.howItWorksTitleItalic || "Works."}</AnimatedItalic></h2></HomeHorizontalReveal>
           <InteractiveHowItWorks />
         </div>
       </section>
@@ -4842,11 +4862,11 @@ const HomePage = ({ navigate }) => {
       {/* Global Mission */}
       <section className="py-32 px-[3%] text-center relative overflow-hidden w-full" style={{ backgroundColor: palette.bgDeep }}>
         <div className="absolute top-0 right-0 w-[500px] h-[500px] opacity-[0.05] blur-[100px] pointer-events-none rounded-full" style={{ backgroundColor: palette.blue }} />
-        <FadeUp>
+        <HomeHorizontalReveal>
           <Globe className="w-12 h-12 mx-auto mb-8 opacity-40" style={{ color: palette.blue }} />
           <h2 className="t-display mb-8 max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
           <p className="t-body text-white/50 max-w-2xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalText || "Championing the rise of breakthrough ideas, fostering a future where creativity and ingenuity fuel human progress on a worldwide scale."}</p>
-        </FadeUp>
+        </HomeHorizontalReveal>
       </section>
 
       {/* Latest Thinking (Journal) */}
@@ -4855,14 +4875,14 @@ const HomePage = ({ navigate }) => {
         <div className="absolute top-12 left-[6%] w-[70px] h-[70px] rounded-full border-[3px] opacity-[0.05] pointer-events-none" style={{ borderColor: palette.accent }} />
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 gap-6 w-full text-left">
-          <RevealText delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.journalTitle || "From the"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.journalTitleItalic || "House."}</AnimatedItalic></h2></RevealText>
+          <HomeHorizontalReveal delay={0.1}><h2 className="t-display">{SITE_SETTINGS?.homePage?.journalTitle || "From the"} <AnimatedItalic className="text-white/50">{SITE_SETTINGS?.homePage?.journalTitleItalic || "House."}</AnimatedItalic></h2></HomeHorizontalReveal>
           <span onClick={() => navigate('journal')} className="t-label text-white/40 hover:text-white cursor-pointer transition-colors flex items-center gap-2 group">{SITE_SETTINGS?.homePage?.journalCta || "View Journal"} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
         </div>
         <StaggerGroup className="grid md:grid-cols-3 gap-6 w-full">
           {JOURNAL_ARTICLES.slice(0, 3).map((article, i) => {
             const articleColor = palette[article.type] || palette.primary;
             return (
-            <StaggerItem key={i}>
+            <HomeHorizontalItem key={i}>
               <div onClick={() => navigate('article/' + article.id)} className="relative rounded-[24px] p-8 h-full flex flex-col hover:-translate-y-2 transition-all duration-300 cursor-pointer group w-full border" style={{ backgroundColor: palette.secondary, borderColor: hexToRgba(palette.bgDeep, 0.1) }}>
                 <div className="relative z-10 flex flex-col h-full">
                   <span className="t-label mb-6 px-3 py-1 rounded-full w-fit" style={{ color: palette.bgDeep, border: `1px solid ${hexToRgba(palette.bgDeep, 0.2)}`, backgroundColor: hexToRgba(palette.bgDeep, 0.05) }}>{article.tag}</span>
@@ -4875,7 +4895,7 @@ const HomePage = ({ navigate }) => {
                   </div>
                 </div>
               </div>
-            </StaggerItem>
+            </HomeHorizontalItem>
             )
           })}
         </StaggerGroup>
@@ -4894,11 +4914,11 @@ const HomePage = ({ navigate }) => {
       <section className="py-32 md:py-48 px-[3%] relative w-full flex flex-col items-center justify-center text-center overflow-hidden" style={{ backgroundColor: palette.bgDeep }}>
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-[100%] blur-[200px] opacity-[0.22] pointer-events-none" style={{ backgroundColor: SURFACE.lavender }} />
         <div className="absolute top-[-10%] left-[-5%] w-[420px] h-[420px] rounded-full blur-[160px] opacity-[0.08] pointer-events-none" style={{ backgroundColor: '#ffffff' }} />
-        <FadeUp className="relative z-10 w-full flex flex-col items-center">
+        <HomeHorizontalReveal className="relative z-10 w-full flex flex-col items-center">
           <h2 className="t-label mb-6" style={{ color: '#ffcd00' }}>{SITE_SETTINGS?.homePage?.finalCtaEyebrow || "Start with clarity."}</h2>
           <h1 className="t-display mb-12">{SITE_SETTINGS?.homePage?.finalCtaTitle || "Build your brand scope"} <br /><AnimatedItalic className="text-white/60">{SITE_SETTINGS?.homePage?.finalCtaTitleItalic || "before the first call."}</AnimatedItalic></h1>
           <PremiumButton onClick={() => navigate('build-my-brand-blueprint')} className="px-12 py-6 t-body font-medium w-full sm:w-auto">{BRAND_DISCOVERY_CTA}</PremiumButton>
-        </FadeUp>
+        </HomeHorizontalReveal>
       </section>
     </motion.div>
   );
