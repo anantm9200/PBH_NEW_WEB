@@ -4618,7 +4618,7 @@ const HomePage = ({ navigate }) => {
             .pbh-hero-row-top > :last-child { --share:.5333333333; }
             .pbh-hero-row-bottom { --gaps:24px; }
             .pbh-hero-row-bottom > :first-child { --share:.3442622951; }
-            .pbh-hero-row-bottom > .pbh-hero-stack { --share:.32786885245; }
+            .pbh-hero-row-bottom > .pbh-hero-stack, .pbh-hero-row-bottom > .pbh-hero-merged { --share:.32786885245; }
             .pbh-hero-stack > .pbh-hero-row { --gaps:12px; }
             .pbh-hero-stack > .pbh-hero-row > * { --share:.5; }
           }
@@ -4626,11 +4626,15 @@ const HomePage = ({ navigate }) => {
             .pbh-hero-row:has(> .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-tile:is(:hover,:focus-visible) { flex-basis:calc((100% - var(--gaps,12px)) * var(--share,.5) * 1.1); border-color:rgba(255,255,255,.3); }
             .pbh-hero-row-top:has(> :first-child:is(:hover,:focus-visible)) > :last-child { flex-basis:calc((100% - 12px) * .48666666663); }
             .pbh-hero-row-top:has(> :last-child:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 12px) * .41333333337); }
-            .pbh-hero-row-bottom:has(> :first-child:is(:hover,:focus-visible)) > .pbh-hero-stack { flex-basis:calc((100% - 24px) * .310655737695); }
+            .pbh-hero-row-bottom:has(> :first-child:is(:hover,:focus-visible)) > :not(:first-child) { flex-basis:calc((100% - 24px) * .310655737695); }
             .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-stack:has(> .pbh-hero-tile:is(:hover,:focus-visible)) { flex-basis:calc((100% - 24px) * .360655737695); }
-            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-stack:not(:has(> .pbh-hero-tile:is(:hover,:focus-visible))) { flex-basis:calc((100% - 24px) * .3114754098275); }
+            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-merged { flex-basis:calc((100% - 24px) * .3114754098275); }
             .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 24px) * .3278688524775); }
             .pbh-hero-stack > .pbh-hero-row:has(> .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-tile:not(:is(:hover,:focus-visible)) { flex-basis:calc((100% - 12px) * .45); }
+          }
+          @media (hover:hover) and (min-width:1024px) {
+            .pbh-hero-row-bottom:has(> .pbh-hero-merged:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 24px) * .3278688524775); }
+            .pbh-hero-row-bottom:has(> .pbh-hero-merged:is(:hover,:focus-visible)) > .pbh-hero-stack { flex-basis:calc((100% - 24px) * .3114754098275); }
           }
           @media (max-width:1023px) {
             .pbh-hero-row-top { flex-direction:column; }
@@ -4659,25 +4663,16 @@ const HomePage = ({ navigate }) => {
           <div className="pbh-hero-row pbh-hero-row-bottom">
             {renderBentoProject(1, 'pbh-hero-project-wide')}
             <div className="pbh-hero-stack">
-              {renderBentoProject(2)}
+              <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(145deg, ${palette.bgDeep}, ${palette.blue})`}}>
+                  <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
+                  <span className="t-label text-white/70">Brand routes</span>
+                </div>
               <button type="button" onClick={() => navigate('work')} className="pbh-hero-tile text-left flex items-center justify-between gap-3 p-5 md:p-6" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
                 <span className="t-body font-primary font-semibold text-white">{SITE_SETTINGS?.homeExploreButton || 'Explore Our Work'}</span>
                 <ArrowRight aria-hidden="true" className="w-6 h-6 shrink-0 text-white" />
               </button>
             </div>
-            <div className="pbh-hero-stack">
-              <div className="pbh-hero-row">
-                <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(145deg, ${palette.bgDeep}, ${palette.blue})`}}>
-                  <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
-                  <span className="t-label text-white/70">Brand routes</span>
-                </div>
-                <div className="pbh-hero-tile p-4 flex flex-col items-center justify-center gap-3" style={{backgroundColor:palette.secondary}}>
-                  <div aria-hidden="true" className="relative flex items-center justify-center w-full h-12"><span className="w-12 h-12 rounded-full" style={{backgroundColor:palette.primary}}/><span className="w-12 h-12 rounded-full -ml-4" style={{backgroundColor:palette.bgDeep}}/></div>
-                  <span className="t-body font-primary font-semibold" style={{color:palette.bgDeep}}>Sci + Art</span>
-                </div>
-              </div>
-              {renderBentoProject(3)}
-            </div>
+            {renderBentoProject(3, "pbh-hero-merged")}
           </div>
         </div>
       </section>
