@@ -48,7 +48,10 @@ const getMediaAspect = (m) => {
   return clamp(ar, 0.45, 3.0);
 };
 
+import { useConsent, isExternalMedia } from '../../lib/cookieConsent';
+
 const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActive, onHoverChange, onClickExpand, theme, isStory = false, isMobileView = false }) => {
+  const { media: allowExternalMedia } = useConsent();
   const aspect = getMediaAspect(media);
   const width = height * aspect;
 
@@ -139,7 +142,7 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
         className="relative h-full w-full overflow-hidden rounded-[16px] will-change-transform"
         style={{ backgroundColor: theme?.panel || '#0b1340', scale: combinedScale, opacity, filter: isMobileView ? 'none' : filter, boxShadow: staticBoxShadow, outline: ringBorder }}
       >
-        {useVideoTag ? (
+        {useVideoTag && (!isExternalMedia(media.url) || allowExternalMedia) ? (
           <video
             ref={videoRef}
             src={media.url}
@@ -190,6 +193,7 @@ const Panel = memo(({ media, index, baseAngle, radius, height, rotation, isActiv
 });
 
 const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = false, isStory = false }) => {
+  const { media: allowExternalMedia } = useConsent();
   const items = useMemo(
     () => (Array.isArray(media) ? media.filter((m) => m && m.url) : []),
     [media]
@@ -519,7 +523,7 @@ const MediaRibbon3D = ({ media, theme, isArise = false, isEga = false, isSnug = 
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {items[expandedMediaIndex].isVideo ? (
+            {items[expandedMediaIndex].isVideo && (!isExternalMedia(items[expandedMediaIndex].url) || allowExternalMedia) ? (
               <video
                 src={items[expandedMediaIndex].url}
                 autoPlay

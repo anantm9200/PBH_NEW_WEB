@@ -1,0 +1,12 @@
+# Cookie compliance — preview review (8 December 2026)
+
+Source review: `index.html` directly loaded GA4 G-H86TGDMBKH before consent; no Meta Pixel or advertising tag was identified in reviewed runtime source. Cloudflare Turnstile is used for form security. Discovery used localStorage `pbh_scope_builder_state` (no expiry, including lead data). Case-study components support YouTube, Vimeo, Instagram from CMS; some videos open external sites instead of embedding. No confirmed marketing tag: omit marketing category unless scan proves otherwise. External media is separately opt-in. Google Fonts and Sanity are content-delivery requests, not confirmed cookie trackers.
+
+Implemented: no GA script until analytics enabled; advertising signals disabled; optional discovery storage only with functional consent (30 days, exclude contact/free-text); external media gated; consent preference 180 days; Accept all and Reject all equal prominence; granular choices; persistent settings link; GA withdrawal clears first-party GA cookies and reloads to stop runtime.
+
+## Release gate
+- Set `VITE_POLICY_EFFECTIVE_DATE` to approved publication date; confirm `VITE_PRIVACY_CONTACT_NAME` and `VITE_PRIVACY_CONTACT_EMAIL` with Prerita. Existing terms name Tanya Ganguli as grievance officer; confirm that role separately. Interim general address: namaste@purplebluehouse.com. Privacy and cookie pages are drafts until these fields confirmed.
+- Confirm legal entity, retention periods, provider contracts and transfer details with counsel. Confirm language requirements for consent notice and policy. Do not publish to purplebluehouse.com until approved.
+- Scan clean browser contexts on homepage, work, each media case study, contact and discovery. Record cookies including HttpOnly and third-party cookies, local/session storage and requests before consent, after reject, after accept and after withdrawal; verify actual names/domains/expiry. GA4 defaults two years: https://support.google.com/analytics/answer/11397207 . Cloudflare Turnstile default token duration 300 seconds: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ . Confirm any cf_clearance cookie or other platform-set cookies when present.
+- Confirm actual CMS embed providers, provider-specific cookie inventories, no optional traffic before consent and no analytics after withdrawal. Check preview and repeat on final domain, where cookies may differ.
+- No production/domain changes are authorised. This branch is the separate PBH_NEW_WEB repository.

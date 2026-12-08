@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX, Maximize, Minimize, X, ExternalLink } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
+import { useConsent, isExternalMedia } from '../../lib/cookieConsent';
 import { getEmbedThumbnailUrl, getSafeEmbedUrl } from '../../lib/videoUtils';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
@@ -136,6 +137,7 @@ const setGlobalMuted = (muted) => {
 
 /** Refokus-style scroll-driven zoom reveal for video with sound support. */
 const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
+  const { media: allowExternalMedia } = useConsent();
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
@@ -347,10 +349,10 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
 
   if (!video) return null;
 
-  const thumbnailUrl = video.thumbnailUrl;
+  const thumbnailUrl = isExternalMedia(video.thumbnailUrl) && !allowExternalMedia ? undefined : video.thumbnailUrl;
   const rawSrc = video.uploadedVideoUrl || video.videoFileUrl || video.embedUrl || video.videoUrl || '';
   const isDirectFile = DIRECT_VIDEO_RE.test(rawSrc);
-  const canAutoplay = !!(video.uploadedVideoUrl || video.videoFileUrl || isDirectFile);
+  const canAutoplay = !!(video.uploadedVideoUrl || video.videoFileUrl || isDirectFile) && (!isExternalMedia(rawSrc) || allowExternalMedia);
   const directSrc = canAutoplay ? (video.uploadedVideoUrl || video.videoFileUrl || rawSrc) : null;
   const externalInfo = !canAutoplay ? getExternalVideoInfo(video) : null;
 
@@ -463,7 +465,7 @@ const ZoomRevealVideo = ({ video, theme, backdropText, backgroundColor }) => {
                 }
               }}
             />
-          ) : isPlayingEmbed && !externalInfo?.isInstagram ? (
+          ) : allowExternalMedia && isPlayingEmbed && !externalInfo?.isInstagram ? (
             <iframe 
               src={withAutoplay(getSafeEmbedUrl(rawSrc))} 
               className="w-full h-full object-contain" 

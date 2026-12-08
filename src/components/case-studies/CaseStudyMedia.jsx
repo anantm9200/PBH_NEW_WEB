@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useConsent, openCookieSettings, isExternalMedia } from '../../lib/cookieConsent';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
 const RESPONSIVE_WIDTHS = [640, 960, 1280, 1600, 2048, 2560];
@@ -142,7 +143,7 @@ import { getSafeEmbedUrl } from '../../lib/videoUtils';
 
 const isIframeEmbedUrl = (url) => {
   if (!url) return false;
-  return /(youtube\.com|youtu\.be|vimeo\.com|instagram\.com)/i.test(url);
+  return /(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|instagram\.com)/i.test(url);
 };
 
 const CaseStudyMedia = ({
@@ -156,6 +157,7 @@ const CaseStudyMedia = ({
   ...props
 }) => {
   const videoRef = useRef(null);
+  const { media: allowExternalMedia } = useConsent();
   // PERF: only play case-study videos while they're near/in view — mirrors
   // the fix already applied in PreVideoMedia/CaseStudyVideoHero for the same
   // "autoplay kept running while scrolled far out of view" issue.
@@ -177,6 +179,9 @@ const CaseStudyMedia = ({
   if (!url) return null;
 
   const isEmbed = isIframeEmbedUrl(url);
+  if (isExternalMedia(url) && !allowExternalMedia) {
+    return <div className={className} style={{ minHeight: 100, display: 'grid', placeItems: 'center', background: '#252333', padding: 16 }}><button type="button" onClick={openCookieSettings} className="rounded-lg border border-white/40 px-4 py-2 text-white">Enable external media in Cookie Settings</button></div>;
+  }
 
   if (isEmbed) {
     const Iframe = motionProps ? motion.iframe : 'iframe';

@@ -47,7 +47,10 @@ const DEFAULT_MEDIA = [
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // ── A single bead: places itself on the ring, derives all depth effects from `rotation`.
+import { useConsent, isExternalMedia } from '../lib/cookieConsent';
+
 const Bead = ({ media, index, step, radius, beadSize, rotation, isActive }) => {
+  const { media: allowExternalMedia } = useConsent();
   const baseAngle = index * step;
 
   // front-ness: 1 = facing camera (front-center), -1 = facing away (back).
@@ -77,8 +80,8 @@ const Bead = ({ media, index, step, radius, beadSize, rotation, isActive }) => {
     }
   }, [isActive]);
 
-  const isVideo = media?.type === 'video' && media?.src;
-  const isImage = (media?.type === 'image' || media?.type === 'gif') && media?.src;
+  const isVideo = media?.type === 'video' && media?.src && (!isExternalMedia(media.src) || allowExternalMedia);
+  const isImage = (media?.type === 'image' || media?.type === 'gif') && media?.src && (!isExternalMedia(media.src) || allowExternalMedia);
 
   return (
     <div
@@ -101,7 +104,7 @@ const Bead = ({ media, index, step, radius, beadSize, rotation, isActive }) => {
           <video
             ref={videoRef}
             src={media.src}
-            poster={media.poster}
+            poster={(!isExternalMedia(media.poster) || allowExternalMedia) ? media.poster : undefined}
             muted
             loop
             playsInline

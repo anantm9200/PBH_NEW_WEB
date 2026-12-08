@@ -122,7 +122,7 @@ const TermsPage = ({ navigate }) => {
           {/* 9. PRIVACY AND DATA PROTECTION */}
           <div className={cardClass}>
             <h2 className="text-xl font-bold text-white mb-5 tracking-wide font-primary">9. PRIVACY AND DATA PROTECTION</h2>
-            <p className="mb-3"><span className="font-semibold text-white">9.1.</span> PurpleBlue House processes personal data in accordance with its Privacy Policy, which is incorporated into these Terms by reference. By using this Website and submitting information to us, you acknowledge our privacy policy.</p>
+            <p className="mb-3"><span className="font-semibold text-white">9.1.</span> PurpleBlue House processes personal data in accordance with its <a className="text-white underline" href="/privacy-policy">Privacy Policy</a>, which is incorporated into these Terms by reference. By using this Website and submitting information to us, you acknowledge our privacy policy.</p>
             <p className="mb-3"><span className="font-semibold text-white">9.2.</span> PurpleBlue House complies with applicable data protection laws and all applicable rules and notifications made thereunder as may be in force from time to time.</p>
             <p><span className="font-semibold text-white">9.3.</span> PurpleBlue House acts as a Data Fiduciary for the purposes of the DPDPA in respect of personal data collected through this Website.</p>
           </div>

@@ -33,6 +33,8 @@ import storytellingArtworkSvg from '../Storytelling_Corner.svg?raw';
 
 import PremiumLogoMarquee from './components/PremiumLogoMarquee';
 import TermsPage from './components/TermsPage';
+import { CookieBanner, LegalPolicyPage } from './components/CookiePolicy';
+import { useConsent, openCookieSettings, readDiscoveryState, saveDiscoveryState, isExternalMedia } from './lib/cookieConsent';
 import TurnstileWidget from './components/TurnstileWidget';
 
 const serviceArtworkByRoute = {
@@ -1487,6 +1489,7 @@ const SECTORS = [
 
 // --- STRATEGIC ENGINE (SCOPE BUILDER) ---
 const StrategicEngine = ({ navigate }) => {
+  const { functional: allowSavedProgress } = useConsent();
   const { QUIZ_QUESTIONS, ROUTES_INFO, DELIVERABLES_MASTER, SITE_SETTINGS, SCOPE_BUILDER_CONTENT } = useContext(GlobalContext);
   const finalSettings = SITE_SETTINGS || {};
   const sb = SCOPE_BUILDER_CONTENT || {};
@@ -1710,10 +1713,10 @@ const StrategicEngine = ({ navigate }) => {
 
   // --- LocalStorage Persistence ---
   useEffect(() => {
-    const savedState = localStorage.getItem('pbh_scope_builder_state');
+    const savedState = readDiscoveryState();
     if (savedState) {
       try {
-        const parsed = JSON.parse(savedState);
+        const parsed = savedState;
         // Clear saved state if the user already reached the final submission/results screen
         if (parsed.step && parsed.step >= QUIZ_QUESTIONS.length + 1) {
           localStorage.removeItem('pbh_scope_builder_state');
@@ -1727,7 +1730,7 @@ const StrategicEngine = ({ navigate }) => {
           if (parsed.selectedDeliverables) setSelectedDeliverables(parsed.selectedDeliverables);
           if (parsed.priorities) setPriorities(parsed.priorities);
           if (parsed.context) setContext(parsed.context);
-          if (parsed.leadForm) setLeadForm(parsed.leadForm);
+          // Do not restore contact details from browser storage.
         }
       } catch (e) {
         console.error("Failed to load saved progress", e);
@@ -1737,13 +1740,11 @@ const StrategicEngine = ({ navigate }) => {
   }, []);
 
   useEffect(() => {
-    if (isLoaded) {
-      localStorage.setItem('pbh_scope_builder_state', JSON.stringify({
-        step, answers, comments, clusters, routes, selectedRoutes, 
-        selectedDeliverables, priorities, context, leadForm
-      }));
+    if (isLoaded && allowSavedProgress) {
+      // Save only non-contact discovery progress, never lead-form details or free text.
+      saveDiscoveryState({ step, answers, clusters, routes, selectedRoutes, selectedDeliverables, priorities });
     }
-  }, [step, answers, comments, clusters, routes, selectedRoutes, selectedDeliverables, priorities, context, leadForm, isLoaded]);
+  }, [step, answers, clusters, routes, selectedRoutes, selectedDeliverables, priorities, isLoaded, allowSavedProgress]);
   const [expandedRoute, setExpandedRoute] = useState(null);
   const [readMorePopup, setReadMorePopup] = useState(null);
   const [dependencyModal, setDependencyModal] = useState(null);
@@ -5512,6 +5513,7 @@ const StoryDynamicHighlights = ({ items, title }) => {
 };
 
 const StoryNameMedia = ({ media }) => {
+  const { media: allowExternalMedia } = useConsent();
   const [activeIndex, setActiveIndex] = useState(0);
 
   const items = Array.isArray(media) ? media : (media ? [media] : []);
@@ -5539,8 +5541,8 @@ const StoryNameMedia = ({ media }) => {
 
   const currentMedia = items[activeIndex];
   const mediaType = currentMedia?.mediaType;
-  const imageUrl = currentMedia?.imageUrl;
-  const videoUrl = currentMedia?.videoUrl;
+  const imageUrl = (!isExternalMedia(currentMedia?.imageUrl) || allowExternalMedia) ? currentMedia?.imageUrl : undefined;
+  const videoUrl = (!isExternalMedia(currentMedia?.videoUrl) || allowExternalMedia) ? currentMedia?.videoUrl : undefined;
   const alt = currentMedia?.alt || 'Purple and Blue visual';
 
   return (
@@ -6286,9 +6288,10 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
 };
 
 const JournalArticleMedia = ({ article, className = '', iconClassName = 'w-24 h-24 text-white/5', imageClassName = 'absolute inset-0 h-full w-full object-cover' }) => {
+  const { media: allowExternalMedia } = useConsent();
   const media = article?.heroMedia;
-  const isVideo = media?.mediaType === 'video' && media?.videoUrl;
-  const imageUrl = media?.imageUrl;
+  const isVideo = media?.mediaType === 'video' && media?.videoUrl && (!isExternalMedia(media.videoUrl) || allowExternalMedia);
+  const imageUrl = (!isExternalMedia(media?.imageUrl) || allowExternalMedia) ? media?.imageUrl : undefined;
   const alt = media?.alt || article?.title || 'Journal article media';
 
   return (
@@ -7654,7 +7657,7 @@ const Footer = ({ navigate }) => {
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 t-body sm:t-body font-medium text-white/30 uppercase tracking-widest gap-4 font-secondary w-full">
           <p>{SITE_SETTINGS?.footerCopyright || `© ${new Date().getFullYear()} PurpleBlue House. All rights reserved.`}</p>
-          <div className="flex gap-6"><span className="cursor-pointer hover:text-white">{SITE_SETTINGS?.navigation?.footerPrivacyPolicy || 'Privacy Policy'}</span><span className="cursor-pointer hover:text-white" onClick={() => navigate('terms')}>{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</span></div>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3"><a href="/privacy-policy" onClick={e => { e.preventDefault(); navigate('privacy-policy'); }} className="hover:text-white">Privacy Policy</a><a href="/cookie-policy" onClick={e => { e.preventDefault(); navigate('cookie-policy'); }} className="hover:text-white">Cookie Policy</a><button type="button" className="hover:text-white uppercase" onClick={openCookieSettings}>Cookie Settings</button><a href="/terms" className="hover:text-white" onClick={e => { e.preventDefault(); navigate('terms'); }}>{SITE_SETTINGS?.navigation?.footerTerms || 'Terms'}</a></div>
         </div>
       </div>
     </footer>
@@ -7808,7 +7811,7 @@ export default function App() {
     if (path.startsWith('work/') && path !== 'work') return { page: 'work-detail', data: path.split('/')[1] };
     if (path.startsWith('service-detail/')) return { page: 'service-detail', data: path.split('/')[1] };
     
-    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
+    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'privacy-policy', 'cookie-policy', 'build-my-brand-blueprint', 'assessment', 'admin'];
     if (validPages.includes(path)) return { page: path, data: null };
     
     return { page: 'home', data: null };
@@ -8083,7 +8086,7 @@ export default function App() {
         return;
       }
       
-      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'build-my-brand-blueprint', 'assessment', 'admin'];
+      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'privacy-policy', 'cookie-policy', 'build-my-brand-blueprint', 'assessment', 'admin'];
       if (validPages.includes(path)) {
         setRouteState({ page: path, data: null });
         return;
@@ -8146,6 +8149,14 @@ export default function App() {
       case 'contact':
         title = "Contact Us | PurpleBlue House";
         description = "Start with a conversation. Or start with clarity. Reach out to the PurpleBlue House team.";
+        break;
+      case 'privacy-policy':
+        title = 'Privacy Policy | PurpleBlue House';
+        description = 'How PurpleBlue House handles personal data and privacy enquiries.';
+        break;
+      case 'cookie-policy':
+        title = 'Cookie Policy | PurpleBlue House';
+        description = 'Cookie and tracking technologies, consent and your choices.';
         break;
       case 'build-my-brand-blueprint':
       case 'assessment':
@@ -8221,6 +8232,7 @@ export default function App() {
   return (
     <GlobalContext.Provider value={globalData}>
       <div className="min-h-screen text-[#F4F4F5] w-full selection:text-white font-secondary" style={{ backgroundColor: palette.bgDeep, scrollBehavior: 'smooth', '--tw-selection-color': palette.primary + '4D' }}>
+        <CookieBanner />
         <GlobalFilmGrain />
         <BrandAura />
         <CustomCursor />
@@ -8243,6 +8255,8 @@ export default function App() {
               {routeState.page === 'article-detail' && <ArticlePage key={`article-detail-${routeState.data}`} navigate={navigate} articleId={routeState.data} />}
               {routeState.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
               {routeState.page === 'terms' && <TermsPage key="terms" navigate={navigate} />}
+              {routeState.page === 'privacy-policy' && <LegalPolicyPage key="privacy-policy" type="privacy" />}
+              {routeState.page === 'cookie-policy' && <LegalPolicyPage key="cookie-policy" type="cookie" />}
               {(routeState.page === 'build-my-brand-blueprint' || routeState.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
 
               {routeState.page === 'admin' && <AdminDashboard key="admin" navigate={navigate} />}
