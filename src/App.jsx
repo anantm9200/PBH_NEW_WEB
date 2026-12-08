@@ -4647,7 +4647,7 @@ const HomePage = ({ navigate }) => {
             .pbh-hero-row-top:has(> :last-child:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 12px) * .41333333337); }
             .pbh-hero-row-bottom:has(> :first-child:is(:hover,:focus-visible)) > :not(:first-child) { flex-basis:calc((100% - 24px) * .310655737695); }
             .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-stack:has(> .pbh-hero-tile:is(:hover,:focus-visible)) { flex-basis:calc((100% - 24px) * .360655737695); }
-            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-merged { flex-basis:calc((100% - 24px) * .3114754098275); }
+            .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-stack:not(:has(> .pbh-hero-tile:is(:hover,:focus-visible))) { flex-basis:calc((100% - 24px) * .3114754098275); }
             .pbh-hero-row-bottom:has(> .pbh-hero-stack > .pbh-hero-tile:is(:hover,:focus-visible)) > :first-child { flex-basis:calc((100% - 24px) * .3278688524775); }
             .pbh-hero-stack > .pbh-hero-row:has(> .pbh-hero-tile:is(:hover,:focus-visible)) > .pbh-hero-tile:not(:is(:hover,:focus-visible)) { flex-basis:calc((100% - 12px) * .45); }
           }
@@ -4682,16 +4682,25 @@ const HomePage = ({ navigate }) => {
           <div className="pbh-hero-row pbh-hero-row-bottom">
             {renderBentoProject(1, 'pbh-hero-project-wide')}
             <div className="pbh-hero-stack">
-              <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
-                  <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
-                  <span className="t-label text-white/70">Brand routes</span>
-                </div>
+              {renderBentoProject(2)}
               <button type="button" onClick={() => navigate('work')} className="pbh-hero-tile text-left flex items-center justify-between gap-3 p-5 md:p-6" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
                 <span className="t-body font-primary font-semibold text-white">{SITE_SETTINGS?.homeExploreButton || 'Explore Our Work'}</span>
                 <ArrowRight aria-hidden="true" className="w-6 h-6 shrink-0 text-white" />
               </button>
             </div>
-            {renderBentoProject(3, "pbh-hero-merged")}
+            <div className="pbh-hero-stack">
+              <div className="pbh-hero-row">
+                <div className="pbh-hero-tile p-4 flex flex-col justify-center" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
+                  <span className="t-display font-primary text-white">{String(Object.keys(ROUTES_INFO || {}).length).padStart(2,'0')}</span>
+                  <span className="t-label text-white/70">Brand routes</span>
+                </div>
+                <div className="pbh-hero-tile p-4 flex flex-col items-center justify-center gap-3" style={{backgroundColor:palette.secondary}}>
+                  <div aria-hidden="true" className="relative flex items-center justify-center w-full h-12"><span className="w-12 h-12 rounded-full" style={{backgroundColor:palette.primary}}/><span className="w-12 h-12 rounded-full -ml-4" style={{backgroundColor:palette.bgDeep}}/></div>
+                  <span className="t-body font-primary font-semibold" style={{color:palette.bgDeep}}>Sci + Art</span>
+                </div>
+              </div>
+              {renderBentoProject(3)}
+            </div>
           </div>
         </div>
       </section>
