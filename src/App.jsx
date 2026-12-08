@@ -4612,7 +4612,7 @@ const HomePage = ({ navigate }) => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen text-[#F4F4F5] w-full relative" style={{ backgroundColor: palette.bgDeep }}>
 
-      <section className="relative min-h-screen flex flex-col w-full pt-28 pb-8 px-[3%]" style={{ backgroundColor: '#100e46' }} aria-label="PurpleBlue House">
+      <section className="pbh-hero-section relative min-h-screen flex flex-col w-full pt-28 pb-8 px-[3%]" style={{ backgroundColor: '#100e46' }} aria-label="PurpleBlue House">
         <style>{`
           .pbh-hero-bento { display:flex; flex-direction:column; gap:12px; width:100%; margin:auto 0; }
           .pbh-hero-row { display:flex; gap:12px; min-width:0; }
@@ -4668,6 +4668,21 @@ const HomePage = ({ navigate }) => {
           }
           .pbh-hero-work-stack > .pbh-hero-tile:first-child { flex:3 1 0; min-height:0; }
           .pbh-hero-work-stack > .pbh-hero-tile:last-child { flex:1 1 0; min-height:0; }
+          @media (max-width:600px) {
+            .pbh-hero-section { min-height:0; padding-left:16px; padding-right:16px; padding-bottom:16px; }
+            .pbh-hero-bento { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); grid-template-rows:minmax(180px,auto) 190px 150px 112px 56px; gap:8px; margin:0; }
+            .pbh-hero-bento .pbh-hero-row, .pbh-hero-bento .pbh-hero-stack { display:contents; }
+            .pbh-hero-bento .pbh-hero-tile { min-height:0; min-width:0; }
+            .pbh-hero-row-top > .pbh-hero-lead { grid-area:1 / 1 / 2 / 11; }
+            .pbh-hero-row-top > .pbh-hero-feature { grid-area:2 / 1 / 3 / 7; }
+            .pbh-hero-row-bottom > .pbh-hero-project-wide { grid-area:2 / 7 / 3 / 11; }
+            .pbh-hero-work-stack > .pbh-hero-tile:first-child { grid-area:3 / 1 / 4 / 5; }
+            .pbh-hero-work-stack > .pbh-hero-tile:last-child { grid-area:5 / 1 / 6 / 11; }
+            .pbh-hero-row-bottom > .pbh-hero-stack:last-child > .pbh-hero-tile { grid-area:3 / 5 / 4 / 11; }
+            .pbh-hero-row-bottom > .pbh-hero-stack:last-child > .pbh-hero-row > :first-child { grid-area:4 / 1 / 5 / 6; }
+            .pbh-hero-row-bottom > .pbh-hero-stack:last-child > .pbh-hero-row > :last-child { grid-area:4 / 6 / 5 / 11; }
+            .pbh-hero-work-stack > .pbh-hero-tile:last-child { padding-top:8px; padding-bottom:8px; }
+          }
           @media (prefers-reduced-motion:reduce) { .pbh-hero-bento * { transition:none !important; animation:none !important; } }
         `}</style>
         <div className="pbh-hero-bento">
