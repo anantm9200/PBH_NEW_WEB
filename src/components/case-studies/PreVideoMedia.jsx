@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
+import { useConsent, isExternalMedia } from '../../lib/cookieConsent';
 import { useAutoPlayInView } from '../../lib/useAutoPlayInView';
 
 const GLOBAL_SOUND_EVENT = 'pbh-video-sound-toggle';
@@ -8,11 +9,12 @@ const GLOBAL_SOUND_EVENT = 'pbh-video-sound-toggle';
 // Optional huge pre-video hero media (image / GIF / video) shown just above a
 // case study's video section.
 const PreVideoMedia = ({ project, mediaClassName = 'w-full max-h-[85vh] object-contain rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10', containerClassName = 'max-w-[1600px] mx-auto px-6 md:px-12 flex justify-center', sizes }) => {
+  const { media: allowExternalMedia } = useConsent();
   const videoRef = useRef(null);
   const media = project?.preVideoMedia;
   const legacyImage = project?.preVideoImage;
   const hasMedia = media?.imageUrl || media?.videoUrl || legacyImage;
-  const isVideo = media?.mediaType === 'video' && media?.videoUrl;
+  const isVideo = media?.mediaType === 'video' && media?.videoUrl && (!isExternalMedia(media.videoUrl) || allowExternalMedia);
 
   const [isMuted, setIsMuted] = useState(() => {
     try {
