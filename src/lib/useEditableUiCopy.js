@@ -13,16 +13,34 @@ const getReplacementValue = (entry) => {
   return value || source;
 };
 
-const buildCopyLookup = (entries) => {
+export const buildCopyLookup = (entries) => {
   const lookup = new Map();
 
   (Array.isArray(entries) ? entries : []).forEach((entry) => {
     const source = normalizeCopyText(entry?.source);
     const replacement = getReplacementValue(entry);
-    if (source && replacement) lookup.set(source, replacement);
+    // Identical source/value entries are CMS inventory, not active overrides.
+    // They must never turn an old placeholder back into live React content.
+    if (source && replacement && source !== replacement) lookup.set(source, replacement);
   });
 
   return lookup;
+};
+
+export const resolveEditableCopy = (current, previous, lookup) => {
+  const normalized = normalizeCopyText(current);
+  if (!normalized) return { source: '', applied: null, replacement: null };
+
+  // React can reuse a text node or attribute for a different CMS value. A value
+  // we did not write is a new source, not an invitation to restore the old one.
+  const source = previous && [previous.source, previous.applied].includes(normalized)
+    ? previous.source : normalized;
+  const replacement = lookup.get(source) || null;
+  return {
+    source,
+    applied: replacement,
+    replacement: replacement && replacement !== normalized ? replacement : null,
+  };
 };
 
 const replacePreservingWhitespace = (raw, replacement) => {
@@ -59,13 +77,11 @@ export const useEditableUiCopy = (entries) => {
       const normalizedCurrent = normalizeCopyText(current);
       if (!normalizedCurrent) return;
 
-      const original = originalTextNodes.get(node) || normalizedCurrent;
-      originalTextNodes.set(node, original);
+      const state = resolveEditableCopy(current, originalTextNodes.get(node), lookup);
+      originalTextNodes.set(node, state);
+      if (!state.replacement) return;
 
-      const replacement = lookup.get(original);
-      if (!replacement || replacement === normalizedCurrent) return;
-
-      node.nodeValue = replacePreservingWhitespace(current, replacement);
+      node.nodeValue = replacePreservingWhitespace(current, state.replacement);
     };
 
     const applyToElementAttributes = (element) => {
@@ -79,12 +95,10 @@ export const useEditableUiCopy = (entries) => {
         const normalizedCurrent = normalizeCopyText(current);
         if (!normalizedCurrent) return;
 
-        const original = attrMap.get(attr) || normalizedCurrent;
-        attrMap.set(attr, original);
-
-        const replacement = lookup.get(original);
-        if (replacement && replacement !== normalizedCurrent) {
-          element.setAttribute(attr, replacement);
+        const state = resolveEditableCopy(current, attrMap.get(attr), lookup);
+        attrMap.set(attr, state);
+        if (state.replacement) {
+          element.setAttribute(attr, state.replacement);
         }
       });
     };

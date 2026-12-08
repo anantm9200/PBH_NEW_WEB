@@ -1,29 +1,256 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "purplebluehouse.com"
+        }
+      ],
+      "destination": "https://www.purplebluehouse.com/:path*",
+      "permanent": true
+    },
     {
       "source": "/latest",
       "destination": "/work",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assessment",
+      "destination": "/build-my-brand-blueprint",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/services/brand-boulevard",
+      "destination": "/service-detail/bb",
+      "permanent": true
+    },
+    {
+      "source": "/services/sciart-saga",
+      "destination": "/service-detail/sas",
+      "permanent": true
+    },
+    {
+      "source": "/services/storytelling-corner",
+      "destination": "/service-detail/stc",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/piston-des-sports",
+      "destination": "/work/piston-des-sports",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/snow-leopard-trust",
+      "destination": "/work/snow-leopard-trust",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/chien-de-luxe",
+      "destination": "/work/chien-de-luxe",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/earthy-souls",
+      "destination": "/work/earthy-souls",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/hero-lectro",
+      "destination": "/work/hero-lectro",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/bellavita",
+      "destination": "/work/bellavita",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/albatross-energetics",
+      "destination": "/work/albatross-energetics",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/leverage-edu",
+      "destination": "/work/leverage-edu",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/creators-connect",
+      "destination": "/work/creators-connect",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/india-global-forum",
+      "destination": "/work/india-global-forum",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/observer-research-foundation",
+      "destination": "/work/observer-research-foundation",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/firefox-and-lilfox",
+      "destination": "/work/firefox-and-lilfox",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/firefox",
+      "destination": "/work/firefox-and-lilfox",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/best-iu-and-world-forum-for-education",
+      "destination": "/work/best-iu-and-world-forum-for-education",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/best-innovation-university-and-world-forum-for-education",
+      "destination": "/work/best-iu-and-world-forum-for-education",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/arise-ventures",
+      "destination": "/work/arise-ventures",
+      "permanent": true
+    },
+    {
+      "source": "/work/Arise%20Ventures",
+      "destination": "/work/arise-ventures",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/param-innovation",
+      "destination": "/work/param-innovation",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/india-s-leading-business-family",
+      "destination": "/work/india-s-leading-business-family",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/leading-business-family",
+      "destination": "/work/india-s-leading-business-family",
+      "permanent": true
+    },
+    {
+      "source": "/work/leading-business-family",
+      "destination": "/work/india-s-leading-business-family",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/ega-wellness",
+      "destination": "/work/cs4",
+      "permanent": true
+    },
+    {
+      "source": "/work/ega-wellness",
+      "destination": "/work/cs4",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/hale",
+      "destination": "/work/hale",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/fermentech-labs",
+      "destination": "/work/fermentech-labs",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/sayre-therapeutics",
+      "destination": "/work/sayre-therapeutics",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/american-chemical-society",
+      "destination": "/work/american-chemical-society",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/navankur",
+      "destination": "/work/navankur",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/kanti-sweets",
+      "destination": "/work/kanti-sweets",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/sunburst",
+      "destination": "/work/sunburst",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/kafe-57",
+      "destination": "/work/kafe-57",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/veauli-techniks",
+      "destination": "/work/veauli-techniks",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/back-to-roots",
+      "destination": "/work/back-to-roots",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/work",
+      "permanent": true
     }
   ],
   "headers": [
     {
-      "source": "/index.html",
+      "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-        { "key": "Pragma", "value": "no-cache" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/admin",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ]

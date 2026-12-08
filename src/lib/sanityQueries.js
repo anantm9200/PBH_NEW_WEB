@@ -1,6 +1,7 @@
 export const CASE_STUDIES_QUERY = `*[_type == "caseStudy" ] | order(orderRank, coalesce(workPageOrder, order, 999999), _createdAt) {
   _id,
   _createdAt,
+  _updatedAt,
   "cmsId": _id,
   id,
   orderRank,
@@ -155,6 +156,7 @@ export const CASE_STUDIES_QUERY = `*[_type == "caseStudy" ] | order(orderRank, c
 }`;
 
 export const GET_JOURNAL_ARTICLES = `*[_type == "journalArticle" ] | order(date desc) {
+  _updatedAt,
   id,
   tag,
   title,

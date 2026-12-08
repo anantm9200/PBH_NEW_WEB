@@ -2,6 +2,9 @@ import React, { useState, useEffect, useRef, createContext, useContext, lazy, Su
 import { createPortal } from 'react-dom';
 import { PortableText } from '@portabletext/react';
 import { useSanity } from './lib/useSanity';
+import { resolveRoute } from './lib/seoRoutes';
+import { navigationHref, followLink } from './lib/navigation';
+import { getPageSeo, applyPageSeo, resolveContentHref } from './lib/seo';
 import { useEditableUiCopy } from './lib/useEditableUiCopy';
 import { CASE_STUDIES_QUERY, GET_JOURNAL_ARTICLES, GET_PROBLEM_DATA, GET_QUIZ_QUESTIONS, GET_ROUTES_INFO, GET_DELIVERABLES, GET_SITE_SETTINGS, GET_TEAM_MEMBERS, GET_CORE_VALUES, GET_TIMELINE, GET_FRAMEWORK, GET_FAQS, GET_SCOPE_BUILDER_CONTENT } from './lib/sanityQueries';
 import { normalizeCaseStudyUrlId, orderCaseStudies } from './lib/caseStudyOrdering';
@@ -3805,9 +3808,9 @@ const StrategicEngine = ({ navigate }) => {
 
       {(step === 0 || step === (N_QUIZ + 5)) && (
         <div className="fixed top-[104px] md:top-[120px] left-[3%] z-50 flex items-center gap-3 print:hidden">
-          <button onClick={() => navigate('home')} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 xl:py-1.5 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
+          <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="flex items-center gap-2.5 t-body uppercase tracking-[0.25em] font-secondary transition-colors hover:opacity-70 px-4 py-2 xl:py-1.5 rounded-full border text-white/60 hover:text-white border-white/20 bg-white/5 backdrop-blur-md">
             <ArrowLeft className="w-4 h-4" /> Home
-          </button>
+          </a>
         </div>
       )}
 
@@ -3956,7 +3959,7 @@ const NavLink = ({ children, onClick, active, onMouseEnter, onMouseLeave, href }
   return (
     <a
       href={href || '#'}
-      onClick={(e) => { e.preventDefault(); onClick && onClick(); }}
+      onClick={followLink(onClick)}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={`relative px-3 xl:px-5 py-2.5 cursor-pointer transition-colors capitalize rounded-full overflow-hidden font-secondary ${active ? 'text-white' : 'text-white/50 hover:text-white'}`}
@@ -4250,9 +4253,9 @@ const Header = ({ navigate, current }) => {
         </div>
 
         <div className={`lg:hidden flex items-center transition-all duration-300 ${current === 'home' && !scrolledPastHero ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100 translate-y-0'}`}>
-          <button onClick={() => navigate('build-my-brand-blueprint')} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)' }}>
+          <a href={navigationHref('build-my-brand-blueprint')} onClick={followLink(() => navigate('build-my-brand-blueprint'))} className="text-[10px] sm:text-xs font-medium text-white px-3 py-1.5 rounded-[6px] tracking-wide shadow-md font-primary leading-tight whitespace-normal text-center max-w-[100px] sm:max-w-none" style={{ backgroundColor: 'var(--dynamic-btn-bg, #6865fa)' }}>
             Begin Brand<br className="sm:hidden" />Discovery
-          </button>
+          </a>
         </div>
       </div>
     </header>
@@ -5019,37 +5022,32 @@ const BrandBoulevardMarquee = React.memo(({ images, client, bgHex }) => {
   );
 });
 
+const PageLoading = () => (
+  <div className="min-h-screen flex items-center justify-center" style={{ background: palette.bgDeep }} role="status" aria-label="Loading page">
+    <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+  </div>
+);
+
+const NotFoundPage = ({ navigate }) => (
+  <div className="min-h-screen pt-40 pb-32 px-[3%] text-white" style={{ backgroundColor: palette.bgDeep }}>
+    <h1 className="t-display font-light mb-6">Page not found.</h1>
+    <p className="t-body text-white/60 mb-10">This page may have moved or is no longer available.</p>
+    <a href="/" onClick={followLink(() => navigate('home'))} className="t-body text-white underline">Back to Home</a>
+  </div>
+);
+
 const WorkDetailPage = ({ navigate, projectId }) => {
   const { CASE_STUDIES, CASE_STUDIES_LOADING, FAQS } = useContext(GlobalContext);
-
-  const caseStudies = CASE_STUDIES;
-  let projectIndex = caseStudies.findIndex(p => p.id === projectId);
-  
-  if (projectIndex === -1 && projectId) {
-    const searchStr = projectId.replace(/-/g, ' ').toLowerCase();
-    projectIndex = caseStudies.findIndex(p => (p.client || '').toLowerCase().includes(searchStr));
-  }
-
-  // If the project wasn't found and Sanity data is still loading, show a
-  // loading spinner instead of falling back to index 0 (which would flash
-  // the wrong case study name/content).
-  if (projectIndex === -1 && CASE_STUDIES_LOADING) {
-    return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: palette.bgDeep }}>
-        <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
-      </div>
-    );
-  }
-  
-  const safeProjectIndex = projectIndex !== -1 ? projectIndex : 0;
-  const project = caseStudies[safeProjectIndex];
-  const nextProject = caseStudies[(safeProjectIndex + 1) % caseStudies.length];
-  const prevProject = caseStudies[(safeProjectIndex - 1 + caseStudies.length) % caseStudies.length];
-  const hexColor = palette[project.type] || palette.primary;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [projectId]);
+
+  const caseStudies = CASE_STUDIES;
+  const projectIndex = caseStudies.findIndex(project => project.id === projectId);
+  if (projectIndex === -1) return CASE_STUDIES_LOADING ? <PageLoading /> : <NotFoundPage navigate={navigate} />;
+  const project = caseStudies[projectIndex];
+  const hexColor = palette[project.type] || palette.primary;
 
   const clientName = (project.client || project.title || projectId || '').toLowerCase();
   const projectString = JSON.stringify(project).toLowerCase();
@@ -5071,7 +5069,7 @@ const AboutPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
 
         {/* Section 1: Hero */}
         <FadeUp>
@@ -5680,7 +5678,7 @@ const OurStoryPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
 
         {/* Section 1: Hero */}
         <FadeUp className="flex flex-col items-center text-center">
@@ -5899,7 +5897,7 @@ const TeamPage = ({ navigate }) => {
         </div>
       )}
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
 
         {/* Hero */}
         <FadeUp className="flex flex-col items-center text-center w-full">
@@ -6107,7 +6105,7 @@ const MethodPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
 
         {/* Section 1: Hero */}
         <FadeUp>
@@ -6199,7 +6197,7 @@ const ServicesPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
         <RevealText><h1 className="t-display font-light mb-6 tracking-tight max-w-4xl whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.servicesHeader || "Three strategic routes.\n*One connected brand system.*")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/50 mb-24 max-w-3xl">{SITE_SETTINGS?.servicesSubtext || "PBH services are not isolated offerings. They are designed as connected routes that help brands move from clarity to communication to execution."}</p></FadeUp>
 
@@ -6297,7 +6295,7 @@ const ServiceDetailPage = ({ navigate, routeId }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('services')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</button>
+        <a href={navigationHref('services')} onClick={followLink(() => navigate('services'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Services</a>
         <div className="mb-16 grid gap-12 min-[1500px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] min-[1500px]:items-center">
           {serviceArtwork && (
             <div className="pointer-events-none relative block min-h-[300px] md:min-h-[450px] min-[1500px]:min-h-[620px] select-none">
@@ -6493,7 +6491,7 @@ const WorkCaseStudyCard = ({ cs, thumbnailMediaProps, navigate, i }) => {
   return (
     <StaggerItem className="w-full">
       <div ref={ref} data-pbh-copy-ignore onClick={(e) => {
-        navigate('work/' + cs.id);
+        if (!e.target.closest('button, a')) navigate('work/' + cs.id);
       }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30">
 
         {/* Background Image */}
@@ -6516,7 +6514,7 @@ const WorkCaseStudyCard = ({ cs, thumbnailMediaProps, navigate, i }) => {
         <div className="absolute inset-0 z-10 overflow-hidden pointer-events-auto lg:pointer-events-none lg:group-hover:pointer-events-auto">
           <div className={`absolute inset-x-0 bottom-0 transition-transform duration-500 ease-[0.16,1,0.3,1] ${isMobileHovered ? 'translate-y-0' : 'translate-y-full'} lg:translate-y-full lg:group-hover:translate-y-0`}>
             <div className="bg-gradient-to-t from-black/90 via-black/70 to-transparent backdrop-blur-xl px-5 py-4 text-left">
-              <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
+              <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md"><a href={navigationHref('work/' + cs.id)} onClick={followLink(e => { e.stopPropagation(); navigate('work/' + cs.id); })}>{cs.client}</a></h3>
               {(cs.preview || cs.challenge) && (
                 <p className="t-body font-secondary text-white/60 mb-2 line-clamp-1">{cs.preview || cs.challenge}</p>
               )}
@@ -6529,14 +6527,9 @@ const WorkCaseStudyCard = ({ cs, thumbnailMediaProps, navigate, i }) => {
                   ))}
                 </div>
               )}
-              <span onClick={(e) => {
-                if (window.innerWidth < 1024) {
-                  e.stopPropagation();
-                  navigate('work/' + cs.id);
-                }
-              }} className="inline-block px-4 py-1.5 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)] cursor-pointer">
+              <a href={navigationHref('work/' + cs.id)} onClick={followLink(e => { e.stopPropagation(); navigate('work/' + cs.id); })} className="inline-block px-4 py-1.5 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)] cursor-pointer">
                 View Case Study
-              </span>
+              </a>
             </div>
           </div>
         </div>
@@ -6563,7 +6556,7 @@ const WorkPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
         <RevealText><h1 className="t-display mb-6 whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.workPageHeader || "Our Work.")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/60 mb-16 max-w-3xl">{SITE_SETTINGS?.workPageSubtext || "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns."}</p></FadeUp>
 
@@ -6601,7 +6594,7 @@ const WorkPage = ({ navigate }) => {
             </div>
             <div className="w-full lg:w-[45%] p-8 lg:p-12 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/5">
               <span className="font-secondary t-body tracking-wide uppercase block mb-4" style={{ color: palette.primary }}>Featured Case Study • {featuredCaseStudy.sector}</span>
-              <h3 className="t-display mb-6">{featuredCaseStudy.client}</h3>
+              <h3 className="t-display mb-6"><a href={navigationHref('work/' + featuredCaseStudy.id)} onClick={followLink(e => { e.stopPropagation(); navigate('work/' + featuredCaseStudy.id); })}>{featuredCaseStudy.client}</a></h3>
               <p className="t-body text-white/60 mb-10 pb-1 max-w-lg leading-relaxed line-clamp-4">{featuredCaseStudy.challenge}</p>
               <div className="flex gap-4 mb-12 flex-wrap">
                 {getVisibleCaseStudyTags(featuredCaseStudy).map(t => <span key={t} className="px-3 py-1 rounded-full border border-white/25 bg-white/10 text-white/75 t-label font-secondary tracking-wide uppercase backdrop-blur-sm">{t}</span>)}
@@ -6729,14 +6722,14 @@ const JournalPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
         <RevealText><h1 className="t-display font-light mb-6 tracking-tight whitespace-pre-wrap">{renderWithItalics(SITE_SETTINGS?.journalPage?.header || "The Journal.")}</h1></RevealText>
         <FadeUp><p className="t-body text-white/50 mb-16 max-w-2xl">{SITE_SETTINGS?.journalPage?.subtext || "Essays, frameworks, and perspectives on building brands that matter."}</p></FadeUp>
 
         {/* Featured Articles */}
         <FadeUp delay={0.1} className="mb-24 w-full flex flex-col gap-12">
           {featuredArticlesSource.map((featuredArticle, idx) => (
-            <div key={featuredArticle.id || idx} onClick={() => navigate('article/' + featuredArticle.id)} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
+            <a key={featuredArticle.id || idx} href={navigationHref('article/' + featuredArticle.id)} onClick={followLink(() => navigate('article/' + featuredArticle.id))} className="group relative border border-white/10 rounded-[32px] overflow-hidden flex flex-col md:flex-row h-auto md:h-[500px] cursor-pointer w-full" style={{ backgroundColor: palette.panel }}>
               <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b md:border-b-0 md:border-r border-white/10 w-full">
                 <span className="t-label tracking-widest block mb-6" style={{ color: palette.primary }}>Featured • {featuredArticle.tag}</span>
                 <h3 className="t-body font-primary font-medium mb-8 group-hover:text-white/80 transition-colors leading-tight max-w-2xl">{featuredArticle.title}</h3>
@@ -6747,7 +6740,7 @@ const JournalPage = ({ navigate }) => {
                 </div>
               </div>
               <JournalArticleMedia article={featuredArticle} className="md:w-1/2 h-[300px] md:h-full w-full" iconClassName="w-32 h-32 text-white/10 transition-transform duration-700 group-hover:rotate-12" />
-            </div>
+            </a>
           ))}
         </FadeUp>
 
@@ -6756,7 +6749,7 @@ const JournalPage = ({ navigate }) => {
         <StaggerGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 w-full mb-32">
           {filteredArticles.length > 0 ? filteredArticles.map((article, i) => (
             <StaggerItem key={i}>
-              <div onClick={() => navigate('article/' + article.id)} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
+              <a href={navigationHref('article/' + article.id)} onClick={followLink(() => navigate('article/' + article.id))} className="border border-white/20 rounded-[24px] p-8 min-h-[320px] md:h-[380px] flex flex-col hover:-translate-y-2 transition-transform cursor-pointer group shadow-xl w-full overflow-hidden" style={{ backgroundColor: '#d4cefc' }}>
                 <div className="t-label mb-6" style={{ color: '#000000' }}>{article.tag}</div>
                 <h4 className="t-body font-primary font-medium text-[#010d54] mb-5 pb-1 group-hover:text-[#6865fa] transition-colors leading-relaxed line-clamp-2">{article.title}</h4>
                 <p className="t-body text-[#010d54]/65 line-clamp-3 mb-7 pb-1">{article.excerpt}</p>
@@ -6766,7 +6759,7 @@ const JournalPage = ({ navigate }) => {
                     <ArrowRight className="w-3 h-3 group-hover:text-[#6865fa]" />
                   </div>
                 </div>
-              </div>
+              </a>
             </StaggerItem>
           )) : (
             <div className="col-span-full py-12 text-center text-white/40 font-secondary">
@@ -7070,7 +7063,7 @@ const ArticlePage = ({ navigate, articleId }) => {
       <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.03] mix-blend-overlay" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} />
 
       <div className="relative z-10 w-full pt-24 pb-32 px-6 md:px-12 xl:px-16 text-left max-w-[120rem] mx-auto">
-        <button onClick={() => navigate('journal')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.journalPage?.articlePage?.backToLabel || "Back to Journal"}</button>
+        <a href={navigationHref('journal')} onClick={followLink(() => navigate('journal'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-16 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.journalPage?.articlePage?.backToLabel || "Back to Journal"}</a>
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -7428,7 +7421,7 @@ const ContactPage = ({ navigate }) => {
   return (
     <div className="min-h-screen text-[#F4F4F5] pt-24 pb-32 px-[3%] w-full" style={{ backgroundColor: palette.bgDeep }}>
       <div className="w-full text-left">
-        <button onClick={() => navigate('home')} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</button>
+        <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="pointer-events-auto flex items-center w-fit gap-2 t-body backdrop-blur-md bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-all hover:bg-white/10 font-secondary text-white/60 hover:text-white mb-12 group"><ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {SITE_SETTINGS?.backToHomeLabel || "Back to Home"}</a>
 
         {/* Section 1: Hero */}
         <FadeUp>
@@ -7701,28 +7694,28 @@ const Footer = ({ navigate }) => {
           <div className="flex flex-col items-start font-secondary md:col-span-1">
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerStudioLabel || 'Studio'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
-              <button onClick={() => navigate('home')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navHome || 'Home'}</button>
-              <button onClick={() => navigate('about')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navAbout || 'About Us'}</button>
-              <button onClick={() => navigate('method')} className="hover:text-white transition-colors text-left">The PBH Method</button>
-              <button onClick={() => navigate('story')} className="hover:text-white transition-colors text-left">Our Story</button>
-              <button onClick={() => navigate('team')} className="hover:text-white transition-colors text-left">The Team</button>
-              <button onClick={() => navigate('journal')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navJournal || 'The Journal'}</button>
+              <a href={navigationHref('home')} onClick={followLink(() => navigate('home'))} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navHome || 'Home'}</a>
+              <a href={navigationHref('about')} onClick={followLink(() => navigate('about'))} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navAbout || 'About Us'}</a>
+              <a href={navigationHref('method')} onClick={followLink(() => navigate('method'))} className="hover:text-white transition-colors text-left">The PBH Method</a>
+              <a href={navigationHref('story')} onClick={followLink(() => navigate('story'))} className="hover:text-white transition-colors text-left">Our Story</a>
+              <a href={navigationHref('team')} onClick={followLink(() => navigate('team'))} className="hover:text-white transition-colors text-left">The Team</a>
+              <a href={navigationHref('journal')} onClick={followLink(() => navigate('journal'))} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navJournal || 'The Journal'}</a>
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerServicesLabel || 'Services'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
-              <button onClick={() => navigate('services')} className="hover:text-white transition-colors text-left">Overview</button>
-              <button onClick={() => navigate('service-detail/bb')} className="hover:text-white transition-colors text-left">Brand Boulevard</button>
-              <button onClick={() => navigate('service-detail/sas')} className="hover:text-white transition-colors text-left">SciArt Saga</button>
-              <button onClick={() => navigate('service-detail/stc')} className="hover:text-white transition-colors text-left">Storytelling Corner</button>
+              <a href={navigationHref('services')} onClick={followLink(() => navigate('services'))} className="hover:text-white transition-colors text-left">Overview</a>
+              <a href={navigationHref('service-detail/bb')} onClick={followLink(() => navigate('service-detail/bb'))} className="hover:text-white transition-colors text-left">Brand Boulevard</a>
+              <a href={navigationHref('service-detail/sas')} onClick={followLink(() => navigate('service-detail/sas'))} className="hover:text-white transition-colors text-left">SciArt Saga</a>
+              <a href={navigationHref('service-detail/stc')} onClick={followLink(() => navigate('service-detail/stc'))} className="hover:text-white transition-colors text-left">Storytelling Corner</a>
             </div>
           </div>
           <div className="flex flex-col items-start font-secondary md:col-span-1">
             <h4 className="text-white/80 font-medium mb-6 t-body">{SITE_SETTINGS?.navigation?.footerConnectLabel || 'Connect'}</h4>
             <div className="flex flex-col space-y-4 text-white/40 t-body font-light">
-              <button onClick={() => navigate('contact')} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</button>
-              <button onClick={() => navigate('build-my-brand-blueprint')} className="hover:text-white transition-colors text-left whitespace-nowrap">{BRAND_BLUEPRINT_CTA}</button>
+              <a href={navigationHref('contact')} onClick={followLink(() => navigate('contact'))} className="hover:text-white transition-colors text-left">{SITE_SETTINGS?.navigation?.navContact || 'Contact Us'}</a>
+              <a href={navigationHref('build-my-brand-blueprint')} onClick={followLink(() => navigate('build-my-brand-blueprint'))} className="hover:text-white transition-colors text-left whitespace-nowrap">{BRAND_BLUEPRINT_CTA}</a>
             </div>
           </div>
         </div>
@@ -7874,24 +7867,12 @@ const renderHeroHeading = (sanityText, defaultText, animatedRenderer, plainRende
 // Removed FloatingBackButton component
 
 export default function App() {
-  const [routeState, setRouteState] = useState(() => {
-    const path = window.location.pathname.replace(/^\/|\/$/g, '');
-    if (!path) return { page: 'home', data: null };
-    
-    if (path.startsWith('article/')) return { page: 'article-detail', data: path.split('/')[1] };
-    if (path.startsWith('work/') && path !== 'work') return { page: 'work-detail', data: path.split('/')[1] };
-    if (path.startsWith('service-detail/')) return { page: 'service-detail', data: path.split('/')[1] };
-    
-    const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'privacy-policy', 'cookie-policy', 'build-my-brand-blueprint', 'assessment', 'admin'];
-    if (validPages.includes(path)) return { page: path, data: null };
-    
-    return { page: 'home', data: null };
-  });
+  const [routeState, setRouteState] = useState(() => resolveRoute(window.location.pathname));
   const [activeServiceModal, setActiveServiceModal] = useState(null);
 
-  const { data: sanityJournal } = useSanity(GET_JOURNAL_ARTICLES);
+  const { data: sanityJournal, loading: journalLoading } = useSanity(GET_JOURNAL_ARTICLES);
   const finalJournal = useMemo(() => {
-    return sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : JOURNAL_ARTICLES;
+    return sanityJournal?.length > 0 ? sortByRef(sanityJournal, JOURNAL_ARTICLES) : [];
   }, [sanityJournal]);
 
   const { data: sanityProblems } = useSanity(GET_PROBLEM_DATA);
@@ -7909,7 +7890,7 @@ export default function App() {
     }) : PROBLEM_DATA
   ), [sanityProblems]);
 
-  const { data: sanitySettings } = useSanity(GET_SITE_SETTINGS);
+  const { data: sanitySettings, loading: settingsLoading } = useSanity(GET_SITE_SETTINGS);
   const finalSettings = useMemo(() => (
     sanitySettings || {
       homeHeroTitle: "Breakthroughs happen when strategy and execution move as one.",
@@ -7938,7 +7919,7 @@ export default function App() {
     return Array.from(byId.values());
   };
 
-  const { data: sanityRoutes } = useSanity(GET_ROUTES_INFO);
+  const { data: sanityRoutes, loading: routesLoading } = useSanity(GET_ROUTES_INFO);
   const finalRoutes = useMemo(() => (
     sanityRoutes?.length > 0 ? (() => {
       const sortedAcc = {};
@@ -8025,11 +8006,12 @@ export default function App() {
 
   const { data: sanityCaseStudies, loading: caseStudiesLoading } = useSanity(CASE_STUDIES_QUERY);
   const finalCaseStudies = useMemo(() => {
-    const finalCaseStudiesSource = sanityCaseStudies?.length > 0 ? sanityCaseStudies : CASE_STUDIES;
+    const finalCaseStudiesSource = Array.isArray(sanityCaseStudies) ? sanityCaseStudies : [];
     return finalCaseStudiesSource
       .filter(cs => cs && cs.client && String(cs.client).trim().length > 0)
       .map(cs => {
-        const id = normalizeCaseStudyUrlId(cs, CASE_STUDIES);
+        const sourceId = normalizeCaseStudyUrlId(cs, CASE_STUDIES);
+        const id = sourceId === 'Arise Ventures' ? 'arise-ventures' : sourceId;
         const fallbackCaseStudy = CASE_STUDIES.find((item) => (
           item.id === id ||
           String(item.client || '').trim().toLowerCase() === String(cs.client || '').trim().toLowerCase()
@@ -8103,202 +8085,55 @@ export default function App() {
     SCOPE_BUILDER_CONTENT: finalScopeBuilder
   }), [finalJournal, finalProblems, finalSettings, finalRoutes, finalDeliverables, finalQuiz, finalCaseStudies, caseStudiesLoading, finalTeamMembers, finalCoreValues, finalTimeline, finalFramework, finalFaqs, finalScopeBuilder]);
 
+  const contentLoading = caseStudiesLoading || journalLoading || settingsLoading || routesLoading;
+  const activeRoute = useMemo(() => {
+    if (contentLoading && ['work-detail', 'article-detail', 'service-detail'].includes(routeState.page)) return { page: 'loading', data: routeState.data };
+    if (contentLoading) return routeState;
+    const { page, data } = routeState;
+    const valid = page === 'work-detail' ? finalCaseStudies.some(item => item.id === data)
+      : page === 'article-detail' ? finalJournal.some(item => item.id === data)
+      : page === 'service-detail' ? Object.values(finalRoutes).some(item => item.id.toLowerCase() === String(data).toLowerCase())
+      : true;
+    return valid ? routeState : { page: 'not-found', data: null };
+  }, [routeState, contentLoading, finalCaseStudies, finalJournal, finalRoutes]);
+
   const navigate = (path, data = null) => {
-    let urlPath = path;
-    if (path.startsWith('service-modal/')) {
+    if (path.startsWith('service-modal/') || path.startsWith('services/')) {
       setActiveServiceModal(path.split('/')[1]);
-      return; // Do not push state for modals
-    } else if (path.startsWith('service-detail/')) {
-      setRouteState({ page: 'service-detail', data: path.split('/')[1] });
-      setActiveServiceModal(null);
-    } else if (path.startsWith('services/') && path !== 'services') {
-      setActiveServiceModal(path.split('/')[1]);
-      return; // Do not push state for modals
-    } else if (path.startsWith('article/')) {
-      setRouteState({ page: 'article-detail', data: path.split('/')[1] });
-      setActiveServiceModal(null);
-    } else if (path.startsWith('work/') && path !== 'work') {
-      setRouteState({ page: 'work-detail', data: path.split('/')[1] });
-      setActiveServiceModal(null);
-    } else {
-      setRouteState({ page: path, data });
-      setActiveServiceModal(null);
-      if (path === 'home') urlPath = '/';
+      return;
     }
-    
-    // Update the browser URL without refreshing so the links are shareable
-    if (urlPath !== '/') {
-      window.history.pushState({}, '', `/${urlPath}`);
-    } else {
-      window.history.pushState({}, '', '/');
-    }
+    const destination = path.startsWith('/') ? path : navigationHref(path, data);
+    const href = resolveContentHref(destination, { caseStudies: finalCaseStudies, journalArticles: finalJournal }) || destination;
+    document.documentElement.dataset.pbhReady = 'false';
+    window.history.pushState({}, '', href);
+    setRouteState(resolveRoute(new URL(href, window.location.origin).pathname));
+    setActiveServiceModal(null);
   };
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname.replace(/^\/|\/$/g, '');
-      setActiveServiceModal(null); // Ensure modals close on back navigation
-      
-      if (!path) {
-        setRouteState({ page: 'home', data: null });
-        return;
-      }
-      
-      if (path.startsWith('article/')) {
-        setRouteState({ page: 'article-detail', data: path.split('/')[1] });
-        return;
-      }
-      if (path.startsWith('work/') && path !== 'work') {
-        setRouteState({ page: 'work-detail', data: path.split('/')[1] });
-        return;
-      }
-      if (path.startsWith('service-detail/')) {
-        setRouteState({ page: 'service-detail', data: path.split('/')[1] });
-        return;
-      }
-      
-      const validPages = ['home', 'about', 'method', 'story', 'team', 'services', 'work', 'journal', 'contact', 'terms', 'privacy-policy', 'cookie-policy', 'build-my-brand-blueprint', 'assessment', 'admin'];
-      if (validPages.includes(path)) {
-        setRouteState({ page: path, data: null });
-        return;
-      }
-      
-      setRouteState({ page: 'home', data: null });
+      document.documentElement.dataset.pbhReady = 'false';
+      setActiveServiceModal(null);
+      setRouteState(resolveRoute(window.location.pathname));
     };
-
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-
-    let title = "PurpleBlue House | Breakthrough Brand Communication";
-    let description = "We co-create breakthrough brands backed by strategic logic and SciArt execution.";
-
-    switch (routeState.page) {
-      case 'about':
-        title = "About Us | PurpleBlue House";
-        description = "Discover our SciArt philosophy, vision, and mission to elevate innovation globally.";
-        break;
-      case 'method':
-        title = "The PBH Method | PurpleBlue House";
-        description = "Explore our 4-step strategic framework: Discovery, Diagnosis, Route Mapping, and Scope Building.";
-        break;
-      case 'story':
-        title = "Our Story | PurpleBlue House";
-        description = "The journey of PurpleBlue House: Where science meets art to build unbreakable breakthrough brands.";
-        break;
-      case 'team':
-        title = "The Team | PurpleBlue House";
-        description = "Meet the innovators, strategists, and artists behind PurpleBlue House.";
-        break;
-      case 'services':
-        title = "Consulting Ecosystems | PurpleBlue House";
-        description = "Three strategic routes. One connected brand system. Discover Brand Boulevard, SciArt Saga, and Storytelling Corner.";
-        break;
-      case 'work':
-        title = "Selected Work | PurpleBlue House";
-        description = "Case studies and full visual archive proving our thinking across strategy, identity, and campaigns.";
-        break;
-      case 'work-detail': {
-        const cStudy = finalCaseStudies.find(c => c.id === routeState.data);
-        title = cStudy?.seoTitle || (cStudy?.client ? `${cStudy.client} | PurpleBlue House Work` : "Case Study | PurpleBlue House");
-        description = cStudy?.metaDescription || description;
-        break;
-      }
-      case 'journal':
-        title = "The Journal | PurpleBlue House";
-        description = "Essays, frameworks, and perspectives on building breakthrough brands that matter.";
-        break;
-      case 'article-detail': {
-        const article = finalJournal.find(a => a.id === routeState.data);
-        title = article?.seoTitle || (article?.title ? `${article.title} | PurpleBlue House Journal` : "Journal Article | PurpleBlue House");
-        description = article?.metaDescription || description;
-        break;
-      }
-      case 'contact':
-        title = "Contact Us | PurpleBlue House";
-        description = "Start with a conversation. Or start with clarity. Reach out to the PurpleBlue House team.";
-        break;
-      case 'privacy-policy':
-        title = 'Privacy Policy | PurpleBlue House';
-        description = 'How PurpleBlue House handles personal data and privacy enquiries.';
-        break;
-      case 'cookie-policy':
-        title = 'Cookie Policy | PurpleBlue House';
-        description = 'Cookie and tracking technologies, consent and your choices.';
-        break;
-      case 'build-my-brand-blueprint':
-      case 'assessment':
-        title = "Build Your Brand Scope | PurpleBlue House";
-        description = "Map your brand gaps and build a strategic scope before the first call.";
-        break;
-      case 'admin':
-        title = "Lead Intelligence | PBH Admin";
-        break;
-      default:
-        break;
-    }
-
-    document.title = title;
-
-    // Update Meta Description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = "description";
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = description;
-
-    // Inject JSON-LD Schema for SEO/AIO/GEO
-    let existingSchema = document.getElementById('pbh-schema-markup');
-    if (existingSchema) existingSchema.remove();
-
-    if (routeState.page === 'work-detail' || routeState.page === 'article-detail') {
-      const dataObj = routeState.page === 'work-detail'
-        ? finalCaseStudies.find(c => c.id === routeState.data)
-        : finalJournal.find(a => a.id === routeState.data);
-
-      if (dataObj) {
-        const faqs = dataObj.pageFaqs || []; // Fallback to empty if not set, preventing generic FAQ pollution
-        const schemaObj = {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": routeState.page === 'work-detail' ? "ItemPage" : "Article",
-              "headline": dataObj.seoTitle || dataObj.title || dataObj.client,
-              "description": dataObj.metaDescription || description,
-              "keywords": dataObj.focusKeyword || ""
-            }
-          ]
-        };
-
-        // If page-specific FAQs exist, inject FAQ schema
-        if (faqs.length > 0) {
-          schemaObj["@graph"].push({
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-              }
-            }))
-          });
-        }
-
-        const script = document.createElement('script');
-        script.id = 'pbh-schema-markup';
-        script.type = 'application/ld+json';
-        script.text = JSON.stringify(schemaObj);
-        document.head.appendChild(script);
-      }
-    }
-
-  }, [routeState.page, routeState.data, finalCaseStudies, finalJournal]);
+    applyPageSeo(getPageSeo({
+      ...activeRoute,
+      pathname: window.location.pathname,
+      caseStudies: finalCaseStudies,
+      journalArticles: finalJournal,
+      routesInfo: finalRoutes,
+      settings: finalSettings,
+      draftPolicies: !import.meta.env.VITE_POLICY_EFFECTIVE_DATE,
+    }));
+    document.documentElement.dataset.pbhReady = contentLoading ? 'false' : 'true';
+    return () => { document.documentElement.dataset.pbhReady = 'false'; };
+  }, [activeRoute.page, activeRoute.data, contentLoading, finalCaseStudies, finalJournal, finalRoutes, finalSettings]);
 
   return (
     <GlobalContext.Provider value={globalData}>
@@ -8307,34 +8142,36 @@ export default function App() {
         <GlobalFilmGrain />
         <BrandAura />
         <CustomCursor />
-        {routeState.page !== 'admin' && <Header navigate={navigate} current={routeState.page} />}
+        {activeRoute.page !== 'admin' && <Header navigate={navigate} current={activeRoute.page} />}
         {/* Removed FloatingBackButton */}
 
         <div id="site-blur-layer" className="transition-[filter,transform,opacity] duration-300 ease-out">
           <main className="w-full min-h-screen flex flex-col">
             <AnimatePresence mode="wait">
-              {routeState.page === 'home' && <HomePage key="home" navigate={navigate} />}
-              {routeState.page === 'about' && <AboutPage key="about" navigate={navigate} />}
-              {routeState.page === 'method' && <MethodPage key="method" navigate={navigate} />}
-              {routeState.page === 'story' && <OurStoryPage key="story" navigate={navigate} />}
-              {routeState.page === 'team' && <TeamPage key="team" navigate={navigate} />}
-              {routeState.page === 'services' && <ServicesPage key="services" navigate={navigate} />}
-              {routeState.page === 'service-detail' && <ServiceDetailPage key={`service-detail-${routeState.data}`} navigate={navigate} routeId={routeState.data} />}
-              {routeState.page === 'work' && <WorkPage key="work" navigate={navigate} />}
-              {routeState.page === 'work-detail' && <WorkDetailPage key={`work-detail-${routeState.data}`} navigate={navigate} projectId={routeState.data} />}
-              {routeState.page === 'journal' && <JournalPage key="journal" navigate={navigate} />}
-              {routeState.page === 'article-detail' && <ArticlePage key={`article-detail-${routeState.data}`} navigate={navigate} articleId={routeState.data} />}
-              {routeState.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
-              {routeState.page === 'terms' && <TermsPage key="terms" navigate={navigate} />}
-              {routeState.page === 'privacy-policy' && <LegalPolicyPage key="privacy-policy" type="privacy" />}
-              {routeState.page === 'cookie-policy' && <LegalPolicyPage key="cookie-policy" type="cookie" />}
-              {(routeState.page === 'build-my-brand-blueprint' || routeState.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
+              {activeRoute.page === 'loading' && <PageLoading key="loading" />}
+              {activeRoute.page === 'not-found' && <NotFoundPage key="not-found" navigate={navigate} />}
+              {activeRoute.page === 'home' && <HomePage key="home" navigate={navigate} />}
+              {activeRoute.page === 'about' && <AboutPage key="about" navigate={navigate} />}
+              {activeRoute.page === 'method' && <MethodPage key="method" navigate={navigate} />}
+              {activeRoute.page === 'story' && <OurStoryPage key="story" navigate={navigate} />}
+              {activeRoute.page === 'team' && <TeamPage key="team" navigate={navigate} />}
+              {activeRoute.page === 'services' && <ServicesPage key="services" navigate={navigate} />}
+              {activeRoute.page === 'service-detail' && <ServiceDetailPage key={`service-detail-${activeRoute.data}`} navigate={navigate} routeId={activeRoute.data} />}
+              {activeRoute.page === 'work' && <WorkPage key="work" navigate={navigate} />}
+              {activeRoute.page === 'work-detail' && <WorkDetailPage key={`work-detail-${activeRoute.data}`} navigate={navigate} projectId={activeRoute.data} />}
+              {activeRoute.page === 'journal' && <JournalPage key="journal" navigate={navigate} />}
+              {activeRoute.page === 'article-detail' && <ArticlePage key={`article-detail-${activeRoute.data}`} navigate={navigate} articleId={activeRoute.data} />}
+              {activeRoute.page === 'contact' && <ContactPage key="contact" navigate={navigate} />}
+              {activeRoute.page === 'terms' && <TermsPage key="terms" navigate={navigate} />}
+              {activeRoute.page === 'privacy-policy' && <LegalPolicyPage key="privacy-policy" type="privacy" />}
+              {activeRoute.page === 'cookie-policy' && <LegalPolicyPage key="cookie-policy" type="cookie" />}
+              {(activeRoute.page === 'build-my-brand-blueprint' || activeRoute.page === 'assessment') && <StrategicEngine key="engine" navigate={navigate} />}
 
-              {routeState.page === 'admin' && <AdminDashboard key="admin" navigate={navigate} />}
+              {activeRoute.page === 'admin' && <AdminDashboard key="admin" navigate={navigate} />}
             </AnimatePresence>
           </main>
 
-          {routeState.page !== 'admin' && routeState.page !== 'assessment' && <Footer navigate={navigate} />}
+          {activeRoute.page !== 'admin' && activeRoute.page !== 'assessment' && <Footer navigate={navigate} />}
         </div>
 
         <AnimatePresence>
