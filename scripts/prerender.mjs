@@ -43,7 +43,8 @@ const digest = createHash('sha256').update(bootstrapSource).digest('hex').slice(
 const bootstrapPath = `/assets/content-${digest}.js`;
 await writeFile(path.join(output, bootstrapPath), bootstrapSource);
 const seededTemplate = template.replace('</head>', `<script src="${bootstrapPath}"></script>\n</head>`);
-const captureRoutes = [...routes, { path: '/404', indexable: false }];
+const clientOnlyPaths = new Set(['/build-my-brand-blueprint']);
+const captureRoutes = [...routes.filter(route => !clientOnlyPaths.has(route.path)), { path: '/404', indexable: false }];
 const knownPaths = new Set(captureRoutes.map(route => route.path));
 const mimeTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 
@@ -130,13 +131,16 @@ try {
       else request.continue().catch(() => {});
     });
     await page.goto(`${origin}${route.path}`, { waitUntil: 'networkidle0', timeout: 45000 });
-    await page.waitForFunction(minimumText => {
+    try { await page.waitForFunction(minimumText => {
       const main = document.querySelector('main');
       return document.documentElement.dataset.pbhReady === 'true'
         && main?.querySelector('h1')
         && main.textContent.trim().length > minimumText
         && !main.querySelector('.animate-spin');
-    }, { timeout: 30000 }, route.indexable ? 100 : 40);
+    }, { timeout: 30000 }, route.indexable ? 100 : 40); } catch (error) {
+      const diagnostic = await page.evaluate(() => ({ title: document.title, heading: document.querySelector('main h1')?.textContent, text: document.querySelector('main')?.textContent?.length, ready: document.documentElement.dataset.pbhReady, spinner: Boolean(document.querySelector('main .animate-spin')) }));
+      fail(`${route.path} did not render: ${JSON.stringify(diagnostic)}; ${pageErrors.join('; ')}; ${error.message}`);
+    }
     // Allow reveal effects and counters to settle without repainting the entire
     // document through scrolling. Only this isolated browser sees every section.
     await new Promise(resolve => setTimeout(resolve, 3000));
@@ -194,7 +198,8 @@ const adminHtml = seededTemplate
   .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, '')
   .replace('</head>', '<meta name="robots" content="noindex, nofollow" />\n</head>');
 await writeFile(path.join(output, 'admin.html'), adminHtml);
+await writeFile(path.join(output, 'build-my-brand-blueprint.html'), adminHtml.replace('Administration | PurpleBlue House', 'Build Your Brand Scope | PurpleBlue House'));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.filter(route => route.indexable).map(route => `  <url><loc>${escapeHtml(SITE_URL + route.path)}</loc>${route.lastmod ? `<lastmod>${escapeHtml(route.lastmod)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 await writeFile(path.join(output, 'sitemap.xml'), sitemap);
-await writeFile(path.join(output, 'seo-manifest.json'), `${JSON.stringify({ generatedAt: new Date().toISOString(), siteUrl: SITE_URL, routes: [...routes, { path: '/404', indexable: false }, { path: '/admin', indexable: false, clientOnly: true }], redirects }, null, 2)}\n`);
+await writeFile(path.join(output, 'seo-manifest.json'), `${JSON.stringify({ generatedAt: new Date().toISOString(), siteUrl: SITE_URL, routes: [...routes.map(route => clientOnlyPaths.has(route.path) ? {...route, clientOnly: true} : route), { path: '/404', indexable: false }, { path: '/admin', indexable: false, clientOnly: true }], redirects }, null, 2)}\n`);
 console.log(`[prerender] Generated ${routes.length} public pages, native 404, admin noindex shell, and a complete sitemap.`);
