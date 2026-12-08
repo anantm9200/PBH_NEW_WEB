@@ -4666,6 +4666,8 @@ const HomePage = ({ navigate }) => {
             .pbh-hero-row-bottom > .pbh-hero-stack { flex:1 1 100%; min-height:380px; }
             .pbh-hero-row-top > .pbh-hero-tile { min-height:260px; }
           }
+          .pbh-hero-work-stack > .pbh-hero-tile:first-child { flex:3 1 0; min-height:0; }
+          .pbh-hero-work-stack > .pbh-hero-tile:last-child { flex:1 1 0; min-height:0; }
           @media (prefers-reduced-motion:reduce) { .pbh-hero-bento * { transition:none !important; animation:none !important; } }
         `}</style>
         <div className="pbh-hero-bento">
@@ -4681,7 +4683,7 @@ const HomePage = ({ navigate }) => {
           </div>
           <div className="pbh-hero-row pbh-hero-row-bottom">
             {renderBentoProject(1, 'pbh-hero-project-wide')}
-            <div className="pbh-hero-stack">
+            <div className="pbh-hero-stack pbh-hero-work-stack">
               {renderBentoProject(2)}
               <button type="button" onClick={() => navigate('work')} className="pbh-hero-tile text-left flex items-center justify-between gap-3 p-5 md:p-6" style={{background:`linear-gradient(135deg, ${palette.bgDeep}, ${palette.primary})`}}>
                 <span className="t-body font-primary font-semibold text-white">{SITE_SETTINGS?.homeExploreButton || 'Explore Our Work'}</span>
