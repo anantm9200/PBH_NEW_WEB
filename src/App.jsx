@@ -4584,7 +4584,7 @@ const HomePage = ({ navigate }) => {
     {src:'/og-image.jpg',alt:'PurpleBlue House brand artwork'},
     {src:'/creators-connect-bookmark-1450x4330.webp',alt:'PurpleBlue House event brand collateral'}
   ];
-  const visibleStoryGallery = ["https://static.wixstatic.com/media/548938_38504f96b5d84ad8918c404d8daf9c1a~mv2.png","https://static.wixstatic.com/media/548938_b2668799fef848d3ac19380404176e1e~mv2.png","https://static.wixstatic.com/media/548938_2b0f485fcdf246d09c980193c46f96fc~mv2.png","https://static.wixstatic.com/media/548938_a4bb85596e5c443894ad5d4c489a0fe7~mv2.png","https://static.wixstatic.com/media/548938_e4369546fca34392b045d793cfef3e0a~mv2.png","https://static.wixstatic.com/media/548938_06cba461af6b46fc95ad88c4c062a7f7~mv2.png"].map((src,index)=>({src,alt:'PurpleBlue House story image '+(index+1)}));
+  const visibleStoryGallery = ["https://static.wixstatic.com/media/548938_f5533488358f420b994ac552edcaabc3~mv2.jpg","https://static.wixstatic.com/media/548938_87d00552db614dd090b34759460a1356~mv2.jpg","https://static.wixstatic.com/media/548938_9dba690af6684e309b14694bb9ce1cfd~mv2.jpg","https://static.wixstatic.com/media/548938_43a2fabb0c2d43c08906aa7fd2034465~mv2.jpg","https://static.wixstatic.com/media/548938_93412e4a0ee4480eab962cc27442a824~mv2.jpg","https://static.wixstatic.com/media/548938_4691f5fa23924db9903f88f2d61aa4f4~mv2.jpg"].map((src,index)=>({src,alt:'PurpleBlue House story image '+(index+1)}));
   const selectedWorkArtwork = ["https://static.wixstatic.com/media/548938_1bd2320527bf459ebdd3bafc559670e4~mv2.png","https://static.wixstatic.com/media/548938_8844b9a8872f4b94bb091c5142bb969f~mv2.png","https://static.wixstatic.com/media/548938_006930a320084281959ef2ebed7d96b8~mv2.png","https://static.wixstatic.com/media/548938_abc7be6a630548299d12a032d5488bc7~mv2.png","https://static.wixstatic.com/media/548938_f66e2cd495084ede94a60f4866e2fcc3~mv2.png","https://static.wixstatic.com/media/548938_d4ef3898e05f4447886ff56f54119cb3~mv2.png"];
   const heroProjects = [
     { name:'The Purple Stori Ice Creams', match:/purple[\s-]*stori/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600', artwork:'https://static.wixstatic.com/media/548938_03a1f01a7e004beda8be4d836739d187~mv2.png' },
@@ -4903,13 +4903,13 @@ const HomePage = ({ navigate }) => {
           <HomeHorizontalReveal><h2 className="t-display">{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2></HomeHorizontalReveal>
           <PremiumButton variant="ghost" onClick={() => navigate('story')} className="!px-0 !py-0 group" style={{color:palette.primary}}>Our Story <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
-          {visibleStoryGallery.map((item,index) => <HomeHorizontalItem key={index}>
-            <div className="group relative w-full aspect-[4/3] rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-[1.03] hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
-              <button type="button" className="block w-full h-full cursor-zoom-in rounded-[24px]" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="block w-full h-full object-contain rounded-[24px]" /></button>
+        <div className="pbh-story-bento grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-4 md:gap-6 w-full">
+          {visibleStoryGallery.map((item,index) => <div key={item.src} className={['md:col-span-5','md:col-span-7','md:col-span-4','md:col-span-4','md:col-span-4','md:col-span-12'][index]}>
+            <div className="group relative w-full rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-[1.03] hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
+              <button type="button" className="block w-full cursor-zoom-in rounded-[24px] overflow-hidden" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="block w-full h-auto object-contain rounded-[24px]" /></button>
             </div>
-          </HomeHorizontalItem>)}
-        </StaggerGroup>
+          </div>)}
+        </div>
         {storyGalleryIndex !== null && visibleStoryGallery[storyGalleryIndex] && (
           <div role="dialog" aria-modal="true" aria-label="Our Story image gallery" className="fixed inset-0 z-[1000] bg-black/90 flex items-center justify-center p-6" onClick={() => setStoryGalleryIndex(null)} onKeyDown={e => {if(e.key === 'Escape') setStoryGalleryIndex(null);}}>
             <button autoFocus type="button" className="absolute top-6 right-6 t-body text-white" onClick={() => setStoryGalleryIndex(null)}>Close ×</button>
