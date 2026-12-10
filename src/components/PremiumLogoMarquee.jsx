@@ -118,7 +118,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
-    if (/^(arise ventures|nse|national stock exchange)$/i.test(name.trim())) return logo.fromCMS ? 'h-[70px] md:h-[100px]' : (/^arise/i.test(name) ? 'h-[32.5px] md:h-[42.5px]' : 'h-[25px] md:h-[35px]');
+    if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[70px] md:h-[100px]' : (/^arise/i.test(name) ? 'h-[32.5px] md:h-[42.5px]' : 'h-[25px] md:h-[35px]');
     if (logo.fromCMS) return 'h-[140px] md:h-[200px]'; // Standardized size for CMS images
     
     const customSizes = {
