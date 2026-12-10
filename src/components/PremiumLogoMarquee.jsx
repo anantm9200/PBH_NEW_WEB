@@ -104,7 +104,7 @@ const findCaseStudyForLogo = (logo, caseStudies = []) => {
 };
 
 const COE_ARTWORK = 'https://static.wixstatic.com/media/548938_abecd472737e44be99bd03580e318e05~mv2.png';
-const isCentreOfExcellence = logo => /cent(?:re|er)\s+(?:of\s+)?excellence|regulatory\s+affairs|\b(?:coe|ceraps|coeraps|cerap|coerap)\b/i.test(normalizeMatchText(logo.name) + ' ' + normalizeMatchText(logo.caseStudy?.title) + ' ' + normalizeMatchText(logo.caseStudy?.id)) || logo.src === COE_ARTWORK;
+const isCentreOfExcellence = logo => /dd6c367b239ace3253377ff7b133d08f0cf02fb4/i.test(String(logo.src ?? '')) || /\bcepora\b/i.test(normalizeMatchText(logo.name)) || /cent(?:re|er)\s+(?:of\s+)?excellence|regulatory\s+affairs|\b(?:coe|ceraps|coeraps|cerap|coerap)\b/i.test(normalizeMatchText(logo.name) + ' ' + normalizeMatchText(logo.caseStudy?.title) + ' ' + normalizeMatchText(logo.caseStudy?.id)) || logo.src === COE_ARTWORK;
 
 const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   const canNavigate = Boolean(navigate && logo.caseStudy?.id);
