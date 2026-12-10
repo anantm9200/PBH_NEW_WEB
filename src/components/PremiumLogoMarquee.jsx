@@ -103,6 +103,9 @@ const findCaseStudyForLogo = (logo, caseStudies = []) => {
   return aliases.reduce((match, alias) => match || caseStudies.find((caseStudy) => matchAlias(caseStudy, alias)), null);
 };
 
+const COE_ARTWORK = 'https://static.wixstatic.com/media/548938_abecd472737e44be99bd03580e318e05~mv2.png';
+const isCentreOfExcellence = logo => /cent(?:re|er)\s+(?:of\s+)?excellence|regulatory\s+affairs|\b(?:coe|ceraps|coeraps|cerap|coerap)\b/i.test(normalizeMatchText(logo.name) + ' ' + normalizeMatchText(logo.caseStudy?.title) + ' ' + normalizeMatchText(logo.caseStudy?.id)) || logo.src === COE_ARTWORK;
+
 const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   const canNavigate = Boolean(navigate && logo.caseStudy?.id);
 
@@ -118,6 +121,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
+    if (logo.src === COE_ARTWORK) return 'h-[48px] md:h-[64px] max-w-[240px] md:max-w-[320px]';
     if (/centre of excellence|center of excellence|regulatory affairs|\bcoeraps\b|\bceraps\b|\bcoe\b/i.test(String(name ?? '') + ' ' + String(logo.src ?? ''))) return logo.fromCMS ? 'h-[33.6px] md:h-[48px]' : 'h-[15.6px] md:h-[20.4px]';
     if (/everest|^partner logo 20$/i.test(String(name ?? ''))) return 'h-[40.32px] md:h-[57.6px]';
     if (logo.fromCMS && /sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi/i.test(String(name ?? ''))) return 'h-[161.28px] md:h-[230.4px]';
@@ -217,7 +221,9 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
     const activeLogos = clientLogos && clientLogos.length > 0
       ? clientLogos.map(cl => ({ ...cl, fromCMS: true }))
       : LOGOS;
-    return [...activeLogos, {src:'https://static.wixstatic.com/media/548938_eed0cce7be9344d78e8ce19f977a11de~mv2.png',name:'Partner logo 19',fromCMS:true}, {src:'https://static.wixstatic.com/media/548938_a6d5c591bc2a458b8d34efc4b3c246ac~mv2.png',name:'Partner logo 20',fromCMS:true}].filter((logo, index, all) => {
+    const replaced = activeLogos.map(logo => { const caseStudy = findCaseStudyForLogo(logo, caseStudies); return isCentreOfExcellence({...logo, caseStudy}) ? {...logo, name:'Centre of Excellence', src:COE_ARTWORK, centerCrop:false} : logo; });
+    if (!replaced.some(logo => logo.src === COE_ARTWORK)) replaced.push({name:'Centre of Excellence',src:COE_ARTWORK,fromCMS:true,centerCrop:false});
+    return [...replaced, {src:'https://static.wixstatic.com/media/548938_eed0cce7be9344d78e8ce19f977a11de~mv2.png',name:'Partner logo 19',fromCMS:true}, {src:'https://static.wixstatic.com/media/548938_a6d5c591bc2a458b8d34efc4b3c246ac~mv2.png',name:'Partner logo 20',fromCMS:true}].filter((logo, index, all) => {
       const key = item => {
         const name = normalizeMatchText(item.name);
         if (/vatiview|partner logo 19/.test(name)) return 'innovatiview';
