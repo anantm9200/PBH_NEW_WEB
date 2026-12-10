@@ -4905,8 +4905,8 @@ const HomePage = ({ navigate }) => {
         </div>
         <StaggerGroup className="grid grid-cols-12 gap-3 md:gap-5 w-full">
           {visibleStoryGallery.map((item,index) => <HomeHorizontalItem key={index} className={["col-span-5","col-span-3","col-span-4","col-span-3","col-span-5","col-span-4"][index]}>
-            <div className="relative h-[120px] sm:h-[200px] md:h-[300px] rounded-[24px] overflow-hidden border border-white/10" style={{backgroundColor:palette.panel}}>
-              <button type="button" className="absolute inset-0 w-full h-full cursor-zoom-in" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" /></button>
+            <div className="group relative h-[120px] sm:h-[200px] md:h-[300px] rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-110 hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
+              <button type="button" className="absolute inset-0 w-full h-full cursor-zoom-in rounded-[24px] overflow-hidden" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-contain" /></button>
             </div>
           </HomeHorizontalItem>)}
         </StaggerGroup>
