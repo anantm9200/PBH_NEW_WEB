@@ -4584,7 +4584,8 @@ const HomePage = ({ navigate }) => {
     {src:'/og-image.jpg',alt:'PurpleBlue House brand artwork'},
     {src:'/creators-connect-bookmark-1450x4330.webp',alt:'PurpleBlue House event brand collateral'}
   ];
-  const visibleStoryGallery = [...storyGallery, ...storyFallbacks.filter(item => !storyGallery.some(existing => existing.src === item.src))].slice(0,6);
+  const visibleStoryGallery = ["https://static.wixstatic.com/media/548938_38504f96b5d84ad8918c404d8daf9c1a~mv2.png","https://static.wixstatic.com/media/548938_b2668799fef848d3ac19380404176e1e~mv2.png","https://static.wixstatic.com/media/548938_2b0f485fcdf246d09c980193c46f96fc~mv2.png","https://static.wixstatic.com/media/548938_a4bb85596e5c443894ad5d4c489a0fe7~mv2.png","https://static.wixstatic.com/media/548938_e4369546fca34392b045d793cfef3e0a~mv2.png","https://static.wixstatic.com/media/548938_06cba461af6b46fc95ad88c4c062a7f7~mv2.png"].map((src,index)=>({src,alt:'PurpleBlue House story image '+(index+1)}));
+  const selectedWorkArtwork = ["https://static.wixstatic.com/media/548938_1bd2320527bf459ebdd3bafc559670e4~mv2.png","https://static.wixstatic.com/media/548938_8844b9a8872f4b94bb091c5142bb969f~mv2.png","https://static.wixstatic.com/media/548938_006930a320084281959ef2ebed7d96b8~mv2.png","https://static.wixstatic.com/media/548938_abc7be6a630548299d12a032d5488bc7~mv2.png","https://static.wixstatic.com/media/548938_f66e2cd495084ede94a60f4866e2fcc3~mv2.png","https://static.wixstatic.com/media/548938_d4ef3898e05f4447886ff56f54119cb3~mv2.png"];
   const heroProjects = [
     { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600', artwork:'https://static.wixstatic.com/media/548938_03a1f01a7e004beda8be4d836739d187~mv2.png' },
     { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600', artwork:'https://static.wixstatic.com/media/548938_fe91f69475104818a1756e75edcb88c7~mv2.png' },
@@ -4796,31 +4797,11 @@ const HomePage = ({ navigate }) => {
             const thumbnailMediaProps = getCaseStudyThumbnailMediaProps(cs);
             return (
               <HomeHorizontalItem key={i}>
-                <div data-pbh-copy-ignore onClick={(e) => {
-                  if (window.innerWidth < 1024) {
-                    if (activeMobileCard !== cs.id) {
-                      e.preventDefault();
-                      setActiveMobileCard(cs.id);
-                    } else {
-                      navigate(cs.id ? 'work/' + cs.id : 'work');
-                    }
-                  } else {
-                    navigate(cs.id ? 'work/' + cs.id : 'work');
-                  }
-                }} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30 hover:translate-y-[-4px]">
+                <div data-pbh-copy-ignore onClick={() => navigate(cs.id ? 'work/' + cs.id : 'work')} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30 hover:translate-y-[-4px]">
 
                   {/* Background Image */}
                   <div className="absolute inset-0 z-0">
-                    <img src={cs.thumbnailFallback} alt={cs.client} className="absolute inset-0 w-full h-full object-cover" />
-                    {(cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl) ? (
-                      <CaseStudyMedia
-                        src={cs.bannerVideo || cs.fullStory?.heroVideo || cs.bannerImage || cs.fullStory?.heroImg || cs.imageUrl}
-                        alt={cs.client}
-                        className={"absolute inset-0 " + thumbnailMediaProps.className}
-                        onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
-                        style={thumbnailMediaProps.style}
-                      />
-                    ) : null}
+                    <img src={selectedWorkArtwork[i]} alt={cs.client} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                   </div>
 
                   {/* Hover panel — clipping wrapper ensures nothing exceeds the card */}
@@ -4858,7 +4839,7 @@ const HomePage = ({ navigate }) => {
           })}
           {[0,1].map(index => <HomeHorizontalItem key={'placeholder-'+index}>
             <div className="relative border border-white/10 rounded-[24px] overflow-hidden w-full aspect-[4/3] flex items-center justify-center" style={{backgroundColor:palette.panel}}>
-              <span className="t-body text-white/50">Project coming soon</span>
+              <img src={selectedWorkArtwork[index+4]} alt="Project coming soon" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
             </div>
           </HomeHorizontalItem>)}
         </StaggerGroup>
@@ -4883,14 +4864,7 @@ const HomePage = ({ navigate }) => {
 
       <PremiumLogoMarquee navigate={navigate} caseStudies={CASE_STUDIES} clientLogos={finalSettings.clientLogos} />
 
-      <section className="py-32 px-[3%] text-center relative overflow-hidden w-full" style={{ backgroundColor: palette.bgDeep }}>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] opacity-[0.05] blur-[100px] pointer-events-none rounded-full" style={{ backgroundColor: palette.blue }} />
-        <HomeHorizontalReveal>
-          <Globe className="w-12 h-12 mx-auto mb-8 opacity-40" style={{ color: palette.blue }} />
-          <h2 className="t-display mb-8 max-w-4xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalTitle || "Elevating Indian Innovation to the Global Stage."}</h2>
-          <p className="t-body text-white/50 max-w-2xl mx-auto">{SITE_SETTINGS?.aboutPage?.globalText || "Championing the rise of breakthrough ideas, fostering a future where creativity and ingenuity fuel human progress on a worldwide scale."}</p>
-        </HomeHorizontalReveal>
-      </section>
+      
 
       <section className="py-32 px-[3%] relative w-full text-left" style={{ background: `linear-gradient(to bottom, ${palette.bgDeep}, ${palette.panel})` }}>
         {/* Decorative geometric accent — intentional, reduced */}
@@ -4928,9 +4902,9 @@ const HomePage = ({ navigate }) => {
           <HomeHorizontalReveal><h2 className="t-display">{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2></HomeHorizontalReveal>
           <PremiumButton variant="ghost" onClick={() => navigate('story')} className="!px-0 !py-0 group" style={{color:palette.primary}}>Our Story <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
-          {visibleStoryGallery.map((item,index) => <HomeHorizontalItem key={index}>
-            <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-white/10" style={{backgroundColor:palette.panel}}>
+        <StaggerGroup className="grid grid-cols-12 gap-3 md:gap-5 w-full">
+          {visibleStoryGallery.map((item,index) => <HomeHorizontalItem key={index} className={["col-span-5","col-span-3","col-span-4","col-span-3","col-span-5","col-span-4"][index]}>
+            <div className="relative h-[120px] sm:h-[200px] md:h-[300px] rounded-[24px] overflow-hidden border border-white/10" style={{backgroundColor:palette.panel}}>
               <button type="button" className="absolute inset-0 w-full h-full cursor-zoom-in" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" /></button>
             </div>
           </HomeHorizontalItem>)}
