@@ -4587,8 +4587,8 @@ const HomePage = ({ navigate }) => {
   const visibleStoryGallery = ["https://static.wixstatic.com/media/548938_38504f96b5d84ad8918c404d8daf9c1a~mv2.png","https://static.wixstatic.com/media/548938_b2668799fef848d3ac19380404176e1e~mv2.png","https://static.wixstatic.com/media/548938_2b0f485fcdf246d09c980193c46f96fc~mv2.png","https://static.wixstatic.com/media/548938_a4bb85596e5c443894ad5d4c489a0fe7~mv2.png","https://static.wixstatic.com/media/548938_e4369546fca34392b045d793cfef3e0a~mv2.png","https://static.wixstatic.com/media/548938_06cba461af6b46fc95ad88c4c062a7f7~mv2.png"].map((src,index)=>({src,alt:'PurpleBlue House story image '+(index+1)}));
   const selectedWorkArtwork = ["https://static.wixstatic.com/media/548938_1bd2320527bf459ebdd3bafc559670e4~mv2.png","https://static.wixstatic.com/media/548938_8844b9a8872f4b94bb091c5142bb969f~mv2.png","https://static.wixstatic.com/media/548938_006930a320084281959ef2ebed7d96b8~mv2.png","https://static.wixstatic.com/media/548938_abc7be6a630548299d12a032d5488bc7~mv2.png","https://static.wixstatic.com/media/548938_f66e2cd495084ede94a60f4866e2fcc3~mv2.png","https://static.wixstatic.com/media/548938_d4ef3898e05f4447886ff56f54119cb3~mv2.png"];
   const heroProjects = [
-    { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600', artwork:'https://static.wixstatic.com/media/548938_03a1f01a7e004beda8be4d836739d187~mv2.png' },
-    { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600', artwork:'https://static.wixstatic.com/media/548938_fe91f69475104818a1756e75edcb88c7~mv2.png' },
+    { name:'The Purple Stori Ice Creams', match:/purple[\s-]*stori/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600', artwork:'https://static.wixstatic.com/media/548938_03a1f01a7e004beda8be4d836739d187~mv2.png' },
+    { name:'Earthy Souls', match:/earthy[\s-]*souls/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600', artwork:'https://static.wixstatic.com/media/548938_fe91f69475104818a1756e75edcb88c7~mv2.png' },
     { name:'Firefox Bicycles', match:/firefox/i, fallback:new URL('./assets/firefox/ecosystem.png',import.meta.url).href, artwork:'https://static.wixstatic.com/media/548938_c5aed805f8264dd19f173415003cd053~mv2.png' },
     { name:'Creators Connect', match:/creators[\s-]*connect/i, fallback:'/creators-connect-stage-enhanced-4240x2384.jpg', artwork:'https://static.wixstatic.com/media/548938_a155abe426b540e987ba337831d5d43b~mv2.png' }
   ];
@@ -4598,8 +4598,8 @@ const HomePage = ({ navigate }) => {
     const media = project.artwork || cs?.bannerVideo || cs?.fullStory?.heroVideo || cs?.bannerImage || cs?.fullStory?.heroImg || cs?.imageUrl || project.fallback;
     const thumbnail = getCaseStudyThumbnailMediaProps(cs || {client:project.name});
     return (
-      <button key={project.name} type="button" data-pbh-copy-ignore onClick={() => navigate(cs ? 'work/' + cs.id : 'work')}
-        aria-label={'View case study: ' + project.name}
+      <button key={project.name} type="button" data-pbh-copy-ignore onClick={() => {if(cs?.id) navigate('work/' + cs.id);}}
+        aria-label={cs?.id ? 'View case study: ' + project.name : project.name}
         className={'pbh-hero-tile group text-left cursor-pointer ' + extraClass}
         style={{backgroundColor:palette.panel}}>
         <div className="absolute inset-0 pointer-events-none">
@@ -4608,7 +4608,7 @@ const HomePage = ({ navigate }) => {
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-4 py-4 lg:px-5 bg-gradient-to-t from-black/90 via-black/70 to-transparent">
           <h2 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{project.name}</h2>
-          <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-white" />
+          {cs?.id && <ArrowUpRight aria-hidden="true" className="w-5 h-5 shrink-0 text-white" />}
         </div>
       </button>
     );
@@ -4787,17 +4787,23 @@ const HomePage = ({ navigate }) => {
           <PremiumButton variant="ghost" onClick={() => navigate('work')} className="!px-0 !py-0 group" style={{ color: palette.primary }}>{SITE_SETTINGS?.homePage?.selectedWorkCta || "View Archive"} <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
-          {[1,2,3,0].map(index => {
-            const project = heroProjects[index];
-            const cs = CASE_STUDIES.find(item => project.match.test(item.client || '') || project.match.test(item.id || ''));
-            return {...cs, id:cs?.id || null, client:project.name, thumbnailFallback:project.fallback};
+          {[
+            {name:'Snow Leopard Trust',match:/snow[\s-]*leopard/i},
+            {name:'Arise Ventures',match:/arise/i},
+            {name:'Fermentech Labs',match:/fermentech/i},
+            {name:'Hale',match:/\bhale\b/i},
+            {name:'Samskara',match:/samsk[aā]ra|observer[\s-]*research|^orf$/i},
+            {name:'To be decided',match:null}
+          ].map(project => {
+            const cs = project.match && CASE_STUDIES.find(item => project.match.test(item.client || '') || project.match.test(item.id || ''));
+            return {...cs, id:cs?.id || null, client:project.name};
           }).map((cs, i) => {
             const hexColor = palette[cs.type] || palette.primary;
             const visibleTags = getVisibleCaseStudyTags(cs);
             const thumbnailMediaProps = getCaseStudyThumbnailMediaProps(cs);
             return (
               <HomeHorizontalItem key={i}>
-                <div data-pbh-copy-ignore onClick={() => navigate(cs.id ? 'work/' + cs.id : 'work')} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30 hover:translate-y-[-4px]">
+                <div data-pbh-copy-ignore onClick={() => {if(cs.id) navigate('work/' + cs.id);}} className="group relative border border-white/10 rounded-[24px] overflow-hidden cursor-pointer w-full aspect-[4/3] bg-[#0a0a0a] shadow-2xl transition-all duration-700 hover:border-white/30 hover:translate-y-[-4px]">
 
                   {/* Background Image */}
                   <div className="absolute inset-0 z-0">
@@ -4805,7 +4811,7 @@ const HomePage = ({ navigate }) => {
                   </div>
 
                   {/* Hover panel — clipping wrapper ensures nothing exceeds the card */}
-                  <div className={`absolute inset-0 z-10 overflow-hidden pointer-events-none ${activeMobileCard === cs.id ? 'pointer-events-auto' : ''} lg:group-hover:pointer-events-auto`}>
+                  <div className={`absolute inset-0 z-10 overflow-hidden pointer-events-none ${activeMobileCard === i ? 'pointer-events-auto' : ''} lg:group-hover:pointer-events-auto`}>
                     <div className={`absolute inset-x-0 bottom-0 transition-transform duration-500 ease-[0.16,1,0.3,1] ${activeMobileCard === cs.id ? 'translate-y-0' : 'translate-y-full'} lg:translate-y-full lg:group-hover:translate-y-0`}>
                       <div className="bg-gradient-to-t from-black/90 via-black/70 to-transparent backdrop-blur-xl px-4 py-4 lg:px-5 lg:py-4 text-left">
                         <h3 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{cs.client}</h3>
@@ -4821,14 +4827,14 @@ const HomePage = ({ navigate }) => {
                             ))}
                           </div>
                         )}
-                        <span onClick={(e) => {
+                        {cs.id && <span onClick={(e) => {
                           if (window.innerWidth < 1024) {
                             e.stopPropagation();
-                            navigate(cs.id ? 'work/' + cs.id : 'work');
+                            if(cs.id) navigate('work/' + cs.id);
                           }
                         }} className="inline-block px-4 py-1.5 rounded-full bg-[#F5C518]/90 text-black t-label font-semibold font-secondary shadow-[0_4px_20px_rgba(245,197,24,0.3)] cursor-pointer">
                           View Case Study
-                        </span>
+                        </span>}
                       </div>
                     </div>
                   </div>
@@ -4837,11 +4843,6 @@ const HomePage = ({ navigate }) => {
               </HomeHorizontalItem>
             )
           })}
-          {[0,1].map(index => <HomeHorizontalItem key={'placeholder-'+index}>
-            <div className="relative border border-white/10 rounded-[24px] overflow-hidden w-full aspect-[4/3] flex items-center justify-center" style={{backgroundColor:palette.panel}}>
-              <img src={selectedWorkArtwork[index+4]} alt="Project coming soon" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            </div>
-          </HomeHorizontalItem>)}
         </StaggerGroup>
       </section>
 
