@@ -120,67 +120,6 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
     }
   };
 
-  const getSizeClass = (name) => {
-    if (logo.src === COE_ARTWORK) return 'h-[48px] md:h-[64px] max-w-[240px] md:max-w-[320px]';
-    if (/centre of excellence|center of excellence|regulatory affairs|\bcoeraps\b|\bceraps\b|\bcoe\b/i.test(String(name ?? '') + ' ' + String(logo.src ?? ''))) return logo.fromCMS ? 'h-[33.6px] md:h-[48px]' : 'h-[15.6px] md:h-[20.4px]';
-    if (/everest|^partner logo 20$/i.test(String(name ?? ''))) return 'h-[40.32px] md:h-[57.6px]';
-    if (logo.fromCMS && /sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi/i.test(String(name ?? ''))) return 'h-[161.28px] md:h-[230.4px]';
-    if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[33.6px] md:h-[48px]';
-    if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[56px] md:h-[80px]' : (/^arise/i.test(name) ? 'h-[26px] md:h-[34px]' : 'h-[20px] md:h-[28px]');
-    if (/^orf$|observer research|nzii|net zero india|centre of excellence|center of excellence|regulatory affairs/i.test(String(name ?? ''))) return logo.fromCMS ? 'h-[67.2px] md:h-[96px]' : 'h-[31.2px] md:h-[40.8px]';
-    if (logo.fromCMS && /param|veauli|india global forum|sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi|hero lectro/i.test(String(name ?? ''))) return 'h-[134.4px] md:h-[192px]';
-    if (logo.fromCMS) return 'h-[112px] md:h-[160px]'; // Standardized size for CMS images
-    
-    const customSizes = {
-      // BUMPED UP further per request
-      'Sayre Therapeutics': 'h-[230.4px] md:h-[322.56px]',
-      'IIT Delhi': 'h-[276.48px] md:h-[368.64px]',
-      'Navankur': 'h-[128px] md:h-[176px]',
-      
-      'Kanti Sweets': 'h-[207.36px] md:h-[299.52px]',
-      'Hero Lectro': 'h-[172.8px] md:h-[249.6px]',
-      
-      'Param Science Centre': 'h-[163.2px] md:h-[230.4px]',
-      'Back To Roots': 'h-[136px] md:h-[192px]',
-      'Bella Vita': 'h-[195.84px] md:h-[276.48px]',
-
-      'Firefox': 'h-[116px] md:h-[160px]',
-      'Leverage Edu': 'h-[116px] md:h-[160px]',
-      'Veauli Techniks': 'h-[139.2px] md:h-[192px]',
-
-      'Snow Leopard Trust': 'h-[104px] md:h-[144px]',
-      'Earthy Souls': 'h-[104px] md:h-[144px]',
-      'India Global Forum': 'h-[124.8px] md:h-[172.8px]',
-
-      // REDUCED per request
-      'EcoBiotraps': 'h-[80px] md:h-[104px]',
-
-      'Arise Ventures': 'h-[52px] md:h-[68px]',
-      'ORF': 'h-[52px] md:h-[68px]',
-      'NSE': 'h-[40px] md:h-[56px]',
-    };
-
-    return (customSizes[name] || 'h-[60px] md:h-[80px]');
-  };
-
-  const getFilterClass = (name) => {
-    if (logo.fromCMS) {
-      if (logo.invert) return 'pbh-logo-vector-black-cutout';
-      return 'pbh-logo';
-    }
-
-    if (name === 'Firefox') {
-      return 'pbh-logo-vector-black-cutout';
-    }
-    if (['NSE', 'Arise Ventures'].includes(name)) {
-      return 'pbh-logo-grayscale';
-    }
-    if (['Param Science Centre'].includes(name)) {
-      return 'pbh-logo-vector-white-cutout';
-    }
-    return 'pbh-logo';
-  };
-
   return (
     <motion.div
       className={`pbh-slot group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
@@ -192,7 +131,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
       onClick={canNavigate ? openCaseStudy : undefined}
       onKeyDown={canNavigate && !isClone ? handleKeyDown : undefined}
     >
-      <div className="pbh-hover relative flex items-center justify-center h-full w-full">
+      <div className="pbh-hover relative flex items-center justify-center">
         <span className="pbh-glow" aria-hidden="true" />
         <img
           src={logo.src}
@@ -200,7 +139,8 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           loading="lazy"
           decoding="async"
           draggable="false"
-          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? (/centre of excellence|center of excellence|regulatory affairs|\bcoeraps\b|\bceraps\b|\bcoe\b/i.test(String(logo.name ?? '') + ' ' + String(logo.src ?? '')) ? 'object-contain w-[72px] h-[72px]' : /everest|^partner logo 20$/i.test(String(logo.name ?? '')) ? 'object-contain w-[103.68px] h-[103.68px]' : /sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi/i.test(String(logo.name ?? '')) ? 'object-cover w-[172.8px] h-[172.8px] rounded-full' : /vatiview|everest|^partner logo (19|20)$/i.test(String(logo.name ?? '')) ? 'object-contain w-[86.4px] h-[86.4px]' : 'object-cover w-[144px] h-[144px] rounded-full') : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
+          className="relative z-10 select-none pbh-logo"
+          style={{display:'block', width:'auto', height:'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
         />
       </div>
     </motion.div>
@@ -341,11 +281,11 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
           <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 md:w-40" style={{ background: 'linear-gradient(to left, #d4cefc, rgba(212,206,252,0))' }} />
 
           {/* Track — two identical sets translated by a single motion value */}
-          <motion.div className="absolute top-0 left-0 h-full flex w-max items-center will-change-transform gap-16 md:gap-28" style={{ x }}>
-            <div ref={firstSet} className="flex items-center gap-16 md:gap-28 shrink-0 pl-16 md:pl-28">
+          <motion.div className="absolute top-0 left-0 h-full flex w-max items-center will-change-transform" style={{ x }}>
+            <div ref={firstSet} className="flex items-center gap-10 md:gap-16 shrink-0 pr-10 md:pr-16">
               {logos.map((logo, i) => <Logo key={`a-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} />)}
             </div>
-            <div className="flex items-center gap-16 md:gap-28 shrink-0 pl-16 md:pl-28" aria-hidden="true">
+            <div className="flex items-center gap-10 md:gap-16 shrink-0 pr-10 md:pr-16" aria-hidden="true">
               {logos.map((logo, i) => <Logo key={`b-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} isClone />)}
             </div>
           </motion.div>
@@ -353,6 +293,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       </div>
 
       <style>{`
+        .pbh-slot { --pbh-logo-width: 180px; --pbh-logo-height: 64px; }
+        @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
@@ -396,7 +338,7 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         .pbh-hover {
           transition: transform 0.3s ease;
         }
-        .pbh-slot:hover .pbh-hover { transform: translateY(-5px) scale(1.06); }
+        .pbh-slot:hover .pbh-hover { transform: translateY(-5px); }
 
         .pbh-glow {
           position: absolute;
