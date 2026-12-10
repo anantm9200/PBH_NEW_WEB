@@ -118,30 +118,32 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
-    if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[28px] md:h-[40px]';
+    if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[33.6px] md:h-[48px]';
     if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[56px] md:h-[80px]' : (/^arise/i.test(name) ? 'h-[26px] md:h-[34px]' : 'h-[20px] md:h-[28px]');
+    if (/^orf$|observer research|nzii|net zero india|centre of excellence|center of excellence|regulatory affairs/i.test(String(name ?? ''))) return logo.fromCMS ? 'h-[67.2px] md:h-[96px]' : 'h-[31.2px] md:h-[40.8px]';
+    if (logo.fromCMS && /param|veauli|india global forum|sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi|hero lectro/i.test(String(name ?? ''))) return 'h-[134.4px] md:h-[192px]';
     if (logo.fromCMS) return 'h-[112px] md:h-[160px]'; // Standardized size for CMS images
     
     const customSizes = {
       // BUMPED UP further per request
-      'Sayre Therapeutics': 'h-[160px] md:h-[224px]',
-      'IIT Delhi': 'h-[192px] md:h-[256px]',
+      'Sayre Therapeutics': 'h-[192px] md:h-[268.8px]',
+      'IIT Delhi': 'h-[230.4px] md:h-[307.2px]',
       'Navankur': 'h-[128px] md:h-[176px]',
       
-      'Kanti Sweets': 'h-[144px] md:h-[208px]',
-      'Hero Lectro': 'h-[144px] md:h-[208px]',
+      'Kanti Sweets': 'h-[172.8px] md:h-[249.6px]',
+      'Hero Lectro': 'h-[172.8px] md:h-[249.6px]',
       
-      'Param Science Centre': 'h-[136px] md:h-[192px]',
+      'Param Science Centre': 'h-[163.2px] md:h-[230.4px]',
       'Back To Roots': 'h-[136px] md:h-[192px]',
-      'Bella Vita': 'h-[136px] md:h-[192px]',
+      'Bella Vita': 'h-[163.2px] md:h-[230.4px]',
 
       'Firefox': 'h-[116px] md:h-[160px]',
       'Leverage Edu': 'h-[116px] md:h-[160px]',
-      'Veauli Techniks': 'h-[116px] md:h-[160px]',
+      'Veauli Techniks': 'h-[139.2px] md:h-[192px]',
 
       'Snow Leopard Trust': 'h-[104px] md:h-[144px]',
       'Earthy Souls': 'h-[104px] md:h-[144px]',
-      'India Global Forum': 'h-[104px] md:h-[144px]',
+      'India Global Forum': 'h-[124.8px] md:h-[172.8px]',
 
       // REDUCED per request
       'EcoBiotraps': 'h-[80px] md:h-[104px]',
@@ -191,7 +193,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           loading="lazy"
           decoding="async"
           draggable="false"
-          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? (/vatiview|everest|^partner logo (19|20)$/i.test(String(logo.name ?? '')) ? 'object-contain w-[72px] h-[72px]' : 'object-cover w-[144px] h-[144px] rounded-full') : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
+          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? (/vatiview|everest|^partner logo (19|20)$/i.test(String(logo.name ?? '')) ? 'object-contain w-[86.4px] h-[86.4px]' : 'object-cover w-[144px] h-[144px] rounded-full') : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
         />
       </div>
     </motion.div>
