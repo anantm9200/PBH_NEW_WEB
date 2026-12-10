@@ -108,6 +108,7 @@ const isCentreOfExcellence = logo => /dd6c367b239ace3253377ff7b133d08f0cf02fb4/i
 
 const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   const canNavigate = Boolean(navigate && logo.caseStudy?.id);
+  const fixedSize = /^(orf|nse|nzii|partner logo 19|partner logo 20)$|observer research|national stock exchange|net zero india|everest|innovatiview|centre of excellence|center of excellence|arise ventures|eco\s*bio\s*traps/.test(normalizeMatchText(logo.name)) || logo.src === COE_ARTWORK;
 
   const openCaseStudy = () => {
     if (canNavigate) navigate(`work/${logo.caseStudy.id}`);
@@ -122,7 +123,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
 
   return (
     <motion.div
-      className={`pbh-slot group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
+      className={`pbh-slot ${fixedSize ? '' : 'pbh-slot-enlarged'} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
       animate={reduce ? undefined : { y: [0, i % 2 ? -3.5 : 3.5, 0] }}
       transition={{ duration: 5.5 + (i % 5) * 0.6, repeat: Infinity, ease: 'easeInOut', delay: (i % 6) * 0.4 }}
       role={canNavigate ? 'link' : undefined}
@@ -295,6 +296,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       <style>{`
         .pbh-slot { --pbh-logo-width: 180px; --pbh-logo-height: 64px; }
         @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
+        .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 234px; --pbh-logo-height: 83.2px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 312px; --pbh-logo-height: 114.4px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
