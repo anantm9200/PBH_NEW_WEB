@@ -4905,7 +4905,7 @@ const HomePage = ({ navigate }) => {
         </div>
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
           {visibleStoryGallery.map((item,index) => <HomeHorizontalItem key={index}>
-            <div className="group relative w-full aspect-[4/3] rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-110 hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
+            <div className="group relative w-full aspect-[4/3] rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-105 hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
               <button type="button" className="block w-full h-full cursor-zoom-in rounded-[24px]" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="block w-full h-full object-contain rounded-[24px]" /></button>
             </div>
           </HomeHorizontalItem>)}
