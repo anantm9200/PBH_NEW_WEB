@@ -118,7 +118,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
-    if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[56px] md:h-[80px]';
+    if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[28px] md:h-[40px]';
     if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[56px] md:h-[80px]' : (/^arise/i.test(name) ? 'h-[26px] md:h-[34px]' : 'h-[20px] md:h-[28px]');
     if (logo.fromCMS) return 'h-[112px] md:h-[160px]'; // Standardized size for CMS images
     
@@ -191,7 +191,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           loading="lazy"
           decoding="async"
           draggable="false"
-          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? 'object-cover w-[144px] h-[144px] rounded-full' : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
+          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? (/vatiview|everest|^partner logo (19|20)$/i.test(String(logo.name ?? '')) ? 'object-contain w-[72px] h-[72px]' : 'object-cover w-[144px] h-[144px] rounded-full') : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
         />
       </div>
     </motion.div>
@@ -212,7 +212,18 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
     const activeLogos = clientLogos && clientLogos.length > 0
       ? clientLogos.map(cl => ({ ...cl, fromCMS: true }))
       : LOGOS;
-    return [...activeLogos, {src:'https://static.wixstatic.com/media/548938_eed0cce7be9344d78e8ce19f977a11de~mv2.png',name:'Partner logo 19',fromCMS:true}, {src:'https://static.wixstatic.com/media/548938_a6d5c591bc2a458b8d34efc4b3c246ac~mv2.png',name:'Partner logo 20',fromCMS:true}].map((logo) => ({
+    return [...activeLogos, {src:'https://static.wixstatic.com/media/548938_eed0cce7be9344d78e8ce19f977a11de~mv2.png',name:'Partner logo 19',fromCMS:true}, {src:'https://static.wixstatic.com/media/548938_a6d5c591bc2a458b8d34efc4b3c246ac~mv2.png',name:'Partner logo 20',fromCMS:true}].filter((logo, index, all) => {
+      const key = item => {
+        const name = normalizeMatchText(item.name);
+        if (/vatiview|partner logo 19/.test(name)) return 'innovatiview';
+        if (/everest|partner logo 20/.test(name)) return 'everest';
+        for (const [canonical, aliases] of Object.entries(LOGO_CASE_STUDY_ALIASES)) {
+          if (aliases.includes(name)) return normalizeMatchText(canonical);
+        }
+        return name || String(item.src || '').split('?')[0];
+      };
+      return all.findIndex(item => key(item) === key(logo) || (logo.src && String(item.src || '').split('?')[0] === String(logo.src).split('?')[0])) === index;
+    }).map((logo) => ({
       ...logo,
       caseStudy: findCaseStudyForLogo(logo, caseStudies),
     }));
