@@ -296,8 +296,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       <style>{`
         .pbh-slot { --pbh-logo-width: 180px; --pbh-logo-height: 64px; }
         @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
-        .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 234px; --pbh-logo-height: 83.2px; }
-        @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 312px; --pbh-logo-height: 114.4px; } }
+        .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 280.8px; --pbh-logo-height: 99.84px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 374.4px; --pbh-logo-height: 137.28px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
