@@ -4906,7 +4906,7 @@ const HomePage = ({ navigate }) => {
         <div className="pbh-story-bento grid grid-rows-2 gap-2 sm:gap-4 md:gap-6 w-full" style={{gridTemplateColumns:'minmax(0,1fr) minmax(0,.75fr) minmax(0,.75fr) minmax(0,1fr)',gridTemplateRows:'repeat(2, minmax(0, 1fr))',aspectRatio:'7 / 4'}}>
           {visibleStoryGallery.map((item,index) => <div key={item.src} className={['col-start-1 row-start-1','col-start-2 col-span-2 row-start-1','col-start-4 row-start-1','col-start-2 row-start-2','col-start-3 row-start-2','col-start-4 row-start-2','col-start-1 row-start-2'][index] + ' min-w-0 min-h-0 h-full'}>
             <div className="group relative w-full h-full rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-[1.03] hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
-              <button type="button" className="block w-full h-full cursor-zoom-in rounded-[24px] overflow-hidden" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className={'block w-full h-full rounded-[24px] ' + (index === 1 ? 'object-contain' : 'object-cover object-center')} /></button>
+              <button type="button" className="block w-full h-full cursor-zoom-in rounded-[24px] overflow-hidden" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className={'block w-full h-full rounded-[24px] ' + (index === 1 ? 'object-cover object-center' : 'object-cover object-center')} /></button>
             </div>
           </div>)}
         </div>
