@@ -189,7 +189,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           loading="lazy"
           decoding="async"
           draggable="false"
-          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? 'object-cover w-[180px] h-[180px] rounded-full' : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
+          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? 'object-cover w-[180px] h-[180px] rounded-full' : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} ${getFilterClass(logo.name)}`}
         />
       </div>
     </motion.div>
@@ -210,7 +210,7 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
     const activeLogos = clientLogos && clientLogos.length > 0
       ? clientLogos.map(cl => ({ ...cl, fromCMS: true }))
       : LOGOS;
-    return [...activeLogos, {src:'https://static.wixstatic.com/media/548938_eed0cce7be9344d78e8ce19f977a11de~mv2.png',name:'Partner logo 19',fromCMS:true}, {src:'https://static.wixstatic.com/media/548938_a6d5c591bc2a458b8d34efc4b3c246ac~mv2.png',name:'Partner logo 20',fromCMS:true}].map((logo) => ({
+    return activeLogos.map((logo) => ({
       ...logo,
       caseStudy: findCaseStudyForLogo(logo, caseStudies),
     }));
@@ -330,12 +330,12 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
 
       <style>{`
         .pbh-logo {
-          filter: none;
-          opacity: 1;
+          filter: brightness(0);
+          opacity: 0.7;
           transition: filter 520ms cubic-bezier(0.16,1,0.3,1), opacity 520ms cubic-bezier(0.16,1,0.3,1);
         }
         .pbh-slot:hover .pbh-logo { 
-          filter: grayscale(100%);
+          filter: brightness(1);
           opacity: 1; 
         }
 
