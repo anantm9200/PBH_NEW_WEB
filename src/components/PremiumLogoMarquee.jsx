@@ -118,39 +118,39 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
-    if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[70px] md:h-[100px]' : (/^arise/i.test(name) ? 'h-[32.5px] md:h-[42.5px]' : 'h-[25px] md:h-[35px]');
-    if (logo.fromCMS) return 'h-[140px] md:h-[200px]'; // Standardized size for CMS images
+    if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[56px] md:h-[80px]' : (/^arise/i.test(name) ? 'h-[26px] md:h-[34px]' : 'h-[20px] md:h-[28px]');
+    if (logo.fromCMS) return 'h-[112px] md:h-[160px]'; // Standardized size for CMS images
     
     const customSizes = {
       // BUMPED UP further per request
-      'Sayre Therapeutics': 'h-[200px] md:h-[280px]',
-      'IIT Delhi': 'h-[240px] md:h-[320px]',
-      'Navankur': 'h-[160px] md:h-[220px]',
+      'Sayre Therapeutics': 'h-[160px] md:h-[224px]',
+      'IIT Delhi': 'h-[192px] md:h-[256px]',
+      'Navankur': 'h-[128px] md:h-[176px]',
       
-      'Kanti Sweets': 'h-[180px] md:h-[260px]',
-      'Hero Lectro': 'h-[180px] md:h-[260px]',
+      'Kanti Sweets': 'h-[144px] md:h-[208px]',
+      'Hero Lectro': 'h-[144px] md:h-[208px]',
       
-      'Param Science Centre': 'h-[170px] md:h-[240px]',
-      'Back To Roots': 'h-[170px] md:h-[240px]',
-      'Bella Vita': 'h-[170px] md:h-[240px]',
+      'Param Science Centre': 'h-[136px] md:h-[192px]',
+      'Back To Roots': 'h-[136px] md:h-[192px]',
+      'Bella Vita': 'h-[136px] md:h-[192px]',
 
-      'Firefox': 'h-[145px] md:h-[200px]',
-      'Leverage Edu': 'h-[145px] md:h-[200px]',
-      'Veauli Techniks': 'h-[145px] md:h-[200px]',
+      'Firefox': 'h-[116px] md:h-[160px]',
+      'Leverage Edu': 'h-[116px] md:h-[160px]',
+      'Veauli Techniks': 'h-[116px] md:h-[160px]',
 
-      'Snow Leopard Trust': 'h-[130px] md:h-[180px]',
-      'Earthy Souls': 'h-[130px] md:h-[180px]',
-      'India Global Forum': 'h-[130px] md:h-[180px]',
+      'Snow Leopard Trust': 'h-[104px] md:h-[144px]',
+      'Earthy Souls': 'h-[104px] md:h-[144px]',
+      'India Global Forum': 'h-[104px] md:h-[144px]',
 
       // REDUCED per request
-      'EcoBiotraps': 'h-[100px] md:h-[130px]',
+      'EcoBiotraps': 'h-[80px] md:h-[104px]',
 
-      'Arise Ventures': 'h-[65px] md:h-[85px]',
-      'ORF': 'h-[65px] md:h-[85px]',
-      'NSE': 'h-[50px] md:h-[70px]',
+      'Arise Ventures': 'h-[52px] md:h-[68px]',
+      'ORF': 'h-[52px] md:h-[68px]',
+      'NSE': 'h-[40px] md:h-[56px]',
     };
 
-    return (customSizes[name] || 'h-[75px] md:h-[100px]');
+    return (customSizes[name] || 'h-[60px] md:h-[80px]');
   };
 
   const getFilterClass = (name) => {
@@ -190,7 +190,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           loading="lazy"
           decoding="async"
           draggable="false"
-          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? 'object-cover w-[180px] h-[180px] rounded-full' : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
+          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? 'object-cover w-[144px] h-[144px] rounded-full' : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
         />
       </div>
     </motion.div>
