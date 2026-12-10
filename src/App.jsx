@@ -4903,8 +4903,8 @@ const HomePage = ({ navigate }) => {
           <HomeHorizontalReveal><h2 className="t-display">{SITE_SETTINGS?.storyPage?.pageLabel || "Our Story"}</h2></HomeHorizontalReveal>
           <PremiumButton variant="ghost" onClick={() => navigate('story')} className="!px-0 !py-0 group" style={{color:palette.primary}}>Our Story <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" /></PremiumButton>
         </div>
-        <div className="pbh-story-bento grid grid-cols-12 grid-rows-2 gap-2 sm:gap-4 md:gap-6 w-full" style={{gridTemplateRows:'repeat(2, minmax(0, clamp(100px, 24vw, 380px)))'}}>
-          {visibleStoryGallery.map((item,index) => <div key={item.src} className={['col-span-3','col-span-6','col-span-3','col-span-5','col-span-3','col-span-4'][index] + ' min-w-0 min-h-0 h-full'}>
+        <div className="pbh-story-bento grid grid-cols-[142fr_136fr_136fr_152fr] grid-rows-2 gap-2 sm:gap-4 md:gap-6 w-full" style={{gridTemplateRows:'repeat(2, minmax(0, clamp(100px, 24vw, 380px)))'}}>
+          {visibleStoryGallery.map((item,index) => <div key={item.src} className={['col-start-1 row-start-1 row-span-2','col-start-2 col-span-2 row-start-1','col-start-4 row-start-1','col-start-2 row-start-2','col-start-3 row-start-2','col-start-4 row-start-2'][index] + ' min-w-0 min-h-0 h-full'}>
             <div className="group relative w-full h-full rounded-[24px] overflow-visible border border-white/10 transition-transform duration-300 ease-out hover:scale-[1.03] hover:z-20 motion-reduce:transform-none" style={{backgroundColor:palette.panel}}>
               <button type="button" className="block w-full h-full cursor-zoom-in rounded-[24px] overflow-hidden" onClick={() => setStoryGalleryIndex(index)} aria-label={"View " + item.alt}><img src={item.src} alt={item.alt} loading="lazy" decoding="async" className={'block w-full h-full rounded-[24px] ' + (index === 1 ? 'object-contain' : 'object-cover object-center')} /></button>
             </div>
