@@ -118,6 +118,9 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
+    if (/centre of excellence|center of excellence|regulatory affairs|\bcoeraps\b|\bceraps\b|\bcoe\b/i.test(String(name ?? '') + ' ' + String(logo.src ?? ''))) return logo.fromCMS ? 'h-[33.6px] md:h-[48px]' : 'h-[15.6px] md:h-[20.4px]';
+    if (/everest|^partner logo 20$/i.test(String(name ?? ''))) return 'h-[40.32px] md:h-[57.6px]';
+    if (logo.fromCMS && /sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi/i.test(String(name ?? ''))) return 'h-[161.28px] md:h-[230.4px]';
     if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[33.6px] md:h-[48px]';
     if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[56px] md:h-[80px]' : (/^arise/i.test(name) ? 'h-[26px] md:h-[34px]' : 'h-[20px] md:h-[28px]');
     if (/^orf$|observer research|nzii|net zero india|centre of excellence|center of excellence|regulatory affairs/i.test(String(name ?? ''))) return logo.fromCMS ? 'h-[67.2px] md:h-[96px]' : 'h-[31.2px] md:h-[40.8px]';
@@ -126,16 +129,16 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
     
     const customSizes = {
       // BUMPED UP further per request
-      'Sayre Therapeutics': 'h-[192px] md:h-[268.8px]',
-      'IIT Delhi': 'h-[230.4px] md:h-[307.2px]',
+      'Sayre Therapeutics': 'h-[230.4px] md:h-[322.56px]',
+      'IIT Delhi': 'h-[276.48px] md:h-[368.64px]',
       'Navankur': 'h-[128px] md:h-[176px]',
       
-      'Kanti Sweets': 'h-[172.8px] md:h-[249.6px]',
+      'Kanti Sweets': 'h-[207.36px] md:h-[299.52px]',
       'Hero Lectro': 'h-[172.8px] md:h-[249.6px]',
       
       'Param Science Centre': 'h-[163.2px] md:h-[230.4px]',
       'Back To Roots': 'h-[136px] md:h-[192px]',
-      'Bella Vita': 'h-[163.2px] md:h-[230.4px]',
+      'Bella Vita': 'h-[195.84px] md:h-[276.48px]',
 
       'Firefox': 'h-[116px] md:h-[160px]',
       'Leverage Edu': 'h-[116px] md:h-[160px]',
@@ -193,7 +196,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           loading="lazy"
           decoding="async"
           draggable="false"
-          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? (/vatiview|everest|^partner logo (19|20)$/i.test(String(logo.name ?? '')) ? 'object-contain w-[86.4px] h-[86.4px]' : 'object-cover w-[144px] h-[144px] rounded-full') : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
+          className={`relative z-10 w-auto max-w-none select-none ${logo.centerCrop ? (/centre of excellence|center of excellence|regulatory affairs|\bcoeraps\b|\bceraps\b|\bcoe\b/i.test(String(logo.name ?? '') + ' ' + String(logo.src ?? '')) ? 'object-contain w-[72px] h-[72px]' : /everest|^partner logo 20$/i.test(String(logo.name ?? '')) ? 'object-contain w-[103.68px] h-[103.68px]' : /sayre|kanti sweets|bella\s*vita|iit delhi|indian institute of technology delhi/i.test(String(logo.name ?? '')) ? 'object-cover w-[172.8px] h-[172.8px] rounded-full' : /vatiview|everest|^partner logo (19|20)$/i.test(String(logo.name ?? '')) ? 'object-contain w-[86.4px] h-[86.4px]' : 'object-cover w-[144px] h-[144px] rounded-full') : 'object-contain'} ${logo.centerCrop ? '' : getSizeClass(logo.name)} pbh-logo`}
         />
       </div>
     </motion.div>
