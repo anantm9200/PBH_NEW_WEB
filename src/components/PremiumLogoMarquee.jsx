@@ -118,6 +118,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   };
 
   const getSizeClass = (name) => {
+    if (/vatiview|everest|^partner logo (19|20)$/i.test(String(name ?? ''))) return 'h-[56px] md:h-[80px]';
     if (/^(arise ventures|nse|national stock exchange)$/i.test(String(name ?? '').trim())) return logo.fromCMS ? 'h-[56px] md:h-[80px]' : (/^arise/i.test(name) ? 'h-[26px] md:h-[34px]' : 'h-[20px] md:h-[28px]');
     if (logo.fromCMS) return 'h-[112px] md:h-[160px]'; // Standardized size for CMS images
     
