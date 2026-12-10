@@ -4586,15 +4586,15 @@ const HomePage = ({ navigate }) => {
   ];
   const visibleStoryGallery = [...storyGallery, ...storyFallbacks.filter(item => !storyGallery.some(existing => existing.src === item.src))].slice(0,6);
   const heroProjects = [
-    { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600' },
-    { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600' },
-    { name:'Firefox Bicycles', match:/firefox/i, fallback:new URL('./assets/firefox/ecosystem.png',import.meta.url).href },
-    { name:'Creators Connect', match:/creators[\s-]*connect/i, fallback:'/creators-connect-stage-enhanced-4240x2384.jpg' }
+    { name:'Arise Ventures', match:/arise/i, fallback:'https://static.wixstatic.com/media/32f09f_075a9f91e6064746bf9f928ac934a255~mv2.png?q=80&w=1600', artwork:'https://static.wixstatic.com/media/548938_03a1f01a7e004beda8be4d836739d187~mv2.png' },
+    { name:'Snow Leopard Trust', match:/snow[\s-]*leopard/i, fallback:'https://cdn.sanity.io/images/5nzj8z3i/production/9a5a42fdcc91c97e0550125a6f4dd266511e1cc8-1661x938.heif?fm=webp&w=1600', artwork:'https://static.wixstatic.com/media/548938_fe91f69475104818a1756e75edcb88c7~mv2.png' },
+    { name:'Firefox Bicycles', match:/firefox/i, fallback:new URL('./assets/firefox/ecosystem.png',import.meta.url).href, artwork:'https://static.wixstatic.com/media/548938_c5aed805f8264dd19f173415003cd053~mv2.png' },
+    { name:'Creators Connect', match:/creators[\s-]*connect/i, fallback:'/creators-connect-stage-enhanced-4240x2384.jpg', artwork:'https://static.wixstatic.com/media/548938_a155abe426b540e987ba337831d5d43b~mv2.png' }
   ];
   const renderBentoProject = (index, extraClass = '') => {
     const project = heroProjects[index];
     const cs = CASE_STUDIES.find(item => project.match.test(item.client || '') || project.match.test(item.id || ''));
-    const media = cs?.bannerVideo || cs?.fullStory?.heroVideo || cs?.bannerImage || cs?.fullStory?.heroImg || cs?.imageUrl || project.fallback;
+    const media = project.artwork || cs?.bannerVideo || cs?.fullStory?.heroVideo || cs?.bannerImage || cs?.fullStory?.heroImg || cs?.imageUrl || project.fallback;
     const thumbnail = getCaseStudyThumbnailMediaProps(cs || {client:project.name});
     return (
       <button key={project.name} type="button" data-pbh-copy-ignore onClick={() => navigate(cs ? 'work/' + cs.id : 'work')}
@@ -4602,8 +4602,8 @@ const HomePage = ({ navigate }) => {
         className={'pbh-hero-tile group text-left cursor-pointer ' + extraClass}
         style={{backgroundColor:palette.panel}}>
         <div className="absolute inset-0 pointer-events-none">
-          <img src={project.fallback} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
-          <CaseStudyMedia key={typeof media === 'string' ? media : project.name} src={media} alt={project.name} className={'absolute inset-0 '+thumbnail.className.replace('object-contain','object-cover').replace(/group-hover:scale-\S+/g,'')} style={thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { event.currentTarget.style.visibility='hidden'; }} />
+          <img src={project.artwork || project.fallback} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+          <CaseStudyMedia key={typeof media === 'string' ? media : project.name} src={media} alt={project.name} className={'absolute inset-0 '+thumbnail.className.replace('object-contain','object-cover').replace(/group-hover:scale-\S+/g,'')} style={project.artwork ? {objectPosition:'center'} : thumbnail.style} sizes="(min-width: 1024px) 45vw, 100vw" priority={index === 0} onError={(event) => { event.currentTarget.style.visibility='hidden'; }} />
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-4 py-4 lg:px-5 bg-gradient-to-t from-black/90 via-black/70 to-transparent">
           <h2 className="font-primary text-white t-body font-semibold leading-snug mb-0.5 drop-shadow-md">{project.name}</h2>
@@ -4696,7 +4696,7 @@ const HomePage = ({ navigate }) => {
                 <span className="h-1.5 w-1.5 rounded-full" style={{backgroundColor:palette.accent}} />
                 <span className="t-label text-white/70">{SITE_SETTINGS?.homePage?.heroEyebrow || "Strategy · Story · Systems"}</span>
               </div>
-              <h1 className="t-display font-medium text-white font-primary"><span className="block">Breakthroughs</span><span className="block">happen when we</span><span className="block italic text-white/60">move as one.</span></h1>
+              <h1 className="t-display font-normal text-white font-primary" style={{fontWeight:400}}><span className="block">Breakthroughs</span><span className="block">happen when we</span><span className="block italic text-white/60">move as one.</span></h1>
             </div>
             {renderBentoProject(0, 'pbh-hero-feature')}
           </div>
