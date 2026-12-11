@@ -110,6 +110,8 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   const canNavigate = Boolean(navigate && logo.caseStudy?.id);
   const fixedSize = /^(orf|nse|nzii|partner logo 19|partner logo 20)$|observer research|national stock exchange|net zero india|everest|innovatiview|centre of excellence|center of excellence|arise ventures|eco\s*bio\s*traps/.test(normalizeMatchText(logo.name)) || logo.src === COE_ARTWORK;
 
+  const extraSize = !fixedSize && /^(iit delhi|indian institute of technology delhi|(?:the )?param(?: science(?: experience)? centre| innovation)?|sayre(?: therapeutics)?|hero lectro|veauli(?: techniks)?|kanti sweets|bella\s?vita)$/.test(normalizeMatchText(logo.name));
+
   const openCaseStudy = () => {
     if (canNavigate) navigate(`work/${logo.caseStudy.id}`);
   };
@@ -123,7 +125,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
 
   return (
     <motion.div
-      className={`pbh-slot ${fixedSize ? '' : 'pbh-slot-enlarged'} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
+      className={`pbh-slot ${fixedSize ? '' : extraSize ? 'pbh-slot-enlarged pbh-slot-extra' : 'pbh-slot-enlarged'} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
       animate={reduce ? undefined : { y: [0, i % 2 ? -3.5 : 3.5, 0] }}
       transition={{ duration: 5.5 + (i % 5) * 0.6, repeat: Infinity, ease: 'easeInOut', delay: (i % 6) * 0.4 }}
       role={canNavigate ? 'link' : undefined}
@@ -298,6 +300,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
         .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 280.8px; --pbh-logo-height: 99.84px; }
         @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 374.4px; --pbh-logo-height: 137.28px; } }
+        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 336.96px; --pbh-logo-height: 119.808px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 449.28px; --pbh-logo-height: 164.736px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
