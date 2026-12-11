@@ -274,7 +274,7 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       {/* Marquee — contained light panel so the logos read clearly */}
       <div className="w-full border-y border-black/10">
         <div
-          className="relative w-full h-[160px] md:h-[190px] overflow-hidden"
+          className="relative w-full h-[176px] md:h-[240px] overflow-hidden"
           style={{ backgroundColor: '#d4cefc' }}
           onMouseEnter={() => { speedTarget.current = SLOW_FACTOR; }}
           onMouseLeave={() => { speedTarget.current = 1; }}
@@ -300,8 +300,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
         .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 280.8px; --pbh-logo-height: 99.84px; }
         @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 374.4px; --pbh-logo-height: 137.28px; } }
-        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 336.96px; --pbh-logo-height: 119.808px; }
-        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 449.28px; --pbh-logo-height: 164.736px; } }
+        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 438.048px; --pbh-logo-height: 155.7504px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 584.064px; --pbh-logo-height: 214.1568px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
