@@ -143,7 +143,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           decoding="async"
           draggable="false"
           className="relative z-10 select-none pbh-logo"
-          style={{display:'block', width:extraSize ? 'var(--pbh-logo-width)' : 'auto', height:extraSize ? 'var(--pbh-logo-height)' : 'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
+          style={{display:'block', width:'auto', height:extraSize ? 'var(--pbh-logo-height)' : 'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
         />
       </div>
     </motion.div>
@@ -274,7 +274,7 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       {/* Marquee — contained light panel so the logos read clearly */}
       <div className="w-full border-y border-black/10">
         <div
-          className="relative w-full h-[224px] md:h-[304px] overflow-hidden"
+          className="relative w-full h-[179.2px] md:h-[243.2px] overflow-hidden"
           style={{ backgroundColor: '#d4cefc' }}
           onMouseEnter={() => { speedTarget.current = SLOW_FACTOR; }}
           onMouseLeave={() => { speedTarget.current = 1; }}
@@ -285,10 +285,10 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
 
           {/* Track — two identical sets translated by a single motion value */}
           <motion.div className="absolute top-0 left-0 h-full flex w-max items-center will-change-transform" style={{ x }}>
-            <div ref={firstSet} className="flex items-center gap-10 md:gap-16 shrink-0 pr-10 md:pr-16">
+            <div ref={firstSet} className="flex items-center gap-8 md:gap-12 shrink-0 pr-8 md:pr-12">
               {logos.map((logo, i) => <Logo key={`a-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} />)}
             </div>
-            <div className="flex items-center gap-10 md:gap-16 shrink-0 pr-10 md:pr-16" aria-hidden="true">
+            <div className="flex items-center gap-8 md:gap-12 shrink-0 pr-8 md:pr-12" aria-hidden="true">
               {logos.map((logo, i) => <Logo key={`b-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} isClone />)}
             </div>
           </motion.div>
@@ -300,8 +300,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
         .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 280.8px; --pbh-logo-height: 99.84px; }
         @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 374.4px; --pbh-logo-height: 137.28px; } }
-        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 569.4624px; --pbh-logo-height: 202.47552px; }
-        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 759.2832px; --pbh-logo-height: 278.40384px; } }
+        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 340px; --pbh-logo-height: 135px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 450px; --pbh-logo-height: 185px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
