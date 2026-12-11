@@ -112,6 +112,8 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
 
   const extraSize = !fixedSize && /^(iit delhi|indian institute of technology delhi|(?:the )?param(?: science(?: experience)? cent(?:re|er)| innovation)?|sayre(?: therapeutics)?|hero lectro|veauli(?: techniks)?|kanti sweets|bella\s?vita)$/.test(normalizeMatchText(logo.name));
 
+  const featuredSize = extraSize && /^(sayre(?: therapeutics)?|kanti sweets|bella\s?vita|iit delhi|indian institute of technology delhi)$/.test(normalizeMatchText(logo.name));
+
   const openCaseStudy = () => {
     if (canNavigate) navigate(`work/${logo.caseStudy.id}`);
   };
@@ -125,7 +127,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
 
   return (
     <motion.div
-      className={`pbh-slot ${fixedSize ? '' : extraSize ? 'pbh-slot-enlarged pbh-slot-extra' : 'pbh-slot-enlarged'} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
+      className={`pbh-slot ${fixedSize ? '' : extraSize ? `pbh-slot-enlarged pbh-slot-extra ${featuredSize ? 'pbh-slot-featured' : ''}` : 'pbh-slot-enlarged'} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
       animate={reduce ? undefined : { y: [0, i % 2 ? -3.5 : 3.5, 0] }}
       transition={{ duration: 5.5 + (i % 5) * 0.6, repeat: Infinity, ease: 'easeInOut', delay: (i % 6) * 0.4 }}
       role={canNavigate ? 'link' : undefined}
@@ -302,6 +304,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 374.4px; --pbh-logo-height: 137.28px; } }
         .pbh-slot.pbh-slot-extra { --pbh-logo-width: 340px; --pbh-logo-height: 135px; }
         @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 450px; --pbh-logo-height: 185px; } }
+        .pbh-slot.pbh-slot-featured { --pbh-logo-width: 408px; --pbh-logo-height: 162px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-featured { --pbh-logo-width: 540px; --pbh-logo-height: 222px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
