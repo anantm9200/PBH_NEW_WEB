@@ -543,3 +543,18 @@ html.mega-menu-open body {
     color: #6865fa !important;
   }
 }
+
+/* Mobile-only readability and interaction refinements. */
+@media screen and (max-width: 767px) {
+  .t-display, .t-display-workflow { font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.15; overflow-wrap: break-word; }
+  .t-body { font-size: 16px; line-height: 1.6; }
+  main section.py-32, #site-blur-layer section.py-32 { padding-block: 3.5rem; }
+  main section.px-\\[3\\%\\], #site-blur-layer section.px-\\[3\\%\\] { padding-inline: 16px; }
+  main section .gap-16, #site-blur-layer section .gap-16 { gap: 1.75rem; }
+  main section .mb-20, #site-blur-layer section .mb-20 { margin-bottom: 2rem; }
+  input:not([type=checkbox]):not([type=radio]), textarea, select { font-size: 16px; max-width: 100%; }
+  footer a, footer button { display: inline-flex; align-items: center; min-height: 44px; }
+  .media-ribbon-3d { height: clamp(240px, 42svh, 380px); }
+  .aura-blob-1, .aura-blob-2, .aura-blob-3 { animation: none; }
+  html { scroll-padding-top: 80px; }
+}
