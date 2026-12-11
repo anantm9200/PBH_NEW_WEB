@@ -4807,7 +4807,7 @@ const HomePage = ({ navigate }) => {
             {name:'Fermentech Labs',match:/fermentech/i},
             {name:'Hale',match:/\bhale\b/i},
             {name:'Samskara',match:/samsk[aā]ra|observer[\s-]*research|^orf$/i},
-            {name:'To be decided',match:null}
+            {name:'Kanti Sweets',match:/kanti[\s-]*sweets|\bkanti\b/i}
           ].map(project => {
             const cs = project.match && CASE_STUDIES.find(item => project.match.test(item.client || '') || project.match.test(item.id || ''));
             return {...cs, id:cs?.id || null, client:project.name};
