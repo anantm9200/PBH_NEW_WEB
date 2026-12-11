@@ -287,10 +287,10 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
 
           {/* Track — two identical sets translated by a single motion value */}
           <motion.div className="absolute top-0 left-0 h-full flex w-max items-center will-change-transform" style={{ x }}>
-            <div ref={firstSet} className="flex items-center gap-8 md:gap-12 shrink-0 pr-8 md:pr-12">
+            <div ref={firstSet} className="flex items-center gap-[47px] md:gap-[63px] shrink-0 pr-[47px] md:pr-[63px]">
               {logos.map((logo, i) => <Logo key={`a-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} />)}
             </div>
-            <div className="flex items-center gap-8 md:gap-12 shrink-0 pr-8 md:pr-12" aria-hidden="true">
+            <div className="flex items-center gap-[47px] md:gap-[63px] shrink-0 pr-[47px] md:pr-[63px]" aria-hidden="true">
               {logos.map((logo, i) => <Logo key={`b-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} isClone />)}
             </div>
           </motion.div>
