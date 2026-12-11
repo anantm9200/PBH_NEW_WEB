@@ -114,6 +114,9 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
 
   const featuredSize = extraSize && /^(sayre(?: therapeutics)?|kanti sweets|bella\s?vita|iit delhi|indian institute of technology delhi)$/.test(normalizeMatchText(logo.name));
 
+  const iitSize = /^(iit delhi|indian institute of technology delhi)$/.test(normalizeMatchText(logo.name)) || /\/novus\.png(?:\?|$)/i.test(logo.src || '');
+  const additionalSize = /^(leverage edu|back to roots)$/.test(normalizeMatchText(logo.name)) || /\/(?:leverage-edu|back-to-roots)\.png(?:\?|$)/i.test(logo.src || '');
+
   const openCaseStudy = () => {
     if (canNavigate) navigate(`work/${logo.caseStudy.id}`);
   };
@@ -127,7 +130,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
 
   return (
     <motion.div
-      className={`pbh-slot ${fixedSize ? '' : extraSize ? `pbh-slot-enlarged pbh-slot-extra ${featuredSize ? 'pbh-slot-featured' : ''}` : 'pbh-slot-enlarged'} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
+      className={`pbh-slot ${fixedSize ? '' : extraSize ? `pbh-slot-enlarged pbh-slot-extra ${featuredSize ? 'pbh-slot-featured' : ''}` : 'pbh-slot-enlarged'} ${iitSize ? 'pbh-slot-iit' : additionalSize ? 'pbh-slot-additional' : ''} group relative shrink-0 flex items-center justify-center h-full ${canNavigate ? 'cursor-pointer' : ''}`}
       animate={reduce ? undefined : { y: [0, i % 2 ? -3.5 : 3.5, 0] }}
       transition={{ duration: 5.5 + (i % 5) * 0.6, repeat: Infinity, ease: 'easeInOut', delay: (i % 6) * 0.4 }}
       role={canNavigate ? 'link' : undefined}
@@ -145,7 +148,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           decoding="async"
           draggable="false"
           className="relative z-10 select-none pbh-logo"
-          style={{display:'block', width:'auto', height:extraSize ? 'var(--pbh-logo-height)' : 'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
+          style={{display:'block', width:'auto', height:(extraSize || iitSize || additionalSize) ? 'var(--pbh-logo-height)' : 'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
         />
       </div>
     </motion.div>
@@ -276,7 +279,7 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       {/* Marquee — contained light panel so the logos read clearly */}
       <div className="w-full border-y border-black/10">
         <div
-          className="relative w-full h-[179.2px] md:h-[243.2px] overflow-hidden"
+          className="relative w-full h-[230px] md:h-[310px] overflow-hidden"
           style={{ backgroundColor: '#d4cefc' }}
           onMouseEnter={() => { speedTarget.current = SLOW_FACTOR; }}
           onMouseLeave={() => { speedTarget.current = 1; }}
@@ -287,10 +290,10 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
 
           {/* Track — two identical sets translated by a single motion value */}
           <motion.div className="absolute top-0 left-0 h-full flex w-max items-center will-change-transform" style={{ x }}>
-            <div ref={firstSet} className="flex items-center gap-[47px] md:gap-[63px] shrink-0 pr-[47px] md:pr-[63px]">
+            <div ref={firstSet} className="flex items-center gap-[67px] md:gap-[83px] shrink-0 pr-[67px] md:pr-[83px]">
               {logos.map((logo, i) => <Logo key={`a-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} />)}
             </div>
-            <div className="flex items-center gap-[47px] md:gap-[63px] shrink-0 pr-[47px] md:pr-[63px]" aria-hidden="true">
+            <div className="flex items-center gap-[67px] md:gap-[83px] shrink-0 pr-[67px] md:pr-[83px]" aria-hidden="true">
               {logos.map((logo, i) => <Logo key={`b-${i}`} logo={logo} i={i} reduce={reduce} navigate={navigate} isClone />)}
             </div>
           </motion.div>
@@ -306,6 +309,10 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 450px; --pbh-logo-height: 185px; } }
         .pbh-slot.pbh-slot-featured { --pbh-logo-width: 408px; --pbh-logo-height: 162px; }
         @media (min-width: 768px) { .pbh-slot.pbh-slot-featured { --pbh-logo-width: 540px; --pbh-logo-height: 222px; } }
+        .pbh-slot.pbh-slot-iit { --pbh-logo-width: 530.4px; --pbh-logo-height: 210.6px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-iit { --pbh-logo-width: 702px; --pbh-logo-height: 288.6px; } }
+        .pbh-slot.pbh-slot-additional { --pbh-logo-width: 336.96px; --pbh-logo-height: 119.808px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-additional { --pbh-logo-width: 449.28px; --pbh-logo-height: 164.736px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
