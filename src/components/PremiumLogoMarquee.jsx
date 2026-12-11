@@ -110,7 +110,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
   const canNavigate = Boolean(navigate && logo.caseStudy?.id);
   const fixedSize = /^(orf|nse|nzii|partner logo 19|partner logo 20)$|observer research|national stock exchange|net zero india|everest|innovatiview|centre of excellence|center of excellence|arise ventures|eco\s*bio\s*traps/.test(normalizeMatchText(logo.name)) || logo.src === COE_ARTWORK;
 
-  const extraSize = !fixedSize && /^(iit delhi|indian institute of technology delhi|(?:the )?param(?: science(?: experience)? centre| innovation)?|sayre(?: therapeutics)?|hero lectro|veauli(?: techniks)?|kanti sweets|bella\s?vita)$/.test(normalizeMatchText(logo.name));
+  const extraSize = !fixedSize && /^(iit delhi|indian institute of technology delhi|(?:the )?param(?: science(?: experience)? cent(?:re|er)| innovation)?|sayre(?: therapeutics)?|hero lectro|veauli(?: techniks)?|kanti sweets|bella\s?vita)$/.test(normalizeMatchText(logo.name));
 
   const openCaseStudy = () => {
     if (canNavigate) navigate(`work/${logo.caseStudy.id}`);
@@ -143,7 +143,7 @@ const Logo = memo(({ logo, i, reduce, navigate, isClone = false }) => {
           decoding="async"
           draggable="false"
           className="relative z-10 select-none pbh-logo"
-          style={{display:'block', width:'auto', height:'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
+          style={{display:'block', width:extraSize ? 'var(--pbh-logo-width)' : 'auto', height:extraSize ? 'var(--pbh-logo-height)' : 'auto', maxWidth:'var(--pbh-logo-width)', maxHeight:'var(--pbh-logo-height)', objectFit:'contain', flexShrink:0}}
         />
       </div>
     </motion.div>
@@ -274,7 +274,7 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
       {/* Marquee — contained light panel so the logos read clearly */}
       <div className="w-full border-y border-black/10">
         <div
-          className="relative w-full h-[176px] md:h-[240px] overflow-hidden"
+          className="relative w-full h-[224px] md:h-[304px] overflow-hidden"
           style={{ backgroundColor: '#d4cefc' }}
           onMouseEnter={() => { speedTarget.current = SLOW_FACTOR; }}
           onMouseLeave={() => { speedTarget.current = 1; }}
@@ -300,8 +300,8 @@ const PremiumLogoMarquee = ({ navigate, caseStudies = [], clientLogos = [] }) =>
         @media (min-width: 768px) { .pbh-slot { --pbh-logo-width: 240px; --pbh-logo-height: 88px; } }
         .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 280.8px; --pbh-logo-height: 99.84px; }
         @media (min-width: 768px) { .pbh-slot.pbh-slot-enlarged { --pbh-logo-width: 374.4px; --pbh-logo-height: 137.28px; } }
-        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 438.048px; --pbh-logo-height: 155.7504px; }
-        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 584.064px; --pbh-logo-height: 214.1568px; } }
+        .pbh-slot.pbh-slot-extra { --pbh-logo-width: 569.4624px; --pbh-logo-height: 202.47552px; }
+        @media (min-width: 768px) { .pbh-slot.pbh-slot-extra { --pbh-logo-width: 759.2832px; --pbh-logo-height: 278.40384px; } }
         .pbh-logo {
           filter: none;
           opacity: 1;
